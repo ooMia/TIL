@@ -14,14 +14,14 @@
 | `workflow_dispatch` | `deploy-gcp` job 하나가 실행되어 GCP 게이트웨이 VM에 배포한다 |
 
 - 워크플로 파일은 `deploy.yml`, job 이름은 `deploy-gcp`이며 `permissions: contents: read`·`concurrency: mcp-web-stack-deploy`(cancel-in-progress: false)로 배포가 겹치지 않게 한다.
-- 단계는 ① checkout(`ai/playbooks/mcp-web-stack/scripts`만 sparse) → ② **Check required secrets**([`check-gcp-gateway-ssh-secrets.sh`](scripts/check-gcp-gateway-ssh-secrets.sh)) → ③ **Deploy over SSH**([`deploy-gcp-gateway.sh`](scripts/deploy-gcp-gateway.sh) + [`remote-bootstrap.sh`](scripts/remote-bootstrap.sh)) → ④ Summary 순서다.
+- 단계는 ① checkout(`ooMia/TIL`의 `ai/playbooks/mcp-web-stack/scripts`만 sparse) → ② **Check required secrets**([`check-gcp-gateway-ssh-secrets.sh`](scripts/check-gcp-gateway-ssh-secrets.sh)) → ③ **Deploy over SSH**([`deploy-gcp-gateway.sh`](scripts/deploy-gcp-gateway.sh) + [`remote-bootstrap.sh`](scripts/remote-bootstrap.sh)) → ④ Summary 순서다.
 - 이전의 `deploy-moduai`·자동 fallback(`GCP_FALLBACK_ENABLED`)·`target` 입력은 없다. 1차 VM과 GCP VM을 나누던 이중 배포는 1-Gateway GCP VM 하나로 합쳐졌다.
 
 ## GitHub Actions Secrets (Settings → Secrets and variables → Actions → **Secrets**)
 
 | Secret (표준 이름) | 필수 | 설명 |
 | --- | --- | --- |
-| `GCP_GATEWAY_SSH_HOST` | 예 | GCP 게이트웨이 VM SSH 호스트(인스턴스 이름 또는 외부 호스트) |
+| `GCP_GATEWAY_SSH_HOST` | 예 | GCP 게이트웨이 VM SSH 호스트(외부 IP 또는 DNS 이름) |
 | `GCP_GATEWAY_SSH_USER` | 예 | GCP 게이트웨이 VM SSH 사용자 |
 | `GCP_GATEWAY_SSH_PORT` | 아니오 | SSH 포트. 비면 기본 `22` (guard 단계가 1–65535 범위를 검증해 `ssh_port`로 넘긴다) |
 | `GCP_GATEWAY_SSH_PRIVATE_KEY` | 예 | 배포 전용 SSH 개인키 **PEM 원문**(여러 줄). base64 한 줄이 아니다 |

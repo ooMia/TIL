@@ -27,8 +27,8 @@
 
 - Cloudflare 계정(Free 플랜)과 Cloudflare DNS에 활성화된 도메인(예시: `example.com`)
 - `sudo` 또는 `docker` 그룹 권한이 있는 Linux VM과 SSH 접근
-- `oomia/mcp-web-stack`(또는 같은 네트워크의 `caddy:8080`)이 VM에서 정상 기동 중
-- 선택: `oomia/canvas-core-mcp`가 `mcp-web-stack_mcp_net` 네트워크에 `8090` 포트로 기동 중
+- `ooMia/mcp-web-stack`(또는 같은 네트워크의 `caddy:8080`)이 VM에서 정상 기동 중
+- 선택: `ooMia/canvas-core-mcp`가 `mcp-web-stack_mcp_net` 네트워크에 `8090` 포트로 기동 중
 - 토큰 보관 도구(로컬 vault 등). 터널 토큰은 절대 저장소·문서·셸 히스토리에 남기지 않는다
 
 ## 1. Cloudflare 대시보드 설정 (Free 플랜)

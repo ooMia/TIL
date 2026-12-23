@@ -155,7 +155,7 @@ Netlify `_redirects` 의 `/* /index.html 200` 같은 catch-all rewrite, Vercel �
 | **Browser Integrity Check** (BIC) | Security → Settings → DDoS 공격 필터 → Browser integrity check | 비표준·빈 User-Agent 에 `403 error code: 1010` | 앱을 식별하는 설명적 `User-Agent` 를 보낸다(브라우저인 척할 필요 없음). `*.pages.dev`·`*.workers.dev` 와 Pages 프로젝트 커스텀 도메인은 BIC 가 항상 켜져 있어 우회 설정이 통하지 않는다 |
 | **Super Bot Fight Mode** (Pro 이상) | Security → Settings → Bot traffic | Verified bots·자동화 도구 챌린지 | WAF custom rule 의 Skip 으로 승인한 봇·경로를 예외 처리한다 |
 | **WAF custom rules·rate limiting·Managed Challenge·Under Attack Mode** | Security → WAF / Security Events | `403`/`429`/`503`, 챌린지 HTML, `cf-mitigated: challenge` | Security Events 에서 막힌 규칙을 확인하고, 점검 클라이언트 UA·경로용 예외를 둔다 |
-| **User-Agent 누락** | (클라이언트) | `403`, `error code: 1010`, 챌린지 | 항상 명시적 User-Agent 를 보낸다. 검사기 기본값은 `web-deploy-convention-check/1.0 (+https://github.com/oomia/TIL)` |
+| **User-Agent 누락** | (클라이언트) | `403`, `error code: 1010`, 챌린지 | 항상 명시적 User-Agent 를 보낸다. 검사기 기본값은 `web-deploy-convention-check/1.0 (+https://github.com/ooMia/TIL)` |
 
 Cloudflare 공식 문서:
 

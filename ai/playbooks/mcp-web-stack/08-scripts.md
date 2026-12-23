@@ -1,5 +1,7 @@
 # 08. 보조 스크립트 카탈로그 (비밀값 제거)
 
+> 2026-12-22 시점 보조 스크립트 카탈로그다. 현행 CI 표준 이름·워크플로는 [06-ci-secrets.md](06-ci-secrets.md)와 `scripts/`를 기준으로 한다.
+
 [← 이전: 07-verify.md](07-verify.md) · [진입점 README](README.md)
 
 이 문서는 2026-12-22 배포·검증에 실제로 쓴 내부 보조 스크립트 6개를 **비밀값·실제 접속 값만 치환해** 수록한다. 원본은 작업 워크스페이스의 `.scratch/`에 있었고 TIL에는 넣지 않았다. 여기 실린 코드에는 실제 호스트 IP·계정 값·Quick Tunnel URL·토큰·개인키·지문이 없고 **환경변수 이름만** 있다.
@@ -11,10 +13,10 @@
 | 스크립트 | 역할 | 입력 환경변수 | 기대 출력 |
 | --- | --- | --- | --- |
 | `ssh_exec.py` | 1차 VM(모두의AI실험실) SSH/SFTP 헬퍼. 원격 명령·스크립트 실행, 파일 전송, 디렉터리 tar 동기화 | `SSH_HOST`, `SSH_USER`, (선택 `SSH_PORT`), `MODUAI_SSH_KEY_B64` 또는 `MODUAI_SSH_PRIVATE_KEY` 또는 `MODUAI_SSH_PASSWORD` | 원격 stdout + 마지막 `[EXIT n]`, 파일 전송 시 `PUT_OK`/`GET_OK` |
-| `gcp_ssh.py` | GCP canary VM SSH/SFTP 헬퍼 | `GCP_SSH_HOST`, `GCP_SSH_USER`, (선택 `GCP_SSH_PORT`), `MODUAI_SSH_KEY_B64` | 원격 stdout + `[EXIT n]` |
-| `gcp_token_pipe.py` | GCP VM `.env`에서 지정 키 값만 stdout으로 출력 → vault 등으로 파이프 | `MODUAI_SSH_KEY_B64`, `GCP_SSH_HOST`, `GCP_SSH_USER`, (선택 `GCP_REMOTE_ENV`) | 값만(줄바꿈 없음), 오류는 stderr |
+| `gcp_ssh.py` | GCP 1-Gateway VM SSH/SFTP 헬퍼 | `GCP_GATEWAY_SSH_HOST`, `GCP_GATEWAY_SSH_USER`, (선택 `GCP_GATEWAY_SSH_PORT`), `MODUAI_SSH_KEY_B64` | 원격 stdout + `[EXIT n]` |
+| `gcp_token_pipe.py` | GCP VM `.env`에서 지정 키 값만 stdout으로 출력 → vault 등으로 파이프 | `MODUAI_SSH_KEY_B64`, `GCP_GATEWAY_SSH_HOST`, `GCP_GATEWAY_SSH_USER`, (선택 `GCP_REMOTE_ENV`) | 값만(줄바꿈 없음), 오류는 stderr |
 | `verify_crawl4ai.py` | 1차 VM의 외부 HTTPS 검증(토큰은 SSH로 VM `.env`에서 메모리로만 읽음) | `MCP_BASE_URL`, `MODUAI_SSH_KEY_B64`, `SSH_HOST`, `SSH_USER`, (선택 `SSH_PORT`, `MODUAI_REMOTE_ENV`) | 상태 코드·서버 정보·도구 목록·search 미리보기·crawl4ai 결과 요약 |
-| `gcp_verify_mcp.py` | GCP canary 외부 HTTPS 검증(토큰은 환경변수) | `MCP_BASE_URL`, `MCP_BEARER_TOKEN_GCP`, (선택 `CRAWL4AI_TEST_URL`) | `[health] … SUMMARY: {...}` |
+| `gcp_verify_mcp.py` | GCP 1-Gateway VM 외부 HTTPS 검증(토큰은 환경변수) | `MCP_BASE_URL`, `MCP_BEARER_TOKEN`, (선택 `CRAWL4AI_TEST_URL`) | `[health] … SUMMARY: {...}` |
 | `moduai_pubkey.py` | SSH 개인키에서 OpenSSH 공개키 한 줄과 지문 추출(개인키 비출력) | `MODUAI_SSH_KEY_B64` | `PUBKEY_LINE=`, `PUBKEY_TYPE=`, `BITS=`, `SHA256_FP=`, `MD5_FP=` |
 
 ### 공통 준비
@@ -32,8 +34,8 @@ python3 -m venv .scratch/sshvenv
 | 원본 값 | 이 문서의 처리 |
 | --- | --- |
 | 1차 VM 호스트 IP·사용자·포트 상수 | `SSH_HOST`, `SSH_USER`, `SSH_PORT` 환경변수 |
-| GCP VM 호스트 IP·사용자·포트 상수 | `GCP_SSH_HOST`, `GCP_SSH_USER`, `GCP_SSH_PORT` 환경변수 |
-| GCP 원격 `.env` 절대경로의 계정 이름 | `GCP_REMOTE_ENV`(기본 `/home/${GCP_SSH_USER}/mcp-web-stack/.env`) |
+| GCP VM 호스트 IP·사용자·포트 상수 | `GCP_GATEWAY_SSH_HOST`, `GCP_GATEWAY_SSH_USER`, `GCP_GATEWAY_SSH_PORT` 환경변수 |
+| GCP 원격 `.env` 절대경로의 계정 이름 | `GCP_REMOTE_ENV`(기본 `/home/${GCP_GATEWAY_SSH_USER}/mcp-web-stack/.env`) |
 | 1차 VM 원격 `.env` 경로 | `MODUAI_REMOTE_ENV`(기본 `/root/mcp-web-stack/.env`) |
 | 실제 `https://<random>.trycloudflare.com` 기본값 | `MCP_BASE_URL` 환경변수(기본값 없음 → 없으면 즉시 종료) |
 | 개인키·base64·비밀번호·토큰 | 코드에 없음. 환경변수 이름만 |
@@ -49,6 +51,10 @@ python3 -m venv .scratch/sshvenv
 **사용 예**
 
 ```bash
+export SSH_HOST="<SSH_HOST>"
+export SSH_USER="<SSH_USER>"
+export MODUAI_SSH_KEY_B64="<SSH 키 base64>"
+
 .scratch/sshvenv/bin/python .scratch/ssh_exec.py -c 'uname -a && free -h'
 .scratch/sshvenv/bin/python .scratch/ssh_exec.py < script.sh
 .scratch/sshvenv/bin/python .scratch/ssh_exec.py --put local.txt /tmp/local.txt
@@ -68,7 +74,7 @@ Usage:
   ssh_exec.py --put local remote      upload file via SFTP
   ssh_exec.py --get remote local      download file via SFTP
   ssh_exec.py --sftp-sync-dir localdir remotedir   upload tracked files (no .git)
-Options: --timeout SECONDS (default 120)
+Options: --timeout SECONDS (default 180)
 """
 import io
 import os
@@ -261,15 +267,19 @@ root
 
 ---
 
-## 2. `gcp_ssh.py` — GCP canary VM SSH/SFTP 헬퍼
+## 2. `gcp_ssh.py` — GCP 1-Gateway VM SSH/SFTP 헬퍼
 
 **목적:** GCP VM에서 명령 실행·SFTP 전송·디렉터리 동기화를 한다. 키는 `MODUAI_SSH_KEY_B64`(base64 한 줄)만 받아 같은 방식으로 복원한다.
 
-**입력:** `GCP_SSH_HOST`(필수), `GCP_SSH_USER`(필수), `GCP_SSH_PORT`(기본 `22`), `MODUAI_SSH_KEY_B64`(필수), 선택 `--timeout`.
+**입력:** `GCP_GATEWAY_SSH_HOST`(필수), `GCP_GATEWAY_SSH_USER`(필수), `GCP_GATEWAY_SSH_PORT`(기본 `22`), `MODUAI_SSH_KEY_B64`(필수), 선택 `--timeout`.
 
 **사용 예**
 
 ```bash
+export GCP_GATEWAY_SSH_HOST="<GCP_GATEWAY_SSH_HOST>"
+export GCP_GATEWAY_SSH_USER="<GCP_GATEWAY_SSH_USER>"
+export MODUAI_SSH_KEY_B64="<SSH 키 base64>"
+
 .scratch/sshvenv/bin/python .scratch/gcp_ssh.py -c 'cat /etc/os-release && free -h'
 .scratch/sshvenv/bin/python .scratch/gcp_ssh.py --sync-dir ./mcp-web-stack /home/<user>/mcp-web-stack
 ```
@@ -278,7 +288,7 @@ root
 
 ```python
 #!/usr/bin/env python3
-"""SSH helper for the GCP mcp-web-canary VM.
+"""SSH helper for the GCP one-gateway VM.
 Reads MODUAI_SSH_KEY_B64 in memory only; never prints the key.
 
 Usage:
@@ -287,7 +297,7 @@ Usage:
   gcp_ssh.py --put local remote      upload file via SFTP
   gcp_ssh.py --get remote local      download file via SFTP
   gcp_ssh.py --sync-dir localdir remotedir  upload dir (no .git/.env/settings.yml)
-Options: --timeout SECONDS (default 120)
+Options: --timeout SECONDS (default 180)
 """
 import io
 import os
@@ -297,9 +307,9 @@ import base64
 import re
 import paramiko
 
-HOST = os.environ.get("GCP_SSH_HOST", "")
-PORT = int(os.environ.get("GCP_SSH_PORT", "22"))
-USER = os.environ.get("GCP_SSH_USER", "")
+HOST = os.environ.get("GCP_GATEWAY_SSH_HOST", "")
+PORT = int(os.environ.get("GCP_GATEWAY_SSH_PORT", "22"))
+USER = os.environ.get("GCP_GATEWAY_SSH_USER", "")
 
 
 def load_key():
@@ -335,7 +345,7 @@ def load_key():
 
 def connect(timeout=30):
     if not HOST or not USER:
-        raise SystemExit("GCP_SSH_HOST / GCP_SSH_USER not set")
+        raise SystemExit("GCP_GATEWAY_SSH_HOST / GCP_GATEWAY_SSH_USER not set")
     client = paramiko.SSHClient()
     client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
     key = load_key()
@@ -450,13 +460,17 @@ Swap:          4.0Gi       192Mi       3.8Gi
 
 **목적:** GCP VM의 `.env`에서 지정한 키(기본 `MCP_BEARER_TOKEN`)의 값만 읽어 **표준출력으로만** 내보낸다. 셸 파이프로 vault 같은 비밀값 저장소에 바로 넣기 위한 용도다. 오류는 stderr, 값은 파일·로그에 남지 않는다. 길이·공백 형태를 검사해 이상하면 출력 없이 종료한다.
 
-**입력:** 인자 1(선택, 키 이름, 기본 `MCP_BEARER_TOKEN`), `MODUAI_SSH_KEY_B64`, `GCP_SSH_HOST`, `GCP_SSH_USER`, `GCP_SSH_PORT`(선택), `GCP_REMOTE_ENV`(선택, 기본 `/home/${GCP_SSH_USER}/mcp-web-stack/.env`).
+**입력:** 인자 1(선택, 키 이름, 기본 `MCP_BEARER_TOKEN`), `MODUAI_SSH_KEY_B64`, `GCP_GATEWAY_SSH_HOST`, `GCP_GATEWAY_SSH_USER`, `GCP_GATEWAY_SSH_PORT`(선택), `GCP_REMOTE_ENV`(선택, 기본 `/home/${GCP_GATEWAY_SSH_USER}/mcp-web-stack/.env`).
 
 **사용 예**
 
 ```bash
+export MODUAI_SSH_KEY_B64="<SSH 키 base64>"
+export GCP_GATEWAY_SSH_HOST="<GCP_GATEWAY_SSH_HOST>"
+export GCP_GATEWAY_SSH_USER="<GCP_GATEWAY_SSH_USER>"
+
 .scratch/sshvenv/bin/python .scratch/gcp_token_pipe.py MCP_BEARER_TOKEN \
-  | vault add-secret MCP_BEARER_TOKEN_GCP --label 'mcp-web-stack Bearer token (GCP canary VM)'
+  | vault add-secret MCP_BEARER_TOKEN --label 'mcp-web-stack Bearer token (GCP 1-Gateway VM)'
 ```
 
 **코드 (비밀값 제거)**
@@ -464,7 +478,7 @@ Swap:          4.0Gi       192Mi       3.8Gi
 ```python
 #!/usr/bin/env python3
 """Read MCP_BEARER_TOKEN from the GCP VM .env and write ONLY its value to stdout.
-Intended to be piped directly into `vault add-secret MCP_BEARER_TOKEN_GCP`.
+Intended to be piped directly into `vault add-secret MCP_BEARER_TOKEN`.
 Errors go to stderr; the value never enters logs or files.
 """
 import os
@@ -479,7 +493,7 @@ spec.loader.exec_module(gcp_ssh)
 KEY = sys.argv[1] if len(sys.argv) > 1 else "MCP_BEARER_TOKEN"
 REMOTE_ENV = os.environ.get(
     "GCP_REMOTE_ENV",
-    f"/home/{os.environ.get('GCP_SSH_USER', '')}/mcp-web-stack/.env",
+    f"/home/{os.environ.get('GCP_GATEWAY_SSH_USER', '')}/mcp-web-stack/.env",
 )
 
 client = gcp_ssh.connect()
@@ -521,8 +535,12 @@ finally:
 **사용 예**
 
 ```bash
-MCP_BASE_URL="https://<random>.trycloudflare.com" \
-  .scratch/sshvenv/bin/python .scratch/verify_crawl4ai.py
+export MCP_BASE_URL="https://<random>.trycloudflare.com"
+export SSH_HOST="<SSH_HOST>"
+export SSH_USER="<SSH_USER>"
+export MODUAI_SSH_KEY_B64="<SSH 키 base64>"
+
+.scratch/sshvenv/bin/python .scratch/verify_crawl4ai.py
 ```
 
 **코드 (비밀값 제거)**
@@ -689,27 +707,28 @@ POST /crawl4ai/md (Bearer, example.com) -> 200
 
 ---
 
-## 5. `gcp_verify_mcp.py` — GCP canary 외부 HTTPS 검증
+## 5. `gcp_verify_mcp.py` — GCP 1-Gateway VM 외부 HTTPS 검증
 
-**목적:** GCP canary VM의 Quick Tunnel HTTPS 엔드포인트를 환경변수의 토큰으로 검증한다. 토큰은 vault의 `MCP_BEARER_TOKEN_GCP`를 환경변수로 주입한 것을 그대로 쓴다(출력 안 함). `tools/call search`의 인자 스키마가 `required`를 요구하면 기본값·타입을 채워 넣는다.
+**목적:** GCP 1-Gateway VM의 Quick Tunnel HTTPS 엔드포인트를 환경변수의 토큰으로 검증한다. 토큰은 vault의 `MCP_BEARER_TOKEN`을 환경변수로 주입한 것을 그대로 쓴다(출력 안 함). `tools/call search`의 인자 스키마가 `required`를 요구하면 기본값·타입을 채워 넣는다.
 
-**입력:** `MCP_BASE_URL`(필수, `trycloudflare.com` 도메인이어야 함), `MCP_BEARER_TOKEN_GCP`(필수), `CRAWL4AI_TEST_URL`(선택, 기본 `https://example.com`).
+**입력:** `MCP_BASE_URL`(필수, `trycloudflare.com` 도메인이어야 함), `MCP_BEARER_TOKEN`(필수), `CRAWL4AI_TEST_URL`(선택, 기본 `https://example.com`).
 
 **사용 예**
 
 ```bash
-MCP_BASE_URL="https://<random>.trycloudflare.com" \
-MCP_BEARER_TOKEN_GCP="$MCP_BEARER_TOKEN_GCP" \
-  python3 .scratch/gcp_verify_mcp.py
+export MCP_BASE_URL="https://<random>.trycloudflare.com"
+export MCP_BEARER_TOKEN="<MCP Bearer 토큰>"
+
+python3 .scratch/gcp_verify_mcp.py
 ```
 
 **코드 (비밀값 제거)**
 
 ```python
 #!/usr/bin/env python3
-"""External HTTPS verification of the GCP mcp-web-canary mcp-web-stack deployment.
+"""External HTTPS verification of the GCP one-gateway mcp-web-stack deployment.
 
-Reads the Bearer token from env MCP_BEARER_TOKEN_GCP (vault named secret; never printed)
+Reads the Bearer token from env MCP_BEARER_TOKEN (vault named secret; never printed)
 and BASE URL from env MCP_BASE_URL (e.g. https://xxxx.trycloudflare.com).
 """
 import json
@@ -719,11 +738,11 @@ import urllib.request
 import urllib.error
 
 BASE = os.environ.get("MCP_BASE_URL", "").rstrip("/")
-TOKEN = os.environ.get("MCP_BEARER_TOKEN_GCP", "")
+TOKEN = os.environ.get("MCP_BEARER_TOKEN", "")
 if not BASE or "trycloudflare.com" not in BASE:
     raise SystemExit("MCP_BASE_URL must be the trycloudflare URL")
 if not TOKEN:
-    raise SystemExit("MCP_BEARER_TOKEN_GCP env missing")
+    raise SystemExit("MCP_BEARER_TOKEN env missing")
 
 
 def req(method, path, payload=None, session=None, auth=True, accept="application/json, text/event-stream", timeout=120):
@@ -869,9 +888,13 @@ SUMMARY: {"health": 200, "mcp_noauth": 401, "mcp_initialize": 200, "mcp_tools_li
 
 **입력:** `MODUAI_SSH_KEY_B64`(필수).
 
+> **한계:** RSA 키 전용이다. 코드가 `paramiko.RSAKey.from_private_key`만 시도하므로 Ed25519·ECDSA 키에서는 실패한다. 다른 키 형식은 `paramiko.Ed25519Key`/`ECDSAKey` 분기를 추가하거나 `ssh-keygen -y -f <개인키>`를 쓴다.
+
 **사용 예**
 
 ```bash
+export MODUAI_SSH_KEY_B64="<SSH 키 base64>"
+
 # 공개키 한 줄을 변수에 (화면에 찍지 않으려면 바로 파이프)
 PUBKEY_LINE="$(.scratch/sshvenv/bin/python .scratch/moduai_pubkey.py | sed -n 's/^PUBKEY_LINE=//p')"
 # 지문만 보기
@@ -910,6 +933,7 @@ def main():
             body = m.group(2).strip()
             raw = (m.group(1) + "\n" + "\n".join(body[i:i + 64] for i in range(0, len(body), 64))
                    + "\n" + m.group(3) + "\n")
+    # RSA 전용: Ed25519/ECDSA 키는 별도 클래스 분기가 필요하다
     key = paramiko.RSAKey.from_private_key(io.StringIO(raw))
     pub_line = f"{key.get_name()} {key.get_base64()}"
     blob = base64.b64decode(key.get_base64())

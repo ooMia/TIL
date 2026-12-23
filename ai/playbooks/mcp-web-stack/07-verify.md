@@ -28,8 +28,7 @@
 ```bash
 # VM 밖(검증 환경)에서, vault 등에서 주입된 값만 환경변수로 둔다
 export MCP_BASE_URL="https://<random>.trycloudflare.com"
-export MCP_BEARER_TOKEN="<1차 VM 토큰>"          # 1차 VM 검증 시
-# export MCP_BEARER_TOKEN_GCP="<GCP 토큰>"      # GCP canary 검증 시
+export MCP_BEARER_TOKEN="<MCP Bearer 토큰>"
 ```
 
 - 토큰을 명령줄 인자로 넘기면 셸 히스토리·프로세스 목록에 남는다. 환경변수로만 넘기고, `set -x`를 쓰지 않는다.
@@ -38,17 +37,22 @@ export MCP_BEARER_TOKEN="<1차 VM 토큰>"          # 1차 VM 검증 시
 ## 방법 1 — `scaffold.sh`의 `verify` 모듈
 
 ```bash
+MCP_BASE_URL="https://<random>.trycloudflare.com"
+MCP_BEARER_TOKEN="<MCP Bearer 토큰>"
+
 MCP_BASE_URL="$MCP_BASE_URL" MCP_BEARER_TOKEN="$MCP_BEARER_TOKEN" \
   bash ai/playbooks/mcp-web-stack/scaffold.sh --modules verify
 ```
 
-- 요청 1~8(무인증 `/crawl4ai/md` 401 포함)을 순서대로 보내고 `PASS/FAIL`과 마지막 `verify: OK (N/N)` 또는 종료 코드 1을 출력한다. 토큰은 출력하지 않는다.
+- 요청 1~9(무인증 `/crawl4ai/md` 401 포함)를 순서대로 보내고 `PASS/FAIL`과 마지막 `verify: OK (N/N)` 또는 종료 코드 1을 출력한다. 토큰은 출력하지 않는다.
 - 계획만 보려면 `--dry-run`(환경변수 없이도 동작).
-- GCP는 `MCP_BEARER_TOKEN_GCP`를 `MCP_BEARER_TOKEN`으로 넘기거나 `scaffold.sh`의 `verify` 환경에 맞게 이름을 바꿔 실행한다.
+- 다른 호스트를 검증할 때도 `MCP_BASE_URL`과 단일 `MCP_BEARER_TOKEN`만 그 호스트 값으로 바꿔 실행한다.
 
 ## 방법 2 — 수동 curl로 한 번에 확인
 
 ```bash
+MCP_BASE_URL="https://<random>.trycloudflare.com"
+MCP_BEARER_TOKEN="<MCP Bearer 토큰>"
 B="$MCP_BASE_URL"
 AUTH=(-H "Authorization: Bearer ${MCP_BEARER_TOKEN}" -H "Accept: application/json, text/event-stream" -H "Content-Type: application/json")
 
@@ -102,7 +106,7 @@ rm -f /tmp/mcp.hdr /tmp/mcp.init /tmp/mcp.tools /tmp/mcp.search /tmp/c4.md
 ## 방법 3 — 보조 Python 스크립트 (08 모듈)
 
 - 1차 VM(모두의AI실험실): `.scratch/verify_crawl4ai.py` — SSH로 VM `.env`를 읽어 토큰을 메모리에만 두고 위 검증을 한 번에 수행한다. 환경변수 `MCP_BASE_URL`.
-- GCP canary: `.scratch/gcp_verify_mcp.py` — 환경변수 `MCP_BASE_URL`, `MCP_BEARER_TOKEN_GCP`(선택 `CRAWL4AI_TEST_URL`).
+- GCP 1-Gateway VM: `.scratch/gcp_verify_mcp.py` — 환경변수 `MCP_BASE_URL`, `MCP_BEARER_TOKEN`(선택 `CRAWL4AI_TEST_URL`).
 - 두 스크립트의 비밀값 제거 코드 원문은 [08-scripts.md](08-scripts.md)에 있다.
 
 ## 실패 시 점검
