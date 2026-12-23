@@ -416,18 +416,37 @@ docker compose -f docker-compose.tunnel.yml exec -T agent-bus python3 -c "import
 
 백업은 **복구해 본 뒤에야** 백업입니다. 서버와 다른 장비에 매일 받고, 받은 파일로 실제 서버를 띄워 봅니다.
 
+블록마다 필요한 변수를 다시 선언하므로 하나씩 따로 복사해 실행합니다(Windows, PowerShell 7).
+
+VM에서 받아 해시를 확인하고 최신 14개만 남깁니다.
+
 ```powershell
-# Windows(PowerShell 7): VM에서 받아 해시를 확인하고 최신 14개만 남긴다
-pwsh -NoProfile -File scripts\daily-backup.ps1 -SshHost <HOST_ALIAS> -Dir <BACKUP_DIR>
-# 받은 파일을 임시 폴더에 복사해 서버를 띄우고 스레드별 메시지 수·200·401·201을 확인한다
-python scripts\rehearse_restore.py <BACKUP_DIR>\bus-<timestamp>.sqlite3
+$SshHost = '<HOST_ALIAS>'                       # ~/.ssh/config 의 Host 별칭
+$Dir = "$HOME\backup\agent-bus"
+$Playbook = Join-Path (git rev-parse --show-toplevel) 'ai\playbooks\agent-bus'   # 저장소 안에서 실행
+pwsh -NoProfile -File "$Playbook\scripts\daily-backup.ps1" -SshHost $SshHost -Dir $Dir
+Get-Content "$Dir\backup.log" -Tail 1
+```
+
+가장 최근 백업을 임시 폴더에 복사해 서버를 띄우고, 스레드별 메시지 수와 200·401·201 응답을 확인합니다.
+
+```powershell
+$Dir = "$HOME\backup\agent-bus"
+$Playbook = Join-Path (git rev-parse --show-toplevel) 'ai\playbooks\agent-bus'   # 저장소 안에서 실행
+$Python = 'python'                              # Microsoft Store 자리표시자면 실제 python.exe 경로로 바꾼다
+$Backup = Get-ChildItem $Dir -Filter 'bus-*.sqlite3' | Sort-Object Name | Select-Object -Last 1
+& $Python "$Playbook\scripts\rehearse_restore.py" $Backup.FullName
 ```
 
 매일 실행하려면 작업 스케줄러에 등록합니다.
 
 ```powershell
-$pwsh = "$env:LOCALAPPDATA\Microsoft\WindowsApps\pwsh.exe"   # Store 설치. 버전이 든 실제 경로는 업데이트 때 바뀐다
-$action = New-ScheduledTaskAction -Execute $pwsh -Argument '-NoProfile -WindowStyle Hidden -File "<SCRIPT_PATH>" -SshHost <HOST_ALIAS> -Dir "<BACKUP_DIR>"'
+$SshHost = '<HOST_ALIAS>'                       # ~/.ssh/config 의 Host 별칭
+$Dir = "$HOME\backup\agent-bus"
+$Playbook = Join-Path (git rev-parse --show-toplevel) 'ai\playbooks\agent-bus'   # 저장소 안에서 실행
+$Pwsh = "$env:LOCALAPPDATA\Microsoft\WindowsApps\pwsh.exe"   # Store 설치용 고정 경로. 버전이 든 실제 경로는 업데이트 때 바뀐다
+if (-not (Test-Path $Pwsh)) { $Pwsh = (Get-Command pwsh).Source }
+$action = New-ScheduledTaskAction -Execute $Pwsh -Argument "-NoProfile -WindowStyle Hidden -File `"$Playbook\scripts\daily-backup.ps1`" -SshHost $SshHost -Dir `"$Dir`""
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 10)
 Register-ScheduledTask -TaskName 'agent-bus daily backup' -Action $action -Trigger (New-ScheduledTaskTrigger -Daily -At 13:10) -Settings $settings
 ```

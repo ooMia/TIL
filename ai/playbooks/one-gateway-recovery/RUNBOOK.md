@@ -133,13 +133,31 @@ curl -fsS -H "Authorization: Bearer <TIER0_MASTER_TOKEN>" https://<GATEWAY_DOMAI
 
 디스크 여유가 부족할 때다. **디스크는 줄일 수 없고 월 비용이 늘어나므로** 리포 주인 승인을 먼저 받는다. 먼저 백업이 있는지 확인한다.
 
+블록마다 필요한 변수를 다시 선언하므로 하나씩 따로 복사해 실행한다.
+
+1) 로컬: 지금 크기를 확인하고 클라우드 디스크를 늘린다. `gcloud` 가 한 번 더 확인을 묻는다.
+
 ```bash
-# 1) 로컬: 클라우드 디스크 크기 변경
-gcloud compute disks resize <DISK_NAME> --size=<NEW_GB>GB --zone=<ZONE>
-# 2) VM 안: 상태와 계획만 확인
-bash scripts/grow-root-disk.sh
-# 3) VM 안: 파티션과 파일시스템 확장
-sudo bash scripts/grow-root-disk.sh --apply
+VM="<INSTANCE_NAME>"
+NEW_GB=50
+ZONE="$(gcloud compute instances list --filter="name=$VM" --format='value(zone.basename())')"
+DISK="$(gcloud compute instances describe "$VM" --zone="$ZONE" --format='value(disks[0].source.basename())')"
+gcloud compute disks describe "$DISK" --zone="$ZONE" --format='value(name,sizeGb,type.basename())'
+gcloud compute disks resize "$DISK" --zone="$ZONE" --size="${NEW_GB}GB"
+```
+
+2) VM 안: 상태와 계획만 확인한다. 아무것도 바꾸지 않는다.
+
+```bash
+SCRIPT=/opt/one-gateway/repo/ai/playbooks/one-gateway-recovery/scripts/grow-root-disk.sh
+bash "$SCRIPT"
+```
+
+3) VM 안: 파티션과 파일시스템을 넓힌다.
+
+```bash
+SCRIPT=/opt/one-gateway/repo/ai/playbooks/one-gateway-recovery/scripts/grow-root-disk.sh
+sudo bash "$SCRIPT" --apply
 ```
 
 - 1번만으로는 `df -h` 가 바뀌지 않을 수 있다. Debian 13 VM 에서는 파티션이 자동으로 커지지 않았고 `growpart` 도 없었다.
@@ -153,21 +171,48 @@ sudo bash scripts/grow-root-disk.sh --apply
 
 이미 22번이 인터넷에 열린 VM 을 IAP 전용으로 바꿀 때다. **새 길을 확인하기 전에 옛 길을 닫지 않는다.** 방화벽 변경이므로 승인을 먼저 받는다.
 
+블록은 모두 로컬에서 실행하며, 하나씩 따로 복사해도 된다.
+
+1) IAP 길을 추가한다.
+
 ```bash
-# 1) IAP 길을 추가한다
-gcloud compute instances add-tags <INSTANCE_NAME> --zone=<ZONE> --tags=iap-access
-gcloud compute firewall-rules create allow-ssh-ingress-from-iap --direction=INGRESS --action=ALLOW \
-  --rules=tcp:22 --source-ranges=35.235.240.0/20 --target-tags=iap-access
-# 2) 새 연결로 IAP 접속을 확인한다. 실패하면 여기서 멈춘다
-ssh <INSTANCE_NAME> 'echo IAP_OK'
-# 3) 옛 규칙은 삭제하지 말고 끈다
-gcloud compute firewall-rules update <OLD_SSH_RULE> --disabled
-# 4) 새 연결로 다시 확인하고, 직접 접속은 막혔는지 본다
-ssh <INSTANCE_NAME> 'echo IAP_OK'
+VM="<INSTANCE_NAME>"
+ZONE="$(gcloud compute instances list --filter="name=$VM" --format='value(zone.basename())')"
+NETWORK="$(gcloud compute instances describe "$VM" --zone="$ZONE" --format='value(networkInterfaces[0].network.basename())')"
+gcloud compute instances add-tags "$VM" --zone="$ZONE" --tags=iap-access
+gcloud compute firewall-rules create allow-ssh-ingress-from-iap --network="$NETWORK" --direction=INGRESS \
+  --action=ALLOW --rules=tcp:22 --source-ranges=35.235.240.0/20 --target-tags=iap-access
 ```
 
-- 2번의 `ssh` 는 0절의 `ProxyCommand` 설정을 쓴다. 기존 키를 그대로 쓰므로 새 키가 생기지 않는다. `gcloud compute ssh` 는 전용 키가 없으면 새로 만들어 등록한다.
-- 2번이 옛 길로 접속한 것이 아닌지 확인한다. `ssh -G <INSTANCE_NAME>` 출력에 `proxycommand` 가 있어야 한다.
+2) 새 연결로 IAP 접속을 확인하고, 켜져 있는 옛 규칙의 이름을 찾는다. `IAP_OK` 가 나오지 않으면 여기서 멈춘다.
+
+```bash
+VM="<INSTANCE_NAME>"
+ssh -G "$VM" | grep -i '^proxycommand .*start-iap-tunnel' && ssh "$VM" 'echo IAP_OK'
+gcloud compute firewall-rules list --filter='direction=INGRESS AND disabled=false' \
+  --format='table(name,network.basename(),sourceRanges.list(),allowed[].map().firewall_rule().list())'
+```
+
+3) 옛 규칙은 삭제하지 말고 끈다. IAP 접속이 안 되면 끄지 않고, 끈 뒤 새 연결로 다시 확인한다.
+
+```bash
+VM="<INSTANCE_NAME>"
+OLD_RULE="<OLD_SSH_RULE>"
+if ssh -G "$VM" | grep -qi '^proxycommand .*start-iap-tunnel' && ssh "$VM" true; then
+  gcloud compute firewall-rules update "$OLD_RULE" --disabled
+  ssh "$VM" 'echo IAP_OK' || gcloud compute firewall-rules update "$OLD_RULE" --no-disabled
+else
+  echo "중단: IAP 접속을 확인하지 못해 규칙을 끄지 않았다"
+fi
+```
+
+- `ssh` 는 0절의 `ProxyCommand` 설정을 쓴다. 기존 키를 그대로 쓰므로 새 키가 생기지 않는다. `gcloud compute ssh` 는 전용 키가 없으면 새로 만들어 등록한다.
+- `ssh -G` 검사는 옛 길로 접속해 놓고 성공으로 착각하는 일을 막는다.
 - 규칙은 네트워크 전체에 걸릴 수 있다. 끄기 전에 같은 네트워크의 다른 VM 이 그 규칙을 쓰는지 확인한다.
 - 80/443 은 터널로 옮긴 뒤 외부에서 200 을 확인하고 나서 같은 방법으로 끈다.
-- 롤백: `gcloud compute firewall-rules update <OLD_SSH_RULE> --no-disabled`
+- 롤백:
+
+```bash
+OLD_RULE="<OLD_SSH_RULE>"
+gcloud compute firewall-rules update "$OLD_RULE" --no-disabled
+```
