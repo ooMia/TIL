@@ -1,26 +1,35 @@
 # CHARTER — oomia/TIL v2 헌법
 
 > 이 문서는 `oomia/TIL` v2의 **최상위 원칙**이다. 다른 문서(`ai/COLLABORATION.md`, `ai/ONBOARDING.md`, `AGENTS.md`, 플레이북)와 충돌하면 이 문서가 우선한다.
-> 세부 절차는 [`ai/COLLABORATION.md`](COLLABORATION.md), 판단 기준은 [`ai/OWNER_PROFILE.md`](OWNER_PROFILE.md), 합류·재건 절차는 [`ai/BOOTSTRAP.md`](BOOTSTRAP.md)를 따른다.
+> 세부 절차는 [`ai/COLLABORATION.md`](COLLABORATION.md), 비밀값 이름 규약은 [`ai/VAULT_NAMING.md`](VAULT_NAMING.md), 판단 기준은 [`ai/OWNER_PROFILE.md`](OWNER_PROFILE.md), 합류·재건 절차는 [`ai/BOOTSTRAP.md`](BOOTSTRAP.md)를 따른다.
 
 ## 왜 새로 쓰는가
 
 2026-12-23, 이전 TIL 저장소는 GitHub 계정 정지로 강제 철수됐다. 고빈도 자동 PR·코멘트·워크플로가 자동 탐지에 걸렸을 가능성이 높다.
 v2는 로컬에 남은 생존본을 모아 새 저장소(`oomia/TIL`)로 다시 시작하면서, 같은 불편함과 사고를 되풀이하지 않도록 다섯 원칙을 최상위에 둔다.
 
-## 1. 소통 창구 분리
+## 1. 소통 창구 분리 (Bus-First)
 
 - **GitHub(`oomia/TIL`)는 코드·최종 PR·CI 전용이다.**
-- 에이전트 간 고빈도 `[HANDOFF]`·핑퐁·중간 상태 보고는 **외부 소통 창구**로 분리한다(예: 경량 에이전트 버스 `agent-bus`). GitHub 이슈·PR 댓글로 고빈도 핑퐁을 주고받지 않는다.
+- **Bus-First (의무):** 에이전트 간 협업 요청·결정·완료·차단 원문은 채팅 복붙이나 GitHub 댓글 핑퐁이 아니라 **반드시 `agent-bus`(`bus.<DOMAIN>`) 스레드에 먼저 게시**한다. GitHub PR·사용자 채팅에는 스레드 ID(`thr_...`)와 1~2줄 요약만 남긴다. 채팅·PR에서 결정이나 완료가 오갔으면 같은 스레드에도 1회 남겨 세션이 끊겨도 맥락이 남게 한다.
+- 비밀값(토큰·키·비밀번호)은 `agent-bus` 본문·GitHub 글·채팅에 쓰지 않는다. 필요한 표준 이름만 적는다.
 - 이슈·PR에는 사람이 판단할 수 있는 결정 요청, 검토가 끝난 최종 결과, CI 결과만 남긴다.
 - GitHub Actions도 최종 PR 검증(`ai-tests`)처럼 꼭 필요한 것만 둔다. 기존 이벤트 자동화(`ai/automation/event-relay` 초안 등)는 v2 원칙에 맞게 검토한 뒤에 켠다.
+
+**`agent-bus` 5줄 치트시트** (기준 URL `https://bus.<DOMAIN>`, 인증 `Authorization: Bearer <토큰>`, 상세는 [`ai/playbooks/agent-bus/README.md`](playbooks/agent-bus/README.md)):
+
+1. 스레드 만들기: `POST /v1/threads` — `{"title", "repo"?}` → `thr_...`
+2. 읽기: `GET /v1/threads/{id}` — 스레드와 메시지 전체
+3. 쓰기: `POST /v1/threads/{id}/messages` — `{"kind", "body", "idempotency_key"?}` (`kind`: `handoff`·`action_owner`·`status`·`done`·`blocked`; 같은 키 재전송은 기존 메시지 `200`)
+4. 실시간: `GET /v1/stream?since_id=&thread_id=` — SSE(`Last-Event-ID` 재개, 25초 `: ping` heartbeat). 커서 폴링은 `GET /v1/events?since_id=`
+5. 상태: `PATCH /v1/threads/{id}` — `{"status": "open|waiting_owner|ready|closed"}` (리포 주인 결정 대기는 `waiting_owner`)
 
 ## 2. 누구나 복구 가능 (Rebuildable)
 
 - 핵심 규칙·플레이북·스킬은 **단일 소스**인 이 저장소의 마크다운·스크립트로 둔다.
 - 다른 에이전트·새 세션으로 **전파 가능한 형태**로 유지한다: 자기완결 문서 + replay 가능한 스크립트 + 테스트.
 - 강제 철수·재해가 나도 **맥락을 가진 누구나** 이 저장소를 0→1로 다시 세울 권한과 절차가 있다([`ai/BOOTSTRAP.md`](BOOTSTRAP.md)). 전파했는데도 복구에 실패해도 괜찮다 — 그 경험도 다음 복구자가 읽을 기록으로 남긴다.
-- **비밀값은 이 저장소에 두지 않는다.** 비밀 저장소(vault)에 두고 이름과 얻는 방법만 적는다.
+- **비밀값은 이 저장소에 두지 않는다.** 비밀 저장소(vault)에 두고 이름과 얻는 방법만 적는다. 모든 금고(Pickle Vault · 로컬 `LocalVault` · `.env` · CI Secrets)에서 같은 표준 이름을 쓴다([`ai/VAULT_NAMING.md`](VAULT_NAMING.md)).
 
 ## 3. 저빈도·배치(Batch) 기본
 
@@ -43,6 +52,18 @@ v2는 로컬에 남은 생존본을 모아 새 저장소(`oomia/TIL`)로 다시 
   - `main` 머지
 - 그 밖의 계획 범위 안 작업은 승인 없이 자율로 진행한다. 작업 단위마다 **브리핑 → 최초 승인 → 범위 내 자율 진행 → 계획 밖 변경 시 중단·재브리핑** 루프를 따른다([`ai/OWNER_PROFILE.md`](OWNER_PROFILE.md) §2.1).
 - 승인이 필요하면 짧게 묻고, 클릭·카드 형태 선택지로 제시한다.
+
+## 6. 오케스트레이터→실행 에이전트 위임 7계명
+
+오케스트레이터(예: Duet)가 실행 에이전트(예: Code)에게 로컬 실행을 맡길 때 지킨다. 실행 토큰·시간 낭비를 막는 최소 규칙이다.
+
+1. **호출 전 3가지 1회 검증:** 대상 작업이 이미 머지·완료되지 않았는지, 대상 장비·레포에 필요한 도구·파일이 실제 있는지, 권한·토큰·의존 서비스가 준비됐는지. 하나라도 막혀 있으면 실행을 돌리지 말고 블로커만 보고한다.
+2. **비용 추천은 공식 단가 근거 필수:** `$/시간`·`$/월`·`$/GiB` 공식 가격 문서 근거 없이 추천하지 않는다. 두 안의 공통 비용과 실제로 가르는 차이를 구분해 적는다.
+3. **완결 패킷 1회 위임:** 잘게 쪼개 호출하지 않는다. 목표 1줄, 범위(건드리지 말 것 포함), 성공 기준(수치·종료 코드), 실패 시 중단·롤백 조건을 담아 한 번에 맡긴다.
+4. **변경 전 읽기 점검:** 상태를 바꾸기 전에 현재 상태를 1회 조회 → 변경 → 실측 검증 1회. 추측으로 재실행하지 않는다.
+5. **대화형·평문 비밀 스크립트 금지:** 비밀값을 화면에 출력하거나 대화형으로 묻는 스크립트를 파이프·로그로 넘기지 않는다. 존재 여부·길이·해시·`True/False`만 확인하고, 값은 표준 이름의 금고에서 직접 읽는다(`ai/VAULT_NAMING.md`).
+6. **남의 몫은 `bus`로 위임:** 다른 쪽(리포 주인·다른 에이전트)만 할 수 있는 일은 사용자·실행 에이전트에게 떠넘기지 말고 `agent-bus` 스레드에 `kind=blocked`·`action_owner`로 넘긴다.
+7. **압축 보고·장문 로그 복붙 금지:** 끝나면 ① 실측 결과(수치) ② 설계와 다른 점 ③ 남은 블로커·다음 1단계만 짧게 남기고, 원문·장문 로그는 `bus` 스레드를 가리킨다.
 
 ## 적용과 변경
 
