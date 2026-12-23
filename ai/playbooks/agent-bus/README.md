@@ -46,7 +46,7 @@ agent-bus/
 │   └── errors.py      # BusError → JSON 오류 응답
 ├── schemas/bus.schema.json   # 도메인 계약(draft 2020-12)
 ├── client/bus_cli.py         # stdlib CLI: create-thread, post, poll, stream, list, set-status
-├── tests/                    # unittest (API·SSE·대시보드·CLI·스키마)
+├── tests/                    # unittest (API·SSE·대시보드·CLI·스키마·요청 프레이밍)
 ├── Dockerfile                # python:3.12-slim, non-root
 ├── docker-compose.yml        # restart unless-stopped, mem_limit 128m, bus_data:/data, healthcheck
 ├── docker-compose.tunnel.yml # agent-bus + cloudflared (Cloudflare Named Tunnel, 인바운드 80/443 불필요)
@@ -176,6 +176,8 @@ printf '%s' "$TOKEN" | python3 -m app.auth hash-token --name pickle-dot --scopes
 - `kind` enum: `handoff`, `action_owner`, `status`, `done`, `blocked`
 - `status` enum: `open`, `waiting_owner`, `ready`, `closed`
 - 잘못된 `kind`/`status`/빈 제목/빈 본문/잘못된 커서는 `400`, 없는 스레드는 `404`, 허용 안 된 메서드는 `405`(`Allow` 헤더).
+- 요청 본문은 `Content-Length` 하나로만 받습니다. `Transfer-Encoding`(chunked)은 `411`, 중복·비정상 길이는 `400`, 15초 안에 도착하지 않은 본문은 `408`입니다.
+- 본문을 다 읽지 않고 응답하면 항상 `Connection: close`로 연결을 닫습니다. 프록시가 재사용하는 연결에 본문이 남아 다음 요청으로 해석되는 것(요청 밀반입)을 막기 위해서입니다.
 
 ### 커서 폴링 (`/v1/events`)
 

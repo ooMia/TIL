@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import secrets
 import signal
 import threading
@@ -32,6 +33,9 @@ from .errors import BusError
 logger = logging.getLogger("agent_bus")
 
 DEFAULT_DB_PATH = "/data/bus.sqlite3"
+MAX_CURSOR = 2**63 - 1  # SQLite INTEGER upper bound
+BODY_READ_SECONDS = 15.0  # total time allowed for an accepted request body to arrive
+DISCARD_SECONDS = 1.0  # total time spent discarding a refused request body
 
 
 @dataclass(frozen=True)
@@ -162,6 +166,10 @@ class BusRequestHandler(BaseHTTPRequestHandler):
     server_version = "agent-bus/0.1"
     sys_version = ""
     server: "BusServer"
+    # Socket inactivity limit. Longer than the idle keep-alive of the proxies in front
+    # (Caddy 120 s, cloudflared 90 s) so that the proxy, not this server, closes idle connections.
+    timeout = 130
+    _unread_body = False
 
     def version_string(self) -> str:
         return self.server_version
@@ -193,7 +201,12 @@ class BusRequestHandler(BaseHTTPRequestHandler):
         self._handle("DELETE")
 
     def _handle(self, method: str) -> None:
+        self._unread_body = (
+            self.headers.get("Transfer-Encoding") is not None
+            or any(v.strip() != "0" for v in self.headers.get_all("Content-Length") or [])
+        )
         try:
+            self._check_framing()
             self._route(method)
         except BusError as exc:
             self._safe_error(exc)
@@ -202,6 +215,68 @@ class BusRequestHandler(BaseHTTPRequestHandler):
         except Exception:  # pragma: no cover - defensive
             logger.exception("unhandled error for %s %s", method, self.path.split("?", 1)[0])
             self._safe_error(BusError(500, "internal_error", "internal server error"))
+        finally:
+            self._discard_unread_body()
+
+    # -- request framing ---------------------------------------------------- #
+    #
+    # Proxies reuse one connection for requests from different clients. Body bytes left
+    # unread would be parsed as the start of the next client's request (request smuggling),
+    # so any response sent before the body was fully read must also close the connection.
+
+    def _check_framing(self) -> None:
+        if self.headers.get("Transfer-Encoding") is not None:
+            raise BusError(411, "length_required", "Transfer-Encoding is not supported; send Content-Length")
+        lengths = self.headers.get_all("Content-Length") or []
+        if len(lengths) > 1 or any(not re.fullmatch(r"[0-9]{1,18}", v.strip()) for v in lengths):
+            raise BusError(400, "invalid_request", "invalid Content-Length header")
+
+    def end_headers(self) -> None:
+        if self._unread_body and not self.close_connection:
+            self.send_header("Connection", "close")  # also sets self.close_connection
+        super().end_headers()
+
+    def _discard_unread_body(self) -> None:
+        """Briefly drain a refused body so closing does not reset the connection before the reply is read."""
+        if not self._unread_body:
+            return
+        self.close_connection = True
+        remaining = self.server.config.max_body_bytes
+        deadline = time.monotonic() + DISCARD_SECONDS
+        try:
+            while remaining > 0:
+                left = deadline - time.monotonic()
+                if left <= 0:
+                    return
+                self.connection.settimeout(left)
+                chunk = self.rfile.read1(min(remaining, 65536))
+                if not chunk:
+                    return
+                remaining -= len(chunk)
+        except (OSError, ValueError):
+            pass
+
+    def _read_body(self, length: int) -> bytes:
+        deadline = time.monotonic() + BODY_READ_SECONDS
+        chunks: list[bytes] = []
+        remaining = length
+        try:
+            while remaining > 0:
+                left = deadline - time.monotonic()
+                if left <= 0:
+                    raise TimeoutError
+                self.connection.settimeout(left)
+                chunk = self.rfile.read1(remaining)
+                if not chunk:
+                    raise BusError(400, "invalid_request", "incomplete request body")
+                chunks.append(chunk)
+                remaining -= len(chunk)
+        except TimeoutError:
+            raise BusError(408, "request_timeout", "request body did not arrive in time") from None
+        finally:
+            self.connection.settimeout(self.timeout)
+        self._unread_body = False
+        return b"".join(chunks)
 
     # -- response helpers --------------------------------------------------- #
 
@@ -313,7 +388,7 @@ class BusRequestHandler(BaseHTTPRequestHandler):
             if method != "GET":
                 return self._method_not_allowed("GET")
             principal.require("read")
-            since_id = _int_query(query, "since_id", default=0, minimum=0)
+            since_id = _int_query(query, "since_id", default=0, minimum=0, maximum=MAX_CURSOR)
             limit = _int_query(query, "limit", default=50, minimum=1, maximum=200)
             thread_id = _single(query, "thread_id") or None
             events, next_since, has_more = store.list_events(since_id=since_id, limit=limit, thread_id=thread_id)
@@ -333,18 +408,10 @@ class BusRequestHandler(BaseHTTPRequestHandler):
         raw_len = self.headers.get("Content-Length")
         if raw_len is None:
             raise BusError(400, "invalid_json", "request body must be JSON with a Content-Length header")
-        try:
-            length = int(raw_len)
-        except ValueError:
-            raise BusError(400, "invalid_request", "invalid Content-Length header") from None
-        if length < 0:
-            raise BusError(400, "invalid_request", "invalid Content-Length header")
+        length = int(raw_len)  # digits only: _check_framing already ran
         if length > self.server.config.max_body_bytes:
-            self.close_connection = True
             raise BusError(413, "payload_too_large", f"request body exceeds {self.server.config.max_body_bytes} bytes")
-        raw = self.rfile.read(length) if length else b""
-        if len(raw) != length:
-            raise BusError(400, "invalid_request", "incomplete request body")
+        raw = self._read_body(length)
         if not raw:
             raise BusError(400, "invalid_json", "request body is empty")
         try:
@@ -393,8 +460,8 @@ class BusRequestHandler(BaseHTTPRequestHandler):
                 since_id = int(str(source).strip(), 10)
             except ValueError:
                 raise BusError(400, "invalid_parameter", "Last-Event-ID / since_id must be a non-negative integer") from None
-            if since_id < 0:
-                raise BusError(400, "invalid_parameter", "Last-Event-ID / since_id must be >= 0")
+            if not 0 <= since_id <= MAX_CURSOR:
+                raise BusError(400, "invalid_parameter", f"Last-Event-ID / since_id must be between 0 and {MAX_CURSOR}")
         thread_id = _single(query, "thread_id") or None
 
         self.send_response(200)

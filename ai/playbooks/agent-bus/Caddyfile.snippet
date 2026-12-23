@@ -17,6 +17,7 @@ bus.example.com {
 		reverse_proxy 127.0.0.1:8080 {
 			flush_interval -1
 			transport http {
+				keepalive off
 				read_timeout 0
 				write_timeout 0
 			}
@@ -24,8 +25,14 @@ bus.example.com {
 	}
 
 	# Everything else: REST JSON + single-file dashboard at GET /
+	# keepalive off: one upstream connection per request, so leftover body bytes can never
+	# reach another client's request (defense in depth; the server also closes the connection).
 	handle {
-		reverse_proxy 127.0.0.1:8080
+		reverse_proxy 127.0.0.1:8080 {
+			transport http {
+				keepalive off
+			}
+		}
 	}
 
 	# Access log (JSON on stdout, collected by the gateway's log pipeline)
