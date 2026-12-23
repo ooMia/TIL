@@ -1,0 +1,93 @@
+name: til-verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    # synchronize 제외: PR 커밋마다 Actions를 돌리지 않아 사용량 절감
+    # 일반 PR 생성(non-draft) · Draft->Ready 전환 · reopen · 'ci:run' 라벨 시 검사
+    types: [opened, ready_for_review, labeled, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  # 무관한 라벨이나 Draft 이벤트가 실행 중인 유효한 CI를 취소하지 않도록 그룹 분리
+  group: >-
+    til-verify-${{ github.event.pull_request.number || github.ref }}-${{
+      (
+        github.event_name == 'pull_request' &&
+        (
+          github.event.pull_request.draft ||
+          (github.event.action == 'labeled' && github.event.label.name != 'ci:run')
+        )
+      ) && 'ignored' || 'run'
+    }}
+  cancel-in-progress: >-
+    ${{
+      github.event_name == 'pull_request' &&
+      !github.event.pull_request.draft &&
+      (github.event.action != 'labeled' || github.event.label.name == 'ci:run')
+    }}
+
+jobs:
+  verify-ai-tests:
+    if: >-
+      github.event_name == 'push' ||
+      (
+        !github.event.pull_request.draft &&
+        (
+          github.event.action == 'opened' ||
+          github.event.action == 'ready_for_review' ||
+          github.event.action == 'reopened' ||
+          (github.event.action == 'labeled' && github.event.label.name == 'ci:run')
+        )
+      )
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: ai
+          persist-credentials: false
+
+      - name: Run ai/tests/run.sh
+        run: |
+          log_file="$RUNNER_TEMP/run.log"
+          {
+            echo "### ${{ matrix.os }}"
+            echo "- bash: $(bash --version | head -1)"
+            echo "- git: $(git --version)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          bash ai/tests/run.sh 2>&1 | tee "$log_file"
+          rc=${PIPESTATUS[0]}
+          last_line="$(grep -v '^[[:space:]]*$' "$log_file" | tail -n 1 || true)"
+          echo "- 결과: ${last_line:-출력 없음}, 종료 코드 $rc" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+  cleanup-label:
+    needs: verify-ai-tests
+    if: >-
+      always() &&
+      github.event_name == 'pull_request' &&
+      github.event.action == 'labeled' &&
+      github.event.label.name == 'ci:run'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Remove ci:run label
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr edit "$PR_NUMBER" -R "$GITHUB_REPOSITORY" --remove-label "ci:run"
