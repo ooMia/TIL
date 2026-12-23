@@ -178,14 +178,14 @@ volumes:
 | 실행 격리 | `canvas_apply`가 만드는 HTML 자산은 `scripts:false`로 고정, 템플릿·이미지는 `data:` URL·프로젝트 파일만 | 외부 스크립트·`file://` 경로·임의 서버 파일 읽기를 허용하지 않는다. `sources[].url`은 https만 |
 | 출력 | 서버 `CANVAS_HOME/output`에만 쓰고 파일 목록·해시를 `manifest.json`에 기록 | 다운로드는 도구 응답의 파일 참조로 한정한다 |
 | 비밀값 | GitHub Actions Secrets/Variables · GCP Secret Manager · 로컬 vault · VM `.env`(chmod 600) | 저장소·이미지·로그·문서에 값 0건. 토큰은 명령줄 인자로 넘기지 않는다 |
-| 공개 문서 | 이 플레이북과 `oomia/canvas-core-mcp` 공개 문서에는 변수명만 | Quick Tunnel 임시 호스트명·외부 IP·토큰·키·개인 홈 절대경로 기재 금지 |
+| 공개 문서 | 이 플레이북과 `ooMia/canvas-core-mcp` 공개 문서에는 변수명만 | Quick Tunnel 임시 호스트명·외부 IP·토큰·키·개인 홈 절대경로 기재 금지 |
 
 ## OOM 방지 운영 체크리스트 (소형 VM·4GB swap)
 
 | # | 항목 | 확인 방법 | 기대 |
 | --- | --- | --- | --- |
 | 1 | 4GB swap + `vm.swappiness` 10–20 | `free -h`, `swapon --show` | Swap 4.0GiB, swappiness 20 이하. 절차는 [mcp-web-stack 01-swap](../mcp-web-stack/01-swap.md) |
-| 2 | 렌더 동시성 1 | `curl -sS "$MCP_BASE_URL/canvas/health"` (무인증, 상태만) | `"maxConcurrency":1`. 환경변수가 컨테이너에 들어갔는지 확인 |
+| 2 | 렌더 동시성 1 | `MCP_BASE_URL="<스택 공개 HTTPS 기준 주소>"` 후 `curl -sS "$MCP_BASE_URL/canvas/health"` (무인증, 상태만) | `"maxConcurrency":1`. 환경변수가 컨테이너에 들어갔는지 확인 |
 | 3 | 컨테이너 메모리 상한 | `docker inspect --format '{{.HostConfig.Memory}}' <container>` | 1.5g–2g 사이. VM RAM이 1.9GiB면 1.5g부터 시도 |
 | 4 | `/dev/shm` 크기 | `docker inspect --format '{{.HostConfig.ShmSize}}' <container>` | `1gb`(1073741824). Chromium 탭 충돌·OOM 방지 |
 | 5 | 컨테이너 상태 | `docker compose ps`, `docker stats --no-stream` | `canvas-core-mcp` healthy, RSS가 상한 아래 |

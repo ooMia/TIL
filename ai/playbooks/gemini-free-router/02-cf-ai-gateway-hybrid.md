@@ -107,6 +107,7 @@ OPENROUTER_API_KEY=<openrouter-key>
 ## 5. 확인
 
 ```bash
+ROUTER_BEARER_TOKEN="<ROUTER_BEARER_TOKEN>"   # 실제 값은 vault·셸에서만 주입
 curl -sS http://127.0.0.1:8080/status \
   -H "Authorization: Bearer $ROUTER_BEARER_TOKEN"
 ```
@@ -117,6 +118,7 @@ curl -sS http://127.0.0.1:8080/status \
 - Cloudflare 대시보드 → AI Gateway → 해당 게이트웨이의 Logs/Analytics에서 요청·캐시 HIT/MISS·상태 코드를 확인한다.
 
 ```bash
+ROUTER_BEARER_TOKEN="<ROUTER_BEARER_TOKEN>"   # 실제 값은 vault·셸에서만 주입
 curl -sS http://127.0.0.1:8080/v1/chat/completions \
   -H "Authorization: Bearer $ROUTER_BEARER_TOKEN" \
   -H "Content-Type: application/json" \

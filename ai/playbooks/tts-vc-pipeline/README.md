@@ -60,7 +60,7 @@ python scripts/prepare_prompts.py --input data/zeroth/train_data_01 --out-dir da
 
 ### 3.3 녹음 검사
 
-고른 문장을 읽은 WAV와 녹음 목록 `recordings.jsonl` 을 `data/recordings/` 에 둔다. 목록은 한 줄에 녹음 하나이고 형식은 [01 모듈 3.3절](01-data-and-shadowing.md#33-녹음-매니페스트recordingsjsonl)에 있다. 직접 적어도 되고, [PR #78](https://github.com/oomia/TIL/pull/78)의 브라우저 녹음기로 녹음하면 함께 만들어진다.
+고른 문장을 읽은 WAV와 녹음 목록 `recordings.jsonl` 을 `data/recordings/` 에 둔다. 목록은 한 줄에 녹음 하나이고 형식은 [01 모듈 3.3절](01-data-and-shadowing.md#33-녹음-매니페스트recordingsjsonl)에 있다. 직접 적어도 되고, [tts-vc-recorder 플레이북](../tts-vc-recorder/README.md)의 브라우저 녹음기로 녹음하면 함께 만들어진다.
 
 ```bash
 python scripts/prepare_prompts.py --verify-manifest data/recordings/recordings.jsonl --prompts data/prompts/prompts.jsonl --check-files --report-json data/reports/verify.json --report-md data/reports/verify.md

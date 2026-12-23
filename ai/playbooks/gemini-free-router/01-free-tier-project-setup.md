@@ -71,6 +71,8 @@ STATE_PATH=/data/state.json        # 볼륨과 함께 쓰면 재시작 후에도
 
 ```bash
 # 셸 환경변수로만 키를 넘긴다 (명령 기록·파일에 키를 남기지 않는다)
+MODEL="gemini-3.5-flash-lite"                                # §3에서 정한 Free 티어 모델 ID
+GEMINI_API_KEY="<Free 티어 프로젝트 API 키>"               # 실제 값은 vault·셸에서만 주입
 curl -sS "https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent" \
   -H "x-goog-api-key: ${GEMINI_API_KEY}" \
   -H "Content-Type: application/json" \
@@ -82,6 +84,7 @@ curl -sS "https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:gener
 ### 5. 라우터 경유 확인
 
 ```bash
+ROUTER_BEARER_TOKEN="<ROUTER_BEARER_TOKEN>"   # 실제 값은 vault·셸에서만 주입
 curl -sS http://127.0.0.1:8080/v1/chat/completions \
   -H "Authorization: Bearer $ROUTER_BEARER_TOKEN" \
   -H "Content-Type: application/json" \

@@ -2,10 +2,6 @@
 
 이 문서는 `scripts/`의 세 스크립트가 공유하는 운영 원칙을 정리한다. 모든 명령은 저장소 루트에서 실행하고 `owner/repo`는 실제 대상 저장소로 바꾼다. 특정 프로젝트·판본 번호·로컬 경로를 전제하지 않는다.
 
-```text
-S = ai/playbooks/fde-experience-sync/scripts
-```
-
 ## 1. 준비물과 경계
 
 - Python 3.11+ (`tomllib`), `PyYAML`, `git`, 인증된 `gh` CLI.
@@ -16,6 +12,7 @@ S = ai/playbooks/fde-experience-sync/scripts
 ## 2. 원격 문서를 로컬에서 읽기
 
 ```sh
+S=ai/playbooks/fde-experience-sync/scripts
 python3 $S/import_experiences.py discussions --repo owner/repo --out-dir experience/github --apply
 ```
 
@@ -38,6 +35,7 @@ python3 $S/import_experiences.py discussions --repo owner/repo --out-dir experie
 ## 3. 템플릿 사본 동기화
 
 ```sh
+S=ai/playbooks/fde-experience-sync/scripts
 python3 $S/import_experiences.py templates --templates-repo owner/repo \
   --templates-checkout .template-checkout --templates-dir templates --apply
 ```
@@ -52,6 +50,7 @@ python3 $S/import_experiences.py templates --templates-repo owner/repo \
 게시는 기존 Discussion 하나를 대상으로 한다. 계획 파일(TOML)과 같은 폴더에 공개 본문·공개 댓글 파일을 둔다.
 
 ```sh
+S=ai/playbooks/fde-experience-sync/scripts
 python3 $S/publish_discussion.py --plan path/release.toml \
   --repo owner/repo --out-dir experience/github --dry-run
 ```

@@ -125,21 +125,23 @@ Get-ChildItem HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss | Get-ItemPro
 ### 1-4. RAM·드라이브 파일 시스템·여유 공간
 
 ```powershell
+$drive = '<DRIVE>'   # 실제 대상 드라이브 문자로 바꾼다(예: 'F')
 [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
 Get-Volume | Select-Object DriveLetter, FileSystem, @{n='SizeGB';e={[math]::Round($_.Size/1GB,1)}}, @{n='FreeGB';e={[math]::Round($_.SizeRemaining/1GB,1)}} | Format-Table -AutoSize
-Get-Volume -DriveLetter D | Select-Object DriveLetter, FileSystem, SizeRemaining, Size   # 대상 드라이브 문자로 바꿔 실행
+Get-Volume -DriveLetter $drive | Select-Object DriveLetter, FileSystem, SizeRemaining, Size
 ```
 
 ### 1-5. Docker 사용량과 vhdx 크기
 
 ```powershell
+$drive = '<DRIVE>'   # 실제 대상 드라이브 문자로 바꾼다(예: 'F')
 docker system df
 Get-ChildItem "$env:LOCALAPPDATA\Docker\wsl" -Recurse -Filter *.vhdx -ErrorAction SilentlyContinue |
   Select-Object FullName, @{n='SizeGB';e={[math]::Round($_.Length/1GB,2)}}, LastWriteTime
 Get-Item "$env:LOCALAPPDATA\Docker\wsl\disk\docker_data.vhdx" -ErrorAction SilentlyContinue |
   Select-Object FullName, @{n='SizeGB';e={[math]::Round($_.Length/1GB,2)}}, LastWriteTime
-Get-ChildItem "D:\DockerDesktopWSL" -Recurse -Filter *.vhdx -ErrorAction SilentlyContinue |
-  Select-Object FullName, @{n='SizeGB';e={[math]::Round($_.Length/1GB,2)}}   # <DRIVE>:\DockerDesktopWSL 로 바꿔 실행
+Get-ChildItem "${drive}:\DockerDesktopWSL" -Recurse -Filter *.vhdx -ErrorAction SilentlyContinue |
+  Select-Object FullName, @{n='SizeGB';e={[math]::Round($_.Length/1GB,2)}}
 ```
 
 ### 1-6. Docker 프로세스 (완전 종료 확인)
@@ -206,14 +208,15 @@ Python 3 표준 라이브러리만 쓴다. 기본은 **dry-run(쓰기 없음)**�
 
 ```powershell
 # 이 폴더(ai\playbooks\docker-windows-config)에서 실행
+$drive = '<DRIVE>'   # 실제 대상 드라이브 문자로 바꾼다(예: 'F')
 python scripts\apply_docker_config.py `
   --patch-json templates\settings-patch.example.json `
-  --target-dir "D:\DockerDesktopWSL" `
+  --target-dir "${drive}:\DockerDesktopWSL" `
   --memory-gb 16 --swap-gb 4 --auto-memory-reclaim gradual
 # 출력(변경 계획)을 먼저 보고, 문제없으면 같은 명령 끝에 --apply 를 붙인다
 python scripts\apply_docker_config.py `
   --patch-json templates\settings-patch.example.json `
-  --target-dir "D:\DockerDesktopWSL" `
+  --target-dir "${drive}:\DockerDesktopWSL" `
   --memory-gb 16 --swap-gb 4 --auto-memory-reclaim gradual --apply
 ```
 
@@ -222,7 +225,7 @@ python scripts\apply_docker_config.py `
 | `--settings-path` | `%APPDATA%\Docker\settings-store.json` | 4.34 이하면 `--settings-path "$env:APPDATA\Docker\settings.json"` |
 | `--wslconfig-path` | `%USERPROFILE%\.wslconfig` | 없으면 새로 만든다 |
 | `--patch-json` | 없음 | `settings-store.json`에 병합할 최상위 키의 JSON 객체. [`templates/settings-patch.example.json`](templates/settings-patch.example.json) |
-| `--target-dir` | 없음 | 디스크 이미지 루트 폴더. 절대 Windows 경로(드라이브 문자)만 허용. 예: `D:\DockerDesktopWSL` |
+| `--target-dir` | 없음 | 디스크 이미지 루트 폴더. 절대 Windows 경로(드라이브 문자)만 허용. 예: `<DRIVE>:\DockerDesktopWSL` |
 | `--target-key` | `CustomWslDistroDir` | `--target-dir`를 기록할 키. Hyper-V·구형은 `DataFolder` |
 | `--memory-gb` | 없음 | `.wslconfig [wsl2] memory` 값(GB, 0보다 큼, 1024 이하) |
 | `--swap-gb` | 없음 | `.wslconfig [wsl2] swap` 값(GB, 0 이상. `0`이면 swap 비활성화) |
@@ -268,9 +271,10 @@ python scripts\apply_docker_config.py `
 **0) 이동 전 점검**
 
 ```powershell
+$drive = '<DRIVE>'   # 실제 대상 드라이브 문자로 바꾼다(예: 'F')
 docker ps --format 'table {{.ID}}\t{{.Names}}\t{{.Status}}'
 $src = "$env:LOCALAPPDATA\Docker\wsl\disk\docker_data.vhdx"
-$dstRoot = 'D:\DockerDesktopWSL'   # 실제 드라이브로 바꾼다
+$dstRoot = "${drive}:\DockerDesktopWSL"
 $srcGb = (Get-Item $src).Length / 1GB
 $freeGb = (Get-Volume -DriveLetter ($dstRoot[0])).SizeRemaining / 1GB
 "{0:N2}GB (source), {1:N2}GB (free on target)" -f $srcGb, $freeGb
@@ -313,8 +317,9 @@ if (Test-Path "$env:USERPROFILE\.wslconfig") {
 **4) 데이터 디스크 복사 (원본은 백업으로 남긴다)**
 
 ```powershell
+$drive = '<DRIVE>'   # 실제 대상 드라이브 문자로 바꾼다(예: 'F')
 $src = "$env:LOCALAPPDATA\Docker\wsl\disk\docker_data.vhdx"
-$dstDir = 'D:\DockerDesktopWSL\disk'   # <DRIVE>:\DockerDesktopWSL
+$dstDir = "${drive}:\DockerDesktopWSL\disk"
 New-Item -ItemType Directory -Force $dstDir | Out-Null
 Copy-Item $src (Join-Path $dstDir 'docker_data.vhdx')
 Get-Item $src, (Join-Path $dstDir 'docker_data.vhdx') | Select-Object FullName, Length, LastWriteTime
@@ -337,10 +342,11 @@ wsl --unregister docker-desktop
 
 ```powershell
 # ai\playbooks\docker-windows-config 폴더에서 실행한다.
+$drive = '<DRIVE>'   # 실제 대상 드라이브 문자로 바꾼다(예: 'F')
 # 먼저 dry-run
-python scripts\apply_docker_config.py --target-dir "D:\DockerDesktopWSL"
+python scripts\apply_docker_config.py --target-dir "${drive}:\DockerDesktopWSL"
 # 출력 확인 후 적용 (settings-store.json 백업은 스크립트가 다시 만든다)
-python scripts\apply_docker_config.py --target-dir "D:\DockerDesktopWSL" --apply
+python scripts\apply_docker_config.py --target-dir "${drive}:\DockerDesktopWSL" --apply
 ```
 
 - 기본으로 `CustomWslDistroDir`에 기록한다(WSL 2). Hyper-V·구형은 `--target-key DataFolder`.
@@ -350,6 +356,7 @@ python scripts\apply_docker_config.py --target-dir "D:\DockerDesktopWSL" --apply
 **7) 재기동과 검증**
 
 ```powershell
+$drive = '<DRIVE>'   # 실제 대상 드라이브 문자로 바꾼다(예: 'F')
 Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"
 # Docker 엔진이 Running 이 될 때까지 기다린 뒤 실행
 docker version
@@ -357,7 +364,7 @@ docker info --format 'DockerRootDir={{.DockerRootDir}} Server={{.ServerVersion}}
 docker system df
 docker images
 docker volume ls
-Get-ChildItem "D:\DockerDesktopWSL" -Recurse -Filter *.vhdx | Select-Object FullName, Length, LastWriteTime
+Get-ChildItem "${drive}:\DockerDesktopWSL" -Recurse -Filter *.vhdx | Select-Object FullName, Length, LastWriteTime
 Get-Item "$env:LOCALAPPDATA\Docker\wsl\disk\docker_data.vhdx" | Select-Object FullName, Length, LastWriteTime
 $s = Get-Content "$env:APPDATA\Docker\settings-store.json" -Raw | ConvertFrom-Json
 $s.CustomWslDistroDir
@@ -432,7 +439,7 @@ Get-Item "<DRIVE>:\DockerDesktopWSL\disk\docker_data.vhdx" | Select-Object FullN
 
 ### 외장 HDD 주의사항
 
-- **NTFS 로컬 볼륨**만 쓴다. exFAT/FAT32, 네트워크 공유, OneDrive 같은 클라우드 동기화 폴더는 `.vhdx`에 부적합하다. `Get-Volume -DriveLetter D | Select FileSystem`(D는 실제 드라이브 문자)로 NTFS를 확인한다.
+- **NTFS 로컬 볼륨**만 쓴다. exFAT/FAT32, 네트워크 공유, OneDrive 같은 클라우드 동기화 폴더는 `.vhdx`에 부적합하다. `Get-Volume -DriveLetter <DRIVE> | Select FileSystem`(`<DRIVE>`는 실제 드라이브 문자)로 NTFS를 확인한다.
 - **분리 전 반드시 종료**: Docker Desktop Quit → `wsl --shutdown` → `wsl --list --running`이 비어 있음 → Windows의 하드웨어 안전 제거. WSL이 디스크를 마운트한 채 USB를 뽑으면 `.vhdx`가 손상되거나 마운트가 남는다.
 - HDD는 SSD보다 랜덤 I/O가 크게 느리다. 컨테이너 시작·이미지 빌드·`docker compose up`이 느려지므로 빌드용으로는 SSD를 권장한다.
 - 외장 드라이브 문자는 바뀔 수 있다. Docker는 절대 경로를 저장하므로 드라이브 문자를 고정하거나, 바뀌면 설정을 다시 고친다.
@@ -478,7 +485,7 @@ bash ai/scripts/check-allowed-paths.sh origin/main
 git diff --cached --check
 ```
 
-- `ai/tests/run.sh`는 저장소 스크립트 검증 전용이고, 이 플레이북의 Python 테스트는 저장소 CI(`ai-tests`)가 자동으로 실행하지 않는다. 로컬·수동으로 위 명령을 실행한다.
+- `ai/tests/run.sh`는 저장소 스크립트 검증 전용이고, 이 플레이북의 Python 테스트는 저장소 CI(`til-verify`)가 자동으로 실행하지 않는다. 로컬·수동으로 위 명령을 실행한다.
 - 테스트는 임시 폴더에서 실행하며 실제 Windows·WSL·Docker Desktop을 호출하지 않는다.
 
 <a id="limits"></a>

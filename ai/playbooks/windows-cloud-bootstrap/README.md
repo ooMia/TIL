@@ -256,15 +256,15 @@ gh auth status
 
 ### 4-2. GitHub Actions Secrets 등록
 
-워크플로가 기대하는 Secret 이름을 쓴다. 아래 이름은 예시다(예: 두 번째 VM을 따로 배포하면 `GCP_SSH_HOST`·`GCP_SSH_USER`·`GCP_SSH_PRIVATE_KEY`처럼 접두사를 붙인다).
+워크플로가 기대하는 Secret 이름은 [`ai/VAULT_NAMING.md`](../../VAULT_NAMING.md)의 표준명(`<SCOPE>_<SERVICE>_<ROLE>`)을 쓴다. 두 번째 VM을 따로 배포하면 스코프·서비스 접두사를 달리한다.
 
 ```powershell
-gh secret set SSH_HOST --repo <OWNER>/<REPO> --body "<VM_PUBLIC_IP>"
-gh secret set SSH_USER --repo <OWNER>/<REPO> --body "<SSH_USER>"
-gh secret set SSH_PORT --repo <OWNER>/<REPO> --body "22"
+gh secret set GCP_GATEWAY_SSH_HOST --repo <OWNER>/<REPO> --body "<VM_PUBLIC_IP>"
+gh secret set GCP_GATEWAY_SSH_USER --repo <OWNER>/<REPO> --body "<SSH_USER>"
+gh secret set GCP_GATEWAY_SSH_PORT --repo <OWNER>/<REPO> --body "22"
 
 # 개인키는 파일 내용을 그대로 stdin으로 넘긴다(화면 출력·명령줄 인자 금지)
-Get-Content "$env:USERPROFILE\.ssh\id_ed25519_deploy" -Raw | gh secret set SSH_PRIVATE_KEY --repo <OWNER>/<REPO>
+Get-Content "$env:USERPROFILE\.ssh\id_ed25519_deploy" -Raw | gh secret set GCP_GATEWAY_SSH_PRIVATE_KEY --repo <OWNER>/<REPO>
 
 # 이름과 갱신 시각만 확인한다(값은 다시 볼 수 없다)
 gh secret list --repo <OWNER>/<REPO>
@@ -273,7 +273,7 @@ gh secret list --repo <OWNER>/<REPO>
 PowerShell 5.1 파이프가 줄바꿈을 바꿔 private key 파싱이 실패하면, `cmd` 리다이렉션으로 원본을 그대로 넘긴다. `<OWNER>/<REPO>`를 실제 값으로 바꾼 뒤 실행한다.
 
 ```powershell
-cmd /c 'gh secret set SSH_PRIVATE_KEY --repo <OWNER>/<REPO> < "%USERPROFILE%\.ssh\id_ed25519_deploy"'
+cmd /c 'gh secret set GCP_GATEWAY_SSH_PRIVATE_KEY --repo <OWNER>/<REPO> < "%USERPROFILE%\.ssh\id_ed25519_deploy"'
 ```
 
 - Secret 값은 여러 줄 OpenSSH/PEM 개인키 원문이어야 한다(base64 한 줄 문자열이 아님).
@@ -281,7 +281,7 @@ cmd /c 'gh secret set SSH_PRIVATE_KEY --repo <OWNER>/<REPO> < "%USERPROFILE%\.ss
 
 ### 4-3. Fine-grained PAT — `Contents: Read-only` (필요할 때만)
 
-CI가 **비공개 저장소를 clone/pull**해야 할 때만 토큰이 필요하다(워크플로 Secret 예시: `REPO_TOKEN`). 같은 저장소 안에서는 Actions의 `GITHUB_TOKEN` 기본 권한(`contents: read`)으로 대개 충분하므로 남발하지 않는다.
+CI가 **비공개 저장소를 clone/pull**해야 할 때만 토큰이 필요하다(워크플로 Secret 예시: `GCP_GATEWAY_REPO_TOKEN`). 같은 저장소 안에서는 Actions의 `GITHUB_TOKEN` 기본 권한(`contents: read`)으로 대개 충분하므로 남발하지 않는다.
 
 1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
 2. Resource owner를 계정/조직으로 고르고, Repository access는 **Only select repositories** → `<OWNER>/<REPO>`만 선택.
@@ -289,7 +289,7 @@ CI가 **비공개 저장소를 clone/pull**해야 할 때만 토큰이 필요하
 4. 만료일을 정하고 토큰 값을 명령줄에 넣지 말고 대화형 프롬프트로 등록한다.
 
 ```powershell
-gh secret set REPO_TOKEN --repo <OWNER>/<REPO>
+gh secret set GCP_GATEWAY_REPO_TOKEN --repo <OWNER>/<REPO>
 # 프롬프트에 붙여넣는다(값은 화면·히스토리에 남지 않음)
 ```
 
@@ -338,7 +338,7 @@ pwsh -NoProfile -File .\ai\playbooks\windows-cloud-bootstrap\scripts\bootstrap_w
 | `Bad owner or permissions on ...\.ssh\config` | 파일 소유자·ACL에 다른 주체가 남음 | [2-3](#step2-ssh-config)의 `takeown`+`icacls` |
 | `Permissions for '...' are too open` / `UNPROTECTED PRIVATE KEY FILE!` | 개인키 ACL에 다른 사용자 권한 | `icacls <키 파일> /inheritance:r /grant:r "<사용자>:R"` |
 | `Permission denied (publickey)` | 키 comment와 메타데이터 사용자명 불일치, 키 미등록, OS Login 활성(메타데이터 키 무시), 잘못된 사용자, 다른 키 먼저 제시 | 공개키 comment·메타데이터 줄이 모두 `<SSH_USER>`인지 확인. `.ssh\config`에 `IdentitiesOnly yes` 추가. `gcloud compute instances describe`로 `ssh-keys` 확인. `ssh -v <SSH_ALIAS>`로 어떤 키를 제시하는지 확인 |
-| `Connection timed out` (22번 포트) | VM 중지로 임시 외부 IP 변경, 방화벽 규칙에 22 차단 | VM 상태·외부 IP를 다시 확인([1-3](#step1-gcloud))하고 `SSH_HOST` Secret 갱신. 방화벽 규칙 확인 |
+| `Connection timed out` (22번 포트) | VM 중지로 임시 외부 IP 변경, 방화벽 규칙에 22 차단 | VM 상태·외부 IP를 다시 확인([1-3](#step1-gcloud))하고 `GCP_GATEWAY_SSH_HOST` Secret 갱신. 방화벽 규칙 확인 |
 | `Host key verification failed` / `REMOTE HOST IDENTIFICATION HAS CHANGED` | VM 재생성·IP 재사용으로 호스트 키 변경 | `ssh-keygen -R <VM_PUBLIC_IP>` 후 다시 접속해 지문 확인 |
 | `gh secret set`이 `not found`·권한 오류 | `--repo` 오타 또는 저장소 관리 권한 없음 | `gh auth status`와 저장소 이름 확인 |
 | Secret에 넣은 키로 CI SSH 실패 | 한 줄 base64·CRLF·앞뒤 공백이 섞임 | `cmd /c` 리다이렉션([4-2](#step4-gh-secrets))으로 원본을 넘기고, 값이 아닌 이름만 `gh secret list`로 확인 |
@@ -366,6 +366,7 @@ bash ai/scripts/check-allowed-paths.sh origin/main
 - **확인 안 함:** 이 저장소 작업 환경은 Linux 샌드박스라 Windows에서 PowerShell 스크립트를 실제 실행해 보지 않았다. 스크립트는 `unittest` 정적 검증(필수 옵션·파라미터 검증·`StrictMode`·비밀값 미출력·ASCII)만 통과한 상태다. 실제 Windows에서 먼저 `-DryRun`으로 실행해 결과를 확인한다.
 - **확인 안 함:** `takeown`/`icacls`로 ACL을 바꾼 뒤의 Windows OpenSSH 접속 성공 여부는 사용자 PC 상태(도메인 계정·관리자 권한·기존 ACL)에 따라 달라질 수 있다.
 - VM·방화벽 규칙·PAT 생성은 이 플레이북이 대신 하지 않는다.
-- OS Login, Windows VM, PuTTY, IAP 터널(`--tunnel-through-iap`), IPv6 호스트는 다루지 않는다(`-SshHost` 패턴도 IPv6를 허용하지 않는다).
+- OS Login, Windows VM, PuTTY, IPv6 호스트는 다루지 않는다(`-SshHost` 패턴도 IPv6를 허용하지 않는다).
+- **IAP 전용 VM:** 외부 IP·22 직접 접속 대신 [`../one-gateway-recovery/RUNBOOK.md`의 Windows OpenSSH `ProxyCommand` 예시](../one-gateway-recovery/RUNBOOK.md#windows-openssh-sshconfig-iap-proxycommand--hostkeyalias)를 따르고, `-SshHost` 직접 접속은 쓰지 않는다.
 - `gcloud compute ssh` 첫 실행이 만드는 자체 키(`google_compute_engine`)와 프로젝트 메타데이터 등록은 이 플레이북이 관리하지 않는다.
 - 등록한 GitHub Secret 값은 다시 조회할 수 없으므로, 이름·갱신 시각만 `gh secret list`로 확인한다.

@@ -106,7 +106,7 @@ gh secret list --repo <OWNER>/<REPO>
 gh secret list --repo <OWNER>/<REPO> --json name,updatedAt
 ```
 
-- **통과 기준**: `PRIVATE_REPOS_PAT`, `GCP_SSH_HOST`, `GCP_SSH_USER`, `GCP_SSH_PRIVATE_KEY`(+선택 `GCP_SSH_PORT`)가 **이름으로** 보인다. `GCP_SSH_HOST`의 `updatedAt`이 이번 사이클에 갱신됐는지 본다.
+- **통과 기준**: `GCP_GATEWAY_REPO_TOKEN`, `GCP_GATEWAY_SSH_HOST`, `GCP_GATEWAY_SSH_USER`, `GCP_GATEWAY_SSH_PRIVATE_KEY`(+선택 `GCP_GATEWAY_SSH_PORT`)가 **이름으로** 보인다. `GCP_GATEWAY_SSH_HOST`의 `updatedAt`이 이번 사이클에 갱신됐는지 본다.
 - 시크릿 값은 GitHub API로도 다시 읽을 수 없다. 값이 아니라 **이름과 갱신 시각**으로 성공을 판정한다.
 - `HTTP 403`/`404`가 나오면 저장소 collaborator 권한과 토큰 권한을 확인한다. 클래식 OAuth 토큰은 `repo` 스코프, fine-grained PAT은 `Secrets` repository permission(write)이 필요하다.
 
@@ -127,7 +127,7 @@ Get-Content -LiteralPath '<WORK_DRIVE>:\scripts\Win-Secret-Read.cmd' -TotalCount
 
 > 스크립트 본문을 읽는 것은 안전하지만, 스크립트가 가리키는 **비밀값 파일 자체는 열어 보지 않는다**.
 
-### 2-4. `GCP_SSH_HOST` 최신화 (값을 터미널·로그·PR에 남기지 않는다)
+### 2-4. `GCP_GATEWAY_SSH_HOST` 최신화 (값을 터미널·로그·PR에 남기지 않는다)
 
 > **실측 정정(1사이클 중):** `Win-Secret-Read.cmd`는 **번호 선택형 대화 스크립트**라 출력에 목록·프롬프트가 섞이고 값을 화면에 평문 표시·클립보드 복사한다. 그래서 `& '<WORK_DRIVE>:\scripts\Win-Secret-Read.cmd' <SECRET_KEY_NAME> | gh secret set ...` 파이프 예시는 **대화형이라 자동화에 쓸 수 없다.**
 
@@ -136,14 +136,14 @@ Get-Content -LiteralPath '<WORK_DRIVE>:\scripts\Win-Secret-Read.cmd' -TotalCount
 1. **리포 주인이 대화형으로 갱신** — 리포 주인이 `Win-Secret-Read.cmd`(또는 `Win-Secret-Update.cmd`)에서 값을 확인한 뒤, 아래 명령의 표준입력 프롬프트에 직접 붙여넣는다. 에이전트가 대신 실행하지 않는다.
 
 ```powershell
-gh secret set GCP_SSH_HOST --repo <OWNER>/<REPO>
+gh secret set GCP_GATEWAY_SSH_HOST --repo <OWNER>/<REPO>
 ```
 
 2. **SecretManagement에서 직접 읽어 파이프 (미시험)** — `Win-Secret-*.cmd`가 부르는 PowerShell `SecretManagement` 저장소를 PowerShell에서 직접 읽어 표준입력으로 넘긴다. **아직 실제 실행으로 검증하지 않았다**(`-Vault` 이름·`-AsPlainText` 동작 포함).
 
 ```powershell
 Get-Secret -Name <SECRET_KEY_NAME> -AsPlainText |
-  gh secret set GCP_SSH_HOST --repo <OWNER>/<REPO>
+  gh secret set GCP_GATEWAY_SSH_HOST --repo <OWNER>/<REPO>
 ```
 
 - `--body`에 값을 직접 적지 않는다(PowerShell 히스토리와 프로세스 명령줄에 남는다). `gh secret set`은 `--body`가 없으면 표준입력에서 읽는다.
@@ -151,11 +151,11 @@ Get-Secret -Name <SECRET_KEY_NAME> -AsPlainText |
 
 ```powershell
 Get-Content -LiteralPath '<VALUE_FILE>' -Raw |
-  gh secret set GCP_SSH_HOST --repo <OWNER>/<REPO>
+  gh secret set GCP_GATEWAY_SSH_HOST --repo <OWNER>/<REPO>
 ```
 
 - 2-3에서 확인한 출력 형식을 따라 값 앞뒤에 불필요한 공백·개행이 섞이지 않게 한다.
-- **검증**: `gh secret list --repo <OWNER>/<REPO> --json name,updatedAt`에서 `GCP_SSH_HOST`의 `updatedAt`이 방금 시각으로 바뀌었는지 확인한다(값 자체는 볼 수 없다).
+- **검증**: `gh secret list --repo <OWNER>/<REPO> --json name,updatedAt`에서 `GCP_GATEWAY_SSH_HOST`의 `updatedAt`이 방금 시각으로 바뀌었는지 확인한다(값 자체는 볼 수 없다).
 
 ## ③ `gcloud` 인증 · 프로젝트 · 리전/존 기본값
 
@@ -205,7 +205,7 @@ nvidia-smi
 | 단계 | 결과 (`통과`/`실패`/`보류`/`미실행`) | 비고 (값·IP·계정명 없음) |
 | --- | --- | --- |
 | ① OpenSSH `.ssh\config` 권한 + `ed25519` 접속(`echo OK`) |  |  |
-| ② `gh` 인증 + secret 이름·갱신 시각 + `Win-Secret-*.cmd` 점검 + `GCP_SSH_HOST` 최신화 |  |  |
+| ② `gh` 인증 + secret 이름·갱신 시각 + `Win-Secret-*.cmd` 점검 + `GCP_GATEWAY_SSH_HOST` 최신화 |  |  |
 | ③ `gcloud` 인증·프로젝트·리전/존 기본값 |  |  |
 | ④ 작업 공간 + Docker Desktop 응답(+`nvidia-smi` 참고) |  |  |
 

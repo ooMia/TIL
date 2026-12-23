@@ -37,7 +37,7 @@ Pickle (`dot`) ↔ Claude Duet(⊃ Claude Code) 1사이클에서 실제로 실�
 | 2026-12-23 21:02 | claude-code | ① `ed25519` 실제 접속 | `ssh -o BatchMode=yes -o ConnectTimeout=10 -i "$env:USERPROFILE\.ssh\<KEY_NAME>" <SSH_USER>@<NEW_VM_IP> "echo OK"` → `OK` | 통과 | passphrase 없음, 첫 접속 지문 대조 완료 |
 | 2026-12-23 21:05 | claude-duet | ② `gh` 인증·시크릿 이름 확인 | `gh secret list --repo <OWNER>/<REPO> --json name,updatedAt` (값 미출력) | 통과 | 필요한 시크릿 이름 4개 확인 |
 | 2026-12-23 21:07 | claude-code | ② `Win-Secret-*.cmd` 인터페이스 점검 | `Get-Content -LiteralPath '<WORK_DRIVE>:\scripts\Win-Secret-Read.cmd' -TotalCount 120` | 통과 | 인자는 비밀 이름 1개, 값은 표준출력 |
-| 2026-12-23 21:09 | claude-duet | ② `GCP_SSH_HOST` 최신화 | `& '<WORK_DRIVE>:\scripts\Win-Secret-Read.cmd' <SECRET_KEY_NAME> \| gh secret set GCP_SSH_HOST --repo <OWNER>/<REPO>` (값 미출력) | 통과 | 갱신 시각이 방금으로 바뀐 것 확인 |
+| 2026-12-23 21:09 | claude-duet | ② `GCP_GATEWAY_SSH_HOST` 최신화 | `& '<WORK_DRIVE>:\scripts\Win-Secret-Read.cmd' <SECRET_KEY_NAME> \| gh secret set GCP_GATEWAY_SSH_HOST --repo <OWNER>/<REPO>` (값 미출력) | 통과 | 갱신 시각이 방금으로 바뀐 것 확인 |
 | 2026-12-23 21:12 | claude-code | ③ `gcloud` 설정 확인 | `gcloud config list` | 통과 | 기본 존과 VM 실제 존이 달라 `--zone=<VM_ZONE>` 명시 필요 |
 | 2026-12-23 21:14 | claude-code | ④ 작업 공간·Docker 응답 | `Test-Path -LiteralPath '<WORK_DRIVE>:\FDE\GPT-SoVITS'` / `docker version` | 통과 | Client·Server 모두 표시 |
 | 2026-12-23 21:20 | pickle-dot | 문서 정적 검증 | `python3 -m unittest discover -s ai/playbooks/agent-collab-poc/scripts -p "test_*.py" -v` | 통과 | 테스트 개수는 실행 결과로 적는다 |
