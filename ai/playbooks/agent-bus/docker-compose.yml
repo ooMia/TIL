@@ -1,0 +1,32 @@
+services:
+  agent-bus:
+    build: .
+    image: agent-bus:local
+    restart: unless-stopped
+    mem_limit: 128m
+    ports:
+      # Bound to loopback only: Caddy on the same gateway host terminates TLS and proxies to it.
+      - "127.0.0.1:8080:8080"
+    environment:
+      BUS_DB_PATH: /data/bus.sqlite3
+      BUS_HOST: 0.0.0.0
+      BUS_PORT: "8080"
+      BUS_SSE_KEEPALIVE_SECONDS: "25"
+      BUS_TOKENS_JSON: ${BUS_TOKENS_JSON:-}
+      BUS_AUTH_TOKEN: ${BUS_AUTH_TOKEN:-}
+      BUS_AUTH_SUBJECT: ${BUS_AUTH_SUBJECT:-dev}
+    volumes:
+      - bus_data:/data
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2).status == 200 else 1)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  bus_data:

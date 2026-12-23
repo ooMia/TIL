@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+.env.*
+__pycache__
+*.pyc
+*.sqlite3*
+tests
+data
+*.log
+README.md
