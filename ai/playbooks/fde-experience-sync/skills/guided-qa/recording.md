@@ -80,6 +80,8 @@
 
 ```sh
 # 미리보기 (원격 쓰기 없음)
+owner='<owner>'
+repo='<repo>'
 python3 ai/playbooks/fde-experience-sync/scripts/publish_discussion.py --plan <session-dir>/release-0.2.0.toml \
   --repo "$owner/$repo" --out-dir <mirror-dir> --dry-run
 
@@ -153,6 +155,8 @@ python3 ai/playbooks/fde-experience-sync/scripts/publish_discussion.py --plan <s
 게시 확인 뒤 `<out-dir>/INDEX.md`를 갱신한다. 플레이북의 색인 명령을 작업 공간에서 실행할 수 있으면 `index_discussions.py`로 같은 API 응답에서 카테고리 미러와 INDEX를 함께 갱신한다.
 
 ```sh
+owner='<owner>'
+repo='<repo>'
 python3 ai/playbooks/fde-experience-sync/scripts/index_discussions.py --repo "$owner/$repo" --out-dir <out-dir> --apply
 ```
 

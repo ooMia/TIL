@@ -90,7 +90,7 @@ Stage 3  GCP e2-small Caddy + DNS-only A 레코드   VM 공개 IP 노출, Caddy 
 | 변수/자리표시자 | 의미 | 실제 값 두는 곳 |
 | --- | --- | --- |
 | `<CF_TUNNEL_TTS_LOCAL_TOKEN>` | Named Tunnel 터널 토큰(`eyJ`로 시작하는 형태) | 로컬 vault → `cloudflared`의 `TUNNEL_TOKEN` 환경변수 또는 `--token` 인자 |
-| `<CF_ACCESS_CLIENT_ID>`, `<CF_ACCESS_CLIENT_SECRET>` | Cloudflare Access Service Token 헤더 값 | 로컬 vault → 클라이언트의 `CF-Access-Client-Id` / `CF-Access-Client-Secret` 헤더 |
+| `<CF_ACCESS_CLIENT_ID>`, `<CF_ACCESS_CLIENT_SECRET>` | Cloudflare Access Service Token 헤더 값 (vault 표준 항목명 `CF_ACCESS_TTS_CLIENT_ID`/`CF_ACCESS_TTS_CLIENT_SECRET`) | 로컬 vault → 클라이언트의 `CF-Access-Client-Id` / `CF-Access-Client-Secret` 헤더 |
 | `<TTS_BEARER_TOKEN>` | Bearer 프록시(Caddy 등) 외부 토큰 | vault → 서버의 `EnvironmentFile`(chmod 600) 또는 클라이언트 헤더 `Authorization: Bearer ...` |
 | `<VM_PUBLIC_IP>` | Stage 3 GCP VM 외부 IP | DNS-only A 레코드 값. 문서·저장소에 적지 않는다 |
 | `<TTS_HOST>` / 예시 `tts.example.com` | 공개 호스트명 | Cloudflare DNS·터널 라우트·클라이언트 설정 |
@@ -105,7 +105,7 @@ Stage 3  GCP e2-small Caddy + DNS-only A 레코드   VM 공개 IP 노출, Caddy 
 
 | 위치 | 두는 것 | 저장소에 넣나 |
 | --- | --- | --- |
-| 로컬 vault | `CF_TUNNEL_TTS_LOCAL_TOKEN`, `<CF_ACCESS_CLIENT_ID>`, `<CF_ACCESS_CLIENT_SECRET>`, `<TTS_BEARER_TOKEN>`, SSH 키 | 아니오 |
+| 로컬 vault | `CF_TUNNEL_TTS_LOCAL_TOKEN`, `CF_ACCESS_TTS_CLIENT_ID`, `CF_ACCESS_TTS_CLIENT_SECRET`(헤더 `CF-Access-Client-Id`/`CF-Access-Client-Secret` 값), `<TTS_BEARER_TOKEN>`, SSH 키 | 아니오 |
 | Cloudflare 대시보드 / Workers 시크릿 | Service Token, `TTS_CLIENT_TOKEN`, `CF_ACCESS_CLIENT_ID`, `CF_ACCESS_CLIENT_SECRET` | 아니오 (`wrangler secret put` 또는 대시보드) |
 | GCP VM `/etc/caddy/tts-edge.env` (chmod 600) | `TTS_BEARER_TOKEN` | 아니오 (`.gitignore` 대상, 저장소 밖 서버) |
 | Cloudflare DNS / 대시보드 | A 레코드 값(`<VM_PUBLIC_IP>`), 터널 토큰(회전 가능) | 아니오 |

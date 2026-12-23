@@ -2,7 +2,7 @@
 
 에이전트가 웹·대화 작업물을 경험·Q&A 문서로 엮어 GitHub Discussions와 로컬 사본에 연결하는 부담을 **스크립트와 컴퓨팅 자원으로 넘기는** 모듈형 플레이북입니다. 사람이 검토한 게시 계획을 낙관적 해시 충돌 검사, 숨은 식별 표식 기반 멱등 댓글 게시, 응답 유실 대비 `pending` 상태 파일로 안전하게 실행하고, 로컬 수정을 보존한 채 전체 `INDEX.md`를 만듭니다.
 
-> 원본: `ooMia/FDE-ready`의 문서 동기화·색인·멱등 게시 스크립트와 스킬 4편을 `oomia/TIL`의 독립 경로로 환류한 것입니다. 개인 학습 로그·초안·리뷰 파일 일체, 로컬 설정(`config.toml`, `pyproject.toml`, `uv.lock`), 개인 경로·MCP 서버 전용 설정은 가져오지 않았습니다.
+> 원본: `ooMia/FDE-ready`의 문서 동기화·색인·멱등 게시 스크립트와 스킬 4편을 `ooMia/TIL`의 독립 경로로 환류한 것입니다. 개인 학습 로그·초안·리뷰 파일 일체, 로컬 설정(`config.toml`, `pyproject.toml`, `uv.lock`), 개인 경로·MCP 서버 전용 설정은 가져오지 않았습니다.
 
 ## 한눈에 보기
 
@@ -54,7 +54,7 @@ GitHub Discussions ──(읽기 전용)──► import_experiences.py / index_
 | [`skills/shared/guided-conversation.md`](skills/shared/guided-conversation.md) | Guided Draft·Q&A 공통 대화·근거·기록·공개 경계 규칙 |
 | [`.gitignore`](.gitignore) | 로컬 동기화 상태·잠금·영수증·템플릿 체크아웃 제외 |
 
-## ADR: `ooMia/FDE-ready` → `oomia/TIL` 환류 결정
+## ADR: `ooMia/FDE-ready` → `ooMia/TIL` 환류 결정
 
 | 원본 요소 | 처리 | TIL 환류 결과 | 근거 |
 | --- | --- | --- | --- |

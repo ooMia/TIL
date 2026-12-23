@@ -280,9 +280,9 @@ if ($hasGh) {
         $script:FailureCount++
     }
     Write-Host 'Register secrets with these commands (values are never printed by this script):'
-    Write-CommandHint ('gh secret set SSH_HOST --repo ' + $repoLabel + ' --body "' + $hostLabel + '"')
-    Write-CommandHint ('gh secret set SSH_USER --repo ' + $repoLabel + ' --body "' + $userLabel + '"')
-    Write-CommandHint ('gh secret set SSH_PRIVATE_KEY --repo ' + $repoLabel + '   (pipe the private key file through stdin)')
+    Write-CommandHint ('gh secret set GCP_GATEWAY_SSH_HOST --repo ' + $repoLabel + ' --body "' + $hostLabel + '"')
+    Write-CommandHint ('gh secret set GCP_GATEWAY_SSH_USER --repo ' + $repoLabel + ' --body "' + $userLabel + '"')
+    Write-CommandHint ('gh secret set GCP_GATEWAY_SSH_PRIVATE_KEY --repo ' + $repoLabel + '   (pipe the private key file through stdin)')
     Write-CommandHint ('gh secret list --repo ' + $repoLabel)
     Write-Host 'Fine-grained PAT (only if CI clones a private repo): restrict repository access and grant Contents: Read-only.'
 } else {

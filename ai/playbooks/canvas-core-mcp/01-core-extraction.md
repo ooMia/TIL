@@ -2,7 +2,7 @@
 
 [진입점 README](README.md) · [다음: 02-remote-mcp-deploy.md →](02-remote-mcp-deploy.md)
 
-**목표:** `ooMia/FDE-ready`의 `apps/agentic-canvas`(커밋 `0f197e0`)에서 구현 난도가 높은 코어 5개만 골라, 브라우저·로컬 PC에 종속되지 않는 계약으로 다시 적는다. 아래 계약은 원본 코드에서 확인한 사실이며, 재설계 패키지(`oomia/canvas-core-mcp`)가 지켜야 할 최소 입력·출력·오류 규칙이다.
+**목표:** `ooMia/FDE-ready`의 `apps/agentic-canvas`(커밋 `0f197e0`)에서 구현 난도가 높은 코어 5개만 골라, 브라우저·로컬 PC에 종속되지 않는 계약으로 다시 적는다. 아래 계약은 원본 코드에서 확인한 사실이며, 재설계 패키지(`ooMia/canvas-core-mcp`)가 지켜야 할 최소 입력·출력·오류 규칙이다.
 
 ## 추출 범위 한눈에 보기
 
@@ -14,7 +14,7 @@
 | 4. 인쇄 품질 검사 | `server/quality.mjs`(206) | `src/render/` (`quality`) | Chromium CDP + `pdfjs-dist` |
 | 5. 프리셋 | `src/design.ts`(160) | `src/presets/` (`editorial`, `swiss`, `display`) | 없음 |
 
-원본 핵심 파일 합계는 약 1,500줄이다. 나머지 앱 셸·실험 코드·산출물은 가져오지 않는다(아래 [제거 대상](#제거-대상).
+원본 핵심 파일 합계는 약 1,500줄이다. 나머지 앱 셸·실험 코드·산출물은 가져오지 않는다(아래 [제거 대상](#제거-대상) 참고).
 
 ## 1. 도메인·투영 — `src/core/`
 
@@ -219,7 +219,7 @@
 
 ## 제거 대상
 
-아래 항목은 `oomia/canvas-core-mcp`로 옮기지 않는다. 근거는 "개인 작업 공간·일회성 실험·이미 검증 산출물·로컬 PC 종속"이다.
+아래 항목은 `ooMia/canvas-core-mcp`로 옮기지 않는다. 근거는 "개인 작업 공간·일회성 실험·이미 검증 산출물·로컬 PC 종속"이다.
 
 | 범주 | 대상 | 제거 이유 |
 | --- | --- | --- |

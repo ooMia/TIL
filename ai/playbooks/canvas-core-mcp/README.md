@@ -36,7 +36,7 @@ mcp-web-stack          fde-experience-sync          canvas-core-mcp (/canvas/mcp
 ```
 
 - **1단계 `mcp-web-stack`**: SearXNG 검색(`/mcp`) · Crawl4AI 본문 크롤링(`/crawl4ai/md`) · 인용 검증(`/cite/mcp`)을 Caddy Bearer 인증 경계 하나 뒤에 둔다. `citation-mcp` 환류 기록은 [03-citation-mcp-reflux.md](03-citation-mcp-reflux.md), 스택 배포는 [mcp-web-stack 플레이북](../mcp-web-stack/README.md)을 따른다.
-- **2단계 `fde-experience-sync`**: 검색·인용·대화 기록을 경험·Q&A 문서로 엮고, 게시 계획의 낙관적 해시 충돌 검사와 멱등 게시로 이어지는 단계다. 같은 역할을 기술하는 `ai/playbooks/fde-experience-sync/`는 아직 `main`에 없고 열린 [PR #67](https://github.com/oomia/TIL/pull/67)에 있다(병합 전이라 상대링크를 걸지 않는다).
+- **2단계 `fde-experience-sync`**: 검색·인용·대화 기록을 경험·Q&A 문서로 엮고, 게시 계획의 낙관적 해시 충돌 검사와 멱등 게시로 이어지는 단계다. 같은 역할을 기술하는 [`fde-experience-sync` 플레이북](../fde-experience-sync/README.md)을 따른다.
 - **3단계 `canvas-core-mcp`**: 조립 → PNG 미리보기 자가검수 → `quality.json` 인쇄 품질 검사 → PDF/HTML/ZIP 출력까지를 원격 MCP 도구 5개(`canvas_catalog`, `canvas_read`, `canvas_apply`, `canvas_validate`, `canvas_export`)로 노출한다.
 
 ## ADR: `ooMia/FDE-ready` `apps/agentic-canvas` → `canvas-core-mcp`

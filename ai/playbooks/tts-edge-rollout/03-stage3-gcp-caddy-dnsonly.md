@@ -207,6 +207,7 @@ GCP Compute Engine VM에는 `*.run.app` 같은 공개 별명 도메인이 없다
 ## 6. 검증
 
 ```bash
+TTS_BEARER_TOKEN="<TTS_BEARER_TOKEN>"   # 실제 값은 /etc/caddy/tts-edge.env·vault에서 주입
 # 1) DNS-only 확인: 실제 VM IP가 보이는 것이 정상 (프록시(주황 구름)면 Cloudflare IP가 보인다)
 dig +short tts.example.com
 

@@ -2,7 +2,7 @@
 
 Pickle (`dot`, 원격)과 Claude Duet(로컬 오케스트레이션, 하위 실행: Claude Code)이 **Draft PR 하나를 공용 작업실**로 두고, 사람이 중간에서 PowerShell을 복붙하던 병목을 없애는 협업 PoC의 절차를 모듈형으로 정리한 플레이북이다.
 
-> 2026-12-23(KST) 작성한 **Draft PR 단계의 초안**이다. 이 PR 자체는 실제 배포·GCP·Cloudflare·비밀값 변경을 하지 않는다. 아래 명령은 로컬의 Claude Duet(⊃ Claude Code)이 사전 점검할 때 쓰는 복붙용 옵션이다. 실제 IP·프로젝트 ID·계정명·개인 경로·토큰은 0건이고 모두 플레이스홀더와 `$env:...` 환경변수만 쓴다.
+> 2026-12-23(KST) 작성한 **Draft PR 단계의 초안**이다(v1 기록 — v2에는 이미 `main`에 있는 플레이북이다). 이 PR 자체는 실제 배포·GCP·Cloudflare·비밀값 변경을 하지 않는다. 아래 명령은 로컬의 Claude Duet(⊃ Claude Code)이 사전 점검할 때 쓰는 복붙용 옵션이다. 실제 IP·프로젝트 ID·계정명·개인 경로·토큰은 0건이고 모두 플레이스홀더와 `$env:...` 환경변수만 쓴다.
 
 ## 작전 구조
 
@@ -33,10 +33,10 @@ Claude Code   ── Duet에 종속된 Windows native 로컬 실행기
 ### 1사이클 체크리스트 (모두 "확인·준비"까지 — 실제 변경은 별도 승인 전 금지)
 
 1. **로컬 SSH 접속 확인** — Windows에서 게이트웨이 VM으로 `ssh ... "echo OK"`를 실행해 stdout이 `OK`인지 확인한다(사전 점검 ①).
-2. **`GCP_SSH_HOST` 시크릿 최신화** — `gh secret list`는 **이름·갱신 시각만** 보고, 값은 터미널·로그·PR에 0건으로 유지한다. 값은 표준입력으로 `gh secret set GCP_SSH_HOST --repo <OWNER>/<REPO>`에 넘긴다(사전 점검 ②).
-3. **`deploy-one-gateway.yml` `dry_run=true` 호출 가능 상태 확보** — 워크플로가 기본 브랜치의 `.github/workflows/`에 있고, 필요한 시크릿 **이름**(`PRIVATE_REPOS_PAT`, `GCP_SSH_HOST`, `GCP_SSH_USER`, `GCP_SSH_PRIVATE_KEY`, 선택 `GCP_SSH_PORT`)이 준비돼 Actions에서 `workflow_dispatch`의 `dry_run=true`를 선택할 수 있는 상태를 확인한다. 호출이 필요하더라도 **`dry_run=true`만** 허용한다.
+2. **`GCP_GATEWAY_SSH_HOST` 시크릿 최신화** — `gh secret list`는 **이름·갱신 시각만** 보고, 값은 터미널·로그·PR에 0건으로 유지한다. 값은 표준입력으로 `gh secret set GCP_GATEWAY_SSH_HOST --repo <OWNER>/<REPO>`에 넘긴다(사전 점검 ②).
+3. **`deploy-one-gateway.yml` `dry_run=true` 호출 가능 상태 확보** — 워크플로가 기본 브랜치의 `.github/workflows/`에 있고, 필요한 시크릿 **이름**(`GCP_GATEWAY_REPO_TOKEN`, `GCP_GATEWAY_SSH_HOST`, `GCP_GATEWAY_SSH_USER`, `GCP_GATEWAY_SSH_PRIVATE_KEY`, 선택 `GCP_GATEWAY_SSH_PORT`)이 준비돼 Actions에서 `workflow_dispatch`의 `dry_run=true`를 선택할 수 있는 상태를 확인한다. 호출이 필요하더라도 **`dry_run=true`만** 허용한다.
    - 워크플로 파일을 `.github/workflows/`로 옮기는 활성화는 리포 주인의 몫이다(에이전트 앱 권한 밖). 이 PoC가 임의로 하지 않는다.
-   - `workflow_dispatch`는 기본 브랜치(`main`)에 워크플로 파일이 있어야 실행 가능하므로, 실제 `dry_run=true` 호출은 **PR #83 또는 #85(`.github/workflows/deploy-one-gateway.yml` 포함)가 `main`에 병합된 뒤** 수행한다.
+   - `workflow_dispatch`는 기본 브랜치(`main`)에 워크플로 파일이 있어야 실행 가능하므로, 실제 `dry_run=true` 호출은 해당 워크플로가 `main`에 병합된 뒤 수행한다(v1 기록: PR #83 또는 #85가 `.github/workflows/deploy-one-gateway.yml`을 포함했다. v2에서는 기본 브랜치에 그 워크플로가 있을 때만 유효하다).
    - `dry_run=true`는 체크아웃과 정적 검증만 하고 SSH 변경을 하지 않는다. `dry_run=false`(실제 SSH 동기화·`docker compose up -d --build`·`caddy reload`)는 **아래 승인 경계에 따라 별도 명시 승인 전 금지**한다.
 4. **결과 기록과 Ready 전환** — ①~④ 통과 결과를 비밀값 없이 PR 코멘트로 남기고, Claude Duet이 `gh pr ready <PR_NUMBER> --repo <OWNER>/<REPO>`로 Ready for review로 전환한다. (이 PoC를 여는 PR 자체는 Draft로 두며, 여기서 Ready 전환·승인·머지는 하지 않는다.)
 

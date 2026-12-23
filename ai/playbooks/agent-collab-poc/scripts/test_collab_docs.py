@@ -140,7 +140,7 @@ class CollabDocsTest(unittest.TestCase):
         for token in [
             "W-07",
             "echo OK",
-            "GCP_SSH_HOST",
+            "GCP_GATEWAY_SSH_HOST",
             "deploy-one-gateway.yml",
             "dry_run=true",
             "dry_run=false",
@@ -341,7 +341,7 @@ class CollabDocsTest(unittest.TestCase):
 
     def test_secret_set_reads_from_stdin(self) -> None:
         joined = "\n".join(self.docs.values())
-        self.assertIn("gh secret set GCP_SSH_HOST --repo <OWNER>/<REPO>", joined)
+        self.assertIn("gh secret set GCP_GATEWAY_SSH_HOST --repo <OWNER>/<REPO>", joined)
         self.assertIn("표준입력", joined)
 
     # --- .gitignore --------------------------------------------------------

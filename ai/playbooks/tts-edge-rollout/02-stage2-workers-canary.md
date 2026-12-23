@@ -182,6 +182,7 @@ wrangler deploy
 ## 검증 절차
 
 ```bash
+TTS_CLIENT_TOKEN="<TTS_CLIENT_TOKEN>"   # 실제 값은 vault/Workers secret에서 주입
 # 1) 무인증은 401
 curl -sS -o /dev/null -w '%{http_code}\n' https://tts.example.com/tts     # 401
 

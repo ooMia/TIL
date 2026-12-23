@@ -12,7 +12,7 @@
 | 파일 | 역할 |
 | --- | --- |
 | `README.md` | 진입점(이 문서): 위험 분석, 3계층 전략, Evidence Envelope 필드·판정 규칙, 빠른 시작, 모듈 링크 |
-| [`01-github-actions-evidence.md`](01-github-actions-evidence.md) | CI 밖에서 **로컬 주장 대신 `commit SHA + Run URL`로 검증 근거를 제출**하는 절차, 현재 `ai-tests` 워크플로 패턴 재사용법, 검증자 재확인 절차 |
+| [`01-github-actions-evidence.md`](01-github-actions-evidence.md) | CI 밖에서 **로컬 주장 대신 `commit SHA + Run URL`로 검증 근거를 제출**하는 절차, 현재 `til-verify` 워크플로 패턴 재사용법, 검증자 재확인 절차 |
 | [`02-safe-sandbox-execution.md`](02-safe-sandbox-execution.md) | CI 밖 단발 검증용 **강제 격리 샌드박스 체크리스트**와 공용 MCP VM과의 물리·논리 분리 |
 | [`scripts/evidence.py`](scripts/evidence.py) | Evidence Envelope 영수증 `record`/`validate` CLI (Python 3 표준 라이브러리만 사용) |
 | [`scripts/test_evidence.py`](scripts/test_evidence.py) | `evidence.py` 단위·CLI 테스트(`unittest`, 24개 테스트 + 하위 사례) |
@@ -59,7 +59,7 @@ flowchart TD
 
 1. **① GitHub Actions 일회성 러너 (1순위, 가장 권장)**
    - GitHub-hosted 러너는 1-CPU 러너를 빼면 **작업마다 새 가상 머신**에서 실행되고, 공개 저장소의 표준 러너 사용은 **무료·무제한**이다([GitHub Docs: GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners), [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)).
-   - 실행 환경·종료 코드·전체 로그가 `https://github.com/<owner>/<repo>/actions/runs/<run_id>` 공개 URL로 남아 누구나 다시 볼 수 있다. 이 저장소의 `ai-tests` 워크플로가 이미 이 구조다 → [01 모듈](01-github-actions-evidence.md).
+   - 실행 환경·종료 코드·전체 로그가 `https://github.com/<owner>/<repo>/actions/runs/<run_id>` 공개 URL로 남아 누구나 다시 볼 수 있다. 이 저장소의 `til-verify` 워크플로가 이미 이 구조다 → [01 모듈](01-github-actions-evidence.md).
 2. **② 격리 샌드박스 컨테이너/Wasm (CI 밖 단발·동적 검증만)**
    - CI에서 하기 어려운 일회성 실행은 기존 MCP VM과 분리된 환경에서 `--network none`, `--read-only`, 비루트, `--memory`/`--cpus`/`--pids-limit`, 타임아웃, 시크릿 env 0개를 **모두** 강제한다 → [02 모듈](02-safe-sandbox-execution.md).
 3. **③ Evidence Envelope 영수증 표준**
@@ -70,7 +70,7 @@ flowchart TD
 | 필드 | 타입 | 필수 | 설명 |
 | --- | --- | --- | --- |
 | `schema_version` | string | 예 | `"evidence-envelope/v1"` |
-| `commit_sha` | string | 예 | 검증 대상 커밋의 소문자 hex SHA(40자 SHA-1 또는 64자 SHA-256 — 이 저장소 TIL은 64자) |
+| `commit_sha` | string | 예 | 검증 대상 커밋의 소문자 hex SHA(40자 SHA-1 또는 64자 SHA-256 모두 허용 — 이 저장소 TIL은 40자 SHA-1, v1은 64자 SHA-256) |
 | `command` | string | 예 | 실행한 명령(또는 외부 로그가 속한 명령 표기) |
 | `runtime` | object | 예 | `{"python","implementation","platform","machine"}` — 호스트명·사용자명·경로는 넣지 않는다 |
 | `exit_code` | integer | 예 | 명령 종료 코드. 타임아웃은 `124`, POSIX 신호 종료는 `128+signal` |
@@ -203,7 +203,7 @@ python3 ai/playbooks/verifiable-evidence/scripts/test_evidence.py
 검증 근거 (Evidence Envelope)
 - verified_tier: ci-run
 - commit_sha: <40자 또는 64자 SHA>
-- run_url: https://github.com/oomia/TIL/actions/runs/<run_id>
+- run_url: https://github.com/<owner>/<repo>/actions/runs/<run_id>
 - command: `python3 ...`
 - exit_code: 0
 ```
@@ -213,7 +213,7 @@ python3 ai/playbooks/verifiable-evidence/scripts/test_evidence.py
 
 ## 확인 안 함 · 한계
 
-- GitHub Actions에서 실제로 이 저장소의 새 테스트를 실행하는 워크플로 변경은 이 PR에 넣지 않았다. `.github/workflows/`는 `ai/` 밖이라 에이전트 수정 허용 경로가 아니고, 현재 `ai-tests` 워크플로는 `ai/tests/run.sh`만 실행한다. 연결 방법은 [01 모듈](01-github-actions-evidence.md)에 제안으로 적었고, 리포 주인 결정이 필요하다.
+- GitHub Actions에서 실제로 이 저장소의 새 테스트를 실행하는 워크플로 변경은 이 PR에 넣지 않았다. `.github/workflows/`는 `ai/` 밖이라 에이전트 수정 허용 경로가 아니고, 현재 `til-verify` 워크플로는 `ai/tests/run.sh`만 실행한다. 연결 방법은 [01 모듈](01-github-actions-evidence.md)에 제안으로 적었고, 리포 주인 결정이 필요하다.
 - `scripts/test_evidence.py`는 CI가 자동 실행하지 않는다. 이 저장소에서 로컬로 실행해 통과를 확인했다(pr 본문의 검증 결과 참고).
 - `evidence.py`는 `run_url`의 형식만 검사한다. 실제 Run 존재·`head_sha` 일치 여부는 네트워크 조회를 하지 않으므로 검증자가 Run 페이지에서 확인해야 한다. CLI도 `ci-run` 통과 시 이 한계를 stderr에 출력한다.
 - Docker/Podman/gVisor 명령은 이 작업 환경에 컨테이너 런타임이 없어 실제 실행으로 확인하지 못했고, 공식 문서(`docker run` 레퍼런스 등)를 기준으로 정리했다.

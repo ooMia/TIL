@@ -92,8 +92,8 @@ GitHub Webhook
 
 | 변수명 | 용도 | 민감도 | GitHub Secrets | GCP Secret Manager | 피클 금고 |
 | --- | --- | --- | --- | --- | --- |
-| `OPENROUTER_API_KEY` | OpenRouter `Authorization: Bearer` | 높음 | CI에서 호출할 때만 `secrets`로 참조 | 활성 버전 1개(한도 6개 중) | 로컬 실행 시 주입 |
-| `GITHUB_WEBHOOK_SECRET` | `X-Hub-Signature-256` HMAC 검증 | 높음 | 저장소 Webhook과 CI 테스트가 공유할 때만 | 활성 버전 1개 | 로컬 실행 시 주입 |
+| `OPENROUTER_API_KEY` | OpenRouter `Authorization: Bearer` | 높음 | CI에서 호출할 때만 `secrets`로 참조 | 활성 버전 1개(한도 6개 중) | 로컬 실행 시 주입 (`TIL_OPENROUTER_API_KEY`) |
+| `GITHUB_WEBHOOK_SECRET` | `X-Hub-Signature-256` HMAC 검증 | 높음 | 저장소 Webhook과 CI 테스트가 공유할 때만 | 활성 버전 1개 | 로컬 실행 시 주입 (`TIL_GITHUB_WEBHOOK_SECRET`) |
 | `GITHUB_TOKEN` | 코멘트 게시(fine-grained PAT, Issues write 또는 Pull requests write) | 높음 | 게시 워크플로가 있을 때만 | 활성 버전 1개 | 로컬 실행 시 주입 |
 | `REVIEWER_BOT_LOGIN` | 자기 봇 login(예: `openrouter-reviewer[bot]`) | 낮음 | 해당 없음 | 해당 없음 | `.env`에 기록 가능(비밀 아님) |
 | `REVIEWER_STATE_DIR` | SQLite 상태 폴더(기본 `./state`, 컨테이너 `/data`) | 낮음 | 해당 없음 | 해당 없음 | `.env` |
@@ -103,7 +103,7 @@ GitHub Webhook
 | `GITHUB_API_URL` | GitHub API base 재정의(GHE 등) | 낮음 | 해당 없음 | 해당 없음 | 선택 |
 
 - **GCP Secret Manager**는 Always Free로 월 **활성 시크릿 버전 6개**(활성 = Enabled 또는 Disabled 상태)와 접근 10,000회가 무료다. 비밀값 3개를 각각 1개 활성 버전으로 유지하면 3/6이다. 이전 버전은 **Disable만으로는 활성으로 남으므로 Destroy**해야 한도가 줄어든다. 자세한 내용과 한도 보호는 [`04-secrets-and-limits.md`](04-secrets-and-limits.md).
-- **피클 금고**는 로컬 비밀 저장소에 값을 두고 실행 시 환경변수로 전달하는 용도다. 이 문서와 코드에는 변수명만 적는다.
+- **피클 금고**는 로컬 비밀 저장소에 값을 두고 실행 시 환경변수로 전달하는 용도다. 표준 항목명은 [`ai/VAULT_NAMING.md`](../../VAULT_NAMING.md)의 `TIL_OPENROUTER_API_KEY`·`TIL_GITHUB_WEBHOOK_SECRET`이고, 도구가 읽는 환경변수 이름(`OPENROUTER_API_KEY`·`GITHUB_WEBHOOK_SECRET`)과 구분해 둔다. 이 문서와 코드에는 변수명만 적는다.
 
 비밀값 스캔 예시:
 

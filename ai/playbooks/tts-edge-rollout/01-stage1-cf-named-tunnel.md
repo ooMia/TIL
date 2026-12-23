@@ -30,9 +30,10 @@ cloudflared (집 Windows PC)
 ## 사전 조건
 
 - Cloudflare Free 플랜 계정과 Cloudflare DNS에 활성화된 도메인(예시 `example.com`). Named Tunnel은 Free 플랜에서 터널 자체 추가 요금이 없다(2026-12-22 실측 기준).
-- Windows 11 PC + Docker Desktop + `GPT-SoVITS-CU128` 컨테이너(`xxxxrt666/gpt-sovits:latest-cu128`), compose에 `9880:9880` 포트 매핑
+- Windows 11 PC + Docker Desktop + `GPT-SoVITS-CU128` 컨테이너(`xxxxrt666/gpt-sovits:latest-cu128-lite`, 고정 태그 `cu128-lite-20260617-2d9193`), compose에 `9880:9880` 포트 매핑
+  - full 이미지(`latest-cu128`)의 WebUI만 `starlette<1.0.0` 고정이 필요하고, lite 이미지와 단독 API/UI는 이 고정이 불필요하다.
 - `cloudflared` 설치(Windows 호스트 직접 실행) 또는 `cloudflare/cloudflared:latest` 이미지(Docker 실행)
-- 비밀값 보관: 로컬 vault(예: `CF_TUNNEL_TTS_LOCAL_TOKEN`, `CF_ACCESS_CLIENT_ID`, `CF_ACCESS_CLIENT_SECRET`, `TTS_BEARER_TOKEN`)
+- 비밀값 보관: 로컬 vault(예: `CF_TUNNEL_TTS_LOCAL_TOKEN`, `CF_ACCESS_TTS_CLIENT_ID`, `CF_ACCESS_TTS_CLIENT_SECRET`, `TTS_BEARER_TOKEN` — Access 토큰은 vault 표준 항목명이고, 클라이언트 헤더·Worker env 이름 `CF_ACCESS_CLIENT_ID`/`CF_ACCESS_CLIENT_SECRET`과 구분해 적는다)
 - OpenAI 호환 형태가 필요하면 얇은 파사드(아래 "API 계약" 참고)
 
 ## 1. GPT-SoVITS API 서버 준비 (Windows Docker)
@@ -133,7 +134,7 @@ services:
 ### 4-A. Cloudflare Access Service Token
 
 1. Zero Trust → **Access controls > Service credentials > Service Tokens > Create Service Token**. 이름·유효기간을 정하고 생성한다.
-   - Client ID/Client Secret은 생성 시 **한 번만** 보인다. Client Secret은 vault의 `<CF_ACCESS_CLIENT_SECRET>`에 저장한다. 새 토큰 시크릿은 `cfast_` 접두 형식일 수 있고, 기존 토큰은 64자 hex일 수 있다.
+   - Client ID/Client Secret은 생성 시 **한 번만** 보인다. vault 표준 항목명 `CF_ACCESS_TTS_CLIENT_ID`/`CF_ACCESS_TTS_CLIENT_SECRET`에 저장하고, 클라이언트 헤더 값은 `<CF_ACCESS_CLIENT_ID>`/`<CF_ACCESS_CLIENT_SECRET>`으로 표기한다. 새 토큰 시크릿은 `cfast_` 접두 형식일 수 있고, 기존 토큰은 64자 hex일 수 있다.
 2. **Access controls > Applications**에서 Self-hosted 애플리케이션을 추가한다: 도메인 `tts.example.com`.
 3. 정책 동작을 **Service Auth**로 두고 Include 규칙에 방금 만든 Service Token을 넣는다. 정책 동작이 Allow면 Access가 IdP 로그인으로 보내므로 비대화형 클라이언트는 통과하지 못한다.
 4. 클라이언트는 두 헤더를 보낸다(공식 문서: <https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/>):
@@ -183,6 +184,7 @@ curl.exe -sS -o NUL -w "%{http_code} %{content_type}\n" https://tts.example.com/
 # (2) Access Service Token을 넣은 정상 POST (오디오 저장)
 $env:CF_ACCESS_CLIENT_ID = "<CF_ACCESS_CLIENT_ID>"      # 실제 값은 vault에서 주입
 $env:CF_ACCESS_CLIENT_SECRET = "<CF_ACCESS_CLIENT_SECRET>"
+$env:TTS_BEARER_TOKEN = "<TTS_BEARER_TOKEN>"            # (3)의 Bearer 프록시를 쓸 때만 vault에서 주입
 curl.exe -sS -o tts_edge.wav -D edge_headers.txt -w "%{http_code} %{content_type}\n" `
   -X POST "https://tts.example.com/tts" `
   -H "CF-Access-Client-Id: $env:CF_ACCESS_CLIENT_ID" `
@@ -264,7 +266,7 @@ curl.exe -sS -o tts_edge_bearer.wav -w "%{http_code} %{content_type}\n" `
 | --- | --- | --- |
 | `<CF_TUNNEL_TTS_LOCAL_TOKEN>` | 로컬 vault → `TUNNEL_TOKEN` 환경변수/`--token` | Named Tunnel 토큰. `eyJ` 형태 |
 | `<CF_TUNNEL_ID>` | Cloudflare 대시보드 | 터널 식별자(UUID). 문서에 적지 않는다 |
-| `<CF_ACCESS_CLIENT_ID>`, `<CF_ACCESS_CLIENT_SECRET>` | 로컬 vault → 클라이언트 헤더 | Access Service Token |
+| `<CF_ACCESS_CLIENT_ID>`, `<CF_ACCESS_CLIENT_SECRET>` | 로컬 vault 항목 `CF_ACCESS_TTS_CLIENT_ID`/`CF_ACCESS_TTS_CLIENT_SECRET` → 클라이언트 헤더 `CF-Access-Client-Id`/`CF-Access-Client-Secret` | Access Service Token |
 | `<TTS_BEARER_TOKEN>` | vault → 프록시 환경변수/클라이언트 헤더 | Bearer 프록시 토큰(Stage 3 Caddy와 같은 이름) |
 | `<TTS_HOST>` / `tts.example.com` | Cloudflare DNS·터널 라우트 | 공개 호스트명 |
 | `<REF_AUDIO_REL_PATH>`, `<REF_PROMPT_TEXT>` | 요청 JSON | 컨테이너 안 참조 오디오 경로와 대본 |

@@ -2,7 +2,7 @@
 
 [← 이전: 02-remote-mcp-deploy.md](02-remote-mcp-deploy.md) · [진입점 README](README.md)
 
-**목표:** 에이전틱 파이프라인 1단계로 합류한 인용 검증 MCP 서버 `citation-mcp`를 `ooMia/mcp-ai-search`에서 `oomia/mcp-web-stack`으로 이식·배포·검증한 과정을 재현 가능한 형태로 남긴다. 2026-12-22(KST) 완료 기준이다.
+**목표:** 에이전틱 파이프라인 1단계로 합류한 인용 검증 MCP 서버 `citation-mcp`를 `ooMia/mcp-ai-search`에서 `ooMia/mcp-web-stack`으로 이식·배포·검증한 과정을 재현 가능한 형태로 남긴다. 2026-12-22(KST) 완료 기준이다.
 
 > 이 기록에는 실제 터널 호스트명·외부 IP·토큰·키 값을 적지 않는다. 검증 대상 주소는 `MCP_BASE_URL` 환경변수로만 안내한다.
 
@@ -11,13 +11,13 @@
 | 항목 | 내용 |
 | --- | --- |
 | 원본 | `ooMia/mcp-ai-search`의 인용 검증 코어(`links.ts`, `markdown.ts`, `result.ts` 등)와 단위 테스트 |
-| 대상 | `oomia/mcp-web-stack` `citation-mcp/` + `docs/ADR-citation-mcp.md` + compose·Caddy·README·CLIENT_SETUP |
+| 대상 | `ooMia/mcp-web-stack` `citation-mcp/` + `docs/ADR-citation-mcp.md` + compose·Caddy·README·CLIENT_SETUP |
 | 커밋(`main`) | `d42e5a5` — `feat: add citation-mcp citation verification MCP server`<br>`7197cd7` — `fix: rewrite /cite/health to citation-mcp /health` |
 | 런타임 | Node 22 Alpine + TypeScript 타입 스트리핑, stateless Streamable HTTP(`enableJsonResponse`, SSE 미사용) |
 | 엔드포인트 | `GET /cite/health`(무인증 상태) · `POST /cite/mcp`(Caddy Bearer 검증 후 `/cite` 접두사 제거 → `citation-mcp:8090/mcp`) |
 | 도구 | `verify_citations`, `search_and_cite` |
 | 로컬 검증 | `tsc --noEmit` 통과, 단위·통합 테스트 **64/64 통과**(`links` 22 · `markdown` 13 · `inline` 22 · `mcp` 7) |
-| 배포 | GCP `mcp-web-canary` 컨테이너 **6/6 healthy**, `citation-mcp` 메모리 **41.24MiB / 256MiB** |
+| 배포 | GCP `mcp-web-canary` 컨테이너 **6/6 healthy**, `citation-mcp` 메모리 **41.24MiB / 256MiB** (2026-12-22 `mcp-web-canary` 시점 기록) |
 | 라이브 호출 | `/health`·`/cite/health` 200, 무인증·오류 토큰 401, Bearer `initialize`·`tools/list` 200, `verify_citations` 2/1/1, `search_and_cite` 5/5 verified, 기존 `/mcp`·`/crawl4ai/md` 회귀 200 |
 
 ## ADR: 유지·이식·제거한 것
@@ -104,6 +104,8 @@ curl -sS -o /dev/null -w 'noauth=%{http_code}\n' -X POST "$MCP_BASE_URL/cite/mcp
 
 ## 라이브 검증 결과 (2026-12-22, GCP canary)
 
+> 2026-12-22 `mcp-web-canary` 시점의 역사 기록이다. 이 VM은 2026-12-23 삭제되고 서울 `one-gateway`로 재생성됐다.
+
 | # | 검사 | 결과 |
 | --- | --- | --- |
 | 1 | `GET /health` · `GET /cite/health` | **200** |
@@ -112,7 +114,7 @@ curl -sS -o /dev/null -w 'noauth=%{http_code}\n' -X POST "$MCP_BASE_URL/cite/mcp
 | 4 | `verify_citations` — 정상 URL + Google `/goto` 래퍼 + 빈 주소 + 깨진 인용 혼합 입력 | **200**, `verified: 2`, `unsafe: 1`, `unresolved: 1` |
 | 5 | `search_and_cite` — `"Model Context Protocol specification"` | **200**, `completed`, **5/5 verified** |
 | 6 | 기존 `/mcp`(`searxncrawl`) · `/crawl4ai/md` 회귀 | **200** |
-| 7 | GCP `mcp-web-canary` 컨테이너 상태 | **6/6 healthy**, `citation-mcp` 메모리 **41.24MiB / 256MiB** |
+| 7 | GCP `mcp-web-canary` 컨테이너 상태 (2026-12-22 시점 기록) | **6/6 healthy**, `citation-mcp` 메모리 **41.24MiB / 256MiB** |
 
 ## 한계와 후속
 
