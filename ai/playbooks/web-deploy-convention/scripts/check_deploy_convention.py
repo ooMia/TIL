@@ -44,7 +44,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
-DEFAULT_USER_AGENT = "web-deploy-convention-check/1.0 (+https://github.com/oomia/TIL)"
+DEFAULT_USER_AGENT = "web-deploy-convention-check/1.0 (+https://github.com/ooMia/TIL)"
 DEFAULT_TIMEOUT = 10.0
 MAX_BODY_BYTES = 256 * 1024
 

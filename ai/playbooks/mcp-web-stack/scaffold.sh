@@ -15,15 +15,15 @@
 #   docker  : 02-docker.md  — Docker CE + compose plugin 설치 (root)
 #   stack   : 03-deploy-stack.md — mcp-web-stack 동기화(.git 유지) + bootstrap.sh
 #   tunnel  : 04-tunnel-auth.md — Quick Tunnel + Caddy Bearer 안내 출력
-#   gcp     : 05-gcp-canary.md  — GCP canary VM 안내 출력
+#   gcp     : 05-gcp-canary.md  — GCP 1-Gateway VM 안내 출력
 #   ci      : 06-ci-secrets.md  — GitHub Actions Secrets/Variables 안내 출력
 #   verify  : 07-verify.md  — 외부 HTTPS 검증 (MCP_BASE_URL + 토큰 환경변수)
 #
 # 환경변수:
 #   SWAPFILE=/swapfile SWAP_SIZE_GB=4 SWAPPINESS=20
-#   STACK_DIR=$HOME/mcp-web-stack MCP_WEB_STACK_REPO=https://github.com/oomia/mcp-web-stack.git
+#   STACK_DIR=$HOME/mcp-web-stack MCP_WEB_STACK_REPO=https://github.com/ooMia/mcp-web-stack.git
 #   WITH_CRAWL4AI=0|1   DEPLOY_USER=<docker 그룹에 넣을 사용자>
-#   verify 전용: MCP_BASE_URL, MCP_BEARER_TOKEN 또는 MCP_BEARER_TOKEN_GCP
+#   verify 전용: MCP_BASE_URL, MCP_BEARER_TOKEN
 #
 # 종료 코드: 0 성공, 1 실행·검증 실패, 2 사용법 오류
 set -euo pipefail
@@ -35,7 +35,7 @@ SWAPFILE="${SWAPFILE:-/swapfile}"
 SWAP_SIZE_GB="${SWAP_SIZE_GB:-4}"
 SWAPPINESS="${SWAPPINESS:-20}"
 STACK_DIR="${STACK_DIR:-$HOME/mcp-web-stack}"
-REPO_URL="${MCP_WEB_STACK_REPO:-https://github.com/oomia/mcp-web-stack.git}"
+REPO_URL="${MCP_WEB_STACK_REPO:-https://github.com/ooMia/mcp-web-stack.git}"
 ALL_MODULES="swap,docker,stack,tunnel,ci,gcp,verify"
 MODULES=""
 WORK_TMP=""
@@ -62,7 +62,7 @@ Options:
 Environment:
   SWAPFILE, SWAP_SIZE_GB, SWAPPINESS, STACK_DIR, MCP_WEB_STACK_REPO,
   WITH_CRAWL4AI, DEPLOY_USER
-  verify: MCP_BASE_URL, MCP_BEARER_TOKEN (or MCP_BEARER_TOKEN_GCP)
+  verify: MCP_BASE_URL, MCP_BEARER_TOKEN
 EOF
 }
 
@@ -257,11 +257,12 @@ EOF
 
 do_gcp() {
   cat <<'EOF'
-== [gcp] GCP mcp-web-canary checklist (05-gcp-canary.md)
+== [gcp] GCP one-gateway checklist (05-gcp-canary.md)
 - e2-small (2 vCPU shared, 2 GB RAM), 30GB balanced PD, Debian 13 (trixie), ~US$15.23/mo always-on.
+  (Seoul region basis; connected external IPv4 is billed separately: $0.005/hr ≈ $3.65/mo)
 - Register the public key via instance metadata ssh-keys="<user>:<openssh-pubkey>" (never commit keys).
 - On-demand option: stop -> TERMINATED (CPU/RAM $0; disk ~ $3/mo; ephemeral external IP released).
-  After start, update GCP_SSH_HOST and the new Quick Tunnel URL.
+  After start, update GCP_GATEWAY_SSH_HOST and the new Quick Tunnel URL.
 - Secret Manager option: Always Free tier 6 active versions / 10,000 access ops / 3 rotation alerts per month.
   References: https://cloud.google.com/secret-manager/pricing
               https://docs.cloud.google.com/compute/docs/instances/suspend-stop-reset-instances-overview
@@ -288,7 +289,7 @@ EOF
 do_verify() {
   log "== [verify] external HTTPS checks (07-verify.md)"
   if [ "$DRY_RUN" = "1" ]; then
-    log "[dry-run] requires env MCP_BASE_URL and MCP_BEARER_TOKEN (or MCP_BEARER_TOKEN_GCP)"
+    log "[dry-run] requires env MCP_BASE_URL and MCP_BEARER_TOKEN"
     log "[dry-run] 1 GET  /health                           no auth -> 200"
     log "[dry-run] 2 POST /mcp initialize                   no auth -> 401"
     log "[dry-run] 3 POST /crawl4ai/md                      no auth -> 401"
@@ -302,9 +303,9 @@ do_verify() {
   fi
 
   local base="${MCP_BASE_URL:-}"
-  local token="${MCP_BEARER_TOKEN:-${MCP_BEARER_TOKEN_GCP:-}}"
+  local token="${MCP_BEARER_TOKEN:-}"
   [ -n "$base" ] || die "MCP_BASE_URL is required for verify (e.g. https://<random>.trycloudflare.com)"
-  [ -n "$token" ] || die "MCP_BEARER_TOKEN (or MCP_BEARER_TOKEN_GCP) is required for verify"
+  [ -n "$token" ] || die "MCP_BEARER_TOKEN is required for verify"
   base="${base%/}"
   command -v curl >/dev/null 2>&1 || die "curl is required for verify"
 

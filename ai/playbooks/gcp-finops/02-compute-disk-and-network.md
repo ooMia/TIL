@@ -197,7 +197,11 @@ bash ai/playbooks/gcp-finops/scripts/audit-vm-finops.sh --help
 원격 VM에서는 스크립트를 stdin으로 넘겨 실행한다. 비밀값·GCP API 호출이 필요 없다.
 
 ```bash
-ssh -p "<SSH_PORT>" "<SSH_USER>@<SSH_HOST>" 'bash -s -- --json' \
+SSH_HOST="<SSH_HOST>"
+SSH_USER="<SSH_USER>"
+SSH_PORT="<SSH_PORT>"
+
+ssh -p "$SSH_PORT" "${SSH_USER}@${SSH_HOST}" 'bash -s -- --json' \
   < ai/playbooks/gcp-finops/scripts/audit-vm-finops.sh
 ```
 

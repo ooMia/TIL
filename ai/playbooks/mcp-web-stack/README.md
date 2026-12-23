@@ -1,6 +1,6 @@
 # mcp-web-stack 배포 플레이북
 
-`oomia/mcp-web-stack`(검색 `SearXNG` + MCP 서버 `searxNcrawl` + 선택 `Crawl4AI`, `cloudflared` Quick Tunnel, `Caddy` Bearer 인증 프록시)을 소형 Linux VM 한 대에 띄우고 외부 HTTPS 엔드포인트까지 검증하는 과정을 **모듈별로 다시 실행·부분 수정할 수 있게** 정리한 플레이북이다. 2026-12-22(KST)에 모두의AI실험실(Rocky Linux 8.10)과 GCP `mcp-web-canary`(Debian 13 trixie) 두 VM에서 실제로 수행하고 실측한 결과를 기준으로 한다.
+`ooMia/mcp-web-stack`(검색 `SearXNG` + MCP 서버 `searxNcrawl` + 선택 `Crawl4AI`, `cloudflared` Quick Tunnel, `Caddy` Bearer 인증 프록시)을 소형 Linux VM 한 대에 띄우고 외부 HTTPS 엔드포인트까지 검증하는 과정을 **모듈별로 다시 실행·부분 수정할 수 있게** 정리한 플레이북이다. 2026-12-22(KST)에 모두의AI실험실(Rocky Linux 8.10)과 GCP 1-Gateway VM(`one-gateway` 예시, Debian 13 trixie)에서 실제로 수행하고 실측한 결과를 기준으로 한다.
 
 > 이 문서에는 실제 접속 값(호스트·계정·키·토큰·Quick Tunnel URL)을 적지 않는다. 값은 변수명으로만 안내하고, 실제 값은 GitHub Actions Secrets/Variables · GCP Secret Manager · 로컬 vault · VM의 `.env`(chmod 600, gitignore)에만 둔다.
 
@@ -21,7 +21,7 @@ flowchart TD
 ```
 01 swap  ──►  02 docker  ──►  03 deploy-stack  ──►  04 tunnel-auth  ──►  07 verify
                                    ▲                    │
-                                   │                    └─► 05 (GCP canary VM도 같은 스택)
+                                   │                    └─► 05 (GCP 1-Gateway VM도 같은 스택)
                              08 scripts (SSH·토큰 파이프·검증 보조)
                         06 ci-secrets (GitHub Actions 배포)
 ```
@@ -31,7 +31,7 @@ flowchart TD
 - Linux VM 1대(소형: RAM 1.9–3.6 GiB), `sudo` 또는 `docker` 그룹 권한
 - 아웃바운드 **TCP 443**(또는 UDP 7844/QUIC) — `cloudflared`가 Cloudflare 엣지로 나가는 연결. 인바운드 포트 개방은 필요 없다
 - 도구: `git`, `bash`, `curl`, `openssl`(없으면 `python3` 또는 `/dev/urandom` 대체)
-- 저장소 접근: `oomia/mcp-web-stack`(비공개). CI 배포에는 `REPO_TOKEN`(또는 `GITHUB_TOKEN`)이 필요하다
+- 저장소 접근: `ooMia/mcp-web-stack`(비공개). CI 배포에는 `GCP_GATEWAY_REPO_TOKEN`(또는 `GITHUB_TOKEN`)이 필요하다
 - 배포 위치 규약: `~/mcp-web-stack` (root로 배포하면 `/root/mcp-web-stack`). `.github/workflows/deploy.yml`의 원격 경로 `${HOME}/mcp-web-stack`과 맞춘다
 - Crawl4AI까지 올리려면 4GB swap을 먼저 둔다(01 모듈). Crawl4AI 공식 문서는 컨테이너당 4GB RAM을 권장한다
 
@@ -39,21 +39,19 @@ flowchart TD
 
 | 변수 | 쓰는 곳 | 의미 |
 | --- | --- | --- |
-| `SSH_HOST`, `SSH_USER`, `SSH_PORT` | GitHub Actions **Secrets** (`oomia/mcp-web-stack`) | 1차 VM(모두의AI실험실) SSH 접속 값, 포트 기본 22 |
-| `SSH_PRIVATE_KEY` | GitHub Actions **Secrets** | 배포 전용 SSH 개인키 **PEM 원문**(여러 줄). base64 한 줄이 아님 |
-| `GCP_SSH_HOST`, `GCP_SSH_USER`, `GCP_SSH_PORT` | GitHub Actions **Secrets** | GCP canary VM SSH 접속 값 |
-| `GCP_SSH_PRIVATE_KEY` | GitHub Actions **Secrets** | GCP VM 배포 전용 SSH 개인키 PEM 원문. 1차 VM과 같은 키 쌍을 써도 된다(공개키가 양쪽에 등록돼 있을 때) |
-| `REPO_TOKEN` | GitHub Actions **Secrets** (선택) | 비공개 저장소 `git clone/pull`용 토큰. 없으면 `GITHUB_TOKEN`(`contents: read`) |
-| `GCP_FALLBACK_ENABLED` | GitHub Actions **Variables** | `true`이면 1차 VM 배포 실패 시 GCP 배포를 자동 실행 |
-| `WITH_CRAWL4AI` | GitHub Actions **Variables** | `true`이면 push 배포에서도 `--with-crawl4ai` 사용 |
-| `MCP_BEARER_TOKEN` | 로컬 vault · 검증 스크립트 환경변수 | 1차 VM의 외부 Bearer 토큰(VM `.env`에 생성됨, chmod 600) |
-| `MCP_BEARER_TOKEN_GCP` | 로컬 vault · 검증 스크립트 환경변수 | GCP VM의 외부 Bearer 토큰 |
+| `GCP_GATEWAY_SSH_HOST`, `GCP_GATEWAY_SSH_USER`, `GCP_GATEWAY_SSH_PORT` | GitHub Actions **Secrets** (`ooMia/mcp-web-stack`) | GCP 1-Gateway VM SSH 접속 값(외부 IP 또는 DNS 이름), 포트 기본 22 |
+| `GCP_GATEWAY_SSH_PRIVATE_KEY` | GitHub Actions **Secrets** | 배포 전용 SSH 개인키 **PEM 원문**(여러 줄). base64 한 줄이 아님 |
+| `GCP_GATEWAY_REPO_TOKEN` | GitHub Actions **Secrets** (선택) | 비공개 저장소 `git clone/pull`용 토큰. 없으면 `GITHUB_TOKEN`(`contents: read`) |
+| `GCP_GATEWAY_SSH_KNOWN_HOSTS` | GitHub Actions **Variables** | (선택) 호스트 키를 미리 고정하는 `known_hosts` 한 줄. 비면 `ssh-keyscan` |
+| `DEPLOY_REPO_SLUG` | GitHub Actions **Variables** | (선택) 배포 대상 저장소 슬러그(기본 `ooMia/mcp-web-stack`) |
+| `WITH_CRAWL4AI` | GitHub Actions **Variables** | `true`이면 배포에서 `--with-crawl4ai` 사용 |
+| `MCP_BEARER_TOKEN` | 로컬 vault · 검증 스크립트 환경변수 | 외부 Bearer 토큰(VM `.env`에 생성됨, chmod 600). 1-Gateway VM 하나로 통합되어 단일 이름을 쓴다 |
 | `CRAWL4AI_API_TOKEN`, `SEARXNG_SECRET` | VM `.env` / `searxng/settings.yml` 안에만 | 내부 전용 비밀값. 외부에 노출하지 않는다 |
 | `MODUAI_SSH_KEY_B64` | 로컬 vault · 보조 스크립트 환경변수 | SSH 개인키의 base64 한 줄 인코딩 값(스크립트가 메모리에서만 디코딩) |
 | `MODUAI_SSH_PASSWORD` | 로컬 vault(초기 1회성) | 공개키 등록 전 비밀번호 접속용. 공개키 인증이 되면 쓰지 않는다 |
 | `MCP_BASE_URL` | 검증 스크립트 환경변수 | `https://<random>.trycloudflare.com` (Quick Tunnel URL) |
-| `GCP_SSH_HOST`, `GCP_SSH_USER`, `GCP_SSH_PORT`, `GCP_REMOTE_ENV` | 보조 스크립트 환경변수 | GCP SSH 접속 값과 원격 `.env` 경로 (`/home/<user>/mcp-web-stack/.env`) |
-| `MCP_WEB_STACK_REPO`, `STACK_DIR` | `scaffold.sh` 환경변수 | 저장소 URL(기본 `https://github.com/oomia/mcp-web-stack.git`)과 배포 경로(기본 `$HOME/mcp-web-stack`) |
+| `GCP_GATEWAY_SSH_HOST`, `GCP_GATEWAY_SSH_USER`, `GCP_GATEWAY_SSH_PORT`, `GCP_REMOTE_ENV` | 보조 스크립트 환경변수 | GCP SSH 접속 값과 원격 `.env` 경로 (`/home/<user>/mcp-web-stack/.env`) |
+| `MCP_WEB_STACK_REPO`, `STACK_DIR` | `scaffold.sh` 환경변수 | 저장소 URL(기본 `https://github.com/ooMia/mcp-web-stack.git`)과 배포 경로(기본 `$HOME/mcp-web-stack`) |
 | `SWAPFILE`, `SWAP_SIZE_GB`, `SWAPPINESS` | `scaffold.sh` 환경변수 | swap 파일 경로(기본 `/swapfile`), 크기(기본 `4`), `vm.swappiness`(기본 `20`) |
 | `WITH_CRAWL4AI` | `scaffold.sh` 환경변수 / 플래그 | `1` 또는 `--with-crawl4ai`이면 Crawl4AI 프로필 포함 |
 
@@ -61,9 +59,9 @@ flowchart TD
 
 | 위치 | 두는 것 | 저장소에 넣나 |
 | --- | --- | --- |
-| GitHub Actions Secrets/Variables (`oomia/mcp-web-stack`) | CI 배포용 SSH 접속 값·키, fallback 스위치 | 아니오 (GitHub 설정 화면에만) |
+| GitHub Actions Secrets/Variables (`ooMia/mcp-web-stack`) | CI 배포용 SSH 접속 값·키, 호스트 키·배포 저장소 슬러그 | 아니오 (GitHub 설정 화면에만) |
 | GCP Secret Manager (선택) | GCP 관련 토큰·키를 팀/CI에서 참조할 때. Always Free 한도는 [가격 문서](https://cloud.google.com/secret-manager/pricing) 기준 월 활성 버전 6개·접근 10,000회·로테이션 알림 3회 | 아니오 |
-| 로컬 vault | `MCP_BEARER_TOKEN`, `MCP_BEARER_TOKEN_GCP`, `MODUAI_SSH_KEY_B64`, (초기) `MODUAI_SSH_PASSWORD` | 아니오 |
+| 로컬 vault | `MCP_BEARER_TOKEN`, `MODUAI_SSH_KEY_B64`, (초기) `MODUAI_SSH_PASSWORD` | 아니오 |
 | VM의 `.env`, `searxng/settings.yml`, `.runtime/connection-info.txt` | 자동 생성 비밀값·현재 Quick Tunnel URL | 아니오 (`.gitignore` 대상, chmod 600) |
 
 ## 단위 모듈
@@ -77,7 +75,7 @@ flowchart TD
 | 3 | [03-deploy-stack.md](03-deploy-stack.md) | `mcp-web-stack` 동기화(`.git` 유지), `HIDE_SECRETS=1 bash scripts/bootstrap.sh --with-crawl4ai`, `mem_limit: 4G`·디스크 실측 주의점 | `stack` |
 | 4 | [04-tunnel-auth.md](04-tunnel-auth.md) | `cloudflared` Quick Tunnel 한계(SSE 미지원·재시작 시 URL 변경) + `Caddy` Bearer 프록시 구조 | `tunnel` (안내 출력) |
 | 5 | [05-gcp-canary.md](05-gcp-canary.md) | GCP `e2-small`·30GB 균형 PD·Debian 13 VM, SSH 메타데이터 키, 온디맨드(정지) 옵션, Secret Manager 옵션 | `gcp` (안내 출력) |
-| 6 | [06-ci-secrets.md](06-ci-secrets.md) | `oomia/mcp-web-stack` GitHub Actions Secrets/Variables 분리와 `MODUAI` vs `GCP` 동시/canary 운영 | `ci` (안내 출력) |
+| 6 | [06-ci-secrets.md](06-ci-secrets.md) | `ooMia/mcp-web-stack` GitHub Actions Secrets/Variables 표준 이름과 1-Gateway 단일 배포 | `ci` (안내 출력) |
 | 7 | [07-verify.md](07-verify.md) | `/health` 200 · 무인증 401 · Bearer `initialize`/`tools/list`/`search` 200 · `/crawl4ai/md` 200 외부 HTTPS 검증 | `verify` |
 | 8 | [08-scripts.md](08-scripts.md) | SSH·토큰 파이프·검증·공개키 추출 보조 스크립트 6개의 목적·입력 환경변수·비밀값 제거 코드·기대 출력 | (문서) |
 
@@ -117,17 +115,17 @@ bash ai/playbooks/mcp-web-stack/scaffold.sh --modules tunnel,ci,gcp
 ## 재사용·부분 수정 방법
 
 - **다른 VM에 그대로 복제:** `01 → 02 → 03 → 04 → 07`. 사전 조건(아웃바운드 443/7844, `~/mcp-web-stack` 경로)만 맞추면 된다.
-- **GCP canary도 함께:** 05를 03 앞뒤에 끼우고 07 검증을 GCP Quick Tunnel URL·토큰(`MCP_BEARER_TOKEN_GCP`)으로 한 번 더 돌린다.
+- **GCP 1-Gateway VM도 함께:** 05를 03 앞뒤에 끼우고 07 검증을 GCP Quick Tunnel URL·토큰(`MCP_BEARER_TOKEN`)으로 한 번 더 돌린다.
 - **모듈 하나만 바꿔 다시 실행:** 각 문서 표의 "바꿔 쓰는 곳"과 `scaffold.sh`의 해당 모듈을 같은 값으로 고친다.
   - swap 크기·`swappiness`: `SWAPFILE`, `SWAP_SIZE_GB`, `SWAPPINESS` (01)
   - Crawl4AI 끄기: `--with-crawl4ai` 생략, `WITH_CRAWL4AI=false` (03, 06)
   - 포트·경로·호스트 상수: 코드에 박지 않고 환경변수로 (08)
-- **새 호스트를 CI에 추가:** 06의 이름 규칙(`<TARGET>_SSH_*`)을 따른다. 새 토큰 이름은 vault에서 겹치지 않게 정한다.
+- **새 호스트를 CI에 추가:** 06의 표준 이름 규칙(`<SCOPE>_<SERVICE>_<ROLE>`, 예: `GCP_GATEWAY_SSH_*`)을 따른다. 새 토큰 이름은 vault에서 겹치지 않게 정한다.
 - **플레이북 자체를 고칠 때:** 이 폴더는 `ai/` 안이라 TIL 협업 규칙(§7 허용 경로)을 따른다. 실행 스크립트를 고치면 `bash -n scaffold.sh`와 `--dry-run`을 다시 돌린다.
 
 ## 실측 기준선 (2026-12-22)
 
-| 항목 | 모두의AI실험실 (1차) | GCP `mcp-web-canary` (canary/fallback) |
+| 항목 | 모두의AI실험실 (1차) | GCP `one-gateway` (1-Gateway VM) |
 | --- | --- | --- |
 | OS | Rocky Linux 8.10 (kernel 4.18) | Debian GNU/Linux 13 trixie (kernel 6.12) |
 | CPU/RAM | 2 vCPU / MemTotal 3.6 GiB | `e2-small` 2 vCPU(공유) / MemTotal 1.9 GiB |
@@ -153,9 +151,9 @@ bash ai/playbooks/mcp-web-stack/scaffold.sh --modules tunnel,ci,gcp
 | 모든 API가 401 | 토큰이 바뀌었거나 다른 호스트 토큰인지 | `--print-guide`로 확인한 토큰을 vault·하네스에 반영. 401에 `WWW-Authenticate`는 의도적으로 없다 |
 | 컨테이너가 `OOMKilled` | `docker inspect`·`free -h`·`swapon --show` | 01 swap 확인, 다른 컨테이너 내리기, `crawl4ai` limits 확인(03) |
 | 디스크 사용률 80% 초과 | `df -h /`, `docker system df` | `crawl4ai` 이미지가 8.32GB다. 안 쓰는 이미지·빌드 캐시 정리 또는 디스크 증설 |
-| CI 배포가 `SSH Secrets 미설정` notice로 실패 | 06의 Secrets 표 | `oomia/mcp-web-stack` → Settings → Secrets and variables → Actions에 등록 |
+| CI 배포가 `GCP SSH Secrets 미설정` notice로 실패 | 06의 Secrets 표 | `ooMia/mcp-web-stack` → Settings → Secrets and variables → Actions에 등록 |
 | CI `git pull --ff-only` 실패 | VM의 `~/mcp-web-stack/.git` 상태 | `.git`을 유지한 채 동기화하거나 다시 clone한다(03) |
-| GCP VM 재시작 후 SSH·터널 불가 | 인스턴스 상태·새 외부 IP·새 터널 URL | `GCP_SSH_HOST` Secret 갱신, `--print-guide`로 새 URL 확인(05) |
+| GCP VM 재시작 후 SSH·터널 불가 | 인스턴스 상태·새 외부 IP·새 터널 URL | `GCP_GATEWAY_SSH_HOST` Secret 갱신, `--print-guide`로 새 URL 확인(05) |
 
 ## 로드맵
 
@@ -163,7 +161,7 @@ bash ai/playbooks/mcp-web-stack/scaffold.sh --modules tunnel,ci,gcp
 
 ## 관련 자료
 
-- 소스 저장소(비공개): `oomia/mcp-web-stack` — `README.md`, `docs/CLIENT_SETUP.md`, `scripts/bootstrap.sh`, `.github/workflows/deploy.yml`, `caddy/Caddyfile`, `docker-compose.yml`
+- 소스 저장소(비공개): `ooMia/mcp-web-stack` — `README.md`, `docs/CLIENT_SETUP.md`, `scripts/bootstrap.sh`, `.github/workflows/deploy.yml`, `caddy/Caddyfile`, `docker-compose.yml`
 - [Cloudflare Quick Tunnels 한계](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
 - [Crawl4AI Self-Hosting](https://docs.crawl4ai.com/core/self-hosting/)
 - [FastMCP settings](https://gofastmcp.com/docs/more/settings)

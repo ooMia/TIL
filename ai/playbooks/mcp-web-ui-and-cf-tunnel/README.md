@@ -1,6 +1,6 @@
 # MCP 실사용자 웹 스튜디오·Cloudflare 무료 Named Tunnel 플레이북
 
-`oomia/mcp-web-stack`과 `oomia/canvas-core-mcp`의 원격 MCP 서버를 **실사용자가 브라우저에서 쓰는 정적 SPA 웹 스튜디오**로 감싸고, **Cloudflare Free Named Tunnel($0/월)**로 고정 HTTPS 호스트명에 연결하는 과정을 재사용 가능한 절차로 정리한 플레이북이다. 2026-12-22(KST)에 실제로 구성·검증한 결과를 기준으로 한다.
+`ooMia/mcp-web-stack`과 `ooMia/canvas-core-mcp`의 원격 MCP 서버를 **실사용자가 브라우저에서 쓰는 정적 SPA 웹 스튜디오**로 감싸고, **Cloudflare Free Named Tunnel($0/월)**로 고정 HTTPS 호스트명에 연결하는 과정을 재사용 가능한 절차로 정리한 플레이북이다. 2026-12-22(KST)에 실제로 구성·검증한 결과를 기준으로 한다.
 
 > 이 문서와 모듈에는 실제 접속 값(호스트·IP·계정 이메일·토큰·터널 ID·터널 토큰·실제 서브도메인)을 적지 않는다. 값은 변수명과 일반 예시(`mcp.example.com`, `canvas.example.com`)로만 안내하고, 실제 값은 GitHub Actions Secrets/Variables · 로컬 vault · VM의 `.env`(chmod 600, gitignore)에만 둔다.
 
@@ -8,8 +8,8 @@
 
 | 스택 | 웹 스튜디오 | 정적 서빙 | 인증 경계 | 2026-12-22 기준 주 커밋 |
 | --- | --- | --- | --- | --- |
-| `oomia/mcp-web-stack` | 3탭 한국어 SPA(검색+인용 검증 / 인용 검증기 / Crawl4AI Markdown 추출) | 기존 `caddy`가 `./web/dist`를 `/srv/web:ro`으로 서빙(추가 RAM 0MB) | `caddy:8080`의 `Authorization: Bearer $MCP_BEARER_TOKEN` | `a166ba7`, `8d211a2` |
-| `oomia/canvas-core-mcp` | 3패널 Canvas Studio(레이어 트리 / 미리보기 / Inspector + 인쇄 300ppi 검수 + 5종 내보내기) | 같은 컨테이너가 `CANVAS_WEB_DIR`(`/app/web`)로 서빙 | 컨테이너의 `POST /mcp`·`GET /output/*` Bearer(`CANVAS_MCP_TOKEN`) | `584fc57` |
+| `ooMia/mcp-web-stack` | 3탭 한국어 SPA(검색+인용 검증 / 인용 검증기 / Crawl4AI Markdown 추출) | 기존 `caddy`가 `./web/dist`를 `/srv/web:ro`으로 서빙(추가 RAM 0MB) | `caddy:8080`의 `Authorization: Bearer $MCP_BEARER_TOKEN` | `a166ba7`, `8d211a2` |
+| `ooMia/canvas-core-mcp` | 3패널 Canvas Studio(레이어 트리 / 미리보기 / Inspector + 인쇄 300ppi 검수 + 5종 내보내기) | 같은 컨테이너가 `CANVAS_WEB_DIR`(`/app/web`)로 서빙 | 컨테이너의 `POST /mcp`·`GET /output/*` Bearer(`CANVAS_MCP_TOKEN`) | `584fc57` |
 
 두 스택 모두 소스·빌드 산출물(`web/dist`)에는 토큰이 없다. 브라우저 화면에서 입력한 액세스 키는 그 탭의 `sessionStorage`에만 저장되고 `Authorization: Bearer <키>` 헤더로 전송된다([01 모듈](01-web-studio-and-auth-gate.md)).
 
@@ -80,17 +80,16 @@ flowchart TD
 | `MCP_BEARER_TOKEN` | VM `.env` · 로컬 vault | mcp-web-stack 외부 Bearer 토큰 |
 | `CANVAS_MCP_TOKEN` | VM `.env` · 로컬 vault | canvas-core-mcp Bearer 토큰. CI는 이 값을 덮어쓰지 않는다 |
 | `CRAWL4AI_API_TOKEN`, `SEARXNG_SECRET` | VM `.env` / `searxng/settings.yml` 안에만 | 내부 전용 비밀값 |
-| `SSH_HOST`, `SSH_USER`, `SSH_PORT`, `SSH_PRIVATE_KEY`, `REPO_TOKEN` | GitHub Actions Secrets (`oomia/mcp-web-stack`) | mcp-web-stack 배포용 SSH·저장소 접근 값 |
-| `GCP_SSH_HOST`, `GCP_SSH_USER`, `GCP_SSH_PORT`, `GCP_SSH_PRIVATE_KEY` | GitHub Actions Secrets (`oomia/mcp-web-stack`) | GCP VM 배포 값 |
-| `GCP_SSH_HOST`, `GCP_SSH_USER`, `GCP_SSH_PORT`, `GCP_SSH_KEY` | GitHub Actions Secrets (`oomia/canvas-core-mcp`) | canvas-core-mcp 배포 값(키 이름이 `GCP_SSH_KEY`로 다르다) |
-| `GCP_FALLBACK_ENABLED`, `WITH_CRAWL4AI` | GitHub Actions Variables (`oomia/mcp-web-stack`) | fallback·Crawl4AI 프로필 스위치 |
+| `GCP_GATEWAY_SSH_HOST`, `GCP_GATEWAY_SSH_USER`, `GCP_GATEWAY_SSH_PORT`, `GCP_GATEWAY_SSH_PRIVATE_KEY`, `GCP_GATEWAY_REPO_TOKEN` | GitHub Actions Secrets (`ooMia/mcp-web-stack`) | mcp-web-stack 1-Gateway 배포용 SSH·저장소 접근 값 |
+| `GCP_GATEWAY_SSH_KNOWN_HOSTS`, `DEPLOY_REPO_SLUG`, `WITH_CRAWL4AI` | GitHub Actions Variables (`ooMia/mcp-web-stack`) | 호스트 키 고정·배포 저장소 슬러그·Crawl4AI 프로필 스위치 |
+| `GCP_GATEWAY_SSH_HOST`, `GCP_GATEWAY_SSH_USER`, `GCP_GATEWAY_SSH_PORT`, `GCP_GATEWAY_SSH_KEY` | GitHub Actions Secrets (`ooMia/canvas-core-mcp`) | canvas-core-mcp 배포 값(키 이름이 `GCP_GATEWAY_SSH_KEY`로 다르다) |
 
 **비밀값을 두는 곳 정리**
 
 | 위치 | 두는 것 | 저장소에 넣나 |
 | --- | --- | --- |
 | 로컬 vault | `CF_TUNNEL_TOKEN`, `MCP_BEARER_TOKEN`, `CANVAS_MCP_TOKEN`, SSH 키 인코딩 값 | 아니오 |
-| GitHub Actions Secrets/Variables | 배포용 SSH 접속 값·키, fallback 스위치 | 아니오 (GitHub 설정 화면에만) |
+| GitHub Actions Secrets/Variables | 배포용 SSH 접속 값·키, 호스트 키·배포 저장소 슬러그·프로필 스위치 | 아니오 (GitHub 설정 화면에만) |
 | VM의 `.env`, `searxng/settings.yml`, `.runtime/` | 런타임 토큰, Named Tunnel 토큰 환경변수 | 아니오 (gitignore, chmod 600) |
 | `cloudflared-named` 컨테이너 환경 | `TUNNEL_TOKEN` | 아니오 (컨테이너 실행 시에만) |
 
@@ -102,7 +101,7 @@ flowchart TD
 4. **서브도메인 라우트를 연결한다.** `mcp.example.com → http://caddy:8080`, `canvas.example.com → http://canvas-core-mcp:8090`. 내부 포트 `8080`을 `80`으로 쓰면 `502`가 난다([02](02-cloudflare-free-named-tunnel.md)).
 5. **라이브 스모크로 확인한 뒤 CI 초안을 활성화한다.** `workflows/deploy-web.yml`·`workflows/deploy-canvas.yml`을 `.github/workflows/`로 옮기고 Secrets를 등록한다([03](03-ci-activation-checklist.md)).
 
-## 실측 기준선 (2026-12-22, GCP canary VM)
+## 실측 기준선 (2026-12-22, GCP 1-Gateway VM)
 
 | 항목 | 결과 |
 | --- | --- |
@@ -136,7 +135,7 @@ flowchart TD
 ## 관련 플레이북
 
 - [`../mcp-web-stack/README.md`](../mcp-web-stack/README.md) — `mcp-web-stack` 모듈형 배포 플레이북(4GB swap, Docker CE, SearXNG·searxNcrawl·Crawl4AI, Quick Tunnel·Caddy Bearer, CI Secrets, 검증). 이 플레이북의 02·03은 그 위에 얹는 웹 UI·Named Tunnel 확장이다.
-- `ai/playbooks/canvas-core-mcp/` — `canvas-core-mcp` 추출·원격 MCP 전환 플레이북. 같은 날 [PR #68](https://github.com/oomia/TIL/pull/68)로 올려 리뷰 중이며, 머지되면 `ai/playbooks/canvas-core-mcp/README.md`가 이 저장소에 들어온다. 이 문서는 그 PR이 머지되기 전까지 상대 링크를 걸지 않는다.
+- [`../canvas-core-mcp/README.md`](../canvas-core-mcp/README.md) — `canvas-core-mcp` 추출·원격 MCP 전환 플레이북.
 
 ## 공식 문서
 

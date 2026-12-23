@@ -21,7 +21,7 @@
         └─ 401이면 키 재입력 화면
 ```
 
-## 1) `oomia/mcp-web-stack` — 3탭 웹 스튜디오
+## 1) `ooMia/mcp-web-stack` — 3탭 웹 스튜디오
 
 `web/`는 Vite + React 19 + TypeScript SPA(한국어 UI)다. 2026-12-22 기준 `main`은 `8d211a2`까지이며, 관련 커밋은 `a166ba7`(SPA·Caddy 정적 서빙·배포 워크플로 초안)과 `8d211a2`(`caddy validate` entrypoint 수정)다.
 
@@ -79,10 +79,10 @@ handle {
 
 ### CI 초안과 검증
 
-- `workflows/deploy-web.yml` 초안: `test-citation-mcp`(64/64) → `build-web`(`tsc --noEmit` + `vite build`, `web/dist` 아티팩트) → `validate-config`(`docker compose --profile browser-tools config -q` + `caddy validate`) → `deploy-moduai`/`deploy-gcp`(SSH로 `git pull` + `bootstrap.sh`, `web/dist` tar 업로드, `caddy` 재생성, 라이브 스모크). 활성화 절차는 [03 모듈](03-ci-activation-checklist.md).
+- `workflows/deploy-web.yml` 초안: `test-citation-mcp`(64/64) → `build-web`(`tsc --noEmit` + `vite build`, `web/dist` 아티팩트) → `validate-config`(`docker compose --profile browser-tools config -q` + `caddy validate`) → `deploy-gcp`(1-Gateway VM에 SSH로 `git pull` + `bootstrap.sh`, `web/dist` tar 업로드, `caddy` 재생성, 라이브 스모크). 활성화 절차는 [03 모듈](03-ci-activation-checklist.md).
 - 실측(2026-12-22): `citation-mcp` 회귀 64/64, Playwright UI 테스트 20/20, GCP 라이브 스모크 37/37 PASS, 브라우저 콘솔 오류 0건.
 
-## 2) `oomia/canvas-core-mcp` — 3패널 Canvas Studio
+## 2) `ooMia/canvas-core-mcp` — 3패널 Canvas Studio
 
 `web/`는 Vite + React 19 + TypeScript SPA(한국어 UI)다. 2026-12-22 기준 `main`은 `584fc57`까지이며, 그 커밋에 Canvas Studio 웹 UI·`/output/*` 인증 다운로드·CI 초안과 GCP 컨테이너 Chromium/UI 검증 기록이 포함된다.
 

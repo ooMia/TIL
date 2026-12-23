@@ -90,7 +90,7 @@ python3 ai/playbooks/web-deploy-convention/scripts/test_check_deploy_convention.
 Cloudflare 의 **Browser Integrity Check** 는 기본적으로 켜져 있고, User-Agent 가 없거나 비표준인 클라이언트를 챌린지·차단한다. Python `urllib` 기본 UA 는 `*.pages.dev`·`*.workers.dev` 와 Pages 프로젝트 커스텀 도메인에서 `403 error code: 1010` 으로 차단될 수 있다. 그래서 검사기는 항상 다음 UA 를 보낸다(브라우저인 척하지 않고 자기 앱을 밝히는 용도).
 
 ```text
-web-deploy-convention-check/1.0 (+https://github.com/oomia/TIL)
+web-deploy-convention-check/1.0 (+https://github.com/ooMia/TIL)
 ```
 
 `--user-agent` 로 바꿀 수 있다. 자세한 엣지 차단 요인은 [02 모듈](02-spa-fallback-and-edge-checks.md)에 정리했다.

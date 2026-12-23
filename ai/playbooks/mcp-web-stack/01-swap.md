@@ -8,7 +8,7 @@
 
 - Crawl4AI 프로필(`--with-crawl4ai`)은 공식 문서가 컨테이너당 4GB RAM을 권장한다. 두 호스트 모두 실제 MemTotal이 4 GiB 미만이었다.
   - 모두의AI실험실(Rocky Linux 8.10): MemTotal 3.6 GiB, swap 없음 → 4GB swap 추가
-  - GCP `mcp-web-canary`(Debian 13, `e2-small`): MemTotal 1.9 GiB, swap 없음 → 4GB swap 추가
+  - GCP `one-gateway`(Debian 13, `e2-small`): MemTotal 1.9 GiB, swap 없음 → 4GB swap 추가
 - Crawl4AI 없이 기본 스택(약 342 MiB)만 쓴다면 swap 없이도 기동했지만, 여유를 두고 먼저 등록한다.
 
 ## 실측 결과
@@ -27,11 +27,11 @@
 
 ## 절차 (수동)
 
-`sudo`(root)로 실행한다. `SWAPFILE`, `SIZE_GB`, `SWAPPINESS`를 환경에 맞게 바꾼다.
+`sudo`(root)로 실행한다. `SWAPFILE`, `SWAP_SIZE_GB`, `SWAPPINESS`를 환경에 맞게 바꾼다.
 
 ```bash
 SWAPFILE=/swapfile
-SIZE_GB=4
+SWAP_SIZE_GB=4
 SWAPPINESS=20
 
 # 1) 기존 swap 확인
@@ -40,8 +40,8 @@ free -h
 
 # 2) swap 파일 생성 (fallocate 실패 시 dd)
 if [ ! -f "$SWAPFILE" ]; then
-  fallocate -l "${SIZE_GB}G" "$SWAPFILE" \
-    || dd if=/dev/zero of="$SWAPFILE" bs=1M count=$((SIZE_GB*1024)) status=none
+  fallocate -l "${SWAP_SIZE_GB}G" "$SWAPFILE" \
+    || dd if=/dev/zero of="$SWAPFILE" bs=1M count=$((SWAP_SIZE_GB*1024)) status=none
   chmod 600 "$SWAPFILE"
   mkswap "$SWAPFILE"
 fi
@@ -59,6 +59,7 @@ sysctl -w "vm.swappiness=${SWAPPINESS}"
 ## 검증
 
 ```bash
+SWAPFILE=/swapfile
 free -h
 swapon --show
 sysctl vm.swappiness

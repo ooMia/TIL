@@ -2,13 +2,14 @@
 
 [← 이전: 02-docker.md](02-docker.md) · [진입점 README](README.md) · [다음: 04-tunnel-auth.md →](04-tunnel-auth.md)
 
-**목표:** `oomia/mcp-web-stack`을 VM의 `~/mcp-web-stack`에 두고, `HIDE_SECRETS=1 bash scripts/bootstrap.sh --with-crawl4ai`로 스택 5개 컨테이너를 기동한다. 동기화 방식이 CI의 `git pull --ff-only`를 깨지 않게 `.git`을 유지한다.
+**목표:** `ooMia/mcp-web-stack`을 VM의 `~/mcp-web-stack`에 두고, `HIDE_SECRETS=1 bash scripts/bootstrap.sh --with-crawl4ai`로 스택 5개 컨테이너를 기동한다. 동기화 방식이 CI의 `git pull --ff-only`를 깨지 않게 `.git`을 유지한다.
 
 ## 1. 동기화 — `.git`을 유지한다
 
 CI 워크플로(`.github/workflows/deploy.yml`)는 원격에서 이렇게 돈다.
 
 ```bash
+REPO_SLUG="ooMia/mcp-web-stack"
 REPO_DIR="${HOME}/mcp-web-stack"
 if [ ! -d "$REPO_DIR/.git" ]; then
   git clone --branch main "https://github.com/${REPO_SLUG}.git" "$REPO_DIR"
@@ -26,7 +27,7 @@ HIDE_SECRETS=1 bash scripts/bootstrap.sh --with-crawl4ai   # (또는 without)
 
 ```bash
 cd "$HOME"
-git clone --branch main https://github.com/oomia/mcp-web-stack.git mcp-web-stack
+git clone --branch main https://github.com/ooMia/mcp-web-stack.git mcp-web-stack
 # 이후 갱신
 cd "$HOME/mcp-web-stack" && git fetch origin main && git pull --ff-only origin main
 ```
@@ -113,7 +114,7 @@ bash ai/playbooks/mcp-web-stack/scaffold.sh --modules stack --dry-run
 | 값 | 기본 | 설명 |
 | --- | --- | --- |
 | `STACK_DIR` | `$HOME/mcp-web-stack` | 배포 경로. CI 워크플로의 `${HOME}/mcp-web-stack`과 일치시킨다 |
-| `MCP_WEB_STACK_REPO` | `https://github.com/oomia/mcp-web-stack.git` | 저장소 URL |
+| `MCP_WEB_STACK_REPO` | `https://github.com/ooMia/mcp-web-stack.git` | 저장소 URL |
 | `WITH_CRAWL4AI` / `--with-crawl4ai` | 꺼짐 | Crawl4AI 프로필 포함 여부 |
 | 토큰 회전 | — | `.env`의 `MCP_BEARER_TOKEN`을 새 값으로 바꾸고 `docker compose up -d caddy`, 그 다음 각 하네스·vault 갱신 |
 
