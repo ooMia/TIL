@@ -15,6 +15,27 @@ $C ps
 - `<INSTANCE_NAME>`·`<ZONE>` 기본값은 `terraform output gateway_instance_name`, `terraform output gateway_zone` 으로 확인한다.
 - 상태 확인은 어디서든 `curl -fsS https://<GATEWAY_DOMAIN>/healthz` 로 할 수 있다.
 
+### Windows OpenSSH `~/.ssh/config` (IAP `ProxyCommand` + `HostKeyAlias`)
+
+`gcloud compute ssh` 대신 Windows 내장 OpenSSH(`ssh`·`scp`·VS Code Remote-SSH)로 같은 VM에 붙을 때 쓰는 블록이다. 설정 파일 위치는 Windows에서 `%USERPROFILE%\.ssh\config`, Linux·macOS에서 `~/.ssh/config`다.
+
+```sshconfig
+Host <INSTANCE_NAME>
+    HostName <INSTANCE_NAME>
+    HostKeyAlias <INSTANCE_NAME>.<ZONE>
+    User <USER>
+    IdentityFile <KEY_PATH>
+    IdentitiesOnly yes
+    ProxyCommand gcloud.cmd compute start-iap-tunnel %h %p --listen-on-stdin --project=<PROJECT_ID> --zone=<ZONE> --verbosity=warning
+```
+
+- `<INSTANCE_NAME>`·`<ZONE>`는 `terraform output gateway_instance_name`, `terraform output gateway_zone`, `<PROJECT_ID>`는 `gcloud config get-value project` 로 확인한다. `<USER>`는 VM SSH 사용자, `<KEY_PATH>`는 개인키 파일 경로다(Windows 예: `%USERPROFILE%\.ssh\` 아래의 개인키 파일).
+- `HostName`을 IP가 아니라 인스턴스 이름으로 두면 IP가 바뀌거나 공인 IP를 떼어도 설정을 고칠 필요가 없다. `HostKeyAlias`는 `known_hosts`에 호스트 키를 저장·검증할 때 쓰는 이름을 고정한다.
+- `ProxyCommand`의 `gcloud.cmd`는 Windows용 gcloud CLI다. PATH에 없으면 `gcloud.cmd` 전체 경로를 적는다.
+- VM은 IAP TCP 전달 범위(`35.235.240.0/20`)에서만 22번을 허용한다([README의 IAP SSH 전용](README.md#terraform-vs-docker-역할-구분)). 접속은 `ssh <INSTANCE_NAME>` 로 한다.
+- 키 파일 권한이 넓어 `Bad owner or permissions` 가 나면 [README의 Windows PowerShell 해결 절](README.md#windows-powershell에서-ssh-bad-owner-or-permissions-오류-해결)을 따른다.
+- 공식 문서: [Connect to Linux VMs using IAP — OpenSSH clients](https://docs.cloud.google.com/compute/docs/connect/ssh-using-iap) · [Use IAP for TCP forwarding](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding) · [`gcloud compute start-iap-tunnel`](https://docs.cloud.google.com/sdk/gcloud/reference/compute/start-iap-tunnel) · [`ssh_config` HostKeyAlias](https://man.openbsd.org/ssh_config#HostKeyAlias)
+
 ## 1. 앱 사망
 
 컨테이너 하나가 죽거나 `unhealthy` 가 된 경우다. `restart: unless-stopped` 와 `healthcheck` 덕분에 대부분은 수 초 안에 Docker 가 자동 재시작한다. 그래도 안 올라오면 VM 안에서 아래를 순서대로 실행한다.

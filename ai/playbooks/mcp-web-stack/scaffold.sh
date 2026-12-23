@@ -271,13 +271,13 @@ EOF
 
 do_ci() {
   cat <<'EOF'
-== [ci] GitHub Actions Secrets/Variables in oomia/mcp-web-stack (06-ci-secrets.md)
-- Secrets: SSH_HOST, SSH_USER, SSH_PORT(opt), SSH_PRIVATE_KEY,
-           GCP_SSH_HOST, GCP_SSH_USER, GCP_SSH_PORT(opt), GCP_SSH_PRIVATE_KEY, REPO_TOKEN(opt)
-- Variables: GCP_FALLBACK_ENABLED=true, WITH_CRAWL4AI=true
+== [ci] GitHub Actions Secrets/Variables in ooMia/mcp-web-stack (06-ci-secrets.md)
+- Secrets: GCP_GATEWAY_SSH_HOST, GCP_GATEWAY_SSH_USER, GCP_GATEWAY_SSH_PORT(opt), GCP_GATEWAY_SSH_PRIVATE_KEY,
+           GCP_GATEWAY_REPO_TOKEN(opt)
+- Variables: GCP_GATEWAY_SSH_KNOWN_HOSTS(opt), DEPLOY_REPO_SLUG(opt), WITH_CRAWL4AI(opt)
+- Standard names from ai/VAULT_NAMING.md (<SCOPE>_<SERVICE>_<ROLE>); old SSH_*/GCP_SSH_* names are retired.
 - SSH keys must be multiline PEM text (not base64 one line).
-- push to main -> deploy-moduai; failure + GCP_FALLBACK_ENABLED=true -> deploy-gcp.
-- workflow_dispatch target=moduai|gcp, input with_crawl4ai=true.
+- workflow_dispatch only -> deploy-gcp (single GCP gateway VM); no deploy-moduai fallback.
 - Tokens are never printed: the workflow calls HIDE_SECRETS=1 bash scripts/bootstrap.sh.
 EOF
 }
