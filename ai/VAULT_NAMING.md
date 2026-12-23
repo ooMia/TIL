@@ -10,8 +10,8 @@
   - 정규식: `^[A-Z][A-Z0-9]*(_[A-Z0-9]+){2,}$`
   - 이유: 환경 변수 이름으로 **그대로** 쓸 수 있어야 한다(많은 셸·도구가 `/`·소문자·공백·하이픈을 환경 변수로 받지 않는다).
 - **각 자리의 뜻:**
-  - `<SCOPE>`: 소유·용도 영역. 예: `AGENT`(에이전트 협업), `CF`(Cloudflare), `GEMINI`, `MCP`, `TIL`(TIL 저장소 자동화), `MODUAI`(모두의 AI)
-  - `<SERVICE>`: 대상 서비스·자원. 예: `BUS`(agent-bus), `TUNNEL`, `AIGW`(AI Gateway), `ROUTER`, `OPENROUTER`, `GITHUB`, `VM`
+  - `<SCOPE>`: 소유·용도 영역. 예: `AGENT`(에이전트 협업), `CF`(Cloudflare), `GCP`(GCP 게이트웨이 VM 배포), `GEMINI`, `MCP`, `TIL`(TIL 저장소 자동화), `MODUAI`(모두의 AI)
+  - `<SERVICE>`: 대상 서비스·자원. 예: `BUS`(agent-bus), `GATEWAY`, `TUNNEL`, `AIGW`(AI Gateway), `ROUTER`, `OPENROUTER`, `GITHUB`, `VM`
   - `<ROLE>`: 무엇에 쓰는 값인지. 예: `TOKEN`, `FIRE`, `API_KEY`, `BEARER_TOKEN`, `WEBHOOK_SECRET`, `SSH_KEY_B64`, `SSH_PASSWORD`, `CLIENT_ID`, `CLIENT_SECRET`
 - **1:1 동일:** Pickle Vault에서 `AGENT_BUS_PICKLE_TOKEN`이면 로컬 `LocalVault`·`.env`·CI Secrets도 같은 이름으로 둔다.
 - **도구의 기존 환경 변수 이름:** 도구가 이미 정해 둔 이름(예: `BUS_TOKEN`, `TUNNEL_TOKEN`)은 바꾸지 않는다. 표준 이름의 값을 **주입할 때** 그 이름에 연결한다(예: `.env`의 `BUS_TOKEN`에 `AGENT_BUS_PICKLE_TOKEN` 값을 넣거나, 셸에서 표준 이름으로 읽어 그 프로세스에만 넘긴다).
@@ -19,10 +19,13 @@
 
 ## 2. 이름 매핑 예시
 
+> 방법론·스크립트는 벤더 중립으로 쓰고, 시크릿 이름만은 스코프를 명시한 `<SCOPE>_<SERVICE>_<ROLE>` 표준 이름을 쓴다.
+
 | 표준 이름 (`<SCOPE>_<SERVICE>_<ROLE>`) | 쓰는 곳 | 도구 쪽 연결 이름(예) |
 | --- | --- | --- |
 | `AGENT_BUS_PICKLE_TOKEN` | pickle-dot의 agent-bus Bearer 토큰 | `bus_cli.py`의 `BUS_TOKEN` |
 | `AGENT_BUS_DUET_FIRE` | claude-duet 알림(Fire) 설정 토큰 | — |
+| `AGENT_BUS_CODE_TOKEN` | 실행 에이전트(Code 등) 전용 최소 권한 agent-bus Bearer 토큰(직통 실행 패킷용) | `bus_cli.py`의 `BUS_TOKEN` |
 | `CF_TUNNEL_AGENT_BUS_TOKEN` | agent-bus Cloudflare Named Tunnel 토큰 | `docker-compose.tunnel.yml`의 `TUNNEL_TOKEN` |
 | `CF_AIGW_GEMINI_TOKEN` | Cloudflare AI Gateway 인증 토큰 | `gemini-free-router`의 `CF_AIG_TOKEN` |
 | `GEMINI_ROUTER_FREE_API_KEY` | Gemini 무료 티어 API 키 | `gemini-free-router`의 `GEMINI_API_KEY` |
@@ -31,6 +34,10 @@
 | `TIL_GITHUB_WEBHOOK_SECRET` | GitHub 웹훅 시크릿 | `WEBHOOK_SECRET` |
 | `MODUAI_VM_SSH_KEY_B64` | 모두의 AI VM SSH 키(base64) | `MODUAI_SSH_KEY_B64` |
 | `MODUAI_VM_SSH_PASSWORD` | 모두의 AI VM SSH 비밀번호 | `MODUAI_SSH_PASSWORD` |
+| `GCP_GATEWAY_SSH_HOST` | GCP 게이트웨이 VM SSH 호스트 | — |
+| `GCP_GATEWAY_SSH_USER` | GCP 게이트웨이 VM SSH 사용자 | — |
+| `GCP_GATEWAY_SSH_PRIVATE_KEY` | GCP 게이트웨이 VM 배포 전용 SSH 개인키(PEM 원문) | — |
+| `GCP_GATEWAY_REPO_TOKEN` | GCP 게이트웨이 배포용 저장소 clone 토큰(선택, 비면 `GITHUB_TOKEN`) | — |
 | `CF_ACCESS_TTS_CLIENT_ID` | Cloudflare Access TTS 서비스 토큰 ID | — |
 | `CF_ACCESS_TTS_CLIENT_SECRET` | Cloudflare Access TTS 서비스 토큰 비밀 | — |
 | `CF_TUNNEL_TTS_LOCAL_TOKEN` | TTS 로컬 터널 토큰 | `TUNNEL_TOKEN` |
