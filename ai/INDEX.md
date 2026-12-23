@@ -25,13 +25,17 @@
 | agent-bus Cloudflare Named Tunnel 전환 | [§10.1 ADR A안 vs B안](playbooks/agent-bus/README.md#101-adr-a안고정-ip--caddy-vs-b안임시-ipv4--cloudflare-named-tunnel) · [§10.2 무중단 Cutover](playbooks/agent-bus/README.md#102-무중단-cutover-a-레코드--tunnel-cname) |
 | agent-bus 백업·복구 | [§10.4 SQLite 백업·복구](playbooks/agent-bus/README.md#104-sqlite-백업복구-5줄-런북) · [§9 one-gateway 배포 런북](playbooks/agent-bus/README.md#9-one-gateway-배포백업복구-런북-5줄) |
 | agent-bus 운영 보조(`status`·`backup`·`add-token`) | [agent-bus-ops.sh](playbooks/agent-bus/scripts/agent-bus-ops.sh) · [대역 테스트](playbooks/agent-bus/scripts/test_agent_bus_ops.sh) |
+| agent-bus 매일 자동 백업·복구 리허설 | [§10.5](playbooks/agent-bus/README.md#105-매일-자동-백업과-복구-리허설) · [daily-backup.ps1](playbooks/agent-bus/scripts/daily-backup.ps1) · [rehearse_restore.py](playbooks/agent-bus/scripts/rehearse_restore.py) |
 | one-gateway Terraform 템플릿 | [Terraform vs Docker](playbooks/one-gateway-recovery/README.md#terraform-vs-docker-역할-구분) · [처음 세울 때](playbooks/one-gateway-recovery/README.md#처음-세울-때-참고-순서) |
 | one-gateway 사설 Worker VM·FinOps 확장 | [멀티 VM FinOps 확장](playbooks/one-gateway-recovery/README.md#멀티-vm-finops-확장-같은-존-사설-worker-vm--cf-tunnel-입구) |
 | one-gateway 장애 복구·Tier 정책 | [RUNBOOK](playbooks/one-gateway-recovery/RUNBOOK.md) · [Tier 0 / Tier 1 정책](playbooks/one-gateway-recovery/README.md#tier-0--tier-1-2계층-정책) |
+| VM 디스크 온라인 확장(재부팅 없음) | [RUNBOOK §6](playbooks/one-gateway-recovery/RUNBOOK.md#6-디스크-온라인-확장-재부팅-없음) · [grow-root-disk.sh](playbooks/one-gateway-recovery/scripts/grow-root-disk.sh) |
+| SSH를 IAP 전용으로 좁히기 | [RUNBOOK §7](playbooks/one-gateway-recovery/RUNBOOK.md#7-ssh-를-iap-로-좁히기-잠기지-않는-순서) |
 | GCP FinOps 점검(예산·숨은 과금) | [gcp-finops](playbooks/gcp-finops/README.md) · [단위 모듈](playbooks/gcp-finops/README.md#단위-모듈) |
 | mcp-web-stack CI 배포 스크립트 | [08 scripts](playbooks/mcp-web-stack/08-scripts.md) · [06 CI secrets](playbooks/mcp-web-stack/06-ci-secrets.md) |
 | mcp-web-stack 배포 검증 | [07 verify](playbooks/mcp-web-stack/07-verify.md) |
 | Cloudflare 무료 Named Tunnel로 웹 공개 | [mcp-web-ui-and-cf-tunnel](playbooks/mcp-web-ui-and-cf-tunnel/README.md) · [02 모듈](playbooks/mcp-web-ui-and-cf-tunnel/02-cloudflare-free-named-tunnel.md) |
+| 로컬 TTS 엔진 이미지 선택·첫 요청 지연 | [04 로컬 엔진 실측](playbooks/tts-edge-rollout/04-local-engine-notes.md) |
 | Windows Docker 설정 점검·패치 | [§4 패치 스크립트](playbooks/docker-windows-config/README.md#4-패치-스크립트-사용법-scriptsapply_docker_configpy) · [§5 vhdx 이동](playbooks/docker-windows-config/README.md#5-기존-vhdx-안전-이동-절차) |
 | 검증 증빙·안전 코드 실행 | [verifiable-evidence 빠른 시작](playbooks/verifiable-evidence/README.md#빠른-시작) |
 | 공통 검사 실행 | `bash ai/tests/run.sh` · `bash ai/scripts/check-allowed-paths.sh origin/main` · `bash ai/scripts/check-agent-header.sh <파일>` |

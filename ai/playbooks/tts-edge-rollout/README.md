@@ -70,6 +70,7 @@ Stage 3  GCP e2-small Caddy + DNS-only A 레코드   VM 공개 IP 노출, Caddy 
 | 1 | [01-stage1-cf-named-tunnel.md](01-stage1-cf-named-tunnel.md) | Windows Docker `GPT-SoVITS-CU128` + `api_v2.py` 실행, Named Tunnel `tts-local-home` 생성·`cloudflared` 명령(`<CF_TUNNEL_TTS_LOCAL_TOKEN>`), `127.0.0.1`·`host.docker.internal`·공유 Docker 네트워크 서비스 이름 중 선택, Access Service Token/Bearer 프록시, 외부 `curl` 검증, API 계약(`/tts`·`/v1/audio/speech`·`POST /jobs`), 문제 해결 |
 | 2 | [02-stage2-workers-canary.md](02-stage2-workers-canary.md) | Workers Free 한도 표, KV 전파 주의와 Durable Objects, Worker 카나리 가중 라우팅 코드, 원본 호스트명 분리, 장문용 비동기 작업 계약(`POST /jobs` → `GET /jobs/{id}/audio`), Stage 3 승격 조건 |
 | 3 | [03-stage3-gcp-caddy-dnsonly.md](03-stage3-gcp-caddy-dnsonly.md) | DNS-only A 레코드, Caddyfile 템플릿(Bearer·active/passive health check·타임아웃·`lb_policy first` 폴백), IP 노출 의미와 GCP 방화벽 강화, 고정 IP 공식 가격 FinOps 메모, Cloud Run(`*.run.app`) 비교, 검증·복구 |
+| 4 | [04-local-engine-notes.md](04-local-engine-notes.md) | 로컬 엔진 실측: Lite 이미지 + `api_v2.py` 선택 이유, `starlette` 충돌, 쉬었다가 받는 첫 요청 지연과 제한 시간 |
 | — | [`scripts/validate_rollout_config.py`](scripts/validate_rollout_config.py) | 표준 라이브러리 검증기: 누출 스캔(토큰·IP·계정 ID·이메일·실제 도메인), 단계 전이, 3단계 설정 규칙(인증·타임아웃·Workers Free 한도·KV TTL·GCP DNS-only·고정 IP 과금) |
 | — | [`scripts/test_validate.py`](scripts/test_validate.py) | `unittest` 테스트: 누출 패턴, 전이표, 단계별 설정 위반/경고, 실제 플레이북 문서 스캔, 공식 URL·수치 문서화, CLI 종료 코드 |
 
