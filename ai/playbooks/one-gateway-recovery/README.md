@@ -59,7 +59,7 @@
 | --- | --- | --- | --- | --- |
 | 앱 사망 | 컨테이너 종료·`unhealthy` | Docker `restart: unless-stopped` + `healthcheck` 가 자동 재시작 | 수 초 | [RUNBOOK 1절](RUNBOOK.md#1-앱-사망) |
 | 설정 꼬임 | 배포 직후 502·설정 오류 | Git `revert` → `docker compose up -d` (Caddyfile 은 `caddy reload`) | 1분 | [RUNBOOK 2절](RUNBOOK.md#2-설정-롤백) |
-| VM·디스크 고장 | SSH 불가·부팅 실패 | Terraform `apply -replace=google_compute_instance.gateway` → startup script 로 자동 부활, 고정 IP 유지 | 3–5분 | [RUNBOOK 3절](RUNBOOK.md#3-vm교체) |
+| VM·디스크 고장 | SSH 불가·부팅 실패 | Terraform `apply -replace=google_compute_instance.gateway` → startup script 로 자동 부활, 고정 IP 유지 | 3–5분 | [RUNBOOK 3절](RUNBOOK.md#3-vm-교체) |
 | 신규 서비스 | 새 앱 추가 | `docker-compose.yml` 5줄 + `Caddyfile` 5줄 | 수 분 | [RUNBOOK 4절](RUNBOOK.md#4-신규-서비스-5줄-추가) |
 | Tier 1 승격 | 핵심 서비스 분리 | 전용 토큰·Secret Manager·Uptime Check | 별도 작업 | [RUNBOOK 5절](RUNBOOK.md#5-tier-1-승격) |
 
@@ -124,7 +124,7 @@ VM 을 여러 대로 늘릴 때는 `terraform.tfvars` 에서 **`enable_private_w
 2. `cd infra/terraform && terraform init && terraform plan` 으로 확인한 뒤 적용한다. 이 저장소의 작업에서는 실제 GCP 리소스를 만들지 않는다.
 3. `terraform output gateway_public_ip` 값을 Cloudflare DNS A 레코드에 연결한다(프록시 켬/끔은 서비스 성격에 맞게).
 4. `cp infra/.env.example infra/.env && chmod 600 infra/.env` 후 도메인·이메일·32자 이상 난수 마스터 토큰을 채운다. `.env` 는 커밋하지 않는다.
-5. VM 에서 compose 를 올리거나 VM 부팅 스크립트에 맡긴다. VM 교체 뒤에는 [RUNBOOK 3절](RUNBOOK.md#3-vm교체)로 `.env` 를 복사한다.
+5. VM 에서 compose 를 올리거나 VM 부팅 스크립트에 맡긴다. VM 교체 뒤에는 [RUNBOOK 3절](RUNBOOK.md#3-vm-교체)로 `.env` 를 복사한다.
 
 ## 중앙 `workflow_dispatch` 활성화 (`deploy-one-gateway.yml`)
 
@@ -132,27 +132,37 @@ VM 을 여러 대로 늘릴 때는 `terraform.tfvars` 에서 **`enable_private_w
 
 1. **GitHub 웹 UI에서 `.github/workflows/`로 복사**
    - `oomia/TIL` → `ai/playbooks/one-gateway-recovery/workflows/deploy-one-gateway.yml` 파일 내용을 복사합니다.
+   - 복사한 내용에서 `<GITHUB_OWNER>` 플레이스홀더를 실제 GitHub owner로 바꿉니다(공개 저장소에는 owner·비공개 리포 슬러그를 적지 않습니다).
    - GitHub 웹 UI에서 **Add file → Create new file** → 파일 이름 `.github/workflows/deploy-one-gateway.yml` → 복사한 내용을 붙여넣고 커밋합니다.
    - (로컬에서는 `mkdir -p .github/workflows && cp ai/playbooks/one-gateway-recovery/workflows/deploy-one-gateway.yml .github/workflows/deploy-one-gateway.yml` 후 리포 주인이 PR로 반영합니다. 에이전트의 `ai/` 격리 규칙 밖 변경입니다.)
 2. **Repository secrets 등록** (`oomia/TIL` → Settings → Secrets and variables → Actions)
-   - `PRIVATE_REPOS_PAT`: **Fine-grained PAT**. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
-     - Repository access: **Only select repositories** → `oomia/mcp-web-stack`, `oomia/canvas-core-mcp`
+   - `GCP_GATEWAY_REPO_TOKEN`: **Fine-grained PAT**. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
+     - Repository access: **Only select repositories** → `<GITHUB_OWNER>/mcp-web-stack`, `<GITHUB_OWNER>/canvas-core-mcp`
      - Repository permissions: **Contents: Read-only** (Metadata: Read-only는 자동 포함). 다른 권한은 부여하지 않습니다.
-   - `GCP_SSH_HOST`: 게이트웨이 VM의 SSH 호스트
-   - `GCP_SSH_USER`: SSH 사용자
-   - `GCP_SSH_PRIVATE_KEY`: 배포용 SSH 개인키 원문(PEM/OpenSSH)
-   - `GCP_SSH_PORT`(선택): 기본 22
+   - `GCP_GATEWAY_SSH_HOST`: 게이트웨이 VM의 SSH 호스트
+   - `GCP_GATEWAY_SSH_USER`: SSH 사용자
+   - `GCP_GATEWAY_SSH_PRIVATE_KEY`: 배포용 SSH 개인키 원문(PEM/OpenSSH)
+   - `GCP_GATEWAY_SSH_PORT`(선택): 기본 22
    - Repository variable `GATEWAY_DOMAIN`(선택): Caddy가 서빙하는 공개 호스트명(예: `<GATEWAY_DOMAIN>`). 비워 두면 실행 중인 `caddy` 컨테이너의 `GATEWAY_DOMAIN` 값을 읽습니다.
-   - CLI로 등록할 때:
+   - CLI로 등록할 때(아래 플레이스홀더를 채운 뒤 실행하고, 시크릿 값은 터미널·로그에 남기지 않습니다):
 
      ```bash
-     gh secret set PRIVATE_REPOS_PAT --repo oomia/TIL --body "<PRIVATE_REPOS_PAT>"
-     gh secret set GCP_SSH_HOST --repo oomia/TIL --body "<GCP_SSH_HOST>"
-     gh secret set GCP_SSH_USER --repo oomia/TIL --body "<GCP_SSH_USER>"
-     gh secret set GCP_SSH_PRIVATE_KEY --repo oomia/TIL < ~/.ssh/one_gateway_deploy_key
-     gh variable set GATEWAY_DOMAIN --repo oomia/TIL --body "<GATEWAY_DOMAIN>"
+     OWNER='<GITHUB_OWNER>'
+     REPO='<REPO>'
+     REPO_TOKEN='<GCP_GATEWAY_REPO_TOKEN>'
+     SSH_HOST='<GCP_GATEWAY_SSH_HOST>'
+     SSH_USER='<GCP_GATEWAY_SSH_USER>'
+     SSH_PRIVATE_KEY_FILE='<SSH_PRIVATE_KEY_PATH>'
+     GATEWAY_DOMAIN='<GATEWAY_DOMAIN>'
+
+     gh secret set GCP_GATEWAY_REPO_TOKEN --repo "$OWNER/$REPO" --body "$REPO_TOKEN"
+     gh secret set GCP_GATEWAY_SSH_HOST --repo "$OWNER/$REPO" --body "$SSH_HOST"
+     gh secret set GCP_GATEWAY_SSH_USER --repo "$OWNER/$REPO" --body "$SSH_USER"
+     gh secret set GCP_GATEWAY_SSH_PRIVATE_KEY --repo "$OWNER/$REPO" < "$SSH_PRIVATE_KEY_FILE"
+     gh variable set GATEWAY_DOMAIN --repo "$OWNER/$REPO" --body "$GATEWAY_DOMAIN"
      ```
 3. **실행**: Actions → `deploy-one-gateway` → Run workflow → `target`(`all` | `mcp-web-stack` | `canvas-core-mcp`), `ref`(기본 `main`), `dry_run`(기본 `true`).
+   - ⚠ 방화벽이 IAP 전용(`35.235.240.0/20`)이면 GitHub-hosted 러너의 직접 SSH(22, `ssh-keyscan`·`ssh`)는 실패합니다. IAP 터널(`gcloud compute start-iap-tunnel`/`ProxyCommand`)을 쓰거나 러너 CIDR을 `ssh_source_ranges`에 추가해야 `dry_run=false` 배포가 됩니다.
    - 먼저 `dry_run=true`로 체크아웃·정적 검증(`docker compose config`, `caddy validate`)만 확인합니다.
    - `dry_run=false`이면 SSH로 tracked 파일을 `$HOME/mcp-web-stack`·`$HOME/canvas-core-mcp`에 동기화하고 `docker compose up -d --build`, `caddy reload` 후 라이브 health(`/healthz`, `/search/health`, `/crawl/health`, `/cite/health`, `/canvas/health`)를 스모크 검증합니다.
    - VM의 `.env`·`.runtime/`·`node_modules`는 동기화에서 건드리지 않으며 `canvas_data` Named Volume도 유지합니다.

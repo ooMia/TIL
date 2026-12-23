@@ -16,6 +16,7 @@
   6. startup    : bash -n 구문 검사(있을 때), set -euo pipefail, git clone, docker compose up -d
   7. env        : infra/.env.example 필수 키와 플레이스홀더 값
   8. gitignore  : .env, *.tfstate*, .terraform/, *.tfvars, __pycache__/
+  9. link       : 마크다운 상대 링크 대상 파일과 #앵커(제목 슬러그) 존재 확인
 
 사용법
   python3 validate_gateway.py [--root <플레이북 폴더>] [--json]
@@ -36,6 +37,7 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.parse
 
 sys.dont_write_bytecode = True
 
@@ -641,6 +643,111 @@ def check_gitignore(root: pathlib.Path, r: Report) -> None:
             r.error("gitignore", rel, None, f"{label} 무시 규칙이 없다")
 
 
+# ---------------------------------------------------------------- markdown links
+
+HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
+MD_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+
+
+def _github_slug(text: str) -> str:
+    """GitHub 제목 앵커: 소문자로 바꾸고 문자·숫자·한글·_·-·공백만 남긴 뒤 공백을 하이픈으로."""
+    text = text.strip().lower()
+    kept = [ch for ch in text if ch.isalnum() or ch in "-_ "]
+    return "".join(kept).replace(" ", "-")
+
+
+def _markdown_anchors(text: str) -> set[str]:
+    anchors: set[str] = set()
+    counts: dict[str, int] = {}
+    in_fence = False
+    fence_char = ""
+    fence_len = 0
+    for raw in text.splitlines():
+        stripped = raw.strip()
+        fence = re.match(r"^(`{3,}|~{3,})", stripped)
+        if fence:
+            marker = fence.group(1)
+            if not in_fence:
+                in_fence = True
+                fence_char = marker[0]
+                fence_len = len(marker)
+            elif marker[0] == fence_char and len(marker) >= fence_len:
+                in_fence = False
+            continue
+        if in_fence:
+            continue
+        hm = HEADING_RE.match(stripped)
+        if not hm:
+            continue
+        base = _github_slug(hm.group(2))
+        if base in counts:
+            counts[base] += 1
+            anchors.add(f"{base}-{counts[base]}")
+        else:
+            counts[base] = 0
+            anchors.add(base)
+    return anchors
+
+
+def check_markdown_links(root: pathlib.Path, r: Report) -> None:
+    """플레이북의 마크다운 상대 링크(파일 존재·#앵커)를 검사한다. 외부 URL 은 건너뛴다."""
+    root_resolved = root.resolve()
+    anchor_cache: dict[pathlib.Path, set[str]] = {}
+    for md in sorted(root.rglob("*.md")):
+        if not md.is_file():
+            continue
+        rel_parts = md.relative_to(root).parts
+        if any(p in SKIP_DIR_NAMES for p in rel_parts):
+            continue
+        rel = md.relative_to(root).as_posix()
+        in_fence = False
+        fence_char = ""
+        fence_len = 0
+        for lineno, raw in enumerate(read_text(md).splitlines(), 1):
+            stripped = raw.strip()
+            fence = re.match(r"^(`{3,}|~{3,})", stripped)
+            if fence:
+                marker = fence.group(1)
+                if not in_fence:
+                    in_fence = True
+                    fence_char = marker[0]
+                    fence_len = len(marker)
+                elif marker[0] == fence_char and len(marker) >= fence_len:
+                    in_fence = False
+                continue
+            if in_fence:
+                continue
+            for lm in MD_LINK_RE.finditer(raw):
+                target = lm.group(1).strip("<>")
+                if not target or target.startswith(("http://", "https://", "mailto:", "tel:")):
+                    continue
+                if target.startswith("#"):
+                    path_part, anchor = "", target[1:]
+                elif "#" in target:
+                    path_part, anchor = target.split("#", 1)
+                else:
+                    path_part, anchor = target, ""
+                if path_part == "":
+                    target_path = md
+                else:
+                    target_path = (md.parent / urllib.parse.unquote(path_part)).resolve()
+                    try:
+                        target_path.relative_to(root_resolved)
+                    except ValueError:
+                        r.error("link", rel, lineno, f"상대 링크가 플레이북 폴더 밖을 가리킨다: {target}")
+                        continue
+                    if not target_path.exists():
+                        r.error("link", rel, lineno, f"상대 링크 대상 파일이 없다: {target}")
+                        continue
+                if anchor and target_path.is_file() and target_path.suffix == ".md":
+                    anchors = anchor_cache.get(target_path)
+                    if anchors is None:
+                        anchors = _markdown_anchors(read_text(target_path))
+                        anchor_cache[target_path] = anchors
+                    if urllib.parse.unquote(anchor) not in anchors:
+                        r.error("link", rel, lineno, f"상대 링크 앵커를 찾을 수 없다: {target}")
+
+
 # ---------------------------------------------------------------- main
 
 
@@ -654,6 +761,7 @@ def validate(root: pathlib.Path) -> Report:
     check_startup(root, r)
     check_env(root, r)
     check_gitignore(root, r)
+    check_markdown_links(root, r)
 
     missing_cli = [c for c in ("terraform", "docker", "caddy") if not shutil.which(c)]
     if missing_cli:
