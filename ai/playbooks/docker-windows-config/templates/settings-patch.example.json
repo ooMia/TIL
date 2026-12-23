@@ -1,0 +1,8 @@
+{
+  "UseResourceSaver": true,
+  "AutoStart": false,
+  "AnalyticsEnabled": false,
+  "UseContainerdSnapshotter": true,
+  "WslEngineEnabled": true,
+  "DisplayRestartDialog": true
+}

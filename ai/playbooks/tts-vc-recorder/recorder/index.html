@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTS·VC 로컬 녹음 스튜디오 (PoC)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1c2430;
+    --muted: #5d6b7a;
+    --line: #dbe2ea;
+    --accent: #2457d6;
+    --accent-soft: #e8efff;
+    --good: #157347;
+    --good-soft: #e3f5ea;
+    --warn: #9a6700;
+    --warn-soft: #fff5d6;
+    --bad: #b42318;
+    --bad-soft: #fde8e6;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 14px rgba(16, 24, 40, 0.06);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  button, input, select, audio { font: inherit; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+  header.hero { padding: 6px 2px 16px; }
+  header.hero h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; }
+  header.hero p { margin: 0; color: var(--muted); }
+  .banner {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px solid #c9d8f7;
+    background: var(--accent-soft);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+  }
+  .banner code { background: rgba(255,255,255,0.7); padding: 1px 5px; border-radius: 5px; }
+  .banner.warnbox { border-color: #f0d58a; background: var(--warn-soft); color: #5c4100; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  @media (max-width: 940px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    min-width: 0;
+  }
+  .card h2 { margin: 0 0 4px; font-size: 1.08rem; display: flex; align-items: center; gap: 8px; }
+  .card .step {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 0.82rem; font-weight: 700; flex: 0 0 auto;
+  }
+  .card .sub { margin: 0 0 12px; color: var(--muted); font-size: 0.88rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row.between { justify-content: space-between; }
+  .row.top { align-items: flex-start; }
+  .grow { flex: 1 1 auto; min-width: 0; }
+  button {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+  }
+  button:hover:not(:disabled) { background: #f3f6fb; border-color: #c5d0de; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover:not(:disabled) { background: #1c46b3; border-color: #1c46b3; }
+  button.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+  button.danger:hover:not(:disabled) { background: #941b13; border-color: #941b13; }
+  button.recording { background: var(--bad); border-color: var(--bad); color: #fff; }
+  button.ghost { background: transparent; }
+  button.small { padding: 5px 9px; font-size: 0.82rem; border-radius: 8px; }
+  input[type="text"], select {
+    border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: #fff; color: var(--text);
+    min-width: 0; max-width: 100%;
+  }
+  input[type="text"]:focus, select:focus, button:focus-visible {
+    outline: 2px solid #8fb0ff; outline-offset: 1px;
+  }
+  label.field { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    border-radius: 999px; padding: 4px 11px; font-size: 0.82rem; font-weight: 700;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .badge.gate-pass, .badge.room-good, .badge.accepted { background: var(--good-soft); color: var(--good); border-color: #b8e2c9; }
+  .badge.gate-warn, .badge.room-warn { background: var(--warn-soft); color: var(--warn); border-color: #f0d58a; }
+  .badge.gate-fail, .badge.room-bad, .badge.rejected { background: var(--bad-soft); color: var(--bad); border-color: #f5b9b3; }
+  .badge.neutral { background: #eef2f6; color: #455263; border-color: #d9e0e8; }
+  .filename-box {
+    background: #0f172a; color: #e2ecff; border-radius: 11px; padding: 11px 13px;
+    font-size: 0.95rem; word-break: break-all; border: 1px solid #1e2b46;
+  }
+  .filename-box .lbl { color: #93a6c8; font-size: 0.76rem; display: block; margin-bottom: 3px; letter-spacing: 0.02em; }
+  .hint { color: var(--muted); font-size: 0.84rem; }
+  .hint.error { color: var(--bad); }
+  .progress { height: 8px; border-radius: 999px; background: #e7ecf3; overflow: hidden; margin: 10px 0 4px; }
+  .progress > div { height: 100%; width: 0%; background: var(--accent); transition: width 0.06s linear; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+  @media (max-width: 520px) { .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stat { background: #f7f9fc; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .stat .k { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 0.95rem; font-weight: 700; margin-top: 1px; word-break: break-word; }
+  ul.checks { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 5px; }
+  ul.checks li { display: flex; gap: 7px; align-items: baseline; font-size: 0.88rem; padding: 6px 8px; border-radius: 8px; background: #f7f9fc; }
+  ul.checks li.check-pass { border-left: 3px solid var(--good); }
+  ul.checks li.check-warn { background: var(--warn-soft); border-left: 3px solid var(--warn); }
+  ul.checks li.check-fail { background: var(--bad-soft); border-left: 3px solid var(--bad); }
+  .check-icon { font-weight: 800; width: 1em; flex: 0 0 auto; }
+  .check-pass .check-icon { color: var(--good); }
+  .check-warn .check-icon { color: var(--warn); }
+  .check-fail .check-icon { color: var(--bad); }
+  ul.hints { margin: 8px 0 0; padding-left: 18px; font-size: 0.88rem; display: flex; flex-direction: column; gap: 4px; }
+  .prompt-box {
+    background: #f7f9fc; border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; margin: 10px 0;
+  }
+  .prompt-box .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; flex-wrap: wrap; }
+  .prompt-box .text { font-size: 1.09rem; font-weight: 600; line-height: 1.5; }
+  .prompt-list { max-height: 185px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; }
+  .prompt-list.locked { pointer-events: none; opacity: 0.55; }
+  .prompt-item {
+    display: flex; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+    padding: 8px 10px; background: #fff; gap: 8px; align-items: baseline; font-weight: 500;
+  }
+  .prompt-item:last-child { border-bottom: 0; }
+  .prompt-item:hover { background: #f4f7fc; }
+  .prompt-item.active { background: var(--accent-soft); }
+  .prompt-item .pid { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.78rem; color: #3c5a9a; flex: 0 0 auto; }
+  .prompt-item .ptext { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.86rem; }
+  .prompt-item .pchip { flex: 0 0 auto; font-size: 0.72rem; color: var(--good); font-weight: 700; }
+  .meter-wrap { margin: 10px 0 4px; }
+  .meter { height: 12px; border-radius: 999px; background: #e7ecf3; overflow: hidden; }
+  .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3fa66b, #e0b02a 75%, #d6453a); transition: width 0.05s linear; }
+  .record-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  #recordBtn { min-width: 150px; font-size: 1rem; padding: 12px 16px; }
+  .timer { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.02rem; font-weight: 700; }
+  .timer.over { color: var(--bad); }
+  .timer.under { color: var(--warn); }
+  .result-panel { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 14px; }
+  .result-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .result-panel audio { width: 100%; margin-top: 10px; }
+  .take-history { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow: auto; margin-top: 8px; }
+  .take-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px; background: #fbfcfe; font-size: 0.84rem;
+  }
+  .take-row .fname { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 600; word-break: break-all; }
+  .take-row .tmeta { color: var(--muted); }
+  .example-row { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+  .example-item {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #fbfcfe;
+  }
+  .example-item .edesc { color: var(--muted); font-size: 0.8rem; flex: 1 1 160px; }
+  .synthetic-warning {
+    border: 1px solid #f0d58a; background: var(--warn-soft); color: #5c4100;
+    border-radius: 10px; padding: 9px 11px; font-size: 0.86rem; font-weight: 600;
+  }
+  footer { margin-top: 22px; color: var(--muted); font-size: 0.8rem; text-align: center; }
+  .toast {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+    background: #101828; color: #fff; padding: 10px 16px; border-radius: 10px;
+    font-size: 0.88rem; z-index: 50; max-width: min(92vw, 560px); box-shadow: var(--shadow);
+  }
+  .toast[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>🎙️ TTS·VC 로컬 녹음 스튜디오 <span class="badge neutral" style="vertical-align:middle">PoC</span></h1>
+    <p>대본 낭독·섀도잉 녹음을 <strong>브라우저 안에서만</strong> 처리하고, 파일명·매니페스트·최악 불량 게이트까지 자동화하는 단일 HTML 도구입니다.</p>
+  </header>
+
+  <div class="banner" id="envNotice">
+    <strong>로컬 전용:</strong> 녹음·분석·저장은 모두 이 브라우저 안에서 처리되며 서버로 전송하지 않습니다.
+    <code>file://</code>로 열었는데 마이크 권한이 막히면 이 폴더에서 <code>python3 -m http.server 8000</code>(Windows: <code>py -m http.server 8000</code>)를 실행하고
+    <code>http://localhost:8000/recorder/</code>로 여세요. 외부 CDN·빌드·npm 설치가 필요 없습니다.
+  </div>
+
+  <div class="grid">
+    <!-- 1. 방 체크 -->
+    <section class="card" aria-labelledby="roomTitle">
+      <h2 id="roomTitle"><span class="step">1</span>녹음 전 방 체크</h2>
+      <p class="sub">3초 침묵으로 배경 소음(noise floor)을 재고, 3초 테스트 발성으로 피크·RMS·추정 SNR을 확인합니다.</p>
+      <div class="row">
+        <button id="roomNoiseBtn" type="button" class="primary">① 3초 침묵 녹음</button>
+        <button id="roomSpeechBtn" type="button" disabled>② 3초 테스트 발성</button>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="roomProgressFill"></div></div>
+      <p class="hint" id="roomStatus">아직 방 체크를 하지 않았습니다. ①을 눌러 시작하세요.</p>
+      <div class="stat-grid">
+        <div class="stat"><div class="k">배경 소음 (RMS)</div><div class="v" id="roomNoiseValue">측정 전</div></div>
+        <div class="stat"><div class="k">테스트 발성 (RMS·피크)</div><div class="v" id="roomSpeechValue">측정 전</div></div>
+        <div class="stat"><div class="k">추정 SNR</div><div class="v" id="roomSnrValue">측정 전</div></div>
+      </div>
+      <div class="row">
+        <span id="roomVerdictBadge" class="badge room-good" hidden>좋음</span>
+        <span class="hint">판정: 좋음 / 주의 / 재조정 필요</span>
+      </div>
+      <ul class="hints" id="roomHints"></ul>
+      <p class="hint" id="noiseFloorNote" style="margin-top:10px">방 체크를 건너뛰면 각 녹음 파일의 조용한 구간으로 잡음을 추정합니다.</p>
+    </section>
+
+    <!-- 2. 대본·파일명 -->
+    <section class="card" aria-labelledby="promptTitle">
+      <h2 id="promptTitle"><span class="step">2</span>대본 관리 &amp; 자동 파일명</h2>
+      <p class="sub">PR #77의 <code>prompts.jsonl</code> / <code>prompts.tsv</code>를 불러오거나 내장 샘플 5문장으로 바로 시험해 보세요. 파일명은 직접 입력하지 않습니다.</p>
+      <div class="row">
+        <input id="promptFileInput" type="file" accept=".jsonl,.tsv,.txt,application/json,text/tab-separated-values" hidden>
+        <button id="promptFileBtn" type="button">대본 파일 불러오기 (.jsonl/.tsv)</button>
+        <button id="samplePromptsBtn" type="button" class="ghost">내장 샘플 대본 5문장</button>
+      </div>
+      <p class="hint" id="promptStatus">불러온 대본이 없습니다.</p>
+
+      <div class="prompt-box">
+        <div class="meta">
+          <span id="promptCounter">문장 0 / 0</span>
+          <span id="promptIdLabel">prompt_id: -</span>
+        </div>
+        <div class="text" id="currentPromptText">대본 파일을 불러오거나 내장 샘플 대본을 눌러 주세요.</div>
+      </div>
+      <div class="row">
+        <button id="prevPromptBtn" type="button" class="small" disabled>← 이전 문장</button>
+        <button id="nextPromptNavBtn" type="button" class="small" disabled>다음 문장 →</button>
+        <span class="hint" id="promptLicenseLabel"></span>
+      </div>
+      <div class="prompt-list" id="promptList" aria-label="대본 목록"></div>
+
+      <div class="row" style="margin-top:12px">
+        <label class="field">목적
+          <select id="purposeSelect">
+            <option value="read" selected>read — 낭독</option>
+            <option value="shadow">shadow — 섀도잉</option>
+          </select>
+        </label>
+        <label class="field">화자 표기 (speaker)
+          <input id="speakerInput" type="text" value="speaker1" maxlength="40">
+        </label>
+        <label class="field">라이선스 (대본에 없을 때)
+          <select id="licenseSelect">
+            <option value="CC-BY-4.0" selected>CC-BY-4.0</option>
+            <option value="CC0-1.0">CC0-1.0</option>
+            <option value="MIT">MIT</option>
+            <option value="Apache-2.0">Apache-2.0</option>
+          </select>
+        </label>
+      </div>
+      <div class="filename-box" style="margin-top:12px">
+        <span class="lbl">자동 생성 파일명 (다음 take)</span>
+        <span id="filenamePreview" class="mono">대본을 불러오면 자동 생성됩니다.</span>
+      </div>
+      <p class="hint" id="takeHint" style="margin-top:5px"></p>
+    </section>
+
+    <!-- 3. 녹음 & 게이트 -->
+    <section class="card" aria-labelledby="recordTitle">
+      <h2 id="recordTitle"><span class="step">3</span>녹음 &amp; 최악 불량 게이트</h2>
+      <p class="sub">브라우저의 압축 코덱(MediaRecorder) 대신 Web Audio API로 받은 PCM을 <strong>비압축 Mono 16-bit WAV</strong>로 직접 인코딩합니다.</p>
+      <div class="meter-wrap">
+        <div class="meter" aria-hidden="true"><div class="meter-fill" id="recordMeterFill"></div></div>
+        <div class="row between" style="margin-top:4px">
+          <span class="hint">입력 레벨</span>
+          <span class="hint mono" id="recordMeterLabel">-60.0 dBFS</span>
+        </div>
+      </div>
+      <div class="record-row">
+        <button id="recordBtn" type="button" class="primary" disabled>● 녹음 시작</button>
+        <span class="timer" id="recordTimer">0.00초 / 권장 3–10초</span>
+      </div>
+      <p class="hint" id="recordStatus">대본을 불러오면 녹음을 시작할 수 있습니다.</p>
+
+      <div class="result-panel" id="resultPanel" hidden>
+        <div class="result-head">
+          <span class="badge gate-pass" id="resultBadge">통과</span>
+          <span class="hint" id="resultMeta"></span>
+        </div>
+        <p class="hint" id="resultAcceptedNote"></p>
+        <div>
+          <strong style="font-size:0.88rem">실패·경고 사유</strong>
+          <ul class="checks" id="resultReasons"></ul>
+        </div>
+        <div>
+          <strong style="font-size:0.88rem">자동 검사 5항목</strong>
+          <ul class="checks" id="resultChecks"></ul>
+        </div>
+        <audio id="resultAudio" controls preload="metadata"></audio>
+        <div class="row" style="margin-top:10px">
+          <button id="saveWavBtn" type="button" class="primary">원클릭 WAV 저장</button>
+          <button id="rerecordBtn" type="button">재녹음 (take+1)</button>
+          <button id="nextAfterBtn" type="button">다음 문장 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. take 기록 & 매니페스트 -->
+    <section class="card" aria-labelledby="historyTitle">
+      <h2 id="historyTitle"><span class="step">4</span>take 기록 &amp; 매니페스트</h2>
+      <p class="sub">같은 문장·목적의 take는 자동으로 <code>takeNN</code>이 증가하고, 모든 take가 <code>accepted</code>/<code>rejected</code> 상태로 보존됩니다. 덮어쓰지 않습니다.</p>
+      <div class="row between">
+        <span class="hint" id="takeSummary">총 0개 (합격 0 · 불합격 0)</span>
+        <button id="downloadManifestBtn" type="button" disabled>recordings.jsonl 다운로드</button>
+      </div>
+      <div class="take-history" id="takeHistory">
+        <span class="hint">아직 녹음한 take가 없습니다.</span>
+      </div>
+      <audio id="historyAudio" controls preload="metadata" hidden style="width:100%;margin-top:8px"></audio>
+    </section>
+
+    <!-- 5. 합성 비교 청취 -->
+    <section class="card" aria-labelledby="exampleTitle" style="grid-column: 1 / -1">
+      <h2 id="exampleTitle">🔊 나쁜 사례 비교 청취 패널</h2>
+      <p class="sub">외부 음원 없이 브라우저에서 즉석 합성한 4종 참고 신호를 들어 보며, 게이트가 무엇을 잡아내는지 귀로 확인합니다.</p>
+      <div class="synthetic-warning">
+        ⚠️ 아래 버튼의 4종 신호는 실제 사람 목소리가 아닌 <strong>브라우저에서 즉석 합성한 참고 신호</strong>입니다. 음질 비교 시연용이며 학습 데이터로 쓰지 마세요.
+      </div>
+      <div class="example-row" id="exampleRow">
+        <span class="hint">합성 참고 신호를 준비하는 중…</span>
+      </div>
+      <p class="hint" id="exampleStatus" style="margin-top:8px">재생 버튼을 누르면 이 브라우저에서 합성한 WAV가 재생됩니다.</p>
+    </section>
+  </div>
+
+  <footer>
+    TTS·VC 로컬 녹음 UI PoC · 단일 HTML(외부 CDN·빌드·백엔드·npm 0개) · 매니페스트는 PR #77 스키마와 호환됩니다.
+  </footer>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+/* CORE_START */
+const GATE_LIMITS = Object.freeze({
+  clipAbs: 0.999,
+  rmsFailDbfs: -40,
+  rmsWarnDbfs: -30,
+  minSec: 3.0,
+  maxSec: 10.0,
+  padFailMs: 1500,
+  padWarnMs: 800,
+  snrFailDb: 15,
+  snrWarnDb: 25,
+  frameMs: 20,
+  activityMarginDb: 6,
+  padFloorDbfs: -50,
+  padCapDbfs: -30,
+  dbFloor: -120
+});
+
+const GATE_VERDICTS = Object.freeze({
+  pass: '통과',
+  warn: '경고',
+  fail: '불량 - 재녹음 권장'
+});
+
+const ROOM_LIMITS = Object.freeze({
+  noiseGoodMaxDbfs: -55,
+  noiseWarnMaxDbfs: -45,
+  snrGoodMinDb: 30,
+  snrWarnMinDb: 20,
+  speechPeakClipDbfs: -0.1,
+  speechRmsWarnDbfs: -28,
+  speechRmsFailDbfs: -35
+});
+
+function roundTo(value, digits) {
+  const f = Math.pow(10, digits);
+  const v = Number(value);
+  if (!Number.isFinite(v)) return 0;
+  return Math.round(v * f) / f;
+}
+
+function dbfs(value) {
+  const v = Number(value);
+  if (!Number.isFinite(v) || v <= 1e-6) return GATE_LIMITS.dbFloor;
+  return Math.max(GATE_LIMITS.dbFloor, 20 * Math.log10(v));
+}
+
+/**
+ * 표준 파일명을 만든다: {purpose}_{prompt_id}_take{NN}.wav
+ * purpose 는 'read' | 'shadow'만 허용하고, prompt_id 는 안전한 파일명 문자로 정규화한다.
+ */
+function buildStandardFilename(purpose, promptId, take, ext) {
+  const p = String(purpose == null ? '' : purpose).trim().toLowerCase();
+  if (p !== 'read' && p !== 'shadow') {
+    throw new Error("purpose는 'read' 또는 'shadow'여야 합니다.");
+  }
+  const t = Number(take);
+  if (!Number.isInteger(t) || t < 1) {
+    throw new Error('take는 1 이상의 정수여야 합니다.');
+  }
+  const safeId = String(promptId == null ? '' : promptId)
+    .normalize('NFC')
+    .trim()
+    .replace(/[^A-Za-z0-9._-]+/g, '_')
+    .replace(/^[_.-]+|[_.-]+$/g, '') || 'prompt';
+  const e = (String(ext == null ? 'wav' : ext).replace(/^\.+/, '').toLowerCase()) || 'wav';
+  return p + '_' + safeId + '_take' + String(t).padStart(2, '0') + '.' + e;
+}
+
+/** 다음 take 번호. 서로 다른 prompt_id 도 같은 파일명이 될 수 있어('가1'·'나1' → '1') 파일명으로 센다. */
+function nextTakeNumber(rows, purpose, promptId) {
+  const firstName = buildStandardFilename(purpose, promptId, 1);
+  let maxTake = 0;
+  rows.forEach(function (row) {
+    if (buildStandardFilename(row.purpose, row.prompt_id, 1) === firstName) {
+      maxTake = Math.max(maxTake, row.take);
+    }
+  });
+  return maxTake + 1;
+}
+
+/**
+ * prompts.jsonl(JSONL: {"prompt_id"|"id"|"utt_id", "text"|"transcript", "license"}) 또는
+ * prompts.tsv(헤더 유무 모두, PR #77 헤더 prompt_id/char_len/stratum/text 포함)를 파싱한다.
+ * 반환: { format: 'jsonl'|'tsv', prompts: [{prompt_id, text, license, source_line}], errors: [...] }
+ */
+function parsePromptsText(text, fileName) {
+  const raw = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+  const name = String(fileName == null ? '' : fileName).toLowerCase();
+  const lines = raw.split(/\r?\n/);
+  const prompts = [];
+  const errors = [];
+  const seen = new Set();
+
+  function addPrompt(idRaw, textRaw, licenseRaw, lineno) {
+    const cleanText = String(textRaw == null ? '' : textRaw)
+      .normalize('NFC')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!cleanText) {
+      errors.push({ line: lineno, reason: 'text 누락' });
+      return;
+    }
+    let id = String(idRaw == null ? '' : idRaw).normalize('NFC').trim();
+    if (!id) id = 'p' + String(prompts.length + 1).padStart(4, '0');
+    if (seen.has(id)) {
+      errors.push({ line: lineno, reason: '중복 prompt_id: ' + id });
+      return;
+    }
+    seen.add(id);
+    prompts.push({
+      prompt_id: id,
+      text: cleanText,
+      license: String(licenseRaw == null ? '' : licenseRaw).trim(),
+      source_line: lineno
+    });
+  }
+
+  const trimmed = raw.trim();
+  const looksJsonl = name.endsWith('.jsonl') || (!name.endsWith('.tsv') && trimmed.charAt(0) === '{');
+  if (looksJsonl) {
+    lines.forEach(function (line, idx) {
+      const s = line.trim();
+      if (!s) return;
+      let obj;
+      try {
+        obj = JSON.parse(s);
+      } catch (err) {
+        errors.push({ line: idx + 1, reason: 'JSON 파싱 오류' });
+        return;
+      }
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+        errors.push({ line: idx + 1, reason: 'JSON 객체가 아닙니다' });
+        return;
+      }
+      const id = obj.prompt_id != null ? obj.prompt_id : (obj.id != null ? obj.id : (obj.utt_id != null ? obj.utt_id : ''));
+      const txt = obj.text != null ? obj.text : (obj.transcript != null ? obj.transcript : '');
+      const lic = obj.license != null ? obj.license : (obj.dataset_license != null ? obj.dataset_license : '');
+      addPrompt(id, txt, lic, idx + 1);
+    });
+    return { format: 'jsonl', prompts: prompts, errors: errors };
+  }
+
+  const nonEmpty = [];
+  lines.forEach(function (line, idx) {
+    if (line.trim() !== '') nonEmpty.push({ line: line, lineno: idx + 1 });
+  });
+  if (!nonEmpty.length) return { format: 'tsv', prompts: prompts, errors: errors };
+
+  const keywords = ['prompt_id', 'id', 'utt_id', 'text', 'transcript'];
+  const firstCols = nonEmpty[0].line.split('\t').map(function (c) { return c.trim().toLowerCase(); });
+  let header = null;
+  let start = 0;
+  if (firstCols.length > 1 && firstCols.some(function (c) { return keywords.indexOf(c) >= 0; })) {
+    header = firstCols;
+    start = 1;
+  }
+  function columnIndex(headerNames, fallback) {
+    if (!header) return fallback;
+    for (let i = 0; i < headerNames.length; i++) {
+      const idx = header.indexOf(headerNames[i]);
+      if (idx >= 0) return idx;
+    }
+    return fallback;
+  }
+  const idIdx = header ? columnIndex(['prompt_id', 'id', 'utt_id'], 0) : 0;
+  const textIdx = header ? columnIndex(['text', 'transcript'], 1) : 1;
+  const licIdx = header ? columnIndex(['license', 'dataset_license'], -1) : -1;
+
+  for (let k = start; k < nonEmpty.length; k++) {
+    const entry = nonEmpty[k];
+    const cols = entry.line.split('\t');
+    const id = cols[idIdx] != null ? cols[idIdx] : '';
+    const txt = cols[textIdx] != null ? cols[textIdx] : '';
+    const lic = licIdx >= 0 && cols[licIdx] != null ? cols[licIdx] : '';
+    addPrompt(id, txt, lic, entry.lineno);
+  }
+  return { format: 'tsv', prompts: prompts, errors: errors };
+}
+
+/** 샘플 배열의 간단한 레벨 지표(RMS·피크·길이)를 잰다. */
+function measureLevel(samples, sampleRate) {
+  const sr = Number(sampleRate);
+  if (!Number.isFinite(sr) || sr <= 0) throw new Error('sampleRate가 올바르지 않습니다.');
+  const n = samples.length;
+  let peak = 0;
+  let sumSq = 0;
+  for (let i = 0; i < n; i++) {
+    const s = Number(samples[i]) || 0;
+    const a = Math.abs(s);
+    if (a > peak) peak = a;
+    sumSq += s * s;
+  }
+  const rms = n > 0 ? Math.sqrt(sumSq / n) : 0;
+  return {
+    duration_sec: roundTo(n / sr, 3),
+    sample_rate: Math.round(sr),
+    sample_count: n,
+    peak: roundTo(peak, 6),
+    rms: roundTo(rms, 6),
+    peak_dbfs: roundTo(dbfs(peak), 2),
+    rms_dbfs: roundTo(dbfs(rms), 2)
+  };
+}
+
+/** 방 체크 결과(배경 소음 + 테스트 발성 통계)로 신호등 판정과 구체적 힌트를 만든다. */
+function evaluateRoomCheck(input) {
+  const noise = Number(input && input.noiseFloorDbfs);
+  const speechRms = Number(input && input.speechRmsDbfs);
+  const speechPeak = Number(input && input.speechPeakDbfs);
+  if (![noise, speechRms, speechPeak].every(Number.isFinite)) {
+    throw new Error('방 체크 수치가 올바르지 않습니다.');
+  }
+  const snr = speechRms - noise;
+  const noiseStatus = noise <= ROOM_LIMITS.noiseGoodMaxDbfs ? 'good'
+    : (noise <= ROOM_LIMITS.noiseWarnMaxDbfs ? 'warn' : 'bad');
+  const snrStatus = snr >= ROOM_LIMITS.snrGoodMinDb ? 'good'
+    : (snr >= ROOM_LIMITS.snrWarnMinDb ? 'warn' : 'bad');
+  let levelStatus = 'good';
+  if (speechPeak >= ROOM_LIMITS.speechPeakClipDbfs || speechRms < ROOM_LIMITS.speechRmsFailDbfs) {
+    levelStatus = 'bad';
+  } else if (speechRms < ROOM_LIMITS.speechRmsWarnDbfs) {
+    levelStatus = 'warn';
+  }
+  const ranks = { good: 0, warn: 1, bad: 2 };
+  let verdict = 'good';
+  [noiseStatus, snrStatus, levelStatus].forEach(function (st) {
+    if (ranks[st] > ranks[verdict]) verdict = st;
+  });
+  const labels = { good: '좋음', warn: '주의', bad: '재조정 필요' };
+  const hints = [];
+  if (noise > ROOM_LIMITS.noiseWarnMaxDbfs) {
+    hints.push('배경 소음이 큽니다(-45 dBFS 초과). 선풍기·에어컨·환풍기·냉장고를 끄거나 멀리하고, 창문과 문을 닫으세요. 마이크를 PC 팬에서 떨어뜨리세요.');
+  } else if (noise > ROOM_LIMITS.noiseGoodMaxDbfs) {
+    hints.push('배경 소음이 조금 있습니다(-55 dBFS 초과). 조용한 공간으로 옮기거나 마이크 입력 게인을 2~4 dB 낮춰 보세요.');
+  }
+  if (snr < ROOM_LIMITS.snrWarnMinDb) {
+    hints.push('목소리가 배경 소음에 묻힙니다. 마이크를 입에서 15–30cm(한 뼘) 거리에 두고 또렷하게 말하세요. 이어폰 마이크보다 헤드셋·USB 마이크가 유리합니다.');
+  } else if (snr < ROOM_LIMITS.snrGoodMinDb) {
+    hints.push('추정 SNR이 30 dB 미만입니다. 마이크 거리를 15~20cm로 맞추고 테스트 발성을 조금 더 크게 해 보세요.');
+  }
+  if (speechPeak >= ROOM_LIMITS.speechPeakClipDbfs) {
+    hints.push('테스트 발성 피크가 0 dBFS에 닿았습니다. 입력 게인을 3~6 dB 낮추거나 마이크를 5~10cm 멀리하세요.');
+  }
+  if (speechRms < ROOM_LIMITS.speechRmsFailDbfs) {
+    hints.push('목소리가 너무 작게 들어옵니다(RMS -35 dBFS 미만). 마이크를 15~20cm로 당기거나 입력 게인을 올리세요.');
+  } else if (speechRms < ROOM_LIMITS.speechRmsWarnDbfs) {
+    hints.push('목소리가 다소 작습니다(RMS -28 dBFS 미만). 마이크를 조금 더 가깝게 하거나 게인을 2~3 dB 올려 보세요.');
+  }
+  if (!hints.length) {
+    hints.push('상태가 좋습니다. 이 설정 그대로 녹음하세요. 녹음 중 알림음·키보드·의자 소리만 피하면 됩니다.');
+  }
+  return {
+    verdict: verdict,
+    label: labels[verdict],
+    snr_db: roundTo(snr, 2),
+    noise_floor_dbfs: roundTo(noise, 2),
+    speech_rms_dbfs: roundTo(speechRms, 2),
+    speech_peak_dbfs: roundTo(speechPeak, 2),
+    checks: { noise: noiseStatus, snr: snrStatus, level: levelStatus },
+    hints: hints
+  };
+}
+
+/**
+ * PCM 샘플을 5항목 "최악 불량 게이트"로 분석한다. Python `quality_gate_cli.py`와 같은 임계값·필드.
+ * options: { noiseFloorDbfs?: number|null, minSec?: number, maxSec?: number }
+ */
+function analyzePcmSamples(samples, sampleRate, options) {
+  const opts = options || {};
+  const sr = Number(sampleRate);
+  if (!Number.isFinite(sr) || sr <= 0) throw new Error('sampleRate가 올바르지 않습니다.');
+  const minSec = opts.minSec != null ? Number(opts.minSec) : GATE_LIMITS.minSec;
+  const maxSec = opts.maxSec != null ? Number(opts.maxSec) : GATE_LIMITS.maxSec;
+  const n = samples.length;
+  const durationSec = n / sr;
+
+  let peak = 0;
+  let sumSq = 0;
+  let clipCount = 0;
+  for (let i = 0; i < n; i++) {
+    const s = Number(samples[i]) || 0;
+    const a = Math.abs(s);
+    if (a > peak) peak = a;
+    if (a >= GATE_LIMITS.clipAbs) clipCount++;
+    sumSq += s * s;
+  }
+  const rms = n > 0 ? Math.sqrt(sumSq / n) : 0;
+  const peakDb = dbfs(peak);
+  const rmsDb = dbfs(rms);
+  const clipRatio = n > 0 ? clipCount / n : 0;
+
+  const checks = [];
+
+  // 1) 클리핑
+  let clipStatus = 'pass';
+  let clipDetail = '클리핑 없음 (0개, 0%)';
+  if (clipCount > 0) {
+    clipStatus = 'fail';
+    clipDetail = '클리핑 ' + clipCount + '개 (' + (clipRatio * 100).toFixed(3) + '%) — 파형이 ±' + GATE_LIMITS.clipAbs + ' 이상에 닿았습니다';
+  }
+  checks.push({
+    id: 'clipping', label: '클리핑', status: clipStatus, detail: clipDetail,
+    metrics: { count: clipCount, ratio: roundTo(clipRatio, 6) }
+  });
+
+  // 2) 무음/저볼륨
+  let volStatus = 'pass';
+  let volDetail = 'RMS ' + rmsDb.toFixed(2) + ' dBFS (정상 범위)';
+  if (rmsDb < GATE_LIMITS.rmsFailDbfs) {
+    volStatus = 'fail';
+    volDetail = 'RMS ' + rmsDb.toFixed(2) + ' dBFS — 저볼륨/무음 (불량 기준 ' + GATE_LIMITS.rmsFailDbfs + ' dBFS 미만)';
+  } else if (rmsDb < GATE_LIMITS.rmsWarnDbfs) {
+    volStatus = 'warn';
+    volDetail = 'RMS ' + rmsDb.toFixed(2) + ' dBFS — 다소 작음 (권장 ' + GATE_LIMITS.rmsWarnDbfs + ' dBFS 이상)';
+  }
+  checks.push({
+    id: 'volume', label: '무음/저볼륨', status: volStatus, detail: volDetail,
+    metrics: { rms_dbfs: roundTo(rmsDb, 2), peak_dbfs: roundTo(peakDb, 2) }
+  });
+
+  // 3) 길이
+  let durStatus = 'pass';
+  let durDetail = durationSec.toFixed(2) + '초 (허용 ' + minSec + '–' + maxSec + '초)';
+  if (durationSec < minSec || durationSec > maxSec) {
+    durStatus = 'fail';
+    durDetail = durationSec.toFixed(2) + '초 — 허용 범위 ' + minSec + '–' + maxSec + '초 밖';
+  }
+  checks.push({
+    id: 'duration', label: '길이', status: durStatus, detail: durDetail,
+    metrics: { duration_sec: roundTo(durationSec, 3), min_sec: minSec, max_sec: maxSec }
+  });
+
+  // 배경 잡음 기준: 방 체크 값이 있으면 쓰고, 없으면 조용한 프레임(하위 10%)으로 추정한다.
+  const frameLen = Math.max(1, Math.round(sr * GATE_LIMITS.frameMs / 1000));
+  const frameDbs = [];
+  for (let start = 0; start + frameLen <= n; start += frameLen) {
+    let ss = 0;
+    for (let i = start; i < start + frameLen; i++) {
+      const s = Number(samples[i]) || 0;
+      ss += s * s;
+    }
+    frameDbs.push(dbfs(Math.sqrt(ss / frameLen)));
+  }
+  if (!frameDbs.length && n > 0) {
+    frameDbs.push(dbfs(Math.sqrt(sumSq / n)));
+  }
+  let floorDb;
+  let floorSource;
+  if (opts.noiseFloorDbfs != null && Number.isFinite(Number(opts.noiseFloorDbfs))) {
+    floorDb = Math.max(GATE_LIMITS.dbFloor, Math.min(0, Number(opts.noiseFloorDbfs)));
+    floorSource = 'room_check';
+  } else {
+    const ordered = frameDbs.slice().sort(function (a, b) { return a - b; });
+    floorDb = ordered.length ? ordered[Math.floor(0.1 * (ordered.length - 1))] : GATE_LIMITS.dbFloor;
+    floorSource = 'file_estimate';
+  }
+
+  // 4) 앞뒤 과도한 침묵
+  const padThresholdDb = Math.min(GATE_LIMITS.padCapDbfs, Math.max(GATE_LIMITS.padFloorDbfs, floorDb + 10));
+  const padThresholdLin = Math.pow(10, padThresholdDb / 20);
+  let firstIdx = -1;
+  let lastIdx = -1;
+  for (let i = 0; i < n; i++) {
+    if (Math.abs(Number(samples[i]) || 0) >= padThresholdLin) {
+      if (firstIdx < 0) firstIdx = i;
+      lastIdx = i;
+    }
+  }
+  let leadingMs;
+  let trailingMs;
+  let padStatus;
+  let padDetail;
+  if (firstIdx < 0 || n === 0) {
+    leadingMs = durationSec * 1000;
+    trailingMs = 0;
+    padStatus = 'fail';
+    padDetail = '활성 구간을 찾지 못했습니다 (전체가 임계값 이하)';
+  } else {
+    leadingMs = firstIdx / sr * 1000;
+    trailingMs = (n - 1 - lastIdx) / sr * 1000;
+    const worst = Math.max(leadingMs, trailingMs);
+    if (worst > GATE_LIMITS.padFailMs) {
+      padStatus = 'fail';
+      padDetail = '앞 ' + Math.round(leadingMs) + 'ms / 뒤 ' + Math.round(trailingMs) + 'ms — 기준 ' + GATE_LIMITS.padFailMs + 'ms 초과';
+    } else if (worst > GATE_LIMITS.padWarnMs) {
+      padStatus = 'warn';
+      padDetail = '앞 ' + Math.round(leadingMs) + 'ms / 뒤 ' + Math.round(trailingMs) + 'ms — 기준 ' + GATE_LIMITS.padWarnMs + 'ms 초과';
+    } else {
+      padStatus = 'pass';
+      padDetail = '앞 ' + Math.round(leadingMs) + 'ms / 뒤 ' + Math.round(trailingMs) + 'ms (기준 ' + GATE_LIMITS.padWarnMs + 'ms 이하)';
+    }
+  }
+  checks.push({
+    id: 'padding', label: '앞뒤 과도한 침묵', status: padStatus, detail: padDetail,
+    metrics: {
+      leading_ms: roundTo(leadingMs, 1),
+      trailing_ms: roundTo(trailingMs, 1),
+      threshold_dbfs: roundTo(padThresholdDb, 2)
+    }
+  });
+
+  // 5) 추정 SNR
+  const activeDbs = frameDbs.filter(function (db) { return db > floorDb + GATE_LIMITS.activityMarginDb; });
+  let activeRmsDb;
+  if (activeDbs.length) {
+    const avgPower = activeDbs.reduce(function (acc, db) { return acc + Math.pow(10, db / 10); }, 0) / activeDbs.length;
+    activeRmsDb = Math.max(GATE_LIMITS.dbFloor, 10 * Math.log10(Math.max(avgPower, 1e-12)));
+  } else {
+    activeRmsDb = rmsDb;
+  }
+  const snrDb = activeRmsDb - floorDb;
+  let snrStatus = 'pass';
+  let snrDetail = '추정 SNR ' + snrDb.toFixed(2) + ' dB (잡음 ' + floorDb.toFixed(2) + ' dBFS, ' + floorSource + ')';
+  if (snrDb < GATE_LIMITS.snrFailDb) {
+    snrStatus = 'fail';
+    snrDetail = '추정 SNR ' + snrDb.toFixed(2) + ' dB — 부족 (불량 기준 ' + GATE_LIMITS.snrFailDb + ' dB 미만, 잡음 ' + floorDb.toFixed(2) + ' dBFS)';
+  } else if (snrDb < GATE_LIMITS.snrWarnDb) {
+    snrStatus = 'warn';
+    snrDetail = '추정 SNR ' + snrDb.toFixed(2) + ' dB — 다소 낮음 (권장 ' + GATE_LIMITS.snrWarnDb + ' dB 이상, 잡음 ' + floorDb.toFixed(2) + ' dBFS)';
+  }
+  checks.push({
+    id: 'snr', label: '추정 SNR', status: snrStatus, detail: snrDetail,
+    metrics: {
+      snr_db: roundTo(snrDb, 2),
+      noise_floor_dbfs: roundTo(floorDb, 2),
+      noise_floor_source: floorSource,
+      active_rms_dbfs: roundTo(activeRmsDb, 2)
+    }
+  });
+
+  const rank = { pass: 0, warn: 1, fail: 2 };
+  let worstStatus = 'pass';
+  checks.forEach(function (c) {
+    if (rank[c.status] > rank[worstStatus]) worstStatus = c.status;
+  });
+  const reasons = checks.filter(function (c) { return c.status !== 'pass'; }).map(function (c) {
+    return { id: c.id, label: c.label, status: c.status, detail: c.detail };
+  });
+
+  return {
+    status: worstStatus,
+    verdict: GATE_VERDICTS[worstStatus],
+    duration_sec: roundTo(durationSec, 3),
+    sample_rate: Math.round(sr),
+    sample_count: n,
+    peak_dbfs: roundTo(peakDb, 2),
+    rms_dbfs: roundTo(rmsDb, 2),
+    clipping: { status: clipStatus, count: clipCount, ratio: roundTo(clipRatio, 6) },
+    volume: { status: volStatus, rms_dbfs: roundTo(rmsDb, 2), peak_dbfs: roundTo(peakDb, 2) },
+    duration: { status: durStatus, duration_sec: roundTo(durationSec, 3), min_sec: minSec, max_sec: maxSec },
+    padding: {
+      status: padStatus,
+      leading_ms: roundTo(leadingMs, 1),
+      trailing_ms: roundTo(trailingMs, 1),
+      threshold_dbfs: roundTo(padThresholdDb, 2)
+    },
+    snr: {
+      status: snrStatus,
+      snr_db: roundTo(snrDb, 2),
+      noise_floor_dbfs: roundTo(floorDb, 2),
+      noise_floor_source: floorSource,
+      active_rms_dbfs: roundTo(activeRmsDb, 2)
+    },
+    checks: checks,
+    reasons: reasons,
+    limits: {
+      clip_abs: GATE_LIMITS.clipAbs,
+      rms_fail_dbfs: GATE_LIMITS.rmsFailDbfs,
+      rms_warn_dbfs: GATE_LIMITS.rmsWarnDbfs,
+      min_sec: minSec,
+      max_sec: maxSec,
+      pad_fail_ms: GATE_LIMITS.padFailMs,
+      pad_warn_ms: GATE_LIMITS.padWarnMs,
+      snr_fail_db: GATE_LIMITS.snrFailDb,
+      snr_warn_db: GATE_LIMITS.snrWarnDb
+    }
+  };
+}
+
+/** [-1, 1] float 샘플을 Mono 16-bit PCM WAV(Uint8Array)로 직접 인코딩한다. */
+function encodeMono16Wav(samples, sampleRate) {
+  const sr = Math.round(Number(sampleRate));
+  if (!Number.isFinite(sr) || sr <= 0) throw new Error('sampleRate가 올바르지 않습니다.');
+  const n = samples.length;
+  const dataSize = n * 2;
+  const buffer = new ArrayBuffer(44 + dataSize);
+  const view = new DataView(buffer);
+  const bytes = new Uint8Array(buffer);
+  function writeAscii(offset, str) {
+    for (let i = 0; i < str.length; i++) bytes[offset + i] = str.charCodeAt(i);
+  }
+  writeAscii(0, 'RIFF');
+  view.setUint32(4, 36 + dataSize, true);
+  writeAscii(8, 'WAVE');
+  writeAscii(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sr, true);
+  view.setUint32(28, sr * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeAscii(36, 'data');
+  view.setUint32(40, dataSize, true);
+  let offset = 44;
+  for (let i = 0; i < n; i++) {
+    let s = Number(samples[i]);
+    if (!Number.isFinite(s)) s = 0;
+    if (s > 1) s = 1;
+    else if (s < -1) s = -1;
+    const v = s < 0 ? Math.round(s * 32768) : Math.round(s * 32767);
+    view.setInt16(offset, Math.max(-32768, Math.min(32767, v)), true);
+    offset += 2;
+  }
+  return bytes;
+}
+
+/** PR #77 recordings.jsonl 스키마와 호환되는 매니페스트 행을 만든다. */
+function buildManifestRow(input) {
+  const i = input || {};
+  return {
+    created_at: String(i.createdAt || ''),
+    prompt_id: String(i.promptId || ''),
+    purpose: String(i.purpose || ''),
+    take: Number(i.take),
+    filename: String(i.filename || ''),
+    audio: String(i.filename || ''),
+    text: String(i.text || ''),
+    speaker: String(i.speaker || 'speaker1'),
+    language: String(i.language || 'ko'),
+    duration_sec: Number(i.durationSec),
+    sample_rate: Number(i.sampleRate),
+    channels: Number(i.channels || 1),
+    license: String(i.promptLicense || i.license || ''),
+    status: i.accepted ? 'accepted' : 'rejected',
+    accepted: !!i.accepted,
+    quality_gate: i.qualityGate || null
+  };
+}
+/* CORE_END */
+
+(function () {
+  'use strict';
+
+  const SAMPLE_RATE_TARGET = 48000;
+  const CHECK_ICON = { pass: '✓', warn: '!', fail: '✕' };
+  const ACCEPTED_ICON = { accepted: '✓', rejected: '✕' };
+
+  const SAMPLE_PROMPTS = [
+    { prompt_id: 'p0001', text: '안녕하세요, 오늘은 조용한 방에서 목소리를 녹음해 보겠습니다.', license: 'CC-BY-4.0' },
+    { prompt_id: 'p0002', text: '봄바람이 부는 오후에 공원을 천천히 걸었습니다.', license: 'CC-BY-4.0' },
+    { prompt_id: 'p0003', text: '커피 향이 퍼지는 작은 카페에서 책을 읽었어요.', license: 'CC-BY-4.0' },
+    { prompt_id: 'p0004', text: '숫자 삼백오십칠과 오천구백팔십일을 또박또박 읽어 봅니다.', license: 'CC-BY-4.0' },
+    { prompt_id: 'p0005', text: '녹음이 끝나면 파일 이름과 대본 번호가 자동으로 정리됩니다.', license: 'CC-BY-4.0' }
+  ];
+
+  const EXAMPLE_PROFILES = [
+    { id: 'ok_reference', label: '① 정상 기준 신호', desc: '적정 볼륨(RMS 약 -18 dBFS)·클리핑 없음·낮은 잡음' },
+    { id: 'bad_clipping', label: '② 클리핑 왜곡', desc: '과도한 게인으로 파형이 ±1.0에 붙어 잘린 신호' },
+    { id: 'bad_too_quiet', label: '③ 저볼륨', desc: '게인이 너무 낮아 RMS가 -48 dBFS 근처인 신호' },
+    { id: 'bad_noisy', label: '④ 과도한 배경 노이즈', desc: '지속적인 백색 잡음이 섞여 SNR이 매우 낮은 신호' }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+
+  const el = {
+    envNotice: $('envNotice'),
+    roomNoiseBtn: $('roomNoiseBtn'), roomSpeechBtn: $('roomSpeechBtn'),
+    roomProgressFill: $('roomProgressFill'), roomStatus: $('roomStatus'),
+    roomNoiseValue: $('roomNoiseValue'), roomSpeechValue: $('roomSpeechValue'), roomSnrValue: $('roomSnrValue'),
+    roomVerdictBadge: $('roomVerdictBadge'), roomHints: $('roomHints'), noiseFloorNote: $('noiseFloorNote'),
+    promptFileInput: $('promptFileInput'), promptFileBtn: $('promptFileBtn'), samplePromptsBtn: $('samplePromptsBtn'),
+    promptStatus: $('promptStatus'), promptCounter: $('promptCounter'), promptIdLabel: $('promptIdLabel'),
+    currentPromptText: $('currentPromptText'), prevPromptBtn: $('prevPromptBtn'), nextPromptNavBtn: $('nextPromptNavBtn'),
+    promptLicenseLabel: $('promptLicenseLabel'), promptList: $('promptList'),
+    purposeSelect: $('purposeSelect'), speakerInput: $('speakerInput'), licenseSelect: $('licenseSelect'),
+    filenamePreview: $('filenamePreview'), takeHint: $('takeHint'),
+    recordBtn: $('recordBtn'), recordTimer: $('recordTimer'), recordStatus: $('recordStatus'),
+    recordMeterFill: $('recordMeterFill'), recordMeterLabel: $('recordMeterLabel'),
+    resultPanel: $('resultPanel'), resultBadge: $('resultBadge'), resultMeta: $('resultMeta'),
+    resultAcceptedNote: $('resultAcceptedNote'), resultReasons: $('resultReasons'), resultChecks: $('resultChecks'),
+    resultAudio: $('resultAudio'), saveWavBtn: $('saveWavBtn'), rerecordBtn: $('rerecordBtn'), nextAfterBtn: $('nextAfterBtn'),
+    takeSummary: $('takeSummary'), downloadManifestBtn: $('downloadManifestBtn'), takeHistory: $('takeHistory'),
+    historyAudio: $('historyAudio'),
+    exampleRow: $('exampleRow'), exampleStatus: $('exampleStatus'), toast: $('toast')
+  };
+
+  const state = {
+    prompts: [],
+    promptIndex: 0,
+    promptFileLabel: '',
+    purpose: 'read',
+    speaker: 'speaker1',
+    license: 'CC-BY-4.0',
+    noiseFloorDbfs: null,
+    roomResult: null,
+    takes: [],
+    currentTake: null
+  };
+
+  let activeRecording = null;
+  let roomBusy = false;
+  let toastTimer = null;
+  let lastMeterUpdate = 0;
+  const exampleCache = {};
+  let examplePlayer = null;
+  let examplePlayerUrl = null;
+
+  function showToast(message) {
+    el.toast.textContent = message;
+    el.toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.hidden = true; }, 3600);
+  }
+
+  function renderList(container, lines) {
+    container.innerHTML = '';
+    lines.forEach(function (line) {
+      const li = document.createElement('li');
+      li.textContent = line;
+      container.appendChild(li);
+    });
+  }
+
+  function renderChecks(container, checks) {
+    container.innerHTML = '';
+    checks.forEach(function (c) {
+      const li = document.createElement('li');
+      li.className = 'check check-' + c.status;
+      const icon = document.createElement('span');
+      icon.className = 'check-icon';
+      icon.textContent = CHECK_ICON[c.status] || '?';
+      const label = document.createElement('strong');
+      label.textContent = c.label + ': ';
+      const detail = document.createElement('span');
+      detail.textContent = c.detail;
+      li.appendChild(icon);
+      li.appendChild(label);
+      li.appendChild(detail);
+      container.appendChild(li);
+    });
+  }
+
+  function currentPrompt() {
+    return state.prompts[state.promptIndex] || null;
+  }
+
+  function getNextTake(purpose, promptId) {
+    return nextTakeNumber(state.takes.map(function (t) { return t.manifestRow; }), purpose, promptId);
+  }
+
+  function updateNoiseFloorNote() {
+    if (state.noiseFloorDbfs == null) {
+      el.noiseFloorNote.textContent = '방 체크를 건너뛰면 각 녹음 파일의 조용한 구간으로 잡음을 추정합니다.';
+    } else {
+      el.noiseFloorNote.textContent = '방 체크 noise floor: ' + state.noiseFloorDbfs.toFixed(2) + ' dBFS — 녹음 품질 게이트의 SNR 추정에 사용됩니다.';
+    }
+  }
+
+  function refreshControlStates() {
+    const recording = !!activeRecording;
+    const capturing = recording || roomBusy;
+    el.recordBtn.disabled = roomBusy || (!recording && state.prompts.length === 0);
+    el.recordBtn.textContent = recording ? '■ 녹음 중지' : '● 녹음 시작';
+    el.recordBtn.classList.toggle('recording', recording);
+    el.purposeSelect.disabled = recording;
+    el.speakerInput.disabled = recording;
+    el.licenseSelect.disabled = recording;
+    el.promptFileBtn.disabled = recording;
+    el.samplePromptsBtn.disabled = recording;
+    el.prevPromptBtn.disabled = recording || state.prompts.length === 0;
+    el.nextPromptNavBtn.disabled = recording || state.prompts.length === 0;
+    el.roomNoiseBtn.disabled = capturing;
+    el.roomSpeechBtn.disabled = capturing || state.noiseFloorDbfs == null;
+    el.downloadManifestBtn.disabled = recording || state.takes.length === 0;
+    const hasTake = !!state.currentTake && !recording;
+    el.saveWavBtn.disabled = !hasTake;
+    el.nextAfterBtn.disabled = !hasTake;
+    el.rerecordBtn.disabled = state.prompts.length === 0 || recording;
+    el.promptList.classList.toggle('locked', recording);
+    if (state.prompts.length && state.currentTake) {
+      const nextTake = getNextTake(state.purpose, state.currentTake.manifestRow.prompt_id);
+      el.rerecordBtn.textContent = '재녹음 (take' + String(nextTake).padStart(2, '0') + ')';
+    } else {
+      el.rerecordBtn.textContent = '재녹음 (take+1)';
+    }
+  }
+
+  function refreshContext() {
+    const prompt = currentPrompt();
+    if (!prompt) {
+      el.promptCounter.textContent = '문장 0 / 0';
+      el.promptIdLabel.textContent = 'prompt_id: -';
+      el.currentPromptText.textContent = '대본 파일을 불러오거나 내장 샘플 대본을 눌러 주세요.';
+      el.promptLicenseLabel.textContent = '';
+      el.filenamePreview.textContent = '대본을 불러오면 자동 생성됩니다.';
+      el.takeHint.textContent = '';
+      refreshControlStates();
+      return;
+    }
+    el.promptCounter.textContent = '문장 ' + (state.promptIndex + 1) + ' / ' + state.prompts.length;
+    el.promptIdLabel.textContent = 'prompt_id: ' + prompt.prompt_id;
+    el.currentPromptText.textContent = prompt.text;
+    el.promptLicenseLabel.textContent = prompt.license ? '대본 라이선스: ' + prompt.license : '';
+    const nextTake = getNextTake(state.purpose, prompt.prompt_id);
+    let filename;
+    try {
+      filename = buildStandardFilename(state.purpose, prompt.prompt_id, nextTake);
+    } catch (err) {
+      filename = '(파일명을 만들 수 없습니다: ' + err.message + ')';
+    }
+    el.filenamePreview.textContent = filename;
+    el.takeHint.textContent = 'take ' + String(nextTake).padStart(2, '0') + ' · 파일명은 자동으로 정해지며 take는 겹치지 않습니다.';
+    refreshControlStates();
+  }
+
+  function renderPromptList() {
+    el.promptList.innerHTML = '';
+    if (!state.prompts.length) {
+      const empty = document.createElement('div');
+      empty.className = 'hint';
+      empty.style.padding = '10px';
+      empty.textContent = '대본 목록이 비어 있습니다.';
+      el.promptList.appendChild(empty);
+      return;
+    }
+    state.prompts.forEach(function (p, idx) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'prompt-item' + (idx === state.promptIndex ? ' active' : '');
+      const pid = document.createElement('span');
+      pid.className = 'pid';
+      pid.textContent = p.prompt_id;
+      const ptext = document.createElement('span');
+      ptext.className = 'ptext';
+      ptext.textContent = p.text;
+      btn.appendChild(pid);
+      btn.appendChild(ptext);
+      const acceptedCount = state.takes.filter(function (t) {
+        return t.manifestRow.prompt_id === p.prompt_id && t.manifestRow.accepted;
+      }).length;
+      if (acceptedCount > 0) {
+        const chip = document.createElement('span');
+        chip.className = 'pchip';
+        chip.textContent = '합격 ' + acceptedCount;
+        btn.appendChild(chip);
+      }
+      btn.addEventListener('click', function () {
+        if (activeRecording) return;
+        selectPrompt(idx);
+      });
+      el.promptList.appendChild(btn);
+    });
+  }
+
+  function selectPrompt(idx) {
+    if (!state.prompts.length) return;
+    state.promptIndex = ((idx % state.prompts.length) + state.prompts.length) % state.prompts.length;
+    state.currentTake = null;
+    clearResultPanel();
+    renderPromptList();
+    refreshContext();
+  }
+
+  function setPromptStatus(text, isError) {
+    el.promptStatus.textContent = text;
+    el.promptStatus.classList.toggle('error', !!isError);
+  }
+
+  function setRecordStatus(text, isError) {
+    el.recordStatus.textContent = text;
+    el.recordStatus.classList.toggle('error', !!isError);
+  }
+
+  function setRoomStatus(text, isError) {
+    el.roomStatus.textContent = text;
+    el.roomStatus.classList.toggle('error', !!isError);
+  }
+
+  function setExampleStatus(text, isError) {
+    el.exampleStatus.textContent = text;
+    el.exampleStatus.classList.toggle('error', !!isError);
+  }
+
+  function showRoomProgress(frac) {
+    el.roomProgressFill.style.width = Math.max(0, Math.min(100, frac * 100)) + '%';
+  }
+
+  function loadPromptsFromText(text, fileName, label) {
+    const parsed = parsePromptsText(text, fileName);
+    if (!parsed.prompts.length) {
+      const reason = parsed.errors.length ? parsed.errors[0].reason : '유효한 문장이 없습니다';
+      setPromptStatus('대본을 읽지 못했습니다: ' + reason, true);
+      showToast('대본을 읽지 못했습니다: ' + reason);
+      return;
+    }
+    state.prompts = parsed.prompts;
+    state.promptIndex = 0;
+    state.promptFileLabel = label || fileName || '대본';
+    state.currentTake = null;
+    clearResultPanel();
+    renderPromptList();
+    refreshContext();
+    const skipped = parsed.errors.length ? ' (건너뛴 줄 ' + parsed.errors.length + '개)' : '';
+    setPromptStatus('대본 ' + parsed.prompts.length + '문장을 불러왔습니다 · 형식 ' + parsed.format + skipped);
+    setRecordStatus('녹음할 준비가 되었습니다. ● 녹음 시작을 누르세요.');
+  }
+
+  function clearResultPanel() {
+    el.resultPanel.hidden = true;
+    el.resultBadge.textContent = '통과';
+    el.resultBadge.className = 'badge gate-pass';
+    el.resultMeta.textContent = '';
+    el.resultAcceptedNote.textContent = '';
+    el.resultReasons.innerHTML = '';
+    el.resultChecks.innerHTML = '';
+    try {
+      el.resultAudio.pause();
+      el.resultAudio.removeAttribute('src');
+      el.resultAudio.load();
+    } catch (err) { /* ignore */ }
+    refreshControlStates();
+  }
+
+  function renderResult(take) {
+    const row = take.manifestRow;
+    const report = row.quality_gate;
+    el.resultPanel.hidden = false;
+    el.resultBadge.textContent = report.verdict;
+    el.resultBadge.className = 'badge gate-' + report.status;
+    el.resultMeta.textContent = row.filename + ' · ' + report.duration_sec.toFixed(2) + '초 · RMS ' + report.rms_dbfs.toFixed(2) + ' dBFS · 피크 ' + report.peak_dbfs.toFixed(2) + ' dBFS';
+    el.resultAcceptedNote.textContent = row.accepted
+      ? '상태: accepted — WAV 저장 또는 다음 문장으로 진행할 수 있습니다.'
+      : '상태: rejected — 이 take는 매니페스트에 rejected로 기록됩니다. 재녹음을 권장합니다.';
+    el.resultReasons.innerHTML = '';
+    if (report.reasons.length) {
+      report.reasons.forEach(function (reason) {
+        const li = document.createElement('li');
+        li.className = 'check check-' + reason.status;
+        const icon = document.createElement('span');
+        icon.className = 'check-icon';
+        icon.textContent = CHECK_ICON[reason.status] || '?';
+        const label = document.createElement('strong');
+        label.textContent = reason.label + ': ';
+        const detail = document.createElement('span');
+        detail.textContent = reason.detail;
+        li.appendChild(icon);
+        li.appendChild(label);
+        li.appendChild(detail);
+        el.resultReasons.appendChild(li);
+      });
+    } else {
+      const li = document.createElement('li');
+      li.className = 'check check-pass';
+      li.textContent = '실패 사유 없음 — 모든 자동 검사를 통과했습니다.';
+      el.resultReasons.appendChild(li);
+    }
+    renderChecks(el.resultChecks, report.checks);
+    try {
+      el.resultAudio.src = take.url;
+      el.resultAudio.load();
+    } catch (err) { /* ignore */ }
+    refreshControlStates();
+  }
+
+  function renderTakeHistory() {
+    const total = state.takes.length;
+    const accepted = state.takes.filter(function (t) { return t.manifestRow.accepted; }).length;
+    el.takeSummary.textContent = '총 ' + total + '개 (합격 ' + accepted + ' · 불합격 ' + (total - accepted) + ')';
+    el.downloadManifestBtn.disabled = activeRecording || total === 0;
+    el.takeHistory.innerHTML = '';
+    if (!total) {
+      const empty = document.createElement('span');
+      empty.className = 'hint';
+      empty.textContent = '아직 녹음한 take가 없습니다.';
+      el.takeHistory.appendChild(empty);
+      return;
+    }
+    state.takes.slice().reverse().forEach(function (take) {
+      const row = take.manifestRow;
+      const div = document.createElement('div');
+      div.className = 'take-row';
+      const badge = document.createElement('span');
+      badge.className = 'badge ' + (row.accepted ? 'accepted' : 'rejected');
+      badge.textContent = ACCEPTED_ICON[row.status] + ' ' + row.status;
+      const fname = document.createElement('span');
+      fname.className = 'fname';
+      fname.textContent = row.filename;
+      const tmeta = document.createElement('span');
+      tmeta.className = 'tmeta';
+      tmeta.textContent = row.prompt_id + ' · ' + row.purpose + ' · take' + String(row.take).padStart(2, '0') + ' · ' + row.duration_sec.toFixed(2) + '초 · ' + row.quality_gate.verdict;
+      const listenBtn = document.createElement('button');
+      listenBtn.type = 'button';
+      listenBtn.className = 'small';
+      listenBtn.textContent = '듣기';
+      listenBtn.addEventListener('click', function () {
+        try {
+          el.historyAudio.hidden = false;
+          el.historyAudio.src = take.url;
+          el.historyAudio.play().catch(function () {});
+        } catch (err) { /* ignore */ }
+      });
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'small';
+      saveBtn.textContent = '저장';
+      saveBtn.addEventListener('click', function () {
+        triggerDownload(take.blob, row.filename);
+      });
+      div.appendChild(badge);
+      div.appendChild(fname);
+      div.appendChild(tmeta);
+      div.appendChild(listenBtn);
+      div.appendChild(saveBtn);
+      el.takeHistory.appendChild(div);
+    });
+  }
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  // --- 마이크 캡처 (AudioWorklet 인라인 Blob, 실패 시 ScriptProcessorNode) ---
+  async function ensureMic() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      const err = new Error('이 브라우저는 마이크 녹음(getUserMedia)을 지원하지 않습니다.');
+      err.name = 'NotSupportedError';
+      throw err;
+    }
+    return navigator.mediaDevices.getUserMedia({
+      audio: {
+        channelCount: { ideal: 1 },
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false,
+        sampleRate: { ideal: SAMPLE_RATE_TARGET }
+      },
+      video: false
+    });
+  }
+
+  function describeMicError(err) {
+    const name = err && err.name ? err.name : '';
+    if (name === 'NotAllowedError' || name === 'SecurityError') {
+      return '마이크 권한이 거부되었거나 이 페이지에서 마이크를 사용할 수 없습니다. 주소창의 마이크 권한을 허용하고, file://로 열었다면 로컬 서버(http://localhost)로 다시 열어 보세요.';
+    }
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+      return '마이크 장치를 찾지 못했습니다. 마이크 연결을 확인하세요.';
+    }
+    if (name === 'NotReadableError') {
+      return '다른 프로그램이 마이크를 사용 중입니다. 통화·녹음 앱을 닫고 다시 시도하세요.';
+    }
+    if (name === 'NotSupportedError') return err.message;
+    return '마이크를 시작하지 못했습니다: ' + (err && err.message ? err.message : String(err));
+  }
+
+  const WORKLET_SOURCE = [
+    'class PcmCaptureProcessor extends AudioWorkletProcessor {',
+    '  process(inputs) {',
+    '    const input = inputs[0];',
+    '    if (input && input[0] && input[0].length) {',
+    '      const src = input[0];',
+    '      const copy = new Float32Array(src.length);',
+    '      copy.set(src);',
+    "      this.port.postMessage(copy, [copy.buffer]);",
+    '    }',
+    '    return true;',
+    '  }',
+    '}',
+    "registerProcessor('pcm-capture-processor', PcmCaptureProcessor);"
+  ].join('\n');
+
+  async function startCapture(options) {
+    const opts = options || {};
+    const stream = await ensureMic();
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) {
+      stream.getTracks().forEach(function (t) { t.stop(); });
+      const err = new Error('이 브라우저는 Web Audio API를 지원하지 않습니다.');
+      err.name = 'NotSupportedError';
+      throw err;
+    }
+    let ctx;
+    try {
+      ctx = new AudioCtx({ sampleRate: SAMPLE_RATE_TARGET });
+    } catch (err) {
+      ctx = new AudioCtx();
+    }
+    if (ctx.state === 'suspended') {
+      try { await ctx.resume(); } catch (err) { /* ignore */ }
+    }
+    const source = ctx.createMediaStreamSource(stream);
+    const chunks = [];
+    const onLevel = typeof opts.onLevel === 'function' ? opts.onLevel : null;
+
+    function pushChunk(floatData) {
+      const copy = new Float32Array(floatData.length);
+      copy.set(floatData);
+      chunks.push(copy);
+      if (onLevel && copy.length) {
+        let ss = 0;
+        for (let i = 0; i < copy.length; i++) ss += copy[i] * copy[i];
+        onLevel(Math.sqrt(ss / copy.length));
+      }
+    }
+
+    let node = null;
+    let usedWorklet = false;
+    if (ctx.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
+      let moduleLoaded = false;
+      // 1순위: 인라인 Blob URL. file://처럼 opaque origin에서 Blob 로딩이 막히면 data URL로 재시도한다.
+      try {
+        const blobUrl = URL.createObjectURL(new Blob([WORKLET_SOURCE], { type: 'application/javascript' }));
+        try {
+          await ctx.audioWorklet.addModule(blobUrl);
+        } finally {
+          URL.revokeObjectURL(blobUrl);
+        }
+        moduleLoaded = true;
+      } catch (blobErr) {
+        try {
+          const dataUrl = 'data:application/javascript;charset=utf-8,' + encodeURIComponent(WORKLET_SOURCE);
+          await ctx.audioWorklet.addModule(dataUrl);
+          moduleLoaded = true;
+        } catch (dataErr) {
+          console.warn('AudioWorklet을 사용할 수 없어 ScriptProcessorNode로 대체합니다.', dataErr);
+        }
+      }
+      if (moduleLoaded) {
+        try {
+          node = new AudioWorkletNode(ctx, 'pcm-capture-processor', {
+            numberOfInputs: 1,
+            numberOfOutputs: 1,
+            channelCount: 1,
+            channelCountMode: 'explicit'
+          });
+          node.port.onmessage = function (ev) { pushChunk(ev.data); };
+          source.connect(node);
+          const mute = ctx.createGain();
+          mute.gain.value = 0;
+          node.connect(mute);
+          mute.connect(ctx.destination);
+          usedWorklet = true;
+        } catch (err) {
+          console.warn('AudioWorkletNode를 만들 수 없어 ScriptProcessorNode로 대체합니다.', err);
+          try { if (node) node.disconnect(); } catch (e) { /* ignore */ }
+          node = null;
+        }
+      }
+    }
+    if (!usedWorklet) {
+      node = ctx.createScriptProcessor(4096, 1, 1);
+      node.onaudioprocess = function (ev) { pushChunk(ev.inputBuffer.getChannelData(0)); };
+      source.connect(node);
+      const mute = ctx.createGain();
+      mute.gain.value = 0;
+      node.connect(mute);
+      mute.connect(ctx.destination);
+    }
+
+    const capture = {
+      ctx: ctx,
+      stream: stream,
+      source: source,
+      node: node,
+      chunks: chunks,
+      sampleRate: ctx.sampleRate,
+      stopped: false,
+      stop: async function () {
+        if (capture.stopped) {
+          return capture.collect();
+        }
+        capture.stopped = true;
+        try { source.disconnect(); } catch (err) { /* ignore */ }
+        try { node.disconnect(); } catch (err) { /* ignore */ }
+        if (node && node.port) node.port.onmessage = null;
+        if (node && 'onaudioprocess' in node) node.onaudioprocess = null;
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        try { await ctx.close(); } catch (err) { /* ignore */ }
+        return capture.collect();
+      },
+      collect: function () {
+        let total = 0;
+        chunks.forEach(function (c) { total += c.length; });
+        const out = new Float32Array(total);
+        let offset = 0;
+        chunks.forEach(function (c) { out.set(c, offset); offset += c.length; });
+        return { samples: out, sampleRate: capture.sampleRate };
+      }
+    };
+    return capture;
+  }
+
+  async function recordTimed(durationMs, options) {
+    const opts = options || {};
+    const capture = await startCapture({ onLevel: opts.onLevel });
+    const start = performance.now();
+    try {
+      await new Promise(function (resolve) {
+        function tick() {
+          const elapsed = performance.now() - start;
+          if (opts.onProgress) opts.onProgress(Math.min(1, elapsed / durationMs));
+          if (elapsed >= durationMs) { resolve(); return; }
+          setTimeout(tick, 50);
+        }
+        tick();
+      });
+      return await capture.stop();
+    } catch (err) {
+      try { await capture.stop(); } catch (e) { /* ignore */ }
+      throw err;
+    }
+  }
+
+  async function runRoomNoise() {
+    if (roomBusy || activeRecording) return;
+    roomBusy = true;
+    refreshControlStates();
+    showRoomProgress(0);
+    setRoomStatus('① 3초 동안 아무 말 없이 조용히 기다려 주세요…');
+    try {
+      const result = await recordTimed(3000, { onProgress: showRoomProgress });
+      const level = measureLevel(result.samples, result.sampleRate);
+      state.noiseFloorDbfs = level.rms_dbfs;
+      state.roomResult = null;
+      el.roomNoiseValue.textContent = level.rms_dbfs.toFixed(2) + ' dBFS (' + level.duration_sec.toFixed(2) + '초)';
+      el.roomSpeechValue.textContent = '측정 전';
+      el.roomSnrValue.textContent = '측정 전';
+      el.roomVerdictBadge.hidden = true;
+      el.roomHints.innerHTML = '';
+      updateNoiseFloorNote();
+      setRoomStatus('① 배경 소음 측정 완료. 이제 ② 3초 테스트 발성을 진행하세요. 평소 목소리로 대본 한 문장을 읽어 주세요.');
+    } catch (err) {
+      setRoomStatus(describeMicError(err), true);
+    } finally {
+      roomBusy = false;
+      refreshControlStates();
+    }
+  }
+
+  async function runRoomSpeech() {
+    if (roomBusy || activeRecording) return;
+    if (state.noiseFloorDbfs == null) {
+      setRoomStatus('먼저 ① 3초 침묵 녹음으로 배경 소음을 측정하세요.');
+      return;
+    }
+    roomBusy = true;
+    refreshControlStates();
+    showRoomProgress(0);
+    setRoomStatus('② 3초 동안 평소 목소리로 대본 한 문장을 읽어 주세요…');
+    try {
+      const result = await recordTimed(3000, { onProgress: showRoomProgress });
+      const level = measureLevel(result.samples, result.sampleRate);
+      const verdict = evaluateRoomCheck({
+        noiseFloorDbfs: state.noiseFloorDbfs,
+        speechRmsDbfs: level.rms_dbfs,
+        speechPeakDbfs: level.peak_dbfs
+      });
+      state.roomResult = { level: level, verdict: verdict };
+      el.roomSpeechValue.textContent = 'RMS ' + level.rms_dbfs.toFixed(2) + ' · 피크 ' + level.peak_dbfs.toFixed(2) + ' dBFS';
+      el.roomSnrValue.textContent = verdict.snr_db.toFixed(2) + ' dB';
+      el.roomVerdictBadge.hidden = false;
+      el.roomVerdictBadge.textContent = verdict.label;
+      el.roomVerdictBadge.className = 'badge room-' + verdict.verdict;
+      renderList(el.roomHints, verdict.hints);
+      setRoomStatus('② 방 체크 결과: ' + verdict.label + '. 필요하면 ①부터 다시 측정할 수 있습니다.');
+    } catch (err) {
+      setRoomStatus(describeMicError(err), true);
+    } finally {
+      roomBusy = false;
+      refreshControlStates();
+    }
+  }
+
+  function updateMeter(rms) {
+    const now = performance.now();
+    if (now - lastMeterUpdate < 50) return;
+    lastMeterUpdate = now;
+    const db = rms > 0 ? Math.max(-60, 20 * Math.log10(rms)) : -60;
+    const pct = Math.max(0, Math.min(100, (db + 60) / 60 * 100));
+    el.recordMeterFill.style.width = pct.toFixed(1) + '%';
+    el.recordMeterLabel.textContent = db.toFixed(1) + ' dBFS';
+  }
+
+  function resetMeter() {
+    el.recordMeterFill.style.width = '0%';
+    el.recordMeterLabel.textContent = '-60.0 dBFS';
+  }
+
+  function updateRecordingClock() {
+    if (!activeRecording) return;
+    const elapsed = (performance.now() - activeRecording.t0) / 1000;
+    el.recordTimer.textContent = elapsed.toFixed(2) + '초 / 권장 3–10초';
+    el.recordTimer.classList.toggle('over', elapsed > 10);
+    el.recordTimer.classList.toggle('under', elapsed < 3);
+  }
+
+  async function startManualRecording() {
+    if (activeRecording || roomBusy) return;
+    if (!state.prompts.length) {
+      setRecordStatus('먼저 대본을 불러오세요.', true);
+      return;
+    }
+    state.currentTake = null;
+    clearResultPanel();
+    setRecordStatus('마이크를 준비하는 중…');
+    try {
+      const capture = await startCapture({ onLevel: updateMeter });
+      activeRecording = { capture: capture, t0: performance.now(), startedAt: new Date(), timer: null, stopping: false };
+      activeRecording.timer = setInterval(updateRecordingClock, 50);
+      updateRecordingClock();
+      setRecordStatus('녹음 중입니다. 다 읽은 뒤 ■ 녹음 중지를 누르세요. (권장 3–10초)');
+      refreshControlStates();
+    } catch (err) {
+      activeRecording = null;
+      resetMeter();
+      setRecordStatus(describeMicError(err), true);
+      refreshControlStates();
+    }
+  }
+
+  function finalizeTake(samples, sampleRate, recordedAt) {
+    const prompt = currentPrompt();
+    if (!prompt) return;
+    if (!samples || !samples.length) {
+      setRecordStatus('녹음된 샘플이 없습니다. 다시 시도하세요.', true);
+      return;
+    }
+    const report = analyzePcmSamples(samples, sampleRate, { noiseFloorDbfs: state.noiseFloorDbfs });
+    const wavBytes = encodeMono16Wav(samples, sampleRate);
+    const blob = new Blob([wavBytes], { type: 'audio/wav' });
+    const purpose = state.purpose;
+    const takeNo = getNextTake(purpose, prompt.prompt_id);
+    const filename = buildStandardFilename(purpose, prompt.prompt_id, takeNo);
+    if (state.takes.some(function (t) { return t.manifestRow.filename === filename; })) {
+      setRecordStatus('파일명 충돌로 저장을 중단했습니다: ' + filename, true);
+      return;
+    }
+    const accepted = report.status !== 'fail';
+    const speaker = el.speakerInput.value.trim() || state.speaker || 'speaker1';
+    const license = el.licenseSelect ? el.licenseSelect.value : state.license;
+    const manifestRow = buildManifestRow({
+      createdAt: recordedAt.toISOString(),
+      promptId: prompt.prompt_id,
+      purpose: purpose,
+      take: takeNo,
+      filename: filename,
+      text: prompt.text,
+      speaker: speaker,
+      language: 'ko',
+      promptLicense: prompt.license,
+      license: license,
+      durationSec: report.duration_sec,
+      sampleRate: report.sample_rate,
+      channels: 1,
+      accepted: accepted,
+      qualityGate: report
+    });
+    const take = {
+      manifestRow: manifestRow,
+      blob: blob,
+      url: URL.createObjectURL(blob),
+      report: report
+    };
+    state.takes.push(take);
+    state.currentTake = take;
+    renderResult(take);
+    renderTakeHistory();
+    renderPromptList();
+    refreshContext();
+    setRecordStatus('녹음 완료: ' + filename + ' — ' + report.verdict + ' (' + manifestRow.status + ')');
+    showToast(filename + ' · ' + report.verdict);
+  }
+
+  async function stopManualRecording() {
+    const rec = activeRecording;
+    if (!rec || rec.stopping) return;
+    rec.stopping = true;
+    if (rec.timer) clearInterval(rec.timer);
+    setRecordStatus('녹음을 마무리하고 품질 게이트를 계산하는 중…');
+    try {
+      const result = await rec.capture.stop();
+      activeRecording = null;
+      resetMeter();
+      el.recordTimer.classList.remove('over', 'under');
+      el.recordTimer.textContent = '0.00초 / 권장 3–10초';
+      finalizeTake(result.samples, result.sampleRate, rec.startedAt);
+    } catch (err) {
+      activeRecording = null;
+      resetMeter();
+      setRecordStatus('녹음을 마치지 못했습니다: ' + (err && err.message ? err.message : String(err)), true);
+    }
+    refreshControlStates();
+  }
+
+  function bindEvents() {
+    el.roomNoiseBtn.addEventListener('click', runRoomNoise);
+    el.roomSpeechBtn.addEventListener('click', runRoomSpeech);
+
+    el.promptFileBtn.addEventListener('click', function () {
+      if (!activeRecording) el.promptFileInput.click();
+    });
+    el.promptFileInput.addEventListener('change', async function () {
+      const file = el.promptFileInput.files && el.promptFileInput.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        loadPromptsFromText(text, file.name, file.name);
+      } catch (err) {
+        setPromptStatus('파일을 읽지 못했습니다: ' + (err && err.message ? err.message : String(err)), true);
+      }
+      el.promptFileInput.value = '';
+    });
+    el.samplePromptsBtn.addEventListener('click', function () {
+      if (activeRecording) return;
+      const jsonl = SAMPLE_PROMPTS.map(function (p) { return JSON.stringify(p); }).join('\n');
+      loadPromptsFromText(jsonl, 'sample_prompts.jsonl', '내장 샘플 대본 5문장');
+    });
+
+    el.prevPromptBtn.addEventListener('click', function () {
+      if (activeRecording) return;
+      selectPrompt(state.promptIndex - 1);
+    });
+    el.nextPromptNavBtn.addEventListener('click', function () {
+      if (activeRecording) return;
+      selectPrompt(state.promptIndex + 1);
+    });
+    el.purposeSelect.addEventListener('change', function () {
+      state.purpose = el.purposeSelect.value === 'shadow' ? 'shadow' : 'read';
+      state.currentTake = null;
+      clearResultPanel();
+      refreshContext();
+    });
+    el.speakerInput.addEventListener('input', function () {
+      state.speaker = el.speakerInput.value.trim() || 'speaker1';
+    });
+    el.licenseSelect.addEventListener('change', function () {
+      state.license = el.licenseSelect.value;
+    });
+
+    el.recordBtn.addEventListener('click', function () {
+      if (activeRecording) stopManualRecording();
+      else startManualRecording();
+    });
+    el.rerecordBtn.addEventListener('click', function () {
+      if (activeRecording || roomBusy) return;
+      startManualRecording();
+    });
+    el.nextAfterBtn.addEventListener('click', function () {
+      if (activeRecording) return;
+      selectPrompt(state.promptIndex + 1);
+    });
+    el.saveWavBtn.addEventListener('click', function () {
+      if (!state.currentTake) return;
+      triggerDownload(state.currentTake.blob, state.currentTake.manifestRow.filename);
+    });
+    el.downloadManifestBtn.addEventListener('click', function () {
+      if (!state.takes.length) return;
+      const lines = state.takes.map(function (t) { return JSON.stringify(t.manifestRow); });
+      const blob = new Blob([lines.join('\n') + '\n'], { type: 'application/x-ndjson' });
+      triggerDownload(blob, 'recordings.jsonl');
+    });
+  }
+
+  // --- 합성 비교 신호 (실제 사람 목소리가 아닌 참고 신호) ---
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function addGaussianNoise(samples, noiseRmsDbfs, rng) {
+    const sigma = Math.pow(10, noiseRmsDbfs / 20);
+    for (let i = 0; i < samples.length; i++) {
+      const u1 = Math.max(rng(), 1e-12);
+      const u2 = rng();
+      const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      samples[i] += z * sigma;
+    }
+  }
+
+  function synthReferenceSamples(profile) {
+    const sr = SAMPLE_RATE_TARGET;
+    const duration = 5.0;
+    const n = Math.round(sr * duration);
+    const out = new Float32Array(n);
+    const rng = mulberry32(20261222);
+    const lead = 0.30;
+    const tail = 0.30;
+    const syll = 0.45;
+    const gap = 0.10;
+    const cycle = syll + gap;
+    const weights = [1.0, 0.55, 0.35, 0.22, 0.14, 0.09, 0.06];
+    let phase = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / sr;
+      if (t < lead || t > duration - tail) continue;
+      const local = t - lead;
+      const pos = local % cycle;
+      if (pos >= syll) continue;
+      const sylIdx = Math.floor(local / cycle);
+      const u = pos / syll;
+      const env = Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), 0.6);
+      const f0 = 132 + 10 * Math.sin(2 * Math.PI * 0.8 * t + sylIdx) + 3 * Math.sin(2 * Math.PI * 5 * t);
+      phase += 2 * Math.PI * f0 / sr;
+      let v = 0;
+      for (let h = 0; h < weights.length; h++) v += weights[h] * Math.sin((h + 1) * phase);
+      out[i] = v * env;
+    }
+    let ss = 0;
+    let count = 0;
+    for (let i = 0; i < n; i++) {
+      if (out[i] !== 0) { ss += out[i] * out[i]; count++; }
+    }
+    const activeRms = count ? Math.sqrt(ss / count) : 1;
+    const gain = activeRms > 0 ? Math.pow(10, -18 / 20) / activeRms : 1;
+    for (let i = 0; i < n; i++) out[i] *= gain;
+
+    if (profile === 'ok_reference') {
+      addGaussianNoise(out, -68, rng);
+    } else if (profile === 'bad_clipping') {
+      for (let i = 0; i < n; i++) {
+        const v = out[i] * 5.0;
+        out[i] = v > 1 ? 1 : (v < -1 ? -1 : v);
+      }
+      addGaussianNoise(out, -68, rng);
+    } else if (profile === 'bad_too_quiet') {
+      const quietGain = Math.pow(10, -30 / 20);
+      for (let i = 0; i < n; i++) out[i] *= quietGain;
+      addGaussianNoise(out, -85, rng);
+    } else if (profile === 'bad_noisy') {
+      addGaussianNoise(out, -24, rng);
+    }
+    return out;
+  }
+
+  function buildExamplePanel() {
+    el.exampleRow.innerHTML = '';
+    EXAMPLE_PROFILES.forEach(function (profile) {
+      const samples = synthReferenceSamples(profile.id);
+      const report = analyzePcmSamples(samples, SAMPLE_RATE_TARGET, {});
+      exampleCache[profile.id] = { label: profile.label, samples: samples, report: report, blobUrl: null };
+      const row = document.createElement('div');
+      row.className = 'example-item';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'primary small';
+      btn.textContent = '▶ ' + profile.label;
+      btn.addEventListener('click', function () { playExample(profile.id); });
+      const desc = document.createElement('span');
+      desc.className = 'edesc';
+      desc.textContent = profile.desc + ' · 합성 참고 신호(사람 목소리 아님)';
+      const badge = document.createElement('span');
+      badge.className = 'badge gate-' + report.status;
+      badge.textContent = '게이트 판정: ' + report.verdict;
+      row.appendChild(btn);
+      row.appendChild(desc);
+      row.appendChild(badge);
+      el.exampleRow.appendChild(row);
+    });
+    setExampleStatus('4종 합성 참고 신호가 준비되었습니다. 버튼을 누르면 이 브라우저에서 합성한 WAV가 재생됩니다.');
+  }
+
+  function playExample(id) {
+    const item = exampleCache[id];
+    if (!item) return;
+    try {
+      if (examplePlayer) examplePlayer.pause();
+      if (examplePlayerUrl) URL.revokeObjectURL(examplePlayerUrl);
+      const wav = encodeMono16Wav(item.samples, SAMPLE_RATE_TARGET);
+      const blob = new Blob([wav], { type: 'audio/wav' });
+      examplePlayerUrl = URL.createObjectURL(blob);
+      if (!examplePlayer) examplePlayer = new Audio();
+      examplePlayer.src = examplePlayerUrl;
+      const label = item.label;
+      examplePlayer.onended = function () {
+        setExampleStatus('재생 끝: ' + label + ' (합성 참고 신호)');
+      };
+      const p = examplePlayer.play();
+      if (p && p.then) {
+        p.then(function () {
+          setExampleStatus('재생 중: ' + label + ' (합성 참고 신호) · 게이트 판정: ' + item.report.verdict);
+        }).catch(function (err) {
+          setExampleStatus('재생하지 못했습니다: ' + (err && err.message ? err.message : String(err)), true);
+        });
+      }
+    } catch (err) {
+      setExampleStatus('재생하지 못했습니다: ' + (err && err.message ? err.message : String(err)), true);
+    }
+  }
+
+  function init() {
+    if (!window.isSecureContext) {
+      el.envNotice.classList.add('warnbox');
+      el.envNotice.innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.textContent = '주의: ';
+      el.envNotice.appendChild(strong);
+      el.envNotice.appendChild(document.createTextNode('이 페이지는 보안 컨텍스트가 아니어서 브라우저가 마이크 권한을 막을 수 있습니다. 로컬 서버(http://localhost)로 여세요. '));
+      el.envNotice.appendChild(document.createTextNode('녹음·분석은 모두 브라우저 안에서만 처리됩니다.'));
+    }
+    bindEvents();
+    renderPromptList();
+    renderTakeHistory();
+    updateNoiseFloorNote();
+    refreshContext();
+    setTimeout(buildExamplePanel, 30);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

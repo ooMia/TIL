@@ -1,0 +1,31 @@
+{
+  "action": "synchronize",
+  "number": 34,
+  "pull_request": {
+    "number": 34,
+    "title": "docs: 설치 안내 예시를 실제 명령과 맞춤",
+    "state": "open",
+    "body": "설치 명령 예시를 실제 패키지 이름에 맞게 고쳤습니다. 검토 부탁드립니다.",
+    "changed_files": 2,
+    "additions": 15,
+    "deletions": 4,
+    "head": {
+      "sha": "1111111111111111111111111111111111111111",
+      "ref": "docs/fix-install-example"
+    },
+    "base": {
+      "sha": "2222222222222222222222222222222222222222",
+      "ref": "main"
+    }
+  },
+  "repository": {
+    "full_name": "example-org/example-repo",
+    "html_url": "https://github.com/example-org/example-repo",
+    "private": false,
+    "default_branch": "main"
+  },
+  "sender": {
+    "login": "example-user",
+    "type": "User"
+  }
+}

@@ -1,0 +1,20 @@
+# 복사해서 사용: cp terraform.tfvars.example terraform.tfvars
+# terraform.tfvars 는 .gitignore 대상이라 커밋되지 않는다.
+# 꺾쇠(<...>) 자리를 실제 값으로 바꾼다. 실제 프로젝트 ID·저장소 URL 은 저장소에 커밋하지 않는다.
+
+project_id = "<PROJECT_ID>"
+repo_url   = "https://github.com/<GITHUB_OWNER>/<REPO>.git"
+repo_ref   = "main"
+
+region       = "asia-northeast3"
+zone         = "asia-northeast3-a"
+instance_name = "one-gateway"
+machine_type  = "e2-small"
+
+# 기본값은 IAP TCP 전달 공식 범위다. 직접 SSH 를 열려면 운영자 CIDR 로 대체한다.
+# 0.0.0.0/0 은 variables.tf validation 이 거부한다.
+ssh_source_ranges = ["35.235.240.0/20"]
+
+boot_disk_size_gb = 20
+boot_image_project = "debian-cloud"
+boot_image_family  = "debian-12"

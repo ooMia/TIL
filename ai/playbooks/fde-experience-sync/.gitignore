@@ -1,0 +1,12 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# 로컬 동기화 상태·잠금·게시 영수증 (작업 폴더에서도 같은 패턴을 .gitignore에 둔다)
+.import.lock
+.import-state.json
+.publish.lock
+.publish-state-*.json
+
+# 템플릿 sparse 체크아웃 캐시
+.template-checkout/

@@ -1,0 +1,38 @@
+# ai/playbooks — 모듈형 플레이북 진입점
+
+`ai/playbooks/<name>/`은 **replay 가능한 모듈형 플레이북** 모음이다. 각 폴더는 독립적이며, `README.md`가 그 플레이북의 진입점이다.
+규칙·원칙은 [`../CHARTER.md`](../CHARTER.md), 판단 기준은 [`../OWNER_PROFILE.md`](../OWNER_PROFILE.md)를 따른다.
+플레이북에는 **비밀값·실제 IP·실제 도메인·개인 경로를 넣지 않는다**(플레이스홀더만).
+
+## 목록과 테스트 명령
+
+저장소 루트에서 실행하는 명령이다(별도 표기가 없으면 루트 기준). 각 플레이북의 상세 검증 방법은 해당 `README.md`를 본다.
+
+| 플레이북 | 내용 | 테스트 |
+| --- | --- | --- |
+| [`agent-collab-poc`](agent-collab-poc/README.md) | Pickle × Claude Duet 로컬-원격 협업 PoC(Draft PR 왕복 1사이클) | `python3 -m unittest discover -s ai/playbooks/agent-collab-poc/scripts -p "test_*.py"` |
+| [`canvas-core-mcp`](canvas-core-mcp/README.md) | canvas-core-mcp 추출·원격 MCP 전환 | — (신규 스킬·문서) |
+| [`docker-windows-config`](docker-windows-config/README.md) | Windows Docker Desktop 설정(`settings-store.json` + `.wslconfig`) 점검·백업·패치·복구 | `python3 -m unittest discover -s ai/playbooks/docker-windows-config/scripts -p "test_*.py"` |
+| [`fde-experience-sync`](fde-experience-sync/README.md) | FDE 경험 동기화·멱등 게시 | `python3 -m unittest discover -s ai/playbooks/fde-experience-sync/scripts/tests` |
+| [`gcp-finops`](gcp-finops/README.md) | GCP FinOps 점검(예산·알림, VM 숨은 과금) | `bash ai/playbooks/gcp-finops/scripts/test-audit-vm-finops.sh` |
+| [`gemini-free-router`](gemini-free-router/README.md) | Gemini 무료 티어 라우터(Docker · Cloudflare AI Gateway 하이브리드) | `(cd ai/playbooks/gemini-free-router && python3 test_router.py)` |
+| [`mcp-web-stack`](mcp-web-stack/README.md) | mcp-web-stack 배포(검색·크롤링 MCP + Caddy + 터널) | — (배포 절차서·스캐폴드) |
+| [`mcp-web-ui-and-cf-tunnel`](mcp-web-ui-and-cf-tunnel/README.md) | MCP 실사용자 웹 스튜디오·Cloudflare 무료 Named Tunnel | — (배포 절차서) |
+| [`one-gateway-recovery`](one-gateway-recovery/README.md) | 1-Gateway 복구 중심 플레이북(Terraform + Docker Compose + Caddy) | `python3 -m unittest discover -s ai/playbooks/one-gateway-recovery/scripts -p "test_*.py"` |
+| [`openrouter-reviewer`](openrouter-reviewer/README.md) | OpenRouter 무료 라우터 Webhook 리뷰어 | `(cd ai/playbooks/openrouter-reviewer && python3 test_reviewer.py)` |
+| [`tts-edge-rollout`](tts-edge-rollout/README.md) | TTS 엣지 배포 3단계 사다리(Named Tunnel → Workers Free → GCP Caddy DNS-only) | `(cd ai/playbooks/tts-edge-rollout/scripts && python3 test_validate.py)` |
+| [`tts-vc-pipeline`](tts-vc-pipeline/README.md) | 내 목소리 TTS 데이터 준비와 평가 | `(cd ai/playbooks/tts-vc-pipeline && python3 -m unittest discover -s scripts -p "test_*.py")` |
+| [`tts-vc-recorder`](tts-vc-recorder/README.md) | TTS·VC 로컬 녹음 UI/UX PoC | `(cd ai/playbooks/tts-vc-recorder && python3 -m unittest discover -s scripts -p "test_*.py")` |
+| [`tts-voice-spec`](tts-voice-spec/README.md) | TTS·STT 학습용 사용자 음성 스펙·전처리 | `(cd ai/playbooks/tts-voice-spec && python3 scripts/test_tts_voice_spec.py)` |
+| [`verifiable-evidence`](verifiable-evidence/README.md) | 검증·증빙 표준과 안전한 코드 실행 | `python3 -m unittest discover -s ai/playbooks/verifiable-evidence/scripts -p "test_*.py"` |
+| [`web-deploy-convention`](web-deploy-convention/README.md) | 에이전트·검색 친화 웹 배포 컨벤션(`robots.txt`·`llms.txt`·SPA fallback) | `python3 ai/playbooks/web-deploy-convention/scripts/test_check_deploy_convention.py` |
+| [`windows-cloud-bootstrap`](windows-cloud-bootstrap/README.md) | Windows GCP·SSH 배포 부트스트랩(gcloud + OpenSSH + GitHub Actions Secrets) | `python3 -m unittest discover -s ai/playbooks/windows-cloud-bootstrap/scripts -p "test_*.py"` |
+
+> `canvas-core-mcp`·`gemini-free-router`·`verifiable-evidence`·`web-deploy-convention`·`tts-edge-rollout` 5종은 강제 철수 시점에 열린 PR 브랜치에만 남아 있던 로컬 생존본을 함께 복구한 것이다.
+
+## 새 플레이북 환류 규칙
+
+- 재사용 가능한 지식·절차가 생기면 묻지 않고 `ai/playbooks/<name>/`으로 **환류 PR**을 올린다(`OWNER_PROFILE.md` §5.3).
+- 구조: `README.md`(모듈 지도·빠른 시작·검증·한계) + `scripts/`(도구) + 테스트 + 필요하면 scaffolding script.
+- 비밀값은 이 저장소가 아니라 비밀 저장소(vault)에 둔다.
+- 개인 신상·실제 IP·비밀값·토큰·개인 경로·실제 도메인 0건을 유지한다.

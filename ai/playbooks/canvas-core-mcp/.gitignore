@@ -1,0 +1,5 @@
+# 로컬 실행 산출물 (이 경로에는 문서와 스킬만 둔다)
+data/
+output/
+node_modules/
+.env

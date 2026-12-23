@@ -1,0 +1,46 @@
+# 1-Gateway compose — Tier 0 기본 예시
+# 실행: docker compose --env-file infra/.env -f infra/gateway/docker-compose.yml up -d
+# infra/.env.example 을 infra/.env 로 복사해 값을 채운 뒤 실행한다. infra/.env 는 커밋하지 않는다.
+name: one-gateway
+
+services:
+  gateway:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    environment:
+      GATEWAY_DOMAIN: ${GATEWAY_DOMAIN:?GATEWAY_DOMAIN 을 infra/.env 에 설정하세요}
+      ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL 을 infra/.env 에 설정하세요}
+      TIER0_MASTER_TOKEN: ${TIER0_MASTER_TOKEN:?TIER0_MASTER_TOKEN 을 infra/.env 에 설정하세요}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+      - caddy_logs:/var/log/caddy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:2019/config/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    networks:
+      - edge
+
+  # 새 서비스 5줄 추가 템플릿(RUNBOOK.md 4절). demo-app 은 자리표시 예시라 실제 서비스로 바꾼다.
+  demo-app:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    healthcheck: { test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"], interval: 15s, timeout: 3s, retries: 5, start_period: 5s }
+    networks:
+      - edge
+
+volumes:
+  caddy_data:
+  caddy_config:
+  caddy_logs:
+
+networks:
+  edge:
+    driver: bridge

@@ -1,0 +1,47 @@
+# 리포 주인이 .github/workflows/event-relay.yaml 로 복사해 넣는 초안이다 (ai/ 밖은 리포 주인 몫).
+# 이슈·PR 대화 댓글이 생기면, 같은 스레드의 이어진 글을 묶어 에이전트에게 넘긴다.
+# 받는 에이전트마다 작업 두 개(<id>-check, <id>)를 둔다. 에이전트를 더하려면 두 작업을 복사해 id 와
+# 그 어댑터 머리말의 설정 이름으로 바꾼다. 판정과 전송은 ai/automation/event-relay/relay.sh 와 어댑터가 한다.
+name: event-relay
+
+on:
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  claude-check:
+    # 동시 실행 그룹이 없는 작업에서 거른다. 보내지 않을 글이 보내는 중인 전송을 취소하지 않는다.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      send: ${{ steps.check.outputs.send }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: ai/automation/event-relay
+          persist-credentials: false
+      - id: check
+        run: bash ai/automation/event-relay/relay.sh check --event "$GITHUB_EVENT_PATH" --adapter claude >> "$GITHUB_OUTPUT"
+
+  claude:
+    needs: claude-check
+    if: ${{ needs.claude-check.outputs.send == 'true' }}
+    # 대기 없이 바로 보낸다(리포 주인 결정, 12-22). 보내는 중에 같은 스레드에 새 글이 오면 앞 실행을 취소하고
+    # 새 실행이 같은 thread= 를 보내므로, 같은 스레드의 전송이 동시에 나가지 않는다.
+    concurrency:
+      group: ${{ github.workflow }}-claude-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: ai/automation/event-relay
+          persist-credentials: false
+      - env:
+          CLAUDE_ROUTINE_FIRE_URL: ${{ secrets.CLAUDE_ROUTINE_FIRE_URL }}
+          CLAUDE_ROUTINE_TOKEN: ${{ secrets.CLAUDE_ROUTINE_TOKEN }}
+        run: bash ai/automation/event-relay/relay.sh send --event "$GITHUB_EVENT_PATH" --adapter claude

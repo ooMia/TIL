@@ -1,0 +1,28 @@
+{
+  "action": "created",
+  "issue": {
+    "number": 12,
+    "title": "README 설치 명령이 실제와 다릅니다",
+    "state": "open",
+    "html_url": "https://github.com/example-org/example-repo/issues/12",
+    "body": "README의 설치 명령을 그대로 실행했더니 오류가 났습니다. 문서의 버전 표기도 함께 확인해 주세요."
+  },
+  "comment": {
+    "id": 900000001,
+    "body": "설치 명령이 실제 패키지 이름과 달라 보입니다. 확인 부탁드려요.",
+    "user": {
+      "login": "example-user",
+      "type": "User"
+    }
+  },
+  "repository": {
+    "full_name": "example-org/example-repo",
+    "html_url": "https://github.com/example-org/example-repo",
+    "private": false,
+    "default_branch": "main"
+  },
+  "sender": {
+    "login": "example-user",
+    "type": "User"
+  }
+}

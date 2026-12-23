@@ -1,0 +1,28 @@
+services:
+  gemini-free-router:
+    build: .
+    image: gemini-free-router:local
+    restart: unless-stopped
+    mem_limit: 128m
+    env_file:
+      - .env
+    environment:
+      ROUTER_HOST: 0.0.0.0
+      ROUTER_PORT: "8080"
+      STATE_PATH: /data/state.json
+    volumes:
+      - ./state:/data
+    ports:
+      # 기본은 호스트 localhost 에만 연다. 외부 공개는 리버스 프록시·터널 뒤에 둔다.
+      - "127.0.0.1:8080:8080"
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3

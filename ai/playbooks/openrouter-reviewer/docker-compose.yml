@@ -1,0 +1,25 @@
+services:
+  openrouter-reviewer:
+    build: .
+    image: openrouter-reviewer:local
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      REVIEWER_HOST: 0.0.0.0
+      REVIEWER_PORT: "8080"
+      REVIEWER_STATE_DIR: /data
+    volumes:
+      - ./state:/data
+    ports:
+      # cloudflared 를 호스트에서 실행하므로 호스트 localhost 에만 연다.
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3

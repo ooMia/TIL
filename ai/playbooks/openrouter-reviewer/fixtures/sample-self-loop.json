@@ -1,0 +1,28 @@
+{
+  "action": "created",
+  "issue": {
+    "number": 12,
+    "title": "README 설치 명령이 실제와 다릅니다",
+    "state": "open",
+    "html_url": "https://github.com/example-org/example-repo/issues/12",
+    "body": "README의 설치 명령을 그대로 실행했더니 오류가 났습니다."
+  },
+  "comment": {
+    "id": 900000002,
+    "body": "agent: openrouter\n\n문서의 설치 명령을 실제 패키지 이름으로 바꾸는 것을 제안합니다.\n\n---\n<sub>model: `example/free-model:free` · OpenRouter Free Models Router (`openrouter/free`)</sub>",
+    "user": {
+      "login": "openrouter-reviewer[bot]",
+      "type": "Bot"
+    }
+  },
+  "repository": {
+    "full_name": "example-org/example-repo",
+    "html_url": "https://github.com/example-org/example-repo",
+    "private": false,
+    "default_branch": "main"
+  },
+  "sender": {
+    "login": "openrouter-reviewer[bot]",
+    "type": "Bot"
+  }
+}

@@ -1,0 +1,343 @@
+name: deploy-one-gateway
+
+# Central workflow_dispatch deployment for the 1-Gateway stack.
+#
+# This file lives under ai/playbooks/one-gateway-recovery/workflows/ as a draft because the
+# Pickle GitHub App has no `workflows` permission to push under `.github/workflows/`.
+# Activate it in the GitHub web UI by copying this file to
+# `.github/workflows/deploy-one-gateway.yml` (see ../README.md, "중앙 workflow_dispatch 활성화").
+#
+# What it does (dry_run=false):
+#   1. Checkout the target private repos with `secrets.PRIVATE_REPOS_PAT`
+#      (Fine-grained PAT, Contents: read on mcp-web-stack and canvas-core-mcp).
+#   2. Validate docker-compose.yml + Caddyfile on the runner (no VM changes).
+#   3. Archive the checked-out tracked files and extract them over SSH into
+#      $HOME/mcp-web-stack and/or $HOME/canvas-core-mcp on the gateway VM.
+#      The VM's .env, .runtime/ and node_modules are NOT touched (git archive only
+#      contains tracked files); the canvas_data named volume is untouched.
+#   4. `docker compose up -d --build`, reload Caddy, and smoke-check the live HTTPS
+#      health endpoints: /healthz, /search/health, /crawl/health, /cite/health,
+#      /canvas/health (subset per target).
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   PRIVATE_REPOS_PAT     Fine-grained PAT with "Contents: read" on both target repos
+#   GCP_SSH_HOST          gateway VM host
+#   GCP_SSH_USER          SSH user
+#   GCP_SSH_PRIVATE_KEY   SSH private key (PEM / OpenSSH)
+#   GCP_SSH_PORT          optional, defaults to 22
+# Optional repository variable:
+#   GATEWAY_DOMAIN        public hostname served by Caddy (when unset the workflow reads
+#                         GATEWAY_DOMAIN from the running caddy container on the VM)
+#
+# No secret values, real IP addresses or tokens are hardcoded in this file.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Deploy target"
+        type: choice
+        options:
+          - all
+          - mcp-web-stack
+          - canvas-core-mcp
+        default: all
+      ref:
+        description: "Git ref (branch, tag or SHA) of the target repositories"
+        type: string
+        required: false
+        default: main
+      dry_run:
+        description: "Validate and plan only (true = no SSH changes)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-one-gateway
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy 1-Gateway (${{ inputs.target }})
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate inputs and required secrets
+        id: guard
+        env:
+          DEPLOY_TARGET: ${{ inputs.target }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          PRIVATE_REPOS_PAT: ${{ secrets.PRIVATE_REPOS_PAT }}
+          GCP_SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
+          GCP_SSH_USER: ${{ secrets.GCP_SSH_USER }}
+          GCP_SSH_PORT: ${{ secrets.GCP_SSH_PORT }}
+          GCP_SSH_PRIVATE_KEY: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          case "${DEPLOY_TARGET}" in
+            all|mcp-web-stack|canvas-core-mcp) ;;
+            *) echo "::error title=Invalid target::${DEPLOY_TARGET}"; exit 1 ;;
+          esac
+          missing=()
+          [ -n "${PRIVATE_REPOS_PAT:-}" ] || missing+=("PRIVATE_REPOS_PAT")
+          if [ "${DRY_RUN}" != "true" ]; then
+            [ -n "${GCP_SSH_HOST:-}" ] || missing+=("GCP_SSH_HOST")
+            [ -n "${GCP_SSH_USER:-}" ] || missing+=("GCP_SSH_USER")
+            [ -n "${GCP_SSH_PRIVATE_KEY:-}" ] || missing+=("GCP_SSH_PRIVATE_KEY")
+          fi
+          if [ "${#missing[@]}" -gt 0 ]; then
+            {
+              echo "### 필수 Secrets 누락 - 배포를 중단합니다"
+              echo ""
+              printf '누락: `%s`\n' "${missing[*]}"
+              echo ""
+              echo "GitHub: Settings -> Secrets and variables -> Actions -> New repository secret"
+              echo "- PRIVATE_REPOS_PAT: 대상 private 리포(mcp-web-stack, canvas-core-mcp) Contents: read Fine-grained PAT"
+              echo "- GCP_SSH_HOST, GCP_SSH_USER, GCP_SSH_PRIVATE_KEY (선택 GCP_SSH_PORT, 기본 22)"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error title=필수 Secrets 누락::${missing[*]}"
+            exit 1
+          fi
+          echo "ssh_port=${GCP_SSH_PORT:-22}" >> "$GITHUB_OUTPUT"
+
+      - name: "Checkout mcp-web-stack (private, Contents: read PAT)"
+        if: ${{ inputs.target == 'all' || inputs.target == 'mcp-web-stack' }}
+        uses: actions/checkout@v4
+        with:
+          repository: oomia/mcp-web-stack
+          token: ${{ secrets.PRIVATE_REPOS_PAT }}
+          ref: ${{ inputs.ref }}
+          path: mcp-web-stack
+          persist-credentials: false
+
+      - name: "Checkout canvas-core-mcp (private, Contents: read PAT)"
+        if: ${{ inputs.target == 'all' || inputs.target == 'canvas-core-mcp' }}
+        uses: actions/checkout@v4
+        with:
+          repository: oomia/canvas-core-mcp
+          token: ${{ secrets.PRIVATE_REPOS_PAT }}
+          ref: ${{ inputs.ref }}
+          path: canvas-core-mcp
+          persist-credentials: false
+
+      - name: Static validation (compose config + Caddyfile)
+        run: |
+          set -euo pipefail
+          if [ -d mcp-web-stack ]; then
+            test -f mcp-web-stack/docker-compose.yml
+            test -f mcp-web-stack/caddy/Caddyfile
+            (cd mcp-web-stack && MCP_BEARER_TOKEN=dummy CRAWL4AI_API_TOKEN=dummy GATEWAY_DOMAIN=example.com docker compose config -q)
+            docker run --rm --entrypoint caddy \
+              -e MCP_BEARER_TOKEN=dummy -e CRAWL4AI_API_TOKEN=dummy -e GATEWAY_DOMAIN=example.com \
+              -v "$PWD/mcp-web-stack/caddy:/etc/caddy:ro" \
+              caddy:2-alpine validate --adapter caddyfile --config /etc/caddy/Caddyfile
+          fi
+          if [ -d canvas-core-mcp ]; then
+            test -f canvas-core-mcp/docker-compose.yml
+            (cd canvas-core-mcp && [ -f .env ] || cp .env.example .env; docker compose config -q)
+          fi
+
+      - name: Dry run summary
+        if: ${{ inputs.dry_run == true }}
+        env:
+          DEPLOY_TARGET: ${{ inputs.target }}
+          DEPLOY_REF: ${{ inputs.ref }}
+        run: |
+          {
+            echo "### Dry run 완료 - SSH 변경 없음"
+            echo ""
+            echo "- target: ${DEPLOY_TARGET}"
+            echo "- ref: ${DEPLOY_REF}"
+            echo "- 체크아웃 + 정적 검증만 수행했습니다. 실제 배포는 dry_run=false 로 다시 실행하세요."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Prepare SSH
+        if: ${{ inputs.dry_run == false }}
+        env:
+          SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
+          SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
+          SSH_PRIVATE_KEY: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
+          : > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+          ssh-keyscan -p "$SSH_PORT" -T 10 "$SSH_HOST" >> "$HOME/.ssh/known_hosts" 2>/dev/null || true
+          if [ ! -s "$HOME/.ssh/known_hosts" ]; then
+            echo "::error title=SSH 호스트 키 확인 실패::${SSH_HOST}:${SSH_PORT} 에서 호스트 키를 받지 못했습니다."
+            exit 1
+          fi
+
+      - name: Sync mcp-web-stack tracked files to VM
+        if: ${{ inputs.dry_run == false && (inputs.target == 'all' || inputs.target == 'mcp-web-stack') }}
+        env:
+          SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
+          SSH_USER: ${{ secrets.GCP_SSH_USER }}
+          SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
+        run: |
+          set -euo pipefail
+          SSH_OPTS=(
+            -i "$HOME/.ssh/deploy_key"
+            -p "$SSH_PORT"
+            -o BatchMode=yes
+            -o ConnectTimeout=20
+            -o StrictHostKeyChecking=yes
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts"
+          )
+          git -C mcp-web-stack archive --format=tar.gz HEAD | \
+            ssh "${SSH_OPTS[@]}" "${SSH_USER}@${SSH_HOST}" \
+              'set -euo pipefail; mkdir -p "$HOME/mcp-web-stack"; tar -xzf - -C "$HOME/mcp-web-stack"'
+
+      - name: Deploy mcp-web-stack (compose up + caddy reload)
+        if: ${{ inputs.dry_run == false && (inputs.target == 'all' || inputs.target == 'mcp-web-stack') }}
+        env:
+          SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
+          SSH_USER: ${{ secrets.GCP_SSH_USER }}
+          SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
+        run: |
+          set -euo pipefail
+          SSH_OPTS=(
+            -i "$HOME/.ssh/deploy_key"
+            -p "$SSH_PORT"
+            -o BatchMode=yes
+            -o ConnectTimeout=20
+            -o StrictHostKeyChecking=yes
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts"
+          )
+          ssh "${SSH_OPTS[@]}" "${SSH_USER}@${SSH_HOST}" 'bash -s' <<'REMOTE'
+          set -euo pipefail
+          cd "$HOME/mcp-web-stack"
+          docker compose up -d --build
+          docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile
+          docker compose ps
+          REMOTE
+
+      - name: Sync canvas-core-mcp tracked files to VM
+        if: ${{ inputs.dry_run == false && (inputs.target == 'all' || inputs.target == 'canvas-core-mcp') }}
+        env:
+          SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
+          SSH_USER: ${{ secrets.GCP_SSH_USER }}
+          SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
+        run: |
+          set -euo pipefail
+          SSH_OPTS=(
+            -i "$HOME/.ssh/deploy_key"
+            -p "$SSH_PORT"
+            -o BatchMode=yes
+            -o ConnectTimeout=20
+            -o StrictHostKeyChecking=yes
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts"
+          )
+          git -C canvas-core-mcp archive --format=tar.gz HEAD | \
+            ssh "${SSH_OPTS[@]}" "${SSH_USER}@${SSH_HOST}" \
+              'set -euo pipefail; mkdir -p "$HOME/canvas-core-mcp"; tar -xzf - -C "$HOME/canvas-core-mcp"'
+
+      - name: Deploy canvas-core-mcp (compose up + health wait)
+        if: ${{ inputs.dry_run == false && (inputs.target == 'all' || inputs.target == 'canvas-core-mcp') }}
+        env:
+          SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
+          SSH_USER: ${{ secrets.GCP_SSH_USER }}
+          SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
+        run: |
+          set -euo pipefail
+          SSH_OPTS=(
+            -i "$HOME/.ssh/deploy_key"
+            -p "$SSH_PORT"
+            -o BatchMode=yes
+            -o ConnectTimeout=20
+            -o StrictHostKeyChecking=yes
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts"
+          )
+          ssh "${SSH_OPTS[@]}" "${SSH_USER}@${SSH_HOST}" 'bash -s' <<'REMOTE'
+          set -euo pipefail
+          cd "$HOME/canvas-core-mcp"
+          docker compose up -d --build
+          for i in $(seq 1 30); do
+            if docker exec canvas-core-mcp node -e "fetch('http://127.0.0.1:8090/health').then(function(r){process.exit(r.ok ? 0 : 1)}).catch(function(){process.exit(1)})"; then
+              echo "canvas-core-mcp health ok"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs --tail 100 canvas-core-mcp
+          exit 1
+          REMOTE
+
+      - name: Live health smoke check
+        if: ${{ inputs.dry_run == false }}
+        env:
+          DEPLOY_TARGET: ${{ inputs.target }}
+          SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
+          SSH_USER: ${{ secrets.GCP_SSH_USER }}
+          SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
+          GATEWAY_DOMAIN: ${{ vars.GATEWAY_DOMAIN }}
+        run: |
+          set -euo pipefail
+          SSH_OPTS=(
+            -i "$HOME/.ssh/deploy_key"
+            -p "$SSH_PORT"
+            -o BatchMode=yes
+            -o ConnectTimeout=20
+            -o StrictHostKeyChecking=yes
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts"
+          )
+          if [ -z "${GATEWAY_DOMAIN:-}" ]; then
+            GATEWAY_DOMAIN="$(ssh "${SSH_OPTS[@]}" "${SSH_USER}@${SSH_HOST}" \
+              'cd "$HOME/mcp-web-stack" && docker compose exec -T caddy printenv GATEWAY_DOMAIN' \
+              2>/dev/null | tr -d "\r\n" || true)"
+          fi
+          if [ -z "${GATEWAY_DOMAIN:-}" ]; then
+            echo "::error title=GATEWAY_DOMAIN 확인 실패::Repository variable GATEWAY_DOMAIN을 설정하거나 mcp-web-stack 스택이 실행 중인지 확인하세요."
+            exit 1
+          fi
+          echo "GATEWAY_DOMAIN=${GATEWAY_DOMAIN}"
+          paths=(/healthz)
+          if [ "${DEPLOY_TARGET}" = "all" ] || [ "${DEPLOY_TARGET}" = "mcp-web-stack" ]; then
+            paths+=(/search/health /crawl/health /cite/health)
+          fi
+          if [ "${DEPLOY_TARGET}" = "all" ] || [ "${DEPLOY_TARGET}" = "canvas-core-mcp" ]; then
+            paths+=(/canvas/health)
+          fi
+          failed=1
+          for attempt in $(seq 1 24); do
+            failed=0
+            for p in "${paths[@]}"; do
+              code="$(curl -sS -o /dev/null -w '%{http_code}' -m 10 "https://${GATEWAY_DOMAIN}${p}" || true)"
+              if [ "$code" != "200" ]; then
+                echo "attempt ${attempt}: https://${GATEWAY_DOMAIN}${p} -> ${code:-error}"
+                failed=1
+              fi
+            done
+            if [ "$failed" = "0" ]; then
+              break
+            fi
+            sleep 5
+          done
+          if [ "$failed" != "0" ]; then
+            echo "::error title=라이브 스모크 실패::https://${GATEWAY_DOMAIN} health 경로가 200을 반환하지 않습니다."
+            exit 1
+          fi
+          {
+            echo "### 라이브 스모크 통과"
+            echo ""
+            for p in "${paths[@]}"; do
+              printf -- '- https://%s%s -> 200\n' "${GATEWAY_DOMAIN}" "${p}"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Summary
+        if: ${{ inputs.dry_run == false && success() }}
+        env:
+          DEPLOY_TARGET: ${{ inputs.target }}
+          DEPLOY_REF: ${{ inputs.ref }}
+        run: |
+          {
+            echo "### 1-Gateway 배포 완료"
+            echo ""
+            echo "- target: ${DEPLOY_TARGET}"
+            echo "- ref: ${DEPLOY_REF}"
+          } >> "$GITHUB_STEP_SUMMARY"

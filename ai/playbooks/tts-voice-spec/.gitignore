@@ -1,0 +1,16 @@
+# 목소리와 전사문은 공개 저장소에 넣지 않는다
+raw/
+dataset/
+metadata.csv
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.aac
+*.ogg
+*.opus
+*.wma
+*.webm
+*.mp4
+__pycache__/
+*.pyc

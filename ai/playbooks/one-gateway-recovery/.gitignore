@@ -1,0 +1,10 @@
+# 실제 비밀값·Terraform 상태·캐시는 커밋하지 않는다
+.env
+*.tfvars
+!*.tfvars.example
+.terraform/
+*.tfstate*
+crash.log
+__pycache__/
+*.pyc
+.DS_Store
