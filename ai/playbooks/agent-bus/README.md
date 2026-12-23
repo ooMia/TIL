@@ -297,17 +297,42 @@ curl -fsS https://bus.example.com/healthz                                    # 2
 curl -sS -o /dev/null -w '%{http_code}\n' https://bus.example.com/v1/threads # 401 (무인증)
 ```
 
-### 10.1 FinOps: 임시 IPv4 유지 + Named Tunnel
+### 10.1 ADR: A안(고정 IP + Caddy) vs B안(임시 IPv4 + Cloudflare Named Tunnel)
 
-| 항목 (GCP 외부 IPv4 요금) | 요금 | 메모 |
+**결정: B안** — VM의 임시 IPv4를 유지하고 Cloudflare Named Tunnel로 공개하며, 방화벽 인바운드 `80`/`443`은 닫는다.
+**롤백 게이트**: 전환 시 SSE `30초+` 유휴 실측과 25초 `: ping` 실측이 통과할 때까지 기존 `A` 레코드와 Caddy를 롤백용으로 유지한다(§10.2).
+
+**공통 조건(정정)**
+
+- VM에 연결된(`IN_USE`) 외부 IPv4 비용은 A·B 모두 `$0.005/시간`(약 `$3.65/월`)으로 같다. 임시 IP를 고정 IP로 승격해도 요금은 같다.
+- **100대 확장 시 NAT**: 뒤의 사설 VM이 외부 인터넷을 타지 않으면 두 안 모두 NAT 비용 `$0`이고, 타야 하면 두 안 모두 NAT 비용(`$0.044/시간` + `$0.045/GiB`)이 같게 발생한다. NAT 유무는 A/B를 가르는 근거가 아니다.
+- Caddy는 TLS 인증서를 자동 갱신하므로 인증서 관리 부담 차이도 거의 없다. SSH 포트는 터널로 가도 별도로 관리해야 한다.
+
+**트레이드오프**
+
+| 항목 | A. 고정 IP + Caddy | B. 임시 IP + CF Named Tunnel |
 | --- | --- | --- |
-| VM에 연결된 외부 IPv4 (`IN_USE`, 임시·고정 동일) | `$0.005/시간` (약 `$3.65/월`) | 임시 IP를 고정으로 승격해도 요금은 같음 |
-| VM 없이 남은 예약 IP (`RESERVED`) | `$0.01/시간` (약 `$7.30/월`) | VM을 지우면 IP 해지 필수 |
-| 외부 IPv4 제거 + Cloud NAT | 게이트웨이 시간 과금 + NAT IP 과금 | 아웃바운드용 NAT가 외부 IPv4보다 비쌈 |
+| TLS 종단 | 엔드투엔드(Cloudflare가 `Authorization` 헤더·본문을 볼 수 없음) | Cloudflare에서 해제 |
+| 125초 유휴 제한 | 없음 | 있음 (`agent-bus` 25초 `: ping` heartbeat로 회피) |
+| VM 삭제·재생성 | IP 이관/해지 필요, 방치한 `RESERVED` IP는 `$0.01/시간` ≈ `$7.30/월` | 임시 IP 자동 반납, 도메인 무중단 |
+| 인바운드 `80`/`443` | 열림 | 닫힘 (DDoS·스캔 차단) |
+| 추가 장애점 | 없음 | Cloudflare Tunnel 경유 1단 추가 |
 
-- **권장 원칙**: VM의 **임시 IPv4를 그대로 유지**하고(아웃바운드 `docker pull`·`cloudflared` 연결용), 인바운드는 **Cloudflare Named Tunnel + 방화벽 `80`/`443` 닫기**로 좁힙니다.
-- 외부 IPv4를 완전히 제거하면 아웃바운드가 끊겨 Cloud NAT를 붙여야 하므로 오히려 더 비쌉니다. `RESERVED`로 남겨 두지 말고 VM 삭제 시 즉시 해지합니다.
 - `agent-bus`는 이벤트가 없어도 25초마다 `: ping` heartbeat를 보냅니다(`BUS_SSE_KEEPALIVE_SECONDS=25`). Cloudflare의 125초 유휴 타임아웃(524)을 그대로 통과합니다.
+
+**신뢰 경계(트러스트 모델)**
+
+- B안은 TLS 종단 지점인 Cloudflare를 **신뢰 경계(trusted boundary) 안**에 두는 명시적 결정이다. TLS가 Cloudflare 엣지에서 해제되므로 `Authorization: Bearer ...` 헤더 자체가 Cloudflare 엣지에서 평문으로 노출된다. 본문 민감도와 별개로 이 헤더 노출을 전제로 삼는다.
+- **위험 수용 근거**: 페이로드에 장기 비밀값을 담지 않으며, Bearer 토큰이 유출돼도 서버 측 저장 해시만 교체해 **즉시 폐기·회전(revocation/rotation)**할 수 있어 피해 반경과 복구 시간이 짧다.
+- **운영 가드레일**
+  1. 해시 검증은 상수 시간 비교(`hmac.compare_digest`, `agent-bus` 구현됨)를 쓴다. 무중단 회전 시에는 구·신 해시를 잠시 병행 허용한 뒤 구 해시를 제거한다.
+  2. 최소 권한·스코프 분리: 터널을 경유하는 토큰에는 `bus`/`gw` 호출에 필요한 최소 스코프만 부여하고, 인프라·클라우드 제어용 장기 키와는 완전히 분리한다.
+  3. 로그 마스킹: Cloudflare Logpush·Workers/Rules를 추후 추가할 때 `Authorization` 헤더가 로그에 남지 않도록 기본 제외(redact) 원칙을 따른다.
+
+**재검토 트리거** — 아래에 해당하면 A안으로 복귀한다.
+
+1. VM을 절대 내리지 않고 장기 고정 운영하며 E2E TLS가 필수일 때
+2. 125초 이상 단일 동기 HTTP 요청이 주력이 될 때
 
 ### 10.2 무중단 Cutover (A 레코드 → Tunnel CNAME)
 
