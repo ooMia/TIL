@@ -119,3 +119,84 @@ resource "google_compute_firewall" "ssh" {
   source_ranges = var.ssh_source_ranges
   target_tags   = ["one-gateway"]
 }
+
+# ---------------------------------------------------------------- 사설 Worker VM (FinOps 멀티 VM 확장, 기본 비활성)
+
+# 프로젝트 역할을 붙이지 않는 Worker 전용 서비스 계정(최소 권한).
+resource "google_service_account" "worker" {
+  count        = var.enable_private_worker ? 1 : 0
+  account_id   = "${var.worker_instance_name}-sa"
+  display_name = "one-gateway private worker VM (no project roles)"
+}
+
+# 같은 존(var.zone)의 사설 Worker VM. 외부 IPv4 없이 두어 추가 IP 비용 $0 이고,
+# 게이트웨이에서 사설 IP(10.x.x.x)로 접근하는 VM↔VM 같은 존 트래픽도 $0 이다.
+# 주의: Worker 가 외부 인터넷(docker pull, GitHub, LLM API)에 직접 나가야 하면 Cloud NAT 가 필요하다.
+# Cloud NAT 는 VM 1대당 $0.0014/h(32대 초과 시 상한 $0.044/h) + 처리량 $0.045/GiB + NAT 외부 IP $0.005/h 가 붙는다.
+# 외부 호출이 필요 없는 내부 서비스는 NAT $0 로 두고 게이트웨이를 거친다.
+resource "google_compute_instance" "worker" {
+  count = var.enable_private_worker ? 1 : 0
+
+  name                      = var.worker_instance_name
+  machine_type              = var.worker_machine_type
+  zone                      = var.zone
+  tags                      = ["one-gateway-worker"]
+  allow_stopping_for_update = true
+
+  labels = {
+    role    = "one-gateway-worker"
+    managed = "terraform"
+  }
+
+  boot_disk {
+    initialize_params {
+      image = data.google_compute_image.boot.self_link
+      size  = var.boot_disk_size_gb
+      type  = "pd-balanced"
+    }
+  }
+
+  # 외부 IPv4 를 붙이는 access_config 블록을 두지 않는다(추가 IP 비용 $0).
+  network_interface {
+    network = "default"
+  }
+
+  # worker_spot 기본값 true = Spot(FinOps). Spot 은 자동 재시작이 불가능하므로 preemption 시 STOP.
+  scheduling {
+    provisioning_model          = var.worker_spot ? "SPOT" : "STANDARD"
+    automatic_restart           = var.worker_spot ? false : true
+    instance_termination_action = var.worker_spot ? "STOP" : null
+  }
+
+  service_account {
+    email  = google_service_account.worker[0].email
+    scopes = ["logging-write", "monitoring-write"]
+  }
+
+  # 비밀값(infra/.env)은 메타데이터·저장소에 넣지 않는다.
+  metadata = {
+    repo_url         = var.repo_url
+    repo_ref         = var.repo_ref
+    compose_dir      = var.worker_compose_dir
+    "enable-oslogin" = "TRUE"
+  }
+
+  metadata_startup_script = file("${path.module}/startup.sh")
+}
+
+# Worker 는 IAP TCP 전달 범위(또는 ssh_source_ranges)의 22 번만 허용한다. 외부 공개 포트는 열지 않는다.
+# 게이트웨이→Worker 같은 존 사설 IP 통신은 default VPC 의 default-allow-internal 이 허용한다.
+resource "google_compute_firewall" "worker_ssh" {
+  count       = var.enable_private_worker ? 1 : 0
+  name        = "${var.worker_instance_name}-allow-ssh"
+  network     = "default"
+  description = "SSH to private worker from IAP range or operator CIDR"
+
+  allow {
+    protocol = "tcp"
+    ports    = ["22"]
+  }
+
+  source_ranges = var.ssh_source_ranges
+  target_tags   = ["one-gateway-worker"]
+}

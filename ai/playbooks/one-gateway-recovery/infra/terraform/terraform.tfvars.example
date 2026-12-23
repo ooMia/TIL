@@ -18,3 +18,10 @@ ssh_source_ranges = ["35.235.240.0/20"]
 boot_disk_size_gb = 20
 boot_image_project = "debian-cloud"
 boot_image_family  = "debian-12"
+
+# 사설 Worker VM (기본 false). 같은 존(var.zone)에 외부 IPv4 없이 두고 게이트웨이가 사설 IP 로 프록시한다.
+# enable_private_worker = true
+# worker_instance_name  = "one-gateway-worker"
+# worker_machine_type   = "e2-small"
+# worker_spot           = true
+# worker_compose_dir    = "ai/playbooks/one-gateway-recovery/infra/gateway"

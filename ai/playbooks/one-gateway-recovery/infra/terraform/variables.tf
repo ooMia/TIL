@@ -27,6 +27,36 @@ variable "machine_type" {
   default     = "e2-small"
 }
 
+variable "enable_private_worker" {
+  description = "(FinOps 멀티 VM) 같은 존에 외부 IPv4 없는 사설 Worker VM 을 추가 생성할지 여부. 기본 false"
+  type        = bool
+  default     = false
+}
+
+variable "worker_instance_name" {
+  description = "사설 Worker VM 과 파생 리소스 이름의 접두사 (서비스 계정 -sa 접미사 포함 30자 이하)"
+  type        = string
+  default     = "one-gateway-worker"
+}
+
+variable "worker_machine_type" {
+  description = "사설 Worker VM 기계 유형. 기본 e2-small"
+  type        = string
+  default     = "e2-small"
+}
+
+variable "worker_spot" {
+  description = "사설 Worker VM 을 Spot(선점형)으로 띄울지 여부. 기본 true(FinOps). false 면 On-demand(automatic_restart)"
+  type        = bool
+  default     = true
+}
+
+variable "worker_compose_dir" {
+  description = "Worker VM 부팅 시 기동할 compose 폴더 상대 경로"
+  type        = string
+  default     = "ai/playbooks/one-gateway-recovery/infra/gateway"
+}
+
 variable "repo_url" {
   description = "부팅 시 clone 할 설정 저장소 URL. terraform.tfvars 에서 <GITHUB_OWNER>/<REPO> 자리를 채운다."
   type        = string
