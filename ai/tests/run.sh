@@ -110,6 +110,23 @@ expect "경로: grep 오류"           3 run_paths_badgrep main
 grep -q '거르지 못했다' "$tmp/err" && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: grep 오류가 다른 종료 코드 3 사유와 구분되지 않는다\n'; }
 
 new_repo
+mkdir -p "$repo/.github/workflows"
+printf 'name: sample\n' >"$repo/.github/workflows/sample.yml"; commit_all
+expect "경로: .github/workflows/ 허용" 0 run_paths main
+
+new_repo
+mkdir -p "$repo/.github"
+printf '# owners\n' >"$repo/.github/CODEOWNERS"; commit_all
+expect "경로: .github/CODEOWNERS 허용" 0 run_paths main
+
+new_repo
+printf 'x\n' >"$repo/ai/note.md"
+mkdir -p "$repo/.github/workflows"
+printf 'name: sample\n' >"$repo/.github/workflows/sample.yml"
+commit_all
+expect "경로: ai/ + .github/ 혼합 허용" 0 run_paths main
+
+new_repo
 printf 'x\n' >"$repo/top.md"; commit_all
 expect "경로: 최상위 파일"         1 run_paths main
 grep -q 'top.md' "$tmp/err" && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: 밖 경로가 메시지에 없다\n'; }
@@ -122,6 +139,19 @@ grep -q '한글.md' "$tmp/err" && pass=$((pass + 1)) || { fail=$((fail + 1)); pr
 new_repo
 printf 'x\n' >"$repo/aix.md"; commit_all
 expect "경로: ai 로 시작하는 밖 파일" 1 run_paths main
+
+new_repo
+mkdir -p "$repo/.github-fake"
+printf 'x\n' >"$repo/.github-fake/a.md"; commit_all
+expect "경로: .github-fake/ 차단" 1 run_paths main
+
+new_repo
+printf 'x\n' >>"$repo/README.md"; commit_all
+expect "경로: README.md 차단" 1 run_paths main
+
+new_repo
+printf 'x\n' >"$repo/AGENTS.md"; commit_all
+expect "경로: AGENTS.md 차단" 1 run_paths main
 
 new_repo
 g mv README.md ai/MOVED.md || setup_fail "이동"; g commit -q -m c || setup_fail "이동 커밋"
