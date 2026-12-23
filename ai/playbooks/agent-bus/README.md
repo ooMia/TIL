@@ -385,7 +385,19 @@ DEPLOYED_COMMIT="$(git rev-parse --short=12 HEAD)" docker compose -f docker-comp
 docker inspect --format '{{index .Config.Labels "deployed_commit"}}' "$(docker compose -f docker-compose.tunnel.yml ps -q agent-bus)"
 ```
 
-- 터널 경로로 바꾼 뒤에는 `cloudflared` 메모리(`mem_limit: 64m`)와 외부 SSE 지연을 같은 방법으로 재서 이 표에 추가합니다.
+Cloudflare Named Tunnel 경로로 전환한 뒤의 실측(2026-12-24):
+
+| 항목 | 실측 |
+| --- | --- |
+| `agent-bus` 메모리 | `15.2 MiB` (`mem_limit: 128m`) |
+| `cloudflared` 메모리 | `29.47 MiB` (`mem_limit: 64m`) |
+| SSE 전달 지연(3회) | `417 · 430 · 505 ms` |
+| SSE 145초 유휴 | 연결 유지, 이후 이벤트를 `352 ms`에 수신 |
+| heartbeat 간격 | `25.0초` |
+| DNS 전환 중 `/healthz` | 226회 확인, 실패 0회 |
+
+- 두 표의 지연은 같은 조건에서 쟀는지 확인하지 않았으므로 경로 차이로 단정하지 않습니다.
+- `cloudflared`가 이 서비스와 다른 스택을 함께 연결하면 메모리도 함께 쓴 값입니다.
 
 ### 10.4 SQLite 백업·복구 5줄 런북
 
@@ -399,6 +411,30 @@ docker compose -f docker-compose.tunnel.yml stop agent-bus && docker compose -f 
 # 5) 복구 후 카운트 대조 (백업 파일에도 같은 조회를 돌려 비교)
 docker compose -f docker-compose.tunnel.yml exec -T agent-bus python3 -c "import sqlite3; c=sqlite3.connect('/data/bus.sqlite3'); print({t: c.execute('select count(*) from ' + t).fetchone()[0] for t in ('threads', 'messages')})"
 ```
+
+### 10.5 매일 자동 백업과 복구 리허설
+
+백업은 **복구해 본 뒤에야** 백업입니다. 서버와 다른 장비에 매일 받고, 받은 파일로 실제 서버를 띄워 봅니다.
+
+```powershell
+# Windows(PowerShell 7): VM에서 받아 해시를 확인하고 최신 14개만 남긴다
+pwsh -NoProfile -File scripts\daily-backup.ps1 -SshHost <HOST_ALIAS> -Dir <BACKUP_DIR>
+# 받은 파일을 임시 폴더에 복사해 서버를 띄우고 스레드별 메시지 수·200·401·201을 확인한다
+python scripts\rehearse_restore.py <BACKUP_DIR>\bus-<timestamp>.sqlite3
+```
+
+매일 실행하려면 작업 스케줄러에 등록합니다.
+
+```powershell
+$pwsh = "$env:LOCALAPPDATA\Microsoft\WindowsApps\pwsh.exe"   # Store 설치. 버전이 든 실제 경로는 업데이트 때 바뀐다
+$action = New-ScheduledTaskAction -Execute $pwsh -Argument '-NoProfile -WindowStyle Hidden -File "<SCRIPT_PATH>" -SshHost <HOST_ALIAS> -Dir "<BACKUP_DIR>"'
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 10)
+Register-ScheduledTask -TaskName 'agent-bus daily backup' -Action $action -Trigger (New-ScheduledTaskTrigger -Daily -At 13:10) -Settings $settings
+```
+
+- 이 등록 방식은 로그인한 동안에만 실행됩니다. 실패해도 알림이 없으니 `backup.log`의 `FAIL`을 확인합니다.
+- 백업에는 메시지만 있습니다. 토큰 해시(`BUS_TOKENS_JSON`)와 터널 설정은 비밀 저장소에서 따로 복구합니다.
+- 리허설은 파일이 온전하고 서버가 읽을 수 있는지 봅니다. 운영 볼륨을 교체하는 §10.4의 3)–4)는 시험하지 않습니다.
 
 ---
 

@@ -19,7 +19,7 @@
 | [`gemini-free-router`](gemini-free-router/README.md) | Gemini 무료 티어 라우터(Docker · Cloudflare AI Gateway 하이브리드) | `(cd ai/playbooks/gemini-free-router && python3 test_router.py)` |
 | [`mcp-web-stack`](mcp-web-stack/README.md) | mcp-web-stack 배포(검색·크롤링 MCP + Caddy + 터널) | — (배포 절차서·스캐폴드) |
 | [`mcp-web-ui-and-cf-tunnel`](mcp-web-ui-and-cf-tunnel/README.md) | MCP 실사용자 웹 스튜디오·Cloudflare 무료 Named Tunnel | — (배포 절차서) |
-| [`one-gateway-recovery`](one-gateway-recovery/README.md) | 1-Gateway 복구 중심 플레이북(Terraform + Docker Compose + Caddy) | `python3 -m unittest discover -s ai/playbooks/one-gateway-recovery/scripts -p "test_*.py"` |
+| [`one-gateway-recovery`](one-gateway-recovery/README.md) | 1-Gateway 복구 중심 플레이북(Terraform + Docker Compose + Caddy) | `python3 -m unittest discover -s ai/playbooks/one-gateway-recovery/scripts -p "test_*.py"` · `bash ai/playbooks/one-gateway-recovery/scripts/test-grow-root-disk.sh` |
 | [`openrouter-reviewer`](openrouter-reviewer/README.md) | OpenRouter 무료 라우터 Webhook 리뷰어 | `(cd ai/playbooks/openrouter-reviewer && python3 test_reviewer.py)` |
 | [`tts-edge-rollout`](tts-edge-rollout/README.md) | TTS 엣지 배포 3단계 사다리(Named Tunnel → Workers Free → GCP Caddy DNS-only) | `(cd ai/playbooks/tts-edge-rollout/scripts && python3 test_validate.py)` |
 | [`tts-vc-pipeline`](tts-vc-pipeline/README.md) | 내 목소리 TTS 데이터 준비와 평가 | `(cd ai/playbooks/tts-vc-pipeline && python3 -m unittest discover -s scripts -p "test_*.py")` |
