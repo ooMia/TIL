@@ -24,6 +24,7 @@
 | agent-bus 로컬 서버 기동 | [§2 빠른 시작](playbooks/agent-bus/README.md#2-빠른-시작-로컬) |
 | agent-bus Cloudflare Named Tunnel 전환 | [§10.1 ADR A안 vs B안](playbooks/agent-bus/README.md#101-adr-a안고정-ip--caddy-vs-b안임시-ipv4--cloudflare-named-tunnel) · [§10.2 무중단 Cutover](playbooks/agent-bus/README.md#102-무중단-cutover-a-레코드--tunnel-cname) |
 | agent-bus 백업·복구 | [§10.4 SQLite 백업·복구](playbooks/agent-bus/README.md#104-sqlite-백업복구-5줄-런북) · [§9 one-gateway 배포 런북](playbooks/agent-bus/README.md#9-one-gateway-배포백업복구-런북-5줄) |
+| agent-bus 운영 보조(`status`·`backup`·`add-token`) | [agent-bus-ops.sh](playbooks/agent-bus/scripts/agent-bus-ops.sh) · [대역 테스트](playbooks/agent-bus/scripts/test_agent_bus_ops.sh) |
 | one-gateway Terraform 템플릿 | [Terraform vs Docker](playbooks/one-gateway-recovery/README.md#terraform-vs-docker-역할-구분) · [처음 세울 때](playbooks/one-gateway-recovery/README.md#처음-세울-때-참고-순서) |
 | one-gateway 사설 Worker VM·FinOps 확장 | [멀티 VM FinOps 확장](playbooks/one-gateway-recovery/README.md#멀티-vm-finops-확장-같은-존-사설-worker-vm--cf-tunnel-입구) |
 | one-gateway 장애 복구·Tier 정책 | [RUNBOOK](playbooks/one-gateway-recovery/RUNBOOK.md) · [Tier 0 / Tier 1 정책](playbooks/one-gateway-recovery/README.md#tier-0--tier-1-2계층-정책) |

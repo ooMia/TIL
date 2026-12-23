@@ -46,6 +46,7 @@ agent-bus/
 │   └── errors.py      # BusError → JSON 오류 응답
 ├── schemas/bus.schema.json   # 도메인 계약(draft 2020-12)
 ├── client/bus_cli.py         # stdlib CLI: create-thread, post, poll, stream, list, set-status
+├── scripts/agent-bus-ops.sh  # 운영 보조: status · backup · add-token (+ test_agent_bus_ops.sh)
 ├── tests/                    # unittest (API·SSE·대시보드·CLI·스키마·요청 프레이밍)
 ├── Dockerfile                # python:3.12-slim, non-root
 ├── docker-compose.yml        # restart unless-stopped, mem_limit 128m, bus_data:/data, healthcheck
@@ -153,6 +154,26 @@ printf '%s' "$TOKEN" | python3 -m app.auth hash-token --name pickle-dot --scopes
 
 생성된 토큰은 vault/비밀 관리자에 보관하고, `BUS_TOKENS_JSON`에는 해시만 넣습니다(`.env`는 커밋 금지).
 `.env.example`은 플레이스홀더만 담고 있습니다.
+
+### 운영 보조 스크립트 (`scripts/agent-bus-ops.sh`)
+
+배포 디렉터리(`AGENT_BUS_DIR`, 기본은 이 플레이북 디렉터리)에서 반복하는 세 가지를 한 스크립트로 묶었습니다. 의존성은 `bash` + `python3` 표준 라이브러리(선택 `curl`)뿐이고, `--dry-run`은 아무것도 바꾸지 않고 계획만 출력합니다.
+
+```bash
+S=ai/playbooks/agent-bus/scripts/agent-bus-ops.sh
+bash "$S" --dry-run status                # 확인만 (docker·curl 미호출)
+bash "$S" status                          # .env 권한(600) · 토큰 이름/스코프 · compose ps · healthz
+bash "$S" --dry-run add-token code read,write
+bash "$S" add-token code read,write       # 토큰은 stdout "token=..." 한 줄로 1회만 → vault에 저장
+bash "$S" backup ./backups                # SQLite 온라인 스냅샷 + 무결성·카운트 검사
+bash ai/playbooks/agent-bus/scripts/test_agent_bus_ops.sh   # 가짜 docker·curl 대역 테스트
+```
+
+- `add-token <AGENT_NAME> <SCOPES>`: 토큰은 파이썬 메모리에서 생성해 stdout에 `token=<값>` 한 줄로 한 번만 출력합니다(명령줄 인자·환경변수·로그·임시 파일에 남기지 않음). `.env`의 `BUS_TOKENS_JSON`에서 해당 에이전트 엔트리만 갱신하고 다른 줄·엔트리는 그대로 두며, 파일 권한을 `600`으로 유지합니다(임시 파일에 `600`으로 쓰고 원자적으로 교체).
+- `backup [DEST_DIR]`: `docker compose exec`로 SQLite `backup()` 스냅샷을 만든 뒤 `docker compose cp`로 호스트에 `bus-backup-<UTC>.sqlite3`(`600`)로 복사하고, SQLite 헤더·`PRAGMA integrity_check`·`threads`/`messages` 카운트를 검사합니다. 검사에 실패하면 손상된 사본을 지우고 종료 코드 `1`로 끝냅니다. 기본 `DEST_DIR`은 `$AGENT_BUS_DIR/backups`입니다.
+- `status`: `.env` 권한이 `600`이 아니면 `WARN`을 출력하고, 토큰 해시·평문은 출력하지 않습니다. `docker-compose.tunnel.yml`은 호스트에 포트를 publish하지 않으므로 컨테이너 안 `urllib`로 `http://127.0.0.1:8080/healthz`를 확인하고, `AGENT_BUS_HEALTH_URL`을 주면 그 URL을 `curl`로 확인합니다.
+- 환경변수: `AGENT_BUS_DIR`, `AGENT_BUS_ENV_FILE`, `AGENT_BUS_COMPOSE_FILE`(기본: `docker-compose.tunnel.yml`이 있으면 그것, 없으면 `docker-compose.yml`), `AGENT_BUS_SERVICE`, `AGENT_BUS_HEALTH_URL`, `AGENT_BUS_BACKUP_DIR`.
+- 종료 코드: `0` 성공, `1` 실행·검사 실패, `2` 사용법·사전 조건 오류.
 
 ---
 
