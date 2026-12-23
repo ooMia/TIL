@@ -3,6 +3,8 @@
 # On the one-gateway host, either `import /path/to/Caddyfile.snippet` inside the
 # existing Caddyfile or paste this site block. Only bus.example.com is defined here.
 # Assumes agent-bus listens on 127.0.0.1:8080 (docker-compose.yml port mapping).
+# If Caddy runs as a container on the same Docker network as agent-bus, use the
+# service name instead: `reverse_proxy agent-bus:8080` (loopback is not shared).
 
 bus.example.com {
 	# gzip/zstd for REST JSON and dashboard HTML. SSE (/v1/stream) is excluded:

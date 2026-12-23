@@ -1,0 +1,59 @@
+# agent-bus + Cloudflare Named Tunnel (outbound-only; no inbound 80/443 needed).
+#
+# Usage (TUNNEL_TOKEN is required; put it in .env or the shell, never commit it):
+#   DEPLOYED_COMMIT="$(git rev-parse --short=12 HEAD)" \
+#     TUNNEL_TOKEN=<cloudflare-named-tunnel-token> \
+#     docker compose -f docker-compose.tunnel.yml up -d --build
+#
+# In the Cloudflare dashboard, the tunnel's public hostname for bus.example.com
+# must use the service URL http://agent-bus:8080 (same Docker network DNS name).
+services:
+  agent-bus:
+    build: .
+    image: agent-bus:local
+    restart: unless-stopped
+    mem_limit: 128m
+    # No published ports: cloudflared reaches agent-bus over the compose network only.
+    environment:
+      BUS_DB_PATH: /data/bus.sqlite3
+      BUS_HOST: 0.0.0.0
+      BUS_PORT: "8080"
+      BUS_SSE_KEEPALIVE_SECONDS: "25"
+      BUS_TOKENS_JSON: ${BUS_TOKENS_JSON:-}
+      BUS_AUTH_TOKEN: ${BUS_AUTH_TOKEN:-}
+      BUS_AUTH_SUBJECT: ${BUS_AUTH_SUBJECT:-dev}
+    labels:
+      deployed_commit: "${DEPLOYED_COMMIT:-unknown}"
+    volumes:
+      - bus_data:/data
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2).status == 200 else 1)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    restart: unless-stopped
+    mem_limit: 64m
+    environment:
+      # Remotely managed (dashboard) tunnel token. Required: compose refuses to start without it.
+      TUNNEL_TOKEN: "${TUNNEL_TOKEN:?TUNNEL_TOKEN is required (Cloudflare Named Tunnel token)}"
+    labels:
+      deployed_commit: "${DEPLOYED_COMMIT:-unknown}"
+    depends_on:
+      agent-bus:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  bus_data:

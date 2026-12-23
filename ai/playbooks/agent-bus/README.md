@@ -49,6 +49,7 @@ agent-bus/
 ├── tests/                    # unittest (API·SSE·대시보드·CLI·스키마)
 ├── Dockerfile                # python:3.12-slim, non-root
 ├── docker-compose.yml        # restart unless-stopped, mem_limit 128m, bus_data:/data, healthcheck
+├── docker-compose.tunnel.yml # agent-bus + cloudflared (Cloudflare Named Tunnel, 인바운드 80/443 불필요)
 ├── Caddyfile.snippet         # bus.example.com 리버스 프록시(SSE flush_interval -1)
 ├── .env.example              # BUS_TOKENS_JSON 예시(플레이스홀더만)
 └── README.md
@@ -281,11 +282,79 @@ docker compose stop agent-bus && docker compose run --rm --no-deps --entrypoint 
 ```
 
 - Caddy 스니펫은 `flush_interval -1`로 SSE 버퍼링을 끄고, `encode`에서 `/v1/stream`을 제외해 gzip이 이벤트를 묶지 않게 합니다.
-- 실제 GCP VM·DNS·Cloudflare·프로덕션 Caddy 반영은 이 저장소 범위 밖이며, 이번 작업에서는 로컬 구현·검증만 수행합니다.
+- **Docker 네트워크 업스트림 주의**: Caddy를 agent-bus와 같은 Docker 네트워크의 별도 컨테이너로 띄우면 업스트림은 `127.0.0.1:8080`이 아니라 서비스 이름 **`agent-bus:8080`**입니다(`Caddyfile.snippet`의 `reverse_proxy`를 그렇게 바꿉니다). 호스트 프로세스로 띄운 Caddy만 `docker-compose.yml`의 `127.0.0.1:8080:8080` 매핑을 씁니다.
+- 실제 VM·DNS·터널 토큰 같은 환경 값은 저장소 밖(비밀 저장소)에서 다루며, 이 저장소에는 플레이스홀더만 둡니다.
 
 ---
 
-## 10. 제한과 다음 단계
+## 10. Cloudflare Named Tunnel 운영 (FinOps · 무중단 Cutover)
+
+`docker-compose.tunnel.yml`은 `agent-bus`와 `cloudflared`를 같은 Docker 네트워크에 올려 인바운드 포트(`80`/`443`) 없이 Cloudflare Named Tunnel(아웃바운드 전용 연결)로 공개합니다. 대시보드 관리형(원격 설정) 터널의 Public Hostname 서비스 주소는 `http://agent-bus:8080`(같은 네트워크의 서비스 이름)으로 지정하고, 터널 토큰은 `.env` 또는 셸의 `TUNNEL_TOKEN`으로만 넘깁니다(커밋 금지, `cloudflared` `mem_limit: 64m`).
+
+```bash
+TUNNEL_TOKEN=<cloudflare-named-tunnel-token> docker compose -f docker-compose.tunnel.yml up -d --build
+curl -fsS https://bus.example.com/healthz                                    # 200 {"ok":true}
+curl -sS -o /dev/null -w '%{http_code}\n' https://bus.example.com/v1/threads # 401 (무인증)
+```
+
+### 10.1 FinOps: 임시 IPv4 유지 + Named Tunnel
+
+| 항목 (GCP 외부 IPv4 요금) | 요금 | 메모 |
+| --- | --- | --- |
+| VM에 연결된 외부 IPv4 (`IN_USE`, 임시·고정 동일) | `$0.005/시간` (약 `$3.65/월`) | 임시 IP를 고정으로 승격해도 요금은 같음 |
+| VM 없이 남은 예약 IP (`RESERVED`) | `$0.01/시간` (약 `$7.30/월`) | VM을 지우면 IP 해지 필수 |
+| 외부 IPv4 제거 + Cloud NAT | 게이트웨이 시간 과금 + NAT IP 과금 | 아웃바운드용 NAT가 외부 IPv4보다 비쌈 |
+
+- **권장 원칙**: VM의 **임시 IPv4를 그대로 유지**하고(아웃바운드 `docker pull`·`cloudflared` 연결용), 인바운드는 **Cloudflare Named Tunnel + 방화벽 `80`/`443` 닫기**로 좁힙니다.
+- 외부 IPv4를 완전히 제거하면 아웃바운드가 끊겨 Cloud NAT를 붙여야 하므로 오히려 더 비쌉니다. `RESERVED`로 남겨 두지 말고 VM 삭제 시 즉시 해지합니다.
+- `agent-bus`는 이벤트가 없어도 25초마다 `: ping` heartbeat를 보냅니다(`BUS_SSE_KEEPALIVE_SECONDS=25`). Cloudflare의 125초 유휴 타임아웃(524)을 그대로 통과합니다.
+
+### 10.2 무중단 Cutover (A 레코드 → Tunnel CNAME)
+
+1. **`cloudflared` 기동**: 기존 Caddy와 DNS `A` 레코드는 살려 둔 채 `docker compose -f docker-compose.tunnel.yml up -d`로 터널을 올리고, 대시보드에서 터널이 연결(`HEALTHY`)됐는지 확인합니다.
+2. **DNS 전환**: `bus.example.com`의 기존 `A` 레코드를 터널 `CNAME`(`<tunnel-id>.cfargotunnel.com`, Proxied)으로 바꿉니다.
+3. **외부 검증**: `https://bus.example.com/healthz` → `200`, 무인증 `/v1/threads` → `401`, SSE `/v1/stream` 실시간 수신과 30초 이상 유휴 유지 확인.
+4. **정리**: 기존 Caddy를 중지하고 방화벽의 `80`/`443` 인바운드 규칙을 닫습니다. 임시 IPv4는 해지하지 않습니다.
+
+롤백은 2단계에서 `A` 레코드를 되돌리고 Caddy를 다시 올리면 됩니다(4단계 전까지는 기존 경로가 살아 있습니다).
+
+### 10.3 실배포 기준선과 `DEPLOYED_COMMIT`
+
+one-gateway 1대 Caddy TLS 경로 실배포 실측 기준선:
+
+| 항목 | 실측 |
+| --- | --- |
+| `agent-bus` 메모리 | `19.86 MiB` (`mem_limit: 128m`) |
+| Caddy 메모리 | `21.24 MiB` |
+| 합계 | `41.10 MiB` |
+| SSE 전달 지연(중앙값) | `180 ms` |
+| SSE 30초 유휴 | 연결 유지 (`: ping` heartbeat) |
+
+- 배포한 커밋을 컨테이너 라벨 `deployed_commit`에 남깁니다(`docker-compose.tunnel.yml`의 `${DEPLOYED_COMMIT:-unknown}`). 배포 명령에 커밋을 넘겨 기동하고, 나중에 라벨로 확인합니다.
+
+```bash
+DEPLOYED_COMMIT="$(git rev-parse --short=12 HEAD)" docker compose -f docker-compose.tunnel.yml up -d --build
+docker inspect --format '{{index .Config.Labels "deployed_commit"}}' "$(docker compose -f docker-compose.tunnel.yml ps -q agent-bus)"
+```
+
+- 터널 경로로 바꾼 뒤에는 `cloudflared` 메모리(`mem_limit: 64m`)와 외부 SSE 지연을 같은 방법으로 재서 이 표에 추가합니다.
+
+### 10.4 SQLite 백업·복구 5줄 런북
+
+SQLite 온라인 백업(`backup()` API = CLI `.backup`과 같은 스냅샷, WAL 안전)으로 뜨고, 복구 뒤 `threads`/`messages` 카운트를 대조합니다. Caddy 경로면 `-f docker-compose.tunnel.yml` 대신 `-f docker-compose.yml`을 씁니다.
+
+```bash
+# 1) 온라인 스냅샷(.backup) → 2) 호스트로 복사
+docker compose -f docker-compose.tunnel.yml exec -T agent-bus python3 -c "import sqlite3; s=sqlite3.connect('/data/bus.sqlite3'); d=sqlite3.connect('/data/bus-backup.sqlite3'); s.backup(d); d.close(); s.close()" && docker compose -f docker-compose.tunnel.yml cp agent-bus:/data/bus-backup.sqlite3 ./bus-backup-$(date +%Y%m%dT%H%M%S).sqlite3
+# 3) 복구: 기동 중지 + -wal/-shm 제거 → 4) 백업본 교체 후 기동
+docker compose -f docker-compose.tunnel.yml stop agent-bus && docker compose -f docker-compose.tunnel.yml run --rm --no-deps --entrypoint sh agent-bus -c "rm -f /data/bus.sqlite3-wal /data/bus.sqlite3-shm && cp /data/bus.sqlite3 /data/bus.sqlite3.pre-restore.bak" && docker compose -f docker-compose.tunnel.yml cp ./bus-backup-<timestamp>.sqlite3 agent-bus:/data/bus.sqlite3 && docker compose -f docker-compose.tunnel.yml start agent-bus
+# 5) 복구 후 카운트 대조 (백업 파일에도 같은 조회를 돌려 비교)
+docker compose -f docker-compose.tunnel.yml exec -T agent-bus python3 -c "import sqlite3; c=sqlite3.connect('/data/bus.sqlite3'); print({t: c.execute('select count(*) from ' + t).fetchone()[0] for t in ('threads', 'messages')})"
+```
+
+---
+
+## 11. 제한과 다음 단계
 
 - 이벤트 로그 보존(retention/prune) 정책은 아직 없습니다. 장기 운영 시 `events` 테이블 정리 배치가 필요합니다.
 - 인증은 정적 베어러 토큰(해시)입니다. 토큰 회전은 `BUS_TOKENS_JSON` 교체 후 컨테이너 재기동으로 수행합니다.
