@@ -59,6 +59,7 @@ Remove-Variable s
 
 **조회** (있음·길이만 확인, 평문 출력 금지)
 ```powershell
+if (-not (Get-SecretVault -Name LocalVault -ErrorAction SilentlyContinue)) { throw 'LocalVault 없음: 먼저 Register-SecretVault -Name LocalVault -ModuleName Microsoft.PowerShell.SecretStore -DefaultVault' }
 $s = Get-Secret -Name 'AGENT_BUS_PICKLE_TOKEN' -Vault LocalVault
 if ($s) { "있음 (길이 $($s.Length))" } else { '없음' }
 Remove-Variable s -ErrorAction SilentlyContinue
@@ -67,6 +68,7 @@ Remove-Variable s -ErrorAction SilentlyContinue
 
 **삭제**
 ```powershell
+if (-not (Get-SecretVault -Name LocalVault -ErrorAction SilentlyContinue)) { throw 'LocalVault 없음: 먼저 Register-SecretVault -Name LocalVault -ModuleName Microsoft.PowerShell.SecretStore -DefaultVault' }
 Remove-Secret -Name 'AGENT_BUS_PICKLE_TOKEN' -Vault LocalVault
 if (Get-Secret -Name 'AGENT_BUS_PICKLE_TOKEN' -Vault LocalVault -ErrorAction SilentlyContinue) { '아직 남음' } else { '삭제 확인' }
 ```
