@@ -1,21 +1,7 @@
 name: deploy
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
-    inputs:
-      target:
-        description: "배포 대상 (moduai=모두의AI실험실, gcp=GCP VM fallback)"
-        type: choice
-        options:
-          - moduai
-          - gcp
-        default: moduai
-      with_crawl4ai:
-        description: "Crawl4AI(browser-tools 프로필)도 함께 기동 (4GB RAM 권장)"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -25,133 +11,6 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # ---------------------------------------------------------------------------
-  # Default target: 모두의AI실험실 Cloud SSH (runs on push to main or target=moduai)
-  # ---------------------------------------------------------------------------
-  deploy-moduai:
-    name: Deploy to 모두의AI실험실 (moduai)
-    if: ${{ github.event_name == 'push' || inputs.target == 'moduai' }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check required secrets
-        id: guard
-        env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-        run: |
-          set -euo pipefail
-          missing=()
-          [ -n "${SSH_HOST:-}" ] || missing+=("SSH_HOST")
-          [ -n "${SSH_USER:-}" ] || missing+=("SSH_USER")
-          [ -n "${SSH_PRIVATE_KEY:-}" ] || missing+=("SSH_PRIVATE_KEY")
-          if [ "${#missing[@]}" -gt 0 ]; then
-            {
-              echo "### 모두의AI실험실 배포를 건너뜁니다 — SSH Secrets가 아직 설정되지 않았습니다"
-              echo ""
-              echo "누락된 Secrets: \`${missing[*]}\`"
-              echo ""
-              echo "GitHub Repository → Settings → Secrets and variables → Actions → New repository secret 에 등록하세요:"
-              echo "- \`SSH_HOST\`: 모두의AI실험실 SSH 호스트"
-              echo "- \`SSH_USER\`: SSH 사용자"
-              echo "- \`SSH_PORT\`: SSH 포트 (선택, 기본 22)"
-              echo "- \`SSH_PRIVATE_KEY\`: 배포 전용 SSH 개인키 원문 (PEM/OpenSSH)"
-            } >> "$GITHUB_STEP_SUMMARY"
-            echo "::notice title=SSH Secrets 미설정::모두의AI실험실 배포를 건너뜁니다. Settings → Secrets에 SSH_HOST, SSH_USER, SSH_PRIVATE_KEY를 등록하세요."
-            exit 1
-          fi
-          echo "ssh_port=${SSH_PORT:-22}" >> "$GITHUB_OUTPUT"
-
-      - name: Deploy over SSH
-        env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          REPO_TOKEN: ${{ secrets.REPO_TOKEN || secrets.GITHUB_TOKEN }}
-          REPO_SLUG: ${{ github.repository }}
-          WITH_CRAWL4AI: ${{ (inputs.with_crawl4ai == true) || (vars.WITH_CRAWL4AI == 'true') }}
-        run: |
-          set -euo pipefail
-          install -d -m 700 "$HOME/.ssh"
-          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/deploy_key"
-          chmod 600 "$HOME/.ssh/deploy_key"
-          : > "$HOME/.ssh/known_hosts.deploy"
-          chmod 600 "$HOME/.ssh/known_hosts.deploy"
-          ssh-keyscan -p "$SSH_PORT" -T 10 "$SSH_HOST" >> "$HOME/.ssh/known_hosts.deploy" 2>/dev/null || true
-          if [ ! -s "$HOME/.ssh/known_hosts.deploy" ]; then
-            echo "::error title=SSH 호스트 키 확인 실패::${SSH_HOST}:${SSH_PORT} 에서 SSH 호스트 키를 받지 못했습니다. 호스트/포트/방화벽을 확인하세요."
-            exit 1
-          fi
-
-          SSH_OPTS=(
-            -i "$HOME/.ssh/deploy_key"
-            -p "$SSH_PORT"
-            -o BatchMode=yes
-            -o ConnectTimeout=20
-            -o StrictHostKeyChecking=yes
-            -o UserKnownHostsFile="$HOME/.ssh/known_hosts.deploy"
-          )
-
-          # REPO_TOKEN travels over the encrypted SSH channel on stdin (first line),
-          # never on a command line or in the workflow log.
-          {
-            printf '%s\n' "$REPO_TOKEN"
-            printf "export REPO_SLUG='%s'\n" "$REPO_SLUG"
-            printf "export WITH_CRAWL4AI='%s'\n" "$WITH_CRAWL4AI"
-            cat <<'REMOTE'
-          set -euo pipefail
-          [ -n "${REPO_TOKEN:-}" ] || { echo "ERROR: REPO_TOKEN was not passed" >&2; exit 1; }
-
-          REPO_DIR="${HOME}/mcp-web-stack"
-          ASKPASS="$(mktemp)"
-          trap 'rm -f "$ASKPASS"' EXIT
-          cat > "$ASKPASS" <<'EOF_ASKPASS'
-          #!/bin/sh
-          case "$1" in
-            *sername*) printf '%s\n' "x-access-token" ;;
-            *) printf '%s\n' "${REPO_TOKEN:-}" ;;
-          esac
-          EOF_ASKPASS
-          chmod 700 "$ASKPASS"
-          export GIT_ASKPASS="$ASKPASS"
-          export GIT_TERMINAL_PROMPT=0
-          export GIT_CONFIG_COUNT=1
-          export GIT_CONFIG_KEY_0=credential.helper
-          export GIT_CONFIG_VALUE_0=
-
-          REPO_URL="https://github.com/${REPO_SLUG}.git"
-          if [ ! -d "$REPO_DIR/.git" ]; then
-            echo "==> cloning ${REPO_SLUG} into ${REPO_DIR}"
-            git clone --branch main "$REPO_URL" "$REPO_DIR"
-          fi
-          cd "$REPO_DIR"
-          git fetch origin main
-          git checkout main
-          git pull --ff-only origin main
-
-          if [ "${WITH_CRAWL4AI}" = "true" ]; then
-            HIDE_SECRETS=1 bash scripts/bootstrap.sh --with-crawl4ai
-          else
-            HIDE_SECRETS=1 bash scripts/bootstrap.sh
-          fi
-
-          ls -l "${REPO_DIR}/.runtime/connection-info.txt"
-          REMOTE
-          } | ssh "${SSH_OPTS[@]}" "${SSH_USER}@${SSH_HOST}" 'IFS= read -r REPO_TOKEN; export REPO_TOKEN; bash -s'
-
-      - name: Summary
-        if: success()
-        run: |
-          {
-            echo "### 모두의AI실험실 배포 완료"
-            echo ""
-            echo "- 엔드포인트·토큰은 인스턴스의 \`~/mcp-web-stack/.runtime/connection-info.txt\` (chmod 600)에 저장했습니다."
-            echo "- CI 로그에는 토큰을 출력하지 않았습니다."
-            echo "- SSH 접속 후 \`cd ~/mcp-web-stack && bash scripts/bootstrap.sh --print-guide\` 로 연결 정보를 확인하세요."
-            echo "- Quick Tunnel URL은 cloudflared 재시작 시 바뀝니다. 바뀌면 같은 \`--print-guide\` 명령으로 새 URL을 확인하세요."
-          } >> "$GITHUB_STEP_SUMMARY"
 
   # ---------------------------------------------------------------------------
   # Fallback target: GCP VM. Runs when:
@@ -167,36 +26,36 @@ jobs:
       - name: Check required secrets
         id: guard
         env:
-          GCP_SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
-          GCP_SSH_USER: ${{ secrets.GCP_SSH_USER }}
-          GCP_SSH_PORT: ${{ secrets.GCP_SSH_PORT }}
-          GCP_SSH_PRIVATE_KEY: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
+          GCP_GATEWAY_SSH_HOST: ${{ secrets.GCP_GATEWAY_SSH_HOST }}
+          GCP_GATEWAY_SSH_USER: ${{ secrets.GCP_GATEWAY_SSH_USER }}
+          GCP_GATEWAY_SSH_PORT: ${{ secrets.GCP_GATEWAY_SSH_PORT }}
+          GCP_GATEWAY_SSH_PRIVATE_KEY: ${{ secrets.GCP_GATEWAY_SSH_PRIVATE_KEY }}
         run: |
           set -euo pipefail
           missing=()
-          [ -n "${GCP_SSH_HOST:-}" ] || missing+=("GCP_SSH_HOST")
-          [ -n "${GCP_SSH_USER:-}" ] || missing+=("GCP_SSH_USER")
-          [ -n "${GCP_SSH_PRIVATE_KEY:-}" ] || missing+=("GCP_SSH_PRIVATE_KEY")
+          [ -n "${GCP_GATEWAY_SSH_HOST:-}" ] || missing+=("GCP_GATEWAY_SSH_HOST")
+          [ -n "${GCP_GATEWAY_SSH_USER:-}" ] || missing+=("GCP_GATEWAY_SSH_USER")
+          [ -n "${GCP_GATEWAY_SSH_PRIVATE_KEY:-}" ] || missing+=("GCP_GATEWAY_SSH_PRIVATE_KEY")
           if [ "${#missing[@]}" -gt 0 ]; then
             {
               echo "### GCP VM 배포를 건너뜁니다 — GCP SSH Secrets가 아직 설정되지 않았습니다"
               echo ""
               echo "누락된 Secrets: \`${missing[*]}\`"
               echo ""
-              echo "등록할 Secrets: \`GCP_SSH_HOST\`, \`GCP_SSH_USER\`, \`GCP_SSH_PORT\`(선택, 기본 22), \`GCP_SSH_PRIVATE_KEY\`"
+              echo "등록할 Secrets: \`GCP_GATEWAY_SSH_HOST\`, \`GCP_GATEWAY_SSH_USER\`, \`GCP_GATEWAY_SSH_PORT\`(선택, 기본 22), \`GCP_GATEWAY_SSH_PRIVATE_KEY\`"
               echo "자동 fallback을 쓰려면 Repository variable \`GCP_FALLBACK_ENABLED=true\` 도 설정하세요."
             } >> "$GITHUB_STEP_SUMMARY"
-            echo "::notice title=GCP SSH Secrets 미설정::GCP VM 배포를 건너뜁니다. Settings → Secrets에 GCP_SSH_HOST, GCP_SSH_USER, GCP_SSH_PRIVATE_KEY를 등록하세요."
+            echo "::notice title=GCP SSH Secrets 미설정::GCP VM 배포를 건너뜁니다. Settings → Secrets에 GCP_GATEWAY_SSH_HOST, GCP_GATEWAY_SSH_USER, GCP_GATEWAY_SSH_PRIVATE_KEY를 등록하세요."
             exit 1
           fi
-          echo "ssh_port=${GCP_SSH_PORT:-22}" >> "$GITHUB_OUTPUT"
+          echo "ssh_port=${GCP_GATEWAY_SSH_PORT:-22}" >> "$GITHUB_OUTPUT"
 
       - name: Deploy over SSH
         env:
-          SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
-          SSH_USER: ${{ secrets.GCP_SSH_USER }}
+          SSH_HOST: ${{ secrets.GCP_GATEWAY_SSH_HOST }}
+          SSH_USER: ${{ secrets.GCP_GATEWAY_SSH_USER }}
           SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
-          SSH_PRIVATE_KEY: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
+          SSH_PRIVATE_KEY: ${{ secrets.GCP_GATEWAY_SSH_PRIVATE_KEY }}
           REPO_TOKEN: ${{ secrets.REPO_TOKEN || secrets.GITHUB_TOKEN }}
           REPO_SLUG: ${{ github.repository }}
           WITH_CRAWL4AI: ${{ (inputs.with_crawl4ai == true) || (vars.WITH_CRAWL4AI == 'true') }}
