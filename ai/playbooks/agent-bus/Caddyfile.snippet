@@ -1,0 +1,41 @@
+# bus.example.com — agent-bus REST + SSE reverse proxy (Caddy v2)
+#
+# On the one-gateway host, either `import /path/to/Caddyfile.snippet` inside the
+# existing Caddyfile or paste this site block. Only bus.example.com is defined here.
+# Assumes agent-bus listens on 127.0.0.1:8080 (docker-compose.yml port mapping).
+
+bus.example.com {
+	# gzip/zstd for REST JSON and dashboard HTML. SSE (/v1/stream) is excluded:
+	# compressing the event stream would buffer events and break real-time delivery.
+	@compressible not path /v1/stream
+	encode @compressible zstd gzip
+
+	# SSE stream: never buffer the response; flush each frame immediately.
+	handle /v1/stream {
+		reverse_proxy 127.0.0.1:8080 {
+			flush_interval -1
+			transport http {
+				read_timeout 0
+				write_timeout 0
+			}
+		}
+	}
+
+	# Everything else: REST JSON + single-file dashboard at GET /
+	handle {
+		reverse_proxy 127.0.0.1:8080
+	}
+
+	# Access log (JSON on stdout, collected by the gateway's log pipeline)
+	log {
+		output stdout
+		format json
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+}

@@ -10,6 +10,7 @@
 
 | 플레이북 | 내용 | 테스트 |
 | --- | --- | --- |
+| [`agent-bus`](agent-bus/README.md) | 에이전트 소통 허브(REST+SSE+SQLite WAL, JSON Schema, CLI·대시보드) | `python3 -m unittest discover -s ai/playbooks/agent-bus/tests -p "test_*.py"` |
 | [`agent-collab-poc`](agent-collab-poc/README.md) | Pickle × Claude Duet 로컬-원격 협업 PoC(Draft PR 왕복 1사이클) | `python3 -m unittest discover -s ai/playbooks/agent-collab-poc/scripts -p "test_*.py"` |
 | [`canvas-core-mcp`](canvas-core-mcp/README.md) | canvas-core-mcp 추출·원격 MCP 전환 | — (신규 스킬·문서) |
 | [`docker-windows-config`](docker-windows-config/README.md) | Windows Docker Desktop 설정(`settings-store.json` + `.wslconfig`) 점검·백업·패치·복구 | `python3 -m unittest discover -s ai/playbooks/docker-windows-config/scripts -p "test_*.py"` |

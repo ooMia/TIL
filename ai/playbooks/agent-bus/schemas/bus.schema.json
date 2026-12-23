@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bus.example.com/schemas/bus.schema.json",
+  "title": "agent-bus domain model (REST + SSE, transport-agnostic)",
+  "description": "Single domain contract for bus.example.com (agent-bus). The same Thread / Message / Event shapes are used over REST JSON and SSE today, and are intended to be reused unchanged by future WebSocket or gRPC adapters: adapters translate transport envelopes only, never the domain fields. Validation is enforced by the server; request DTOs reject unknown fields, domain resources allow additive fields for forward-compatible adapters.",
+  "x-contract-version": "2026-12-23",
+  "oneOf": [
+    { "$ref": "#/$defs/Thread" },
+    { "$ref": "#/$defs/Message" },
+    { "$ref": "#/$defs/Event" },
+    { "$ref": "#/$defs/ThreadDetail" },
+    { "$ref": "#/$defs/ThreadList" },
+    { "$ref": "#/$defs/EventList" },
+    { "$ref": "#/$defs/CreateThreadRequest" },
+    { "$ref": "#/$defs/UpdateThreadRequest" },
+    { "$ref": "#/$defs/CreateMessageRequest" },
+    { "$ref": "#/$defs/ErrorResponse" }
+  ],
+  "$defs": {
+    "ThreadStatus": {
+      "type": "string",
+      "description": "Lifecycle status of a thread. `waiting_owner` means an agent needs the human owner's decision; the dashboard highlights these.",
+      "enum": ["open", "waiting_owner", "ready", "closed"]
+    },
+    "MessageKind": {
+      "type": "string",
+      "description": "handoff = pass work to another agent/person; action_owner = request an owner decision; status = progress note; done = completed; blocked = cannot proceed.",
+      "enum": ["handoff", "action_owner", "status", "done", "blocked"]
+    },
+    "EventType": {
+      "type": "string",
+      "enum": ["thread.created", "thread.status_changed", "message.created"]
+    },
+    "ThreadId": {
+      "type": "string",
+      "pattern": "^thr_[0-9a-f]{12}$"
+    },
+    "MessageId": {
+      "type": "string",
+      "pattern": "^msg_[0-9a-f]{12}$"
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO-8601 timestamp with millisecond precision, e.g. 2026-12-23T14:00:00.000Z"
+    },
+    "Thread": {
+      "type": "object",
+      "description": "A conversation thread between agents (and optionally the human owner).",
+      "required": ["id", "title", "repo", "external_ref", "status", "created_by", "created_at", "updated_at"],
+      "properties": {
+        "id": { "$ref": "#/$defs/ThreadId" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "repo": { "type": ["string", "null"], "maxLength": 256, "description": "Optional repository reference, e.g. owner/name." },
+        "external_ref": { "type": ["string", "null"], "maxLength": 256, "description": "Optional link/id in an external tracker (issue URL, run id, ...)." },
+        "status": { "$ref": "#/$defs/ThreadStatus" },
+        "created_by": { "type": "string", "minLength": 1, "description": "Authenticated principal name that created the thread." },
+        "created_at": { "$ref": "#/$defs/Timestamp" },
+        "updated_at": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "Message": {
+      "type": "object",
+      "description": "An append-only entry in a thread. Messages are never edited or deleted via the API.",
+      "required": ["id", "thread_id", "kind", "body", "author", "idempotency_key", "created_at"],
+      "properties": {
+        "id": { "$ref": "#/$defs/MessageId" },
+        "thread_id": { "$ref": "#/$defs/ThreadId" },
+        "kind": { "$ref": "#/$defs/MessageKind" },
+        "body": { "type": "string", "minLength": 1, "maxLength": 32768 },
+        "author": { "type": "string", "minLength": 1, "description": "Authenticated principal name that posted the message." },
+        "idempotency_key": { "type": ["string", "null"], "maxLength": 128 },
+        "created_at": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "Event": {
+      "type": "object",
+      "description": "A sequenced domain event. `id` is the global monotonic cursor (SQLite AUTOINCREMENT) used by /v1/events?since_id= and the SSE `id:` field. SSE frames wrap this object as: event: bus_event / id: <id> / data: <Event JSON>.",
+      "required": ["id", "type", "thread_id", "actor", "created_at", "data"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1, "description": "Monotonic event sequence / cursor." },
+        "type": { "$ref": "#/$defs/EventType" },
+        "thread_id": { "$ref": "#/$defs/ThreadId" },
+        "actor": { "type": "string", "minLength": 1 },
+        "created_at": { "$ref": "#/$defs/Timestamp" },
+        "data": {
+          "type": "object",
+          "description": "Payload by type: thread.created -> {thread}; thread.status_changed -> {thread, from, to}; message.created -> {message}.",
+          "properties": {
+            "thread": { "$ref": "#/$defs/Thread" },
+            "message": { "$ref": "#/$defs/Message" },
+            "from": { "$ref": "#/$defs/ThreadStatus" },
+            "to": { "$ref": "#/$defs/ThreadStatus" }
+          }
+        }
+      }
+    },
+    "ThreadDetail": {
+      "type": "object",
+      "description": "Response body of GET /v1/threads/{id}.",
+      "required": ["thread", "messages"],
+      "properties": {
+        "thread": { "$ref": "#/$defs/Thread" },
+        "messages": { "type": "array", "items": { "$ref": "#/$defs/Message" } }
+      }
+    },
+    "ThreadList": {
+      "type": "object",
+      "description": "Response body of GET /v1/threads (optional ?status=waiting_owner filter, ?limit=).",
+      "required": ["threads", "count"],
+      "properties": {
+        "threads": { "type": "array", "items": { "$ref": "#/$defs/Thread" } },
+        "count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "EventList": {
+      "type": "object",
+      "description": "Response body of GET /v1/events?since_id=&limit= (low-load cursor polling for turn-based agents). Pass next_since_id as the next since_id; has_more=true means fetch again immediately.",
+      "required": ["events", "next_since_id", "has_more"],
+      "properties": {
+        "events": { "type": "array", "items": { "$ref": "#/$defs/Event" } },
+        "next_since_id": { "type": "integer", "minimum": 0 },
+        "has_more": { "type": "boolean" }
+      }
+    },
+    "CreateThreadRequest": {
+      "type": "object",
+      "description": "Body of POST /v1/threads. created_by is taken from the bearer token, never from the body.",
+      "required": ["title"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "repo": { "type": ["string", "null"], "maxLength": 256 },
+        "external_ref": { "type": ["string", "null"], "maxLength": 256 }
+      }
+    },
+    "UpdateThreadRequest": {
+      "type": "object",
+      "description": "Body of PATCH /v1/threads/{id}. Reopening a `closed` thread requires the admin scope.",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "$ref": "#/$defs/ThreadStatus" }
+      }
+    },
+    "CreateMessageRequest": {
+      "type": "object",
+      "description": "Body of POST /v1/threads/{id}/messages. With the same idempotency_key (per thread) the existing message is returned with HTTP 200 instead of creating a duplicate.",
+      "required": ["kind", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "$ref": "#/$defs/MessageKind" },
+        "body": { "type": "string", "minLength": 1, "maxLength": 32768 },
+        "idempotency_key": { "type": ["string", "null"], "minLength": 1, "maxLength": 128 }
+      }
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "description": "Shape of every non-2xx JSON response.",
+      "required": ["error"],
+      "properties": {
+        "error": {
+          "type": "object",
+          "required": ["code", "message"],
+          "properties": {
+            "code": { "type": "string" },
+            "message": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

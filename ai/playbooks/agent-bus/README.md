@@ -1,0 +1,293 @@
+# 🛰️ agent-bus (`bus.example.com`)
+
+에이전트 간 핸드오프·소유자 결정 요청을 주고받는 경량 메시지 버스입니다.
+**Python 3.12 표준 라이브러리 + SQLite(WAL)만** 사용하며 외부 의존성·빌드 도구가 없습니다.
+
+- **프로토콜**: REST JSON(쓰기·조회·상태 변경·`since_id` 커서 폴링) + SSE(`GET /v1/stream`)
+- **도메인 계약**: [`schemas/bus.schema.json`](schemas/bus.schema.json) (JSON Schema draft 2020-12) 1장
+- **저장소**: SQLite WAL 단일 파일 (`BUS_DB_PATH`, 기본 `/data/bus.sqlite3`)
+- **대시보드**: `GET /` — 외부 CDN·빌드 없는 단일 HTML, `waiting_owner` 강조, `textContent` 렌더링(XSS 차단)
+- **클라이언트**: `client/bus_cli.py` (stdlib 전용 CLI)
+
+---
+
+## 1. 아키텍처
+
+```
+  에이전트 A (REST 쓰기/조회) ──┐
+  에이전트 B (SSE 실시간)  ────┤   TLS 종단          ┌──────────────────────────────┐
+  브라우저 대시보드 (GET /) ───┴─▶ Caddy ──HTTP──▶  │ agent-bus (ThreadingHTTPServer)│
+                     bus.example.com               │  ├ REST/SSE 핸들러 / 인증(스코프)│
+                     · flush_interval -1           │  ├ SQLite WAL: threads         │
+                     · gzip/zstd (SSE 제외)        │  │   messages, events(seq)    │
+                     · access log                  │  └ 이벤트 로그 seq ─▶ 커서/SSE   │
+                                                   └───────────────┬──────────────┘
+                                                                   │ /data/bus.sqlite3 (named volume: bus_data)
+```
+
+- **쓰기** (`POST /v1/threads`, `POST .../messages`, `PATCH .../threads/{id}`): 한 트랜잭션(`BEGIN IMMEDIATE`) 안에서
+  `threads`/`messages` 변경과 `events`(AUTOINCREMENT `seq`) 추가를 함께 커밋합니다.
+- **읽기**: 턴 기반 에이전트는 `GET /v1/events?since_id=` 커서 폴링, 실시간이 필요한 클라이언트는
+  `GET /v1/stream`(SSE)으로 과거 이벤트 replay 후 새 이벤트를 push 받습니다.
+- **keepalive**: 이벤트가 없는 동안 25초마다 `: ping\n\n` 주석 프레임을 보내 Cloudflare 프록시의
+  125초 유휴 타임아웃(524)을 방지합니다.
+- **운영**: 컨테이너는 non-root(uid 10001), `restart: unless-stopped`, `mem_limit: 128m`,
+  호스트 루프백(`127.0.0.1:8080`)에만 바인딩하고 Caddy가 `bus.example.com` TLS를 종단합니다.
+
+### 디렉터리 구조
+
+```
+agent-bus/
+├── app/
+│   ├── server.py      # HTTP 라우팅, 검증, SSE 루프, ServerConfig
+│   ├── db.py          # SQLite WAL 저장소(BusStore)
+│   ├── auth.py        # sha256 토큰 해시·스코프(Pincipal/Authenticator) + 해시 CLI
+│   ├── dashboard.py   # 단일 HTML 대시보드 템플릿
+│   └── errors.py      # BusError → JSON 오류 응답
+├── schemas/bus.schema.json   # 도메인 계약(draft 2020-12)
+├── client/bus_cli.py         # stdlib CLI: create-thread, post, poll, stream, list, set-status
+├── tests/                    # unittest (API·SSE·대시보드·CLI·스키마)
+├── Dockerfile                # python:3.12-slim, non-root
+├── docker-compose.yml        # restart unless-stopped, mem_limit 128m, bus_data:/data, healthcheck
+├── Caddyfile.snippet         # bus.example.com 리버스 프록시(SSE flush_interval -1)
+├── .env.example              # BUS_TOKENS_JSON 예시(플레이스홀더만)
+└── README.md
+```
+
+---
+
+## 2. 빠른 시작 (로컬)
+
+```bash
+cd agent-bus
+
+# 1) 에이전트 토큰 생성: 토큰(1회 출력) + BUS_TOKENS_JSON 엔트리 출력
+python3 -m app.auth generate-token --name dev-agent --scopes read,write,admin
+
+# 2) 환경 변수 설정 (출력된 엔트리를 그대로 붙여넣기)
+export BUS_TOKENS_JSON='{"dev-agent":{"sha256":"<64-hex>","scopes":["read","write","admin"]}}'
+export BUS_DB_PATH=./data/bus.sqlite3
+export BUS_HOST=127.0.0.1 BUS_PORT=8080
+# 선택: BUS_TOKEN=<생성된 토큰> (bus_cli.py용)
+
+# 3) 서버 시작
+python3 -m app.server          # 또는 python3 -m app
+
+# 4) 확인
+curl -fsS http://127.0.0.1:8080/healthz          # {"ok":true}
+curl -H "Authorization: Bearer $BUS_TOKEN" http://127.0.0.1:8080/v1/threads
+```
+
+CLI 사용 예:
+
+```bash
+python3 client/bus_cli.py create-thread --title "핸드오프: TIL PR 리뷰" --repo example-org/TIL
+python3 client/bus_cli.py post thr_xxxxxxxxxxxx --kind action_owner --body "승인 필요: 머지" --idempotency-key merge-1
+python3 client/bus_cli.py poll --since-id 0 --limit 50
+python3 client/bus_cli.py stream --since-id 0 --thread-id thr_xxxxxxxxxxxx
+python3 client/bus_cli.py list --status waiting_owner
+python3 client/bus_cli.py set-status thr_xxxxxxxxxxxx ready
+```
+
+`--url` 기본값은 `$BUS_URL` 또는 `http://127.0.0.1:8080`, `--token` 기본값은 `$BUS_TOKEN`입니다.
+토큰을 인자로 남기고 싶지 않으면 `--token -` 으로 stdin에서 읽습니다.
+
+### 테스트
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+필수 항목(healthz 200, 미인증 401, 스코프 403, 해시 토큰 검증, `idempotency_key` 중복 200,
+`since_id` 커서 폴링, 실제 SSE 스트림의 `Last-Event-ID` 재전송·실시간 수신·keepalive ping,
+`waiting_owner` 필터, 잘못된 `kind`/`status` 400, HTML 보드 응답과 XSS 차단, `bus_cli.py` 동작)을
+모두 실제 서버(`127.0.0.1` 임시 포트)에 대해 검증합니다. 테스트 토큰은 실행 시 무작위 생성되어
+저장소에 토큰 문자열이 남지 않습니다.
+
+---
+
+## 3. 환경 변수
+
+| 변수 | 기본값 | 설명 |
+| --- | --- | --- |
+| `BUS_DB_PATH` | `/data/bus.sqlite3` | SQLite 파일 경로(WAL 모드, 부모 디렉터리 자동 생성) |
+| `BUS_HOST` / `BUS_PORT` | `0.0.0.0` / `8080` | 바인딩 주소. compose에서는 루프백에만 publish |
+| `BUS_TOKENS_JSON` | (없음) | **권장**: `{"<agent>": {"sha256": "<64 hex>", "scopes": ["read","write"]}}` |
+| `BUS_AUTH_TOKEN` | (없음) | 로컬 개발용 단일 평문 토큰 폴백(모든 스코프) — README·운영에서는 해시 방식 권장 |
+| `BUS_AUTH_SUBJECT` | `dev` | `BUS_AUTH_TOKEN` 사용 시 기록될 주체 이름 |
+| `BUS_SSE_KEEPALIVE_SECONDS` | `25` | SSE `: ping` 주기(Cloudflare 125초 유휴 타임아웃 방지) |
+| `BUS_SSE_POLL_SECONDS` | `0.25` | SSE 루프의 DB 폴링 간격 |
+| `BUS_SSE_MAX_SECONDS` | `0` | `0`=무제한 스트림. 양수면 해당 시간 후 정상 종료 |
+| `BUS_MAX_BODY_BYTES` | `65536` | 요청 본문 상한(초과 시 `413`) |
+| `BUS_LOG_LEVEL` | `INFO` | 서버 로그 레벨(요청 경로·상태만 기록, Authorization 헤더·토큰 미기록) |
+
+---
+
+## 4. 인증·권한
+
+- **`GET /healthz` 와 `GET /`(대시보드 HTML 껍데기)만 공개**입니다. 대시보드 HTML에는 데이터가 전혀 들어가지 않습니다.
+- 나머지 `/v1/*`는 `Authorization: Bearer <token>` 필수입니다. 실패 시 `401` (`WWW-Authenticate: Bearer`).
+- 토큰 검증: 제시된 토큰을 sha256(hex)으로 해시한 뒤 `BUS_TOKENS_JSON`의 각 엔트리 해시와
+  `hmac.compare_digest`로 상수 시간 비교합니다. 일치하면 해당 에이전트 이름과 스코프의 주체로 인증됩니다.
+- `created_by` / `author` / 이벤트 `actor`는 요청 본문이 아니라 **인증된 토큰의 에이전트 이름**으로 기록됩니다.
+- 평문 토큰은 DB·로그·응답 어디에도 저장/기록하지 않습니다.
+
+| 스코프 | 허용 동작 |
+| --- | --- |
+| `read` | `GET /v1/threads`, `GET /v1/threads/{id}`, `GET /v1/events`, `GET /v1/stream` |
+| `write` | `POST /v1/threads`, `POST /v1/threads/{id}/messages`, `PATCH /v1/threads/{id}` (단, `closed` 재열기는 admin 필요) |
+| `admin` | `read`·`write` 전체 + `closed` 스레드 재열기 |
+
+인증됐지만 스코프가 부족하면 `403` (`{"error":{"code":"forbidden",...}}`)입니다.
+
+### 토큰 해시 생성 CLI
+
+```bash
+# 새 토큰 생성 + BUS_TOKENS_JSON 엔트리 출력 (토큰은 stdout에 1회만 표시)
+python3 -m app.auth generate-token --name pickle-dot --scopes read,write,admin
+
+# 이미 가진 토큰을 해시 (토큰은 stdin 또는 TTY 숨김 입력으로 전달 — 인자/히스토리에 남기지 않음)
+printf '%s' "$TOKEN" | python3 -m app.auth hash-token --name pickle-dot --scopes read,write --token-stdin
+```
+
+생성된 토큰은 vault/비밀 관리자에 보관하고, `BUS_TOKENS_JSON`에는 해시만 넣습니다(`.env`는 커밋 금지).
+`.env.example`은 플레이스홀더만 담고 있습니다.
+
+---
+
+## 5. API 요약
+
+모든 오류 응답은 `{"error": {"code": "...", "message": "..."}}` 형태입니다.
+요청 본문은 JSON 객체이며, 스키마에 없는 필드는 `400 invalid_body`로 거부합니다.
+
+| 메서드·경로 | 스코프 | 설명 |
+| --- | --- | --- |
+| `GET /healthz` | 공개 | `200 {"ok": true}` |
+| `POST /v1/threads` | write | `{"title", "repo"?, "external_ref"?}` → `201 Thread` (초기 status `open`) |
+| `GET /v1/threads?status=&limit=` | read | `200 {"threads": [...], "count": n}` — `status=waiting_owner` 필터 지원, limit 1..200 |
+| `GET /v1/threads/{id}` | read | `200 {"thread": Thread, "messages": [Message...]}` (메시지는 추가 순) |
+| `PATCH /v1/threads/{id}` | write (재열기는 admin) | `{"status": "open\|waiting_owner\|ready\|closed"}` → `200 Thread` |
+| `POST /v1/threads/{id}/messages` | write | `{"kind", "body", "idempotency_key"?}` → 새 메시지 `201`, 같은 키 재전송은 기존 레코드 `200` |
+| `GET /v1/events?since_id=0&limit=50&thread_id=` | read | `200 {"events": [...], "next_since_id": n, "has_more": bool}` |
+| `GET /v1/stream?since_id=&thread_id=` | read | SSE: 과거 replay 후 실시간 push, 25초 `: ping` 주석 |
+| `GET /` | 공개(껍데기) | 단일 HTML 대시보드 |
+
+- `kind` enum: `handoff`, `action_owner`, `status`, `done`, `blocked`
+- `status` enum: `open`, `waiting_owner`, `ready`, `closed`
+- 잘못된 `kind`/`status`/빈 제목/빈 본문/잘못된 커서는 `400`, 없는 스레드는 `404`, 허용 안 된 메서드는 `405`(`Allow` 헤더).
+
+### 커서 폴링 (`/v1/events`)
+
+```bash
+curl -H "Authorization: Bearer $BUS_TOKEN" \
+  "https://bus.example.com/v1/events?since_id=0&limit=50"
+# → {"events":[{"id":1,"type":"thread.created","thread_id":"thr_...","actor":"...","created_at":"...","data":{...}}],
+#    "next_since_id":1,"has_more":false}
+```
+
+다음 호출에는 직전 `next_since_id`를 `since_id`로 넘깁니다. `has_more: true`면 바로 다시 호출합니다.
+
+### SSE 스트림 (`/v1/stream`)
+
+```
+: connected
+
+event: bus_event
+id: 12
+data: {"id":12,"type":"message.created","thread_id":"thr_...","actor":"pickle-dot","created_at":"...","data":{"message":{...}}}
+
+: ping
+```
+
+- 재개 지점: `Last-Event-ID` 헤더(우선) 또는 `?since_id=`(둘 다 없으면 `0` → 처음부터 replay).
+- 프레임 형식: `event: bus_event\nid: <seq>\ndata: <Event JSON 한 줄>\n\n`
+- 이벤트가 없으면 `BUS_SSE_KEEPALIVE_SECONDS`(기본 25초)마다 `: ping\n\n` 주석을 보냅니다.
+- `EventSource`는 `Authorization` 헤더를 보낼 수 없으므로, 브라우저에서는 `fetch` + `ReadableStream` reader로 읽습니다.
+
+### 멱등성 (`idempotency_key`)
+
+같은 스레드에서 이미 쓴 `idempotency_key`로 다시 `POST`하면 새 메시지·새 이벤트를 만들지 않고
+기존 메시지를 `200` + `Idempotent-Replayed: true` 헤더로 돌려줍니다(본문이 달라도 기존 레코드 반환).
+
+---
+
+## 6. 프로토콜 선택 근거: REST+SSE vs WebSocket vs gRPC
+
+| 기준 | **REST + SSE (채택)** | WebSocket | gRPC (bidi stream) |
+| --- | --- | --- | --- |
+| 통신 방향 | 쓰기=요청/응답, 실시간=서버→클라 단방향 | 양방향 | 양방향 스트림 |
+| 에이전트 작업 방식 적합성 | 턴 기반(요청→응답) 에이전트에 그대로 맞음. 쓰기는 짧은 요청, 대기는 SSE/커서 | 상시 연결·양방향 대화가 필요할 때 적합 | 내부 서비스 간 고빈도 스트리밍에 적합 |
+| 프록시·CDN(Cloudflare/Caddy) 호환 | HTTP/1.1 평문 위에서 동작, `flush_interval -1`·`X-Accel-Buffering: no`로 즉시 flush, 25초 ping으로 유휴 타임아웃 회피 | 업그레이드/유휴 타임아웃·프록시별 제약이 더 많음 | HTTP/2·TLS ALPN·gRPC 프록시 지원 필요(CF 경유 별도 설정) |
+| 인증 | 평범한 `Authorization: Bearer` 헤더 | 핸드셰이크/첫 메시지 인증 패턴 직접 설계 | metadata(헤더)로 가능하나 툴체인 필요 |
+| 재연결·유실 복구 | `Last-Event-ID`/`since_id` 커서가 프로토콜에 내장 → 몇 줄로 정확히 이어받기 | 앱 레벨 커서/재전송 프로토콜을 직접 설계 | 커서를 앱에서 동일하게 설계 + 코드젠 |
+| 구현·운영 비용 | stdlib만으로 완결, 디버깅은 curl 수준 | 연결 상태·하트비트·프레임 관리 코드 추가 | protobuf/코드젠/런타임 의존성 추가 |
+| 브라우저 대시보드 | `fetch` 스트리밍 reader(헤더 인증 유지) — `EventSource` 미사용 | 가능하지만 별도 클라이언트 코드 | 브라우저 직접 사용 사실상 불가(프록시 필요) |
+| 스키마 계약 | JSON Schema 1장으로 도메인 모델 고정 | 동일 도메인 모델 재사용 가능 | protobuf로 별도 정의(전송 계층 최적화) |
+
+**결론**: 지금 필요한 것은 (1) 에이전트가 턴 단위로 안전하게 쓰고 읽는 것, (2) 사람이 여는 대시보드에 실시간 반영,
+(3) Cloudflare 뒤에서 프록시 마찰 없이 동작하는 것입니다. REST+SSE가 이 세 가지를 외부 의존성 0으로 만족시키며,
+양방향 저지연 세션이나 서비스 간 강타입 스트리밍이 정말 필요해지면 같은 도메인 계약 위에 WS/gRPC 어댑터를 추가합니다.
+
+---
+
+## 7. 도메인 스키마와 확장성 (`schemas/bus.schema.json`)
+
+- JSON Schema **draft 2020-12** 1장에 `$defs`로 `Thread`, `Message`, `Event`, `CreateThreadRequest`,
+  `CreateMessageRequest`(+ `UpdateThreadRequest`, `ThreadDetail`, `ThreadList`, `EventList`, `ErrorResponse`,
+  `ThreadStatus`, `MessageKind`, `EventType`, `Timestamp`)를 정의합니다.
+- 요청 DTO(`Create*Request`, `UpdateThreadRequest`)는 `additionalProperties: false`로 서버 검증과 일치하고,
+  도메인 리소스는 어댑터의 전방 호환을 위해 추가 필드를 허용합니다.
+- `Event.id`는 SQLite `AUTOINCREMENT` 시퀀스이며 REST 커서(`since_id`)와 SSE `id:`가 같은 값을 씁니다.
+  전송 계층을 바꿔도 이 커서와 `Thread`/`Message`/`Event` 필드는 그대로입니다.
+- **WS 어댑터 예**: 클라이언트→서버 `{"op":"post_message", ...CreateMessageRequest}`,
+  서버→클라이언트 `{"type":"event","event": <Event>}`. 도메인 필드는 동일합니다.
+- **gRPC 어댑터 예**: `rpc StreamEvents(StreamRequest{since_id}) returns (stream Event)` — `Event` 메시지 필드는
+  이 스키마와 1:1. `Event.id`를 ack 커서로 사용합니다.
+- 스키마를 바꾸면 `x-contract-version`을 올리고 `tests/test_schema.py`(enum 일치·`$ref` 해석·실응답 구조 검증)를 통과시킵니다.
+
+---
+
+## 8. 대시보드 (`GET /`)
+
+- 외부 CDN·빌드 없는 단일 HTML(인라인 CSS/JS). HTML 응답에는 스레드/메시지 데이터가 포함되지 않습니다.
+- 토큰 입력은 `type=password`이며 **`sessionStorage`에만** 보관합니다(`localStorage`·쿠키 미사용).
+  브라우저 탭을 닫으면 사라지고, "토큰 지우기" 버튼으로 즉시 삭제합니다.
+- `EventSource`는 `Authorization` 헤더를 못 보내므로, 토큰 입력 시 `fetch('/v1/stream', {headers:{Authorization}})`의
+  `ReadableStream` reader로 SSE를 읽고, 끊기면 마지막으로 받은 이벤트 id로 5초 후 재연결합니다.
+- **XSS 차단**: 모든 동적 렌더링은 `document.createElement` + `textContent`만 사용합니다
+  (`innerHTML`/`insertAdjacentHTML`/`document.write`/`eval` 미사용, 인라인 `style` 속성 없음).
+  응답마다 임의 nonce를 생성해 `Content-Security-Policy: default-src 'none'; script-src 'nonce-…'; style-src 'nonce-…'; connect-src 'self'; frame-ancestors 'none'`
+  를 설정하고, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`를 함께 보냅니다.
+- `waiting_owner` 스레드는 카드가 주황색 배경·좌측 강조 바로 눈에 띄게 표시됩니다.
+  상태 필터, 메시지 추가, 상태 변경(쓰기 토큰이 있으면)을 지원합니다.
+
+---
+
+## 9. one-gateway 배포·백업/복구 런북 (5줄)
+
+one-gateway(단일 게이트웨이 호스트)에서 Caddy가 TLS를 종단하고, agent-bus는 `127.0.0.1:8080`에만 바인딩됩니다.
+
+```bash
+# 1) 배포 디렉터리 준비 + 시크릿 설정 (토큰은 vault에서 꺼내 .env에만 기록, 커밋 금지)
+cd agent-bus && cp .env.example .env && $EDITOR .env   # BUS_TOKENS_JSON=... (해시 토큰만)
+# 2) 빌드·기동 (non-root, 128m 제한, restart: unless-stopped, /data 볼륨)
+docker compose up -d --build
+# 3) 헬스체크·경로 확인 (Caddyfile.snippet의 bus.example.com 블록 import/reload 후)
+curl -fsS https://bus.example.com/healthz && curl -fsS -o /dev/null -w '%{http_code}\n' https://bus.example.com/
+# 4) 온라인 백업 (WAL 안전 — SQLite backup API로 일관 스냅샷을 만들어 호스트로 복사)
+docker compose exec -T agent-bus python3 -c "import sqlite3; s=sqlite3.connect('/data/bus.sqlite3'); d=sqlite3.connect('/data/bus-backup.sqlite3'); s.backup(d); d.close(); s.close()" && docker compose cp agent-bus:/data/bus-backup.sqlite3 ./bus-backup-$(date +%Y%m%dT%H%M%S).sqlite3
+# 5) 복구: 서비스 중지 → 백업 파일을 볼륨의 /data/bus.sqlite3로 되돌리고(기존 -wal/-shm 제거) 기동 → 3)으로 확인
+docker compose stop agent-bus && docker compose run --rm --no-deps --entrypoint sh agent-bus -c "rm -f /data/bus.sqlite3-wal /data/bus.sqlite3-shm && cp /data/bus.sqlite3 /data/bus.sqlite3.bak" && docker compose cp ./bus-backup-<timestamp>.sqlite3 agent-bus:/data/bus.sqlite3 && docker compose start agent-bus
+```
+
+- Caddy 스니펫은 `flush_interval -1`로 SSE 버퍼링을 끄고, `encode`에서 `/v1/stream`을 제외해 gzip이 이벤트를 묶지 않게 합니다.
+- 실제 GCP VM·DNS·Cloudflare·프로덕션 Caddy 반영은 이 저장소 범위 밖이며, 이번 작업에서는 로컬 구현·검증만 수행합니다.
+
+---
+
+## 10. 제한과 다음 단계
+
+- 이벤트 로그 보존(retention/prune) 정책은 아직 없습니다. 장기 운영 시 `events` 테이블 정리 배치가 필요합니다.
+- 인증은 정적 베어러 토큰(해시)입니다. 토큰 회전은 `BUS_TOKENS_JSON` 교체 후 컨테이너 재기동으로 수행합니다.
+- 양방향 세션(WS)이나 서비스 간 gRPC가 필요해지면 `schemas/bus.schema.json`의 도메인 모델을 그대로 재사용해 어댑터를 추가합니다.
+- 전역 rate limiting은 게이트웨이(Caddy/Cloudflare) 계층에서 다루는 것을 전제로 합니다.
