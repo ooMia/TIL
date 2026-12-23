@@ -84,15 +84,28 @@
 - **SSH**: 기본은 IAP TCP 전달 공식 범위(`35.235.240.0/20`)에서만 22 를 허용한다. 운영자 CIDR 로 좁혀도 되지만 `variables.tf` validation 이 `0.0.0.0/0` 을 거부한다.
 - **`.env` 복구**: `infra/.env` 는 Git 에 없다. Tier 0 에서는 비밀 저장소나 비밀번호 관리자에 따로 보관하다가 VM 교체 때 3절의 `gcloud compute scp` 로 넣는다. startup.sh 는 `.env` 가 없으면 Docker·저장소까지만 준비하고 안내 문구를 남긴 뒤 종료한다.
 
+## 멀티 VM FinOps 확장: 같은 존 사설 Worker VM + CF Tunnel 입구
+
+VM 을 여러 대로 늘릴 때는 `terraform.tfvars` 에서 **`enable_private_worker = true`** 를 켜면 게이트웨이와 **같은 존(`var.zone`, 기본 `asia-northeast3-a`)**에 **외부 IPv4 없는 사설 Worker VM**(`google_compute_instance.worker`, 기본 이름 `one-gateway-worker`, `e2-small`)이 추가된다. Worker 가 부팅 시 기동할 서비스 compose 폴더는 `worker_compose_dir` 로 지정한다(기본값은 예시용 게이트웨이 compose). 공개 입구는 게이트웨이 1대(Cloudflare 프록시 또는 CF Named Tunnel)만 가지므로 도메인·인증서·방화벽도 1곳에 모인다.
+
+- **외부 IPv4 `$0`**: Worker 의 `network_interface` 에 `access_config` 블록을 두지 않는다. 외부 IPv4 가 붙은 표준 VM 은 사용 중에도 시간당 `$0.005`(약 `$3.65/월`)가 과금되므로(위 "공식 비용 근거" 참고), Worker 를 늘려도 IP 비용은 `$0` 이다.
+- **같은 존 사설 IP 트래픽 `$0`**: [GCP VPC 가격](https://cloud.google.com/vpc/pricing)(2026-12-24 확인)상 VM↔VM 내부 IPv4 트래픽은 같은 존 **`$0`**, 다른 존(같은 리전) **`$0.01/GiB`**, 다른 리전(아시아↔아시아) **`$0.08/GiB`** 이다. 그래서 Worker 는 반드시 `var.zone`(게이트웨이와 같은 존)에 둔다. 기본 VPC 의 `default-allow-internal` 이 같은 VPC 사설 IP 통신을 허용하므로, 게이트웨이 Caddy 가 Worker 사설 IP(`10.x.x.x`):포트로 `reverse_proxy` 하도록 `Caddyfile` 한 줄만 늘리면 된다(사용자 지정 VPC·다른 네트워크라면 내부용 방화벽 규칙을 따로 둔다).
+- **대역폭 근거**: [Compute Engine 네트워크 대역폭 문서](https://cloud.google.com/compute/docs/network-bandwidth)(2026-12-17 기준)상 `e2-small` 같은 **E2 shared-core 의 최대 egress 는 `2 Gbps`** 다(개인용 MCP·SSE 에는 충분하다). Persistent Disk 쓰기 I/O 와 경합하면 최대 대역폭의 **60% 는 디스크 쓰기, 40% 가 다른 egress** 로 나뉜다.
+- **Spot 기본(`worker_spot = true`, FinOps)**: Worker 는 기본으로 Spot(선점형)으로 띄워 비용을 낮춘다. `scheduling` 에서 `provisioning_model = var.worker_spot ? "SPOT" : "STANDARD"`, Spot 이면 `automatic_restart = false`·preemption 시 `STOP`, On-demand(`false`)면 `automatic_restart = true` 로 둔다. Spot 이 회수되면 Docker `restart: unless-stopped` 와 게이트웨이 라우팅이 다시 살려 주고, 급하면 `terraform apply -replace=google_compute_instance.worker[0]` 로 교체한다.
+- **IAP SSH 전용**: Worker 의 22 번 포트는 게이트웨이와 같이 `var.ssh_source_ranges`(기본 IAP TCP 전달 공식 범위 `35.235.240.0/20`, `0.0.0.0/0` 은 validation 이 거부)에서만 열고 80/443 같은 외부 포트는 열지 않는다. 외부 IP 가 없어도 `gcloud compute ssh <worker> --zone <zone> --tunnel-through-iap`(output `worker_ssh_command`)로 접속한다.
+- **주의 — Cloud NAT 요금**: 사설 Worker 가 외부 인터넷(`docker pull`, GitHub clone, LLM API 호출)에 **직접** 나가야 하면 [Cloud NAT](https://cloud.google.com/nat/pricing)(2026-12-24 확인)가 필요하다. 공인 NAT 는 VM 1대당 **`$0.0014/h`**(32대까지, 32대 초과 시 상한 **`$0.044/h`**) + 처리량 **`$0.045/GiB`** + NAT 가 쓰는 외부 IP **`$0.005/h`** 가 붙어, 외부 IP 하나(`$0.005/h`)보다 훨씬 비싸진다. 외부 호출이 필요 없는 내부 서비스는 **NAT `$0`** 로 두고, 꼭 필요한 이미지 pull·저장소 갱신은 외부 IP 가 있는 게이트웨이 쪽에서 받아 사설 IP 로 넘기는 편이 싸다.
+- **CF Tunnel 입구**: 공개 포트(80/443)를 닫고 싶으면 게이트웨이에서 `cloudflared` Named Tunnel 을 돌리고 `ingress` 를 Worker 사설 IP(`http://10.x.x.x:<port>`)로 향한다. 그러면 공개 입구는 터널 하나로 줄고 Worker 는 외부 IP·NAT 없이 유지된다(Worker 자체에 `cloudflared` 를 띄우려면 그 VM 이 외부로 나가야 해 Cloud NAT 비용이 생긴다).
+- **Cloudflare API/CLI 최소 스코프**: DNS 레코드·터널 변경은 브라우저 GUI(최후의 수단)보다 API·CLI 로 IaC 화해 재현 가능하게 둔다. API Token 은 최소 권한 **`Zone:DNS:Edit`**(DNS 레코드)과 **`Tunnel:Edit`**(Account 스코프, Named Tunnel)만 주고 Workers·Access·계정 설정 권한은 넣지 않는다.
+
 ## 구성 파일
 
 | 파일 | 역할 |
 | --- | --- |
 | [`README.md`](README.md) | 진입점: 아키텍처, Tier 0/1, ADR, 비용 근거, Pets vs Cattle, 역할 구분, 검증 한계 |
 | [`RUNBOOK.md`](RUNBOOK.md) | 장애 유형별 5줄 복구 명령(앱 사망·설정 롤백·VM 교체·신규 서비스 5줄·Tier 1 승격) |
-| [`infra/terraform/main.tf`](infra/terraform/main.tf) | `e2-small` VM, 고정 외부 IP, 전용 서비스 계정, 80/443·SSH 제한 방화벽, startup 연결, local vs 무료 GCS 백엔드 주석 |
-| [`infra/terraform/variables.tf`](infra/terraform/variables.tf) | 리전·존·기계 유형 기본 `e2-small`, 저장소 URL, SSH CIDR validation |
-| [`infra/terraform/outputs.tf`](infra/terraform/outputs.tf) | 고정 외부 IP, 인스턴스 이름·존, IAP SSH 명령 |
+| [`infra/terraform/main.tf`](infra/terraform/main.tf) | `e2-small` VM, 고정 외부 IP, 전용 서비스 계정, 80/443·SSH 제한 방화벽, startup 연결, local vs 무료 GCS 백엔드 주석, 사설 Worker VM(옵션, 외부 IP 없음) |
+| [`infra/terraform/variables.tf`](infra/terraform/variables.tf) | 리전·존·기계 유형 기본 `e2-small`, 저장소 URL, SSH CIDR validation, `enable_private_worker`(기본 `false`)·`worker_spot`(기본 `true`) |
+| [`infra/terraform/outputs.tf`](infra/terraform/outputs.tf) | 고정 외부 IP, 인스턴스 이름·존, IAP SSH 명령, Worker 내부 IP·SSH 명령 |
 | [`infra/terraform/terraform.tfvars.example`](infra/terraform/terraform.tfvars.example) | 플레이스홀더만 담은 변수 예시 |
 | [`infra/terraform/startup.sh`](infra/terraform/startup.sh) | Docker 설치 → 저장소 clone/pull → `.env` 확인 → `docker compose up -d` |
 | [`infra/gateway/Caddyfile`](infra/gateway/Caddyfile) | Tier 0 단일 마스터 Bearer 검증, 구조화 JSON 로그, 타임아웃 스니펫, 서비스 라우트 |

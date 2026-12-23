@@ -10,7 +10,9 @@
                   JSON 로깅(format json), 업스트림 타임아웃(dial_timeout·response_header_timeout)
   5. terraform  : google_compute_instance, machine_type 기본 e2-small, 80/443 방화벽,
                   SSH 는 var.ssh_source_ranges 만(0.0.0.0/0 금지), startup.sh 연결,
-                  고정 외부 IP, tfvars.example 플레이스홀더
+                  고정 외부 IP, 사설 Worker VM 옵션(enable_private_worker 기본 false,
+                  worker_spot 기본 true, access_config 없음, 같은 존 var.zone, IAP SSH 전용),
+                  tfvars.example 플레이스홀더
   6. startup    : bash -n 구문 검사(있을 때), set -euo pipefail, git clone, docker compose up -d
   7. env        : infra/.env.example 필수 키와 플레이스홀더 값
   8. gitignore  : .env, *.tfstate*, .terraform/, *.tfvars, __pycache__/
@@ -447,6 +449,39 @@ def check_terraform(root: pathlib.Path, r: Report) -> None:
     if not mt_block or not re.search(r'default\s*=\s*"e2-small"', mt_block):
         r.error("terraform", var_rel, None, 'variable "machine_type" 기본값이 "e2-small" 이 아니다')
 
+    # 사설 Worker VM 옵션: enable_private_worker 기본 false, worker_spot 기본 true
+    epw_block = _hcl_variable_block(variables, "enable_private_worker") if variables else None
+    if not epw_block:
+        r.error("terraform", var_rel, None, 'variable "enable_private_worker" 가 없다')
+    elif not re.search(r"default\s*=\s*false\b", epw_block):
+        r.error("terraform", var_rel, None, 'variable "enable_private_worker" 기본값이 false 가 아니다')
+
+    wsp_block = _hcl_variable_block(variables, "worker_spot") if variables else None
+    if not wsp_block:
+        r.error("terraform", var_rel, None, 'variable "worker_spot" 가 없다')
+    elif not re.search(r"default\s*=\s*true\b", wsp_block):
+        r.error("terraform", var_rel, None, 'variable "worker_spot" 기본값이 true 가 아니다')
+
+    workers = [x for x in instances if x[0] == "worker"]
+    if not workers:
+        r.error("terraform", main_rel, None, '사설 Worker VM resource "google_compute_instance" "worker" 가 없다')
+    else:
+        _, wblock, wstart = workers[0]
+        # 주석 문구에 access_config 단어가 있어도 위반으로 보지 않도록 HCL 주석을 걷어낸다.
+        wcode = "\n".join(ln.split("#", 1)[0] for ln in wblock.splitlines())
+        if not re.search(r"count\s*=\s*var\.enable_private_worker\s*\?\s*1\s*:\s*0", wcode):
+            r.error("terraform", main_rel, wstart, "Worker VM 이 var.enable_private_worker 로 켜지지 않는다(count = ... ? 1 : 0 필요)")
+        if not re.search(r"zone\s*=\s*var\.zone\b", wcode):
+            r.error("terraform", main_rel, wstart, "Worker VM 이 게이트웨이와 같은 존(var.zone)에 있지 않다")
+        if "access_config" in wcode:
+            r.error("terraform", main_rel, wstart, "Worker VM 에 access_config(외부 IPv4)가 있다. 외부 IP 없이 사설 IP 만 쓴다")
+        if not re.search(r'provisioning_model\s*=\s*var\.worker_spot\s*\?\s*"SPOT"\s*:\s*"STANDARD"', wcode):
+            r.error("terraform", main_rel, wstart, "Worker VM 에 worker_spot 기반 Spot scheduling 이 없다")
+        if '"one-gateway-worker"' not in wcode:
+            r.error("terraform", main_rel, wstart, 'Worker VM 에 "one-gateway-worker" 태그가 없다')
+        if "metadata_startup_script" not in wcode or "startup.sh" not in wcode:
+            r.error("terraform", main_rel, wstart, "Worker VM 이 startup.sh 를 metadata_startup_script 로 연결하지 않는다")
+
     # 고정 외부 IP
     addrs = _hcl_resource_blocks(main, "google_compute_address")
     if not addrs:
@@ -480,6 +515,27 @@ def check_terraform(root: pathlib.Path, r: Report) -> None:
         r.error("terraform", main_rel, None, "80/443 을 모두 허용하는 웹 방화벽 규칙이 없다")
     if not ssh_ok:
         r.error("terraform", main_rel, None, "22 를 var.ssh_source_ranges 로 제한한 SSH 방화벽 규칙이 없다")
+
+    # 사설 Worker 방화벽: 22 번을 var.ssh_source_ranges(IAP) 로만 열고 0.0.0.0/0 공개 금지
+    worker_ssh_ok = False
+    for fname, block, start in firewalls:
+        if '"one-gateway-worker"' not in block:
+            continue
+        wsr = re.search(r"source_ranges\s*=\s*(.+)", block)
+        wsource = wsr.group(1).strip() if wsr else ""
+        wports: set[str] = set()
+        for pm in re.finditer(r"ports\s*=\s*\[([^\]]*)\]", block):
+            wports.update(re.findall(r'"(\d+)"', pm.group(1)))
+        if "0.0.0.0/0" in wsource:
+            r.error("terraform", main_rel, start, f"Worker 방화벽 '{fname}' 이 0.0.0.0/0 에 열려 있다")
+        if wsource and "var.ssh_source_ranges" not in wsource:
+            r.error("terraform", main_rel, start, f"Worker 방화벽 '{fname}' 이 var.ssh_source_ranges 를 쓰지 않는다")
+        if wports and wports != {"22"}:
+            r.error("terraform", main_rel, start, f"Worker 방화벽 '{fname}' 이 22 번 이외의 포트를 연다: {sorted(wports)}")
+        if "22" in wports and "var.ssh_source_ranges" in wsource:
+            worker_ssh_ok = True
+    if not worker_ssh_ok:
+        r.error("terraform", main_rel, None, "사설 Worker 의 22 번을 var.ssh_source_ranges(IAP)로 제한한 방화벽 규칙이 없다")
 
     # variables.tf 의 SSH 0.0.0.0/0 금지 validation
     ssh_var = _hcl_variable_block(variables, "ssh_source_ranges") if variables else None

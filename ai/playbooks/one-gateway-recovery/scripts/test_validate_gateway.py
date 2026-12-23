@@ -6,7 +6,8 @@
   - 누출 스캔: 비밀값 토큰, 실제 도메인, 공인 IP, 실제 이메일, .env 직접 값
   - compose: restart 누락·always, healthcheck 누락, :? 강제 누락
   - Caddyfile: 중괄호 불균형, Bearer 검증 누락, JSON 로그 누락, 타임아웃 누락, 비플레이스홀더 사이트 주소
-  - Terraform: machine_type 기본값, 80/443 방화벽, SSH 0.0.0.0/0, startup 연결, tfvars 플레이스홀더
+  - Terraform: machine_type 기본값, 80/443 방화벽, SSH 0.0.0.0/0, startup 연결, tfvars 플레이스홀더,
+    사설 Worker VM(enable_private_worker 기본 false·worker_spot 기본 true·access_config 없음·같은 존·IAP SSH)
   - startup.sh: bash -n 구문 오류(셸이 있을 때), set -euo pipefail 누락
   - .env.example 플레이스홀더, .gitignore 규칙, 필수 파일 누락
   - CLI 종료 코드 0/1/2 와 --json 출력
@@ -241,6 +242,46 @@ class TestTerraform(PlaybookCopyMixin):
         end = text.index("}", text.index("address_type", start)) + 1
         self.write("infra/terraform/main.tf", text[:start] + text[end:])
         self.assert_fails("google_compute_address", "terraform")
+
+    def test_private_worker_default_false(self) -> None:
+        self.replace('infra/terraform/variables.tf', "  default     = false\n", "  default     = true\n")
+        self.assert_fails("enable_private_worker", "terraform")
+
+    def test_worker_spot_default_true(self) -> None:
+        self.replace('infra/terraform/variables.tf', "  default     = true\n", "  default     = false\n")
+        self.assert_fails("worker_spot", "terraform")
+
+    def test_private_worker_no_external_ip(self) -> None:
+        self.replace(
+            "infra/terraform/main.tf",
+            '  network_interface {\n    network = "default"\n  }\n',
+            '  network_interface {\n    network = "default"\n    access_config {}\n  }\n',
+        )
+        self.assert_fails("access_config", "terraform")
+
+    def test_private_worker_same_zone(self) -> None:
+        self.replace(
+            "infra/terraform/main.tf",
+            "  machine_type              = var.worker_machine_type\n  zone                      = var.zone\n",
+            '  machine_type              = var.worker_machine_type\n  zone                      = "asia-northeast3-b"\n',
+        )
+        self.assert_fails("var.zone", "terraform")
+
+    def test_private_worker_gated_by_flag(self) -> None:
+        self.replace(
+            "infra/terraform/main.tf",
+            'resource "google_compute_instance" "worker" {\n  count = var.enable_private_worker ? 1 : 0\n',
+            'resource "google_compute_instance" "worker" {\n  count = 1\n',
+        )
+        self.assert_fails("enable_private_worker", "terraform")
+
+    def test_private_worker_ssh_not_public(self) -> None:
+        self.replace(
+            "infra/terraform/main.tf",
+            '  source_ranges = var.ssh_source_ranges\n  target_tags   = ["one-gateway-worker"]\n',
+            '  source_ranges = ["0.0.0.0/0"]\n  target_tags   = ["one-gateway-worker"]\n',
+        )
+        self.assert_fails("0.0.0.0/0", "terraform")
 
 
 class TestStartup(PlaybookCopyMixin):
