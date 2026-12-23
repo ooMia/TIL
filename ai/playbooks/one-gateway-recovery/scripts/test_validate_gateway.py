@@ -10,6 +10,7 @@
     사설 Worker VM(enable_private_worker 기본 false·worker_spot 기본 true·access_config 없음·같은 존·IAP SSH)
   - startup.sh: bash -n 구문 오류(셸이 있을 때), set -euo pipefail 누락
   - .env.example 플레이스홀더, .gitignore 규칙, 필수 파일 누락
+  - 마크다운 상대 링크·#앵커 존재
   - CLI 종료 코드 0/1/2 와 --json 출력
 
 실행
@@ -318,6 +319,29 @@ class TestEnvAndGitignore(PlaybookCopyMixin):
     def test_required_file_missing(self) -> None:
         (self.root / "RUNBOOK.md").unlink()
         self.assert_fails("필수 파일이 없다", "files")
+
+
+class TestMarkdownLinks(PlaybookCopyMixin):
+    def test_missing_relative_file(self) -> None:
+        self.replace(
+            "README.md",
+            "| [`RUNBOOK.md`](RUNBOOK.md) |",
+            "| [`RUNBOOK.md`](RUNBOOK-NOPE.md) |",
+        )
+        self.assert_fails("상대 링크 대상 파일이 없다", "link")
+
+    def test_broken_anchor(self) -> None:
+        self.replace("README.md", "(RUNBOOK.md#1-앱-사망)", "(RUNBOOK.md#1-없는-절차)")
+        self.assert_fails("상대 링크 앵커를 찾을 수 없다", "link")
+
+    def test_anchor_in_other_document(self) -> None:
+        self.replace("RUNBOOK.md", "(README.md#terraform-vs-docker-역할-구분)", "(README.md#no-such-heading)")
+        self.assert_fails("상대 링크 앵커를 찾을 수 없다", "link")
+
+    def test_external_links_are_skipped(self) -> None:
+        self.append("README.md", "[예시](https://example.com/no-such-page#missing)")
+        proc = run_validator(self.root)
+        self.assertEqual(proc.returncode, 0, proc.stdout)
 
 
 if __name__ == "__main__":

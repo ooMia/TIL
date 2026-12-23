@@ -41,11 +41,15 @@ Host <INSTANCE_NAME>
 컨테이너 하나가 죽거나 `unhealthy` 가 된 경우다. `restart: unless-stopped` 와 `healthcheck` 덕분에 대부분은 수 초 안에 Docker 가 자동 재시작한다. 그래도 안 올라오면 VM 안에서 아래를 순서대로 실행한다.
 
 ```bash
+cd /opt/one-gateway/repo/ai/playbooks/one-gateway-recovery
+C="docker compose --env-file infra/.env -f infra/gateway/docker-compose.yml"
+SERVICE='<SERVICE>'
+GATEWAY_DOMAIN='<GATEWAY_DOMAIN>'
 $C ps
 $C up -d
-$C logs --tail=50 <SERVICE>
-$C up -d --force-recreate <SERVICE>
-curl -fsS https://<GATEWAY_DOMAIN>/healthz
+$C logs --tail=50 "$SERVICE"
+$C up -d --force-recreate "$SERVICE"
+curl -fsS "https://${GATEWAY_DOMAIN}/healthz"
 ```
 
 - `<SERVICE>` 는 `$C ps` 에 나온 서비스 이름이다(예: `gateway`, `demo-app`).
@@ -56,14 +60,22 @@ curl -fsS https://<GATEWAY_DOMAIN>/healthz
 `Caddyfile` 이나 `docker-compose.yml` 변경 직후 502·401·설정 오류가 났을 때다. Git 의 마지막 정상 커밋으로 되돌린다(목표 1분).
 
 ```bash
-git revert --no-edit <BAD_COMMIT_SHA> && git push
-git -C /opt/one-gateway/repo pull --ff-only
-cd /opt/one-gateway/repo/ai/playbooks/one-gateway-recovery
-docker compose --env-file infra/.env -f infra/gateway/docker-compose.yml up -d
-docker compose --env-file infra/.env -f infra/gateway/docker-compose.yml exec gateway caddy reload --config /etc/caddy/Caddyfile
+# (1) 로컬 저장소에서: 되돌릴 커밋을 revert하고 push
+cd <LOCAL_REPO_ROOT>
+BAD_COMMIT_SHA='<BAD_COMMIT_SHA>'
+git revert --no-edit "$BAD_COMMIT_SHA" && git push
 ```
 
-- 첫 줄은 로컬 저장소에서, 나머지는 VM 안에서 실행한다.
+```bash
+# (2) VM 안에서: 변경을 당기고 compose·Caddy에 반영
+cd /opt/one-gateway/repo/ai/playbooks/one-gateway-recovery
+C="docker compose --env-file infra/.env -f infra/gateway/docker-compose.yml"
+git -C /opt/one-gateway/repo pull --ff-only
+$C up -d
+$C exec gateway caddy reload --config /etc/caddy/Caddyfile
+```
+
+- 첫 번째 블록은 로컬 저장소에서, 두 번째 블록은 VM 안에서 실행한다.
 - 되돌릴 커밋은 `git log --oneline -5` 와 `git show <BAD_COMMIT_SHA>` 로 확인한다. 급하면 `git revert --no-edit HEAD` 로 직전 커밋을 되돌린다.
 - `up -d` 는 compose 변경을, `caddy reload` 는 바인드 마운트된 `Caddyfile` 변경을 반영한다.
 
@@ -72,11 +84,15 @@ docker compose --env-file infra/.env -f infra/gateway/docker-compose.yml exec ga
 SSH 불가·부팅 실패·디스크 고장 등으로 VM 자체를 버려야 할 때다(목표 3–5분). **고정 외부 IP 는 VM 과 분리돼 있어서 Cloudflare DNS 는 바꾸지 않는다.** Terraform 이 새 VM 을 만들면 startup script 가 Docker 설치와 저장소 clone 을 자동으로 한다.
 
 ```bash
-cd infra/terraform && terraform apply -replace=google_compute_instance.gateway -auto-approve
-terraform output gateway_public_ip
-gcloud compute scp infra/.env <INSTANCE_NAME>:/opt/one-gateway/repo/ai/playbooks/one-gateway-recovery/infra/.env --zone <ZONE> --tunnel-through-iap
-gcloud compute ssh <INSTANCE_NAME> --zone <ZONE> --tunnel-through-iap --command 'cd /opt/one-gateway/repo/ai/playbooks/one-gateway-recovery && docker compose --env-file infra/.env -f infra/gateway/docker-compose.yml up -d'
-curl -fsS https://<GATEWAY_DOMAIN>/healthz
+cd ai/playbooks/one-gateway-recovery
+INSTANCE_NAME='<INSTANCE_NAME>'
+ZONE='<ZONE>'
+GATEWAY_DOMAIN='<GATEWAY_DOMAIN>'
+terraform -chdir=infra/terraform apply -replace=google_compute_instance.gateway -auto-approve
+terraform -chdir=infra/terraform output gateway_public_ip
+gcloud compute scp infra/.env "$INSTANCE_NAME:/opt/one-gateway/repo/ai/playbooks/one-gateway-recovery/infra/.env" --zone "$ZONE" --tunnel-through-iap
+gcloud compute ssh "$INSTANCE_NAME" --zone "$ZONE" --tunnel-through-iap --command 'cd /opt/one-gateway/repo/ai/playbooks/one-gateway-recovery && docker compose --env-file infra/.env -f infra/gateway/docker-compose.yml up -d'
+curl -fsS "https://${GATEWAY_DOMAIN}/healthz"
 ```
 
 - `infra/.env` 는 Git 에 없으므로 비밀 저장소나 로컬 보관본에서 가져온다. 절대 저장소·메타데이터에 넣지 않는다.
@@ -110,10 +126,14 @@ Tier 0 기본 절차다. 서비스는 `docker-compose.yml` 에 5줄, 라우트�
 반영과 확인:
 
 ```bash
-docker compose --env-file infra/.env -f infra/gateway/docker-compose.yml up -d
-docker compose --env-file infra/.env -f infra/gateway/docker-compose.yml exec gateway caddy reload --config /etc/caddy/Caddyfile
+cd /opt/one-gateway/repo/ai/playbooks/one-gateway-recovery
+C="docker compose --env-file infra/.env -f infra/gateway/docker-compose.yml"
+GATEWAY_DOMAIN='<GATEWAY_DOMAIN>'
+TIER0_MASTER_TOKEN='<TIER0_MASTER_TOKEN>'
+$C up -d
+$C exec gateway caddy reload --config /etc/caddy/Caddyfile
 python3 scripts/validate_gateway.py
-curl -fsS -H "Authorization: Bearer <TIER0_MASTER_TOKEN>" https://<GATEWAY_DOMAIN>/new-service/
+curl -fsS -H "Authorization: Bearer $TIER0_MASTER_TOKEN" "https://${GATEWAY_DOMAIN}/new-service/"
 ```
 
 - `healthcheck` 의 포트·경로(`8080`/`/healthz`)는 실제 이미지에 맞게 바꾼다.

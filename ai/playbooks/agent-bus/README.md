@@ -8,6 +8,7 @@
 - **저장소**: SQLite WAL 단일 파일 (`BUS_DB_PATH`, 기본 `/data/bus.sqlite3`)
 - **대시보드**: `GET /` — 외부 CDN·빌드 없는 단일 HTML, `waiting_owner` 강조, `textContent` 렌더링(XSS 차단)
 - **클라이언트**: `client/bus_cli.py` (stdlib 전용 CLI)
+- **현 배포 기본**: B안(Cloudflare Named Tunnel) — 아래 §1·§9의 Caddy TLS 경로는 A안 롤백용이다(§10.1 ADR).
 
 ---
 
@@ -61,16 +62,16 @@ agent-bus/
 ## 2. 빠른 시작 (로컬)
 
 ```bash
-cd agent-bus
+cd ai/playbooks/agent-bus
 
 # 1) 에이전트 토큰 생성: 토큰(1회 출력) + BUS_TOKENS_JSON 엔트리 출력
 python3 -m app.auth generate-token --name dev-agent --scopes read,write,admin
 
-# 2) 환경 변수 설정 (출력된 엔트리를 그대로 붙여넣기)
+# 2) 환경 변수 설정 (출력된 엔트리와 위에서 출력된 토큰을 붙여넣기)
 export BUS_TOKENS_JSON='{"dev-agent":{"sha256":"<64-hex>","scopes":["read","write","admin"]}}'
 export BUS_DB_PATH=./data/bus.sqlite3
 export BUS_HOST=127.0.0.1 BUS_PORT=8080
-# 선택: BUS_TOKEN=<생성된 토큰> (bus_cli.py용)
+export BUS_TOKEN='<GENERATED_TOKEN>'    # 1)에서 출력된 평문 토큰 (bus_cli.py·curl 확인용)
 
 # 3) 서버 시작
 python3 -m app.server          # 또는 python3 -m app
@@ -83,6 +84,8 @@ curl -H "Authorization: Bearer $BUS_TOKEN" http://127.0.0.1:8080/v1/threads
 CLI 사용 예:
 
 ```bash
+cd ai/playbooks/agent-bus
+export BUS_TOKEN='<GENERATED_TOKEN>'
 python3 client/bus_cli.py create-thread --title "핸드오프: TIL PR 리뷰" --repo example-org/TIL
 python3 client/bus_cli.py post thr_xxxxxxxxxxxx --kind action_owner --body "승인 필요: 머지" --idempotency-key merge-1
 python3 client/bus_cli.py poll --since-id 0 --limit 50
@@ -97,6 +100,7 @@ python3 client/bus_cli.py set-status thr_xxxxxxxxxxxx ready
 ### 테스트
 
 ```bash
+cd ai/playbooks/agent-bus
 python3 -m unittest discover -s tests -v
 ```
 
@@ -145,6 +149,9 @@ python3 -m unittest discover -s tests -v
 ### 토큰 해시 생성 CLI
 
 ```bash
+cd ai/playbooks/agent-bus
+TOKEN='<PLAINTEXT_TOKEN>'    # 이미 가진 토큰 (인자·히스토리에 남기지 않도록 이 셸 변수로만 전달)
+
 # 새 토큰 생성 + BUS_TOKENS_JSON 엔트리 출력 (토큰은 stdout에 1회만 표시)
 python3 -m app.auth generate-token --name pickle-dot --scopes read,write,admin
 
@@ -160,19 +167,20 @@ printf '%s' "$TOKEN" | python3 -m app.auth hash-token --name pickle-dot --scopes
 배포 디렉터리(`AGENT_BUS_DIR`, 기본은 이 플레이북 디렉터리)에서 반복하는 세 가지를 한 스크립트로 묶었습니다. 의존성은 `bash` + `python3` 표준 라이브러리(선택 `curl`)뿐이고, `--dry-run`은 아무것도 바꾸지 않고 계획만 출력합니다.
 
 ```bash
-S=ai/playbooks/agent-bus/scripts/agent-bus-ops.sh
+cd ai/playbooks/agent-bus
+S=scripts/agent-bus-ops.sh
 bash "$S" --dry-run status                # 확인만 (docker·curl 미호출)
 bash "$S" status                          # .env 권한(600) · 토큰 이름/스코프 · compose ps · healthz
 bash "$S" --dry-run add-token code read,write
 bash "$S" add-token code read,write       # 토큰은 stdout "token=..." 한 줄로 1회만 → vault에 저장
 bash "$S" backup ./backups                # SQLite 온라인 스냅샷 + 무결성·카운트 검사
-bash ai/playbooks/agent-bus/scripts/test_agent_bus_ops.sh   # 가짜 docker·curl 대역 테스트
+bash scripts/test_agent_bus_ops.sh        # 가짜 docker·curl 대역 테스트
 ```
 
-- `add-token <AGENT_NAME> <SCOPES>`: 토큰은 파이썬 메모리에서 생성해 stdout에 `token=<값>` 한 줄로 한 번만 출력합니다(명령줄 인자·환경변수·로그·임시 파일에 남기지 않음). `.env`의 `BUS_TOKENS_JSON`에서 해당 에이전트 엔트리만 갱신하고 다른 줄·엔트리는 그대로 두며, 파일 권한을 `600`으로 유지합니다(임시 파일에 `600`으로 쓰고 원자적으로 교체).
+- `add-token <AGENT_NAME> <SCOPES>`: 토큰은 파이썬 메모리에서 생성해 stdout에 `token=<값>` 한 줄로 한 번만 출력합니다(명령줄 인자·환경변수·로그·임시 파일에 남기지 않음). `.env`의 다른 줄은 그대로 두고 `BUS_TOKENS_JSON` 줄은 해당 에이전트 엔트리만 갱신해 다시 직렬화하며(다른 엔트리 값은 유지), 파일 권한을 `600`으로 유지합니다(임시 파일에 `600`으로 쓰고 원자적으로 교체).
 - `backup [DEST_DIR]`: `docker compose exec`로 SQLite `backup()` 스냅샷을 만든 뒤 `docker compose cp`로 호스트에 `bus-backup-<UTC>.sqlite3`(`600`)로 복사하고, SQLite 헤더·`PRAGMA integrity_check`·`threads`/`messages` 카운트를 검사합니다. 검사에 실패하면 손상된 사본을 지우고 종료 코드 `1`로 끝냅니다. 기본 `DEST_DIR`은 `$AGENT_BUS_DIR/backups`입니다.
 - `status`: `.env` 권한이 `600`이 아니면 `WARN`을 출력하고, 토큰 해시·평문은 출력하지 않습니다. `docker-compose.tunnel.yml`은 호스트에 포트를 publish하지 않으므로 컨테이너 안 `urllib`로 `http://127.0.0.1:8080/healthz`를 확인하고, `AGENT_BUS_HEALTH_URL`을 주면 그 URL을 `curl`로 확인합니다.
-- 환경변수: `AGENT_BUS_DIR`, `AGENT_BUS_ENV_FILE`, `AGENT_BUS_COMPOSE_FILE`(기본: `docker-compose.tunnel.yml`이 있으면 그것, 없으면 `docker-compose.yml`), `AGENT_BUS_SERVICE`, `AGENT_BUS_HEALTH_URL`, `AGENT_BUS_BACKUP_DIR`.
+- 환경변수: `AGENT_BUS_DIR`, `AGENT_BUS_ENV_FILE`, `AGENT_BUS_COMPOSE_FILE`(기본: `docker-compose.tunnel.yml`이 있으면 그것, 없으면 `docker-compose.yml`), `AGENT_BUS_SERVICE`, `AGENT_BUS_HEALTH_URL`, `AGENT_BUS_BACKUP_DIR`, `AGENT_BUS_DOCKER`(기본 `docker`, docker 실행 파일).
 - 종료 코드: `0` 성공, `1` 실행·검사 실패, `2` 사용법·사전 조건 오류.
 
 ---
@@ -203,6 +211,8 @@ bash ai/playbooks/agent-bus/scripts/test_agent_bus_ops.sh   # 가짜 docker·cur
 ### 커서 폴링 (`/v1/events`)
 
 ```bash
+cd ai/playbooks/agent-bus
+BUS_TOKEN='<GENERATED_TOKEN>'
 curl -H "Authorization: Bearer $BUS_TOKEN" \
   "https://bus.example.com/v1/events?since_id=0&limit=50"
 # → {"events":[{"id":1,"type":"thread.created","thread_id":"thr_...","actor":"...","created_at":"...","data":{...}}],
@@ -292,16 +302,18 @@ data: {"id":12,"type":"message.created","thread_id":"thr_...","actor":"pickle-do
 one-gateway(단일 게이트웨이 호스트)에서 Caddy가 TLS를 종단하고, agent-bus는 `127.0.0.1:8080`에만 바인딩됩니다.
 
 ```bash
+cd ai/playbooks/agent-bus
+TS="$(date -u +%Y%m%dT%H%M%SZ)"   # 백업 파일 타임스탬프(UTC)
 # 1) 배포 디렉터리 준비 + 시크릿 설정 (토큰은 vault에서 꺼내 .env에만 기록, 커밋 금지)
-cd agent-bus && cp .env.example .env && $EDITOR .env   # BUS_TOKENS_JSON=... (해시 토큰만)
+cp .env.example .env && $EDITOR .env   # BUS_TOKENS_JSON=... (해시 토큰만)
 # 2) 빌드·기동 (non-root, 128m 제한, restart: unless-stopped, /data 볼륨)
 docker compose up -d --build
 # 3) 헬스체크·경로 확인 (Caddyfile.snippet의 bus.example.com 블록 import/reload 후)
 curl -fsS https://bus.example.com/healthz && curl -fsS -o /dev/null -w '%{http_code}\n' https://bus.example.com/
 # 4) 온라인 백업 (WAL 안전 — SQLite backup API로 일관 스냅샷을 만들어 호스트로 복사)
-docker compose exec -T agent-bus python3 -c "import sqlite3; s=sqlite3.connect('/data/bus.sqlite3'); d=sqlite3.connect('/data/bus-backup.sqlite3'); s.backup(d); d.close(); s.close()" && docker compose cp agent-bus:/data/bus-backup.sqlite3 ./bus-backup-$(date +%Y%m%dT%H%M%S).sqlite3
+docker compose exec -T agent-bus python3 -c "import sqlite3; s=sqlite3.connect('/data/bus.sqlite3'); d=sqlite3.connect('/data/bus-backup.sqlite3'); s.backup(d); d.close(); s.close()" && docker compose cp agent-bus:/data/bus-backup.sqlite3 ./bus-backup-$TS.sqlite3
 # 5) 복구: 서비스 중지 → 백업 파일을 볼륨의 /data/bus.sqlite3로 되돌리고(기존 -wal/-shm 제거) 기동 → 3)으로 확인
-docker compose stop agent-bus && docker compose run --rm --no-deps --entrypoint sh agent-bus -c "rm -f /data/bus.sqlite3-wal /data/bus.sqlite3-shm && cp /data/bus.sqlite3 /data/bus.sqlite3.bak" && docker compose cp ./bus-backup-<timestamp>.sqlite3 agent-bus:/data/bus.sqlite3 && docker compose start agent-bus
+docker compose stop agent-bus && docker compose run --rm --no-deps --entrypoint sh agent-bus -c "rm -f /data/bus.sqlite3-wal /data/bus.sqlite3-shm && cp /data/bus.sqlite3 /data/bus.sqlite3.bak" && docker compose cp ./bus-backup-$TS.sqlite3 agent-bus:/data/bus.sqlite3 && docker compose start agent-bus
 ```
 
 - Caddy 스니펫은 `flush_interval -1`로 SSE 버퍼링을 끄고, `encode`에서 `/v1/stream`을 제외해 gzip이 이벤트를 묶지 않게 합니다.
@@ -315,7 +327,9 @@ docker compose stop agent-bus && docker compose run --rm --no-deps --entrypoint 
 `docker-compose.tunnel.yml`은 `agent-bus`와 `cloudflared`를 같은 Docker 네트워크에 올려 인바운드 포트(`80`/`443`) 없이 Cloudflare Named Tunnel(아웃바운드 전용 연결)로 공개합니다. 대시보드 관리형(원격 설정) 터널의 Public Hostname 서비스 주소는 `http://agent-bus:8080`(같은 네트워크의 서비스 이름)으로 지정하고, 터널 토큰은 `.env` 또는 셸의 `TUNNEL_TOKEN`으로만 넘깁니다(커밋 금지, `cloudflared` `mem_limit: 64m`).
 
 ```bash
-TUNNEL_TOKEN=<cloudflare-named-tunnel-token> docker compose -f docker-compose.tunnel.yml up -d --build
+cd ai/playbooks/agent-bus
+export TUNNEL_TOKEN='<CLOUDFLARE_NAMED_TUNNEL_TOKEN>'
+docker compose -f docker-compose.tunnel.yml up -d --build
 curl -fsS https://bus.example.com/healthz                                    # 200 {"ok":true}
 curl -sS -o /dev/null -w '%{http_code}\n' https://bus.example.com/v1/threads # 401 (무인증)
 ```
@@ -381,6 +395,7 @@ one-gateway 1대 Caddy TLS 경로 실배포 실측 기준선:
 - 배포한 커밋을 컨테이너 라벨 `deployed_commit`에 남깁니다(`docker-compose.tunnel.yml`의 `${DEPLOYED_COMMIT:-unknown}`). 배포 명령에 커밋을 넘겨 기동하고, 나중에 라벨로 확인합니다.
 
 ```bash
+cd ai/playbooks/agent-bus
 DEPLOYED_COMMIT="$(git rev-parse --short=12 HEAD)" docker compose -f docker-compose.tunnel.yml up -d --build
 docker inspect --format '{{index .Config.Labels "deployed_commit"}}' "$(docker compose -f docker-compose.tunnel.yml ps -q agent-bus)"
 ```
@@ -404,10 +419,12 @@ Cloudflare Named Tunnel 경로로 전환한 뒤의 실측(2026-12-24):
 SQLite 온라인 백업(`backup()` API = CLI `.backup`과 같은 스냅샷, WAL 안전)으로 뜨고, 복구 뒤 `threads`/`messages` 카운트를 대조합니다. Caddy 경로면 `-f docker-compose.tunnel.yml` 대신 `-f docker-compose.yml`을 씁니다.
 
 ```bash
+cd ai/playbooks/agent-bus
+TS="$(date -u +%Y%m%dT%H%M%SZ)"   # 백업 파일 타임스탬프(UTC)
 # 1) 온라인 스냅샷(.backup) → 2) 호스트로 복사
-docker compose -f docker-compose.tunnel.yml exec -T agent-bus python3 -c "import sqlite3; s=sqlite3.connect('/data/bus.sqlite3'); d=sqlite3.connect('/data/bus-backup.sqlite3'); s.backup(d); d.close(); s.close()" && docker compose -f docker-compose.tunnel.yml cp agent-bus:/data/bus-backup.sqlite3 ./bus-backup-$(date +%Y%m%dT%H%M%S).sqlite3
+docker compose -f docker-compose.tunnel.yml exec -T agent-bus python3 -c "import sqlite3; s=sqlite3.connect('/data/bus.sqlite3'); d=sqlite3.connect('/data/bus-backup.sqlite3'); s.backup(d); d.close(); s.close()" && docker compose -f docker-compose.tunnel.yml cp agent-bus:/data/bus-backup.sqlite3 ./bus-backup-$TS.sqlite3
 # 3) 복구: 기동 중지 + -wal/-shm 제거 → 4) 백업본 교체 후 기동
-docker compose -f docker-compose.tunnel.yml stop agent-bus && docker compose -f docker-compose.tunnel.yml run --rm --no-deps --entrypoint sh agent-bus -c "rm -f /data/bus.sqlite3-wal /data/bus.sqlite3-shm && cp /data/bus.sqlite3 /data/bus.sqlite3.pre-restore.bak" && docker compose -f docker-compose.tunnel.yml cp ./bus-backup-<timestamp>.sqlite3 agent-bus:/data/bus.sqlite3 && docker compose -f docker-compose.tunnel.yml start agent-bus
+docker compose -f docker-compose.tunnel.yml stop agent-bus && docker compose -f docker-compose.tunnel.yml run --rm --no-deps --entrypoint sh agent-bus -c "rm -f /data/bus.sqlite3-wal /data/bus.sqlite3-shm && cp /data/bus.sqlite3 /data/bus.sqlite3.pre-restore.bak" && docker compose -f docker-compose.tunnel.yml cp ./bus-backup-$TS.sqlite3 agent-bus:/data/bus.sqlite3 && docker compose -f docker-compose.tunnel.yml start agent-bus
 # 5) 복구 후 카운트 대조 (백업 파일에도 같은 조회를 돌려 비교)
 docker compose -f docker-compose.tunnel.yml exec -T agent-bus python3 -c "import sqlite3; c=sqlite3.connect('/data/bus.sqlite3'); print({t: c.execute('select count(*) from ' + t).fetchone()[0] for t in ('threads', 'messages')})"
 ```

@@ -5,10 +5,17 @@ name: deploy-one-gateway
 # This file lives under ai/playbooks/one-gateway-recovery/workflows/ as a draft because the
 # Pickle GitHub App has no `workflows` permission to push under `.github/workflows/`.
 # Activate it in the GitHub web UI by copying this file to
-# `.github/workflows/deploy-one-gateway.yml` (see ../README.md, "중앙 workflow_dispatch 활성화").
+# `.github/workflows/deploy-one-gateway.yml` and replacing the `<GITHUB_OWNER>`
+# placeholders with your GitHub owner (see ../README.md, "중앙 workflow_dispatch 활성화").
+#
+# WARNING (IAP-only firewall):
+#   If the gateway firewall allows SSH(22) only from the IAP TCP forwarding range
+#   (35.235.240.0/20), direct SSH(22) from the GitHub-hosted runner (ssh-keyscan + ssh
+#   below) FAILS. Use an IAP tunnel (gcloud compute start-iap-tunnel / ProxyCommand and
+#   IAP permission) or add the runner CIDR to ssh_source_ranges before dry_run=false.
 #
 # What it does (dry_run=false):
-#   1. Checkout the target private repos with `secrets.PRIVATE_REPOS_PAT`
+#   1. Checkout the target private repos with `secrets.GCP_GATEWAY_REPO_TOKEN`
 #      (Fine-grained PAT, Contents: read on mcp-web-stack and canvas-core-mcp).
 #   2. Validate docker-compose.yml + Caddyfile on the runner (no VM changes).
 #   3. Archive the checked-out tracked files and extract them over SSH into
@@ -20,11 +27,11 @@ name: deploy-one-gateway
 #      /canvas/health (subset per target).
 #
 # Required repository secrets (Settings -> Secrets and variables -> Actions):
-#   PRIVATE_REPOS_PAT     Fine-grained PAT with "Contents: read" on both target repos
-#   GCP_SSH_HOST          gateway VM host
-#   GCP_SSH_USER          SSH user
-#   GCP_SSH_PRIVATE_KEY   SSH private key (PEM / OpenSSH)
-#   GCP_SSH_PORT          optional, defaults to 22
+#   GCP_GATEWAY_REPO_TOKEN        Fine-grained PAT with "Contents: read" on both target repos
+#   GCP_GATEWAY_SSH_HOST          gateway VM host
+#   GCP_GATEWAY_SSH_USER          SSH user
+#   GCP_GATEWAY_SSH_PRIVATE_KEY   SSH private key (PEM / OpenSSH)
+#   GCP_GATEWAY_SSH_PORT          optional, defaults to 22
 # Optional repository variable:
 #   GATEWAY_DOMAIN        public hostname served by Caddy (when unset the workflow reads
 #                         GATEWAY_DOMAIN from the running caddy container on the VM)
@@ -69,11 +76,11 @@ jobs:
         env:
           DEPLOY_TARGET: ${{ inputs.target }}
           DRY_RUN: ${{ inputs.dry_run }}
-          PRIVATE_REPOS_PAT: ${{ secrets.PRIVATE_REPOS_PAT }}
-          GCP_SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
-          GCP_SSH_USER: ${{ secrets.GCP_SSH_USER }}
-          GCP_SSH_PORT: ${{ secrets.GCP_SSH_PORT }}
-          GCP_SSH_PRIVATE_KEY: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
+          GCP_GATEWAY_REPO_TOKEN: ${{ secrets.GCP_GATEWAY_REPO_TOKEN }}
+          GCP_GATEWAY_SSH_HOST: ${{ secrets.GCP_GATEWAY_SSH_HOST }}
+          GCP_GATEWAY_SSH_USER: ${{ secrets.GCP_GATEWAY_SSH_USER }}
+          GCP_GATEWAY_SSH_PORT: ${{ secrets.GCP_GATEWAY_SSH_PORT }}
+          GCP_GATEWAY_SSH_PRIVATE_KEY: ${{ secrets.GCP_GATEWAY_SSH_PRIVATE_KEY }}
         run: |
           set -euo pipefail
           case "${DEPLOY_TARGET}" in
@@ -81,11 +88,11 @@ jobs:
             *) echo "::error title=Invalid target::${DEPLOY_TARGET}"; exit 1 ;;
           esac
           missing=()
-          [ -n "${PRIVATE_REPOS_PAT:-}" ] || missing+=("PRIVATE_REPOS_PAT")
+          [ -n "${GCP_GATEWAY_REPO_TOKEN:-}" ] || missing+=("GCP_GATEWAY_REPO_TOKEN")
           if [ "${DRY_RUN}" != "true" ]; then
-            [ -n "${GCP_SSH_HOST:-}" ] || missing+=("GCP_SSH_HOST")
-            [ -n "${GCP_SSH_USER:-}" ] || missing+=("GCP_SSH_USER")
-            [ -n "${GCP_SSH_PRIVATE_KEY:-}" ] || missing+=("GCP_SSH_PRIVATE_KEY")
+            [ -n "${GCP_GATEWAY_SSH_HOST:-}" ] || missing+=("GCP_GATEWAY_SSH_HOST")
+            [ -n "${GCP_GATEWAY_SSH_USER:-}" ] || missing+=("GCP_GATEWAY_SSH_USER")
+            [ -n "${GCP_GATEWAY_SSH_PRIVATE_KEY:-}" ] || missing+=("GCP_GATEWAY_SSH_PRIVATE_KEY")
           fi
           if [ "${#missing[@]}" -gt 0 ]; then
             {
@@ -94,20 +101,20 @@ jobs:
               printf '누락: `%s`\n' "${missing[*]}"
               echo ""
               echo "GitHub: Settings -> Secrets and variables -> Actions -> New repository secret"
-              echo "- PRIVATE_REPOS_PAT: 대상 private 리포(mcp-web-stack, canvas-core-mcp) Contents: read Fine-grained PAT"
-              echo "- GCP_SSH_HOST, GCP_SSH_USER, GCP_SSH_PRIVATE_KEY (선택 GCP_SSH_PORT, 기본 22)"
+              echo "- GCP_GATEWAY_REPO_TOKEN: 대상 private 리포 Contents: read Fine-grained PAT"
+              echo "- GCP_GATEWAY_SSH_HOST, GCP_GATEWAY_SSH_USER, GCP_GATEWAY_SSH_PRIVATE_KEY (선택 GCP_GATEWAY_SSH_PORT, 기본 22)"
             } >> "$GITHUB_STEP_SUMMARY"
             echo "::error title=필수 Secrets 누락::${missing[*]}"
             exit 1
           fi
-          echo "ssh_port=${GCP_SSH_PORT:-22}" >> "$GITHUB_OUTPUT"
+          echo "ssh_port=${GCP_GATEWAY_SSH_PORT:-22}" >> "$GITHUB_OUTPUT"
 
       - name: "Checkout mcp-web-stack (private, Contents: read PAT)"
         if: ${{ inputs.target == 'all' || inputs.target == 'mcp-web-stack' }}
         uses: actions/checkout@v4
         with:
-          repository: oomia/mcp-web-stack
-          token: ${{ secrets.PRIVATE_REPOS_PAT }}
+          repository: "<GITHUB_OWNER>/mcp-web-stack"
+          token: ${{ secrets.GCP_GATEWAY_REPO_TOKEN }}
           ref: ${{ inputs.ref }}
           path: mcp-web-stack
           persist-credentials: false
@@ -116,8 +123,8 @@ jobs:
         if: ${{ inputs.target == 'all' || inputs.target == 'canvas-core-mcp' }}
         uses: actions/checkout@v4
         with:
-          repository: oomia/canvas-core-mcp
-          token: ${{ secrets.PRIVATE_REPOS_PAT }}
+          repository: "<GITHUB_OWNER>/canvas-core-mcp"
+          token: ${{ secrets.GCP_GATEWAY_REPO_TOKEN }}
           ref: ${{ inputs.ref }}
           path: canvas-core-mcp
           persist-credentials: false
@@ -156,9 +163,9 @@ jobs:
       - name: Prepare SSH
         if: ${{ inputs.dry_run == false }}
         env:
-          SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
+          SSH_HOST: ${{ secrets.GCP_GATEWAY_SSH_HOST }}
           SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
-          SSH_PRIVATE_KEY: ${{ secrets.GCP_SSH_PRIVATE_KEY }}
+          SSH_PRIVATE_KEY: ${{ secrets.GCP_GATEWAY_SSH_PRIVATE_KEY }}
         run: |
           set -euo pipefail
           install -d -m 700 "$HOME/.ssh"
@@ -175,8 +182,8 @@ jobs:
       - name: Sync mcp-web-stack tracked files to VM
         if: ${{ inputs.dry_run == false && (inputs.target == 'all' || inputs.target == 'mcp-web-stack') }}
         env:
-          SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
-          SSH_USER: ${{ secrets.GCP_SSH_USER }}
+          SSH_HOST: ${{ secrets.GCP_GATEWAY_SSH_HOST }}
+          SSH_USER: ${{ secrets.GCP_GATEWAY_SSH_USER }}
           SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
         run: |
           set -euo pipefail
@@ -195,8 +202,8 @@ jobs:
       - name: Deploy mcp-web-stack (compose up + caddy reload)
         if: ${{ inputs.dry_run == false && (inputs.target == 'all' || inputs.target == 'mcp-web-stack') }}
         env:
-          SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
-          SSH_USER: ${{ secrets.GCP_SSH_USER }}
+          SSH_HOST: ${{ secrets.GCP_GATEWAY_SSH_HOST }}
+          SSH_USER: ${{ secrets.GCP_GATEWAY_SSH_USER }}
           SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
         run: |
           set -euo pipefail
@@ -219,8 +226,8 @@ jobs:
       - name: Sync canvas-core-mcp tracked files to VM
         if: ${{ inputs.dry_run == false && (inputs.target == 'all' || inputs.target == 'canvas-core-mcp') }}
         env:
-          SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
-          SSH_USER: ${{ secrets.GCP_SSH_USER }}
+          SSH_HOST: ${{ secrets.GCP_GATEWAY_SSH_HOST }}
+          SSH_USER: ${{ secrets.GCP_GATEWAY_SSH_USER }}
           SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
         run: |
           set -euo pipefail
@@ -239,8 +246,8 @@ jobs:
       - name: Deploy canvas-core-mcp (compose up + health wait)
         if: ${{ inputs.dry_run == false && (inputs.target == 'all' || inputs.target == 'canvas-core-mcp') }}
         env:
-          SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
-          SSH_USER: ${{ secrets.GCP_SSH_USER }}
+          SSH_HOST: ${{ secrets.GCP_GATEWAY_SSH_HOST }}
+          SSH_USER: ${{ secrets.GCP_GATEWAY_SSH_USER }}
           SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
         run: |
           set -euo pipefail
@@ -271,8 +278,8 @@ jobs:
         if: ${{ inputs.dry_run == false }}
         env:
           DEPLOY_TARGET: ${{ inputs.target }}
-          SSH_HOST: ${{ secrets.GCP_SSH_HOST }}
-          SSH_USER: ${{ secrets.GCP_SSH_USER }}
+          SSH_HOST: ${{ secrets.GCP_GATEWAY_SSH_HOST }}
+          SSH_USER: ${{ secrets.GCP_GATEWAY_SSH_USER }}
           SSH_PORT: ${{ steps.guard.outputs.ssh_port }}
           GATEWAY_DOMAIN: ${{ vars.GATEWAY_DOMAIN }}
         run: |
