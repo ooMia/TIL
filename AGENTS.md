@@ -29,4 +29,4 @@
 | 문서나 구조를 바꾸거나 개편을 계획할 때 | [저장소 관리](ai/MAINTENANCE.md) |
 | 비용·설계·품질을 판단하거나 절차를 남길 때 | [오너 프로필](ai/OWNER_PROFILE.md) |
 | 비밀값 이름을 정할 때 | [이름 규칙](ai/VAULT_NAMING.md) |
-| 이미 있는 절차를 찾을 때 | [플레이북](ai/playbooks/README.md) |
+| 이미 있는 절차를 찾을 때 | [하고 싶은 일로 찾는 색인](ai/INDEX.md) |
