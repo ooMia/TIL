@@ -12,6 +12,7 @@
 | [`COLLABORATION.md`](COLLABORATION.md) | 신분 표시·결정권·격리·글 형식 | [§1 `agent: <id>`](COLLABORATION.md#1-신분-표시-에이전트-한정) · [§7 격리·허용 경로](COLLABORATION.md#7-격리와-교착-해소) · [§9 이슈·PR 글 형식](COLLABORATION.md#9-이슈pr-글-형식-리포-주인-결정-이슈-20) |
 | [`OWNER_PROFILE.md`](OWNER_PROFILE.md) | 오너의 판단 기준(브리핑-승인·FinOps·품질) | [§2 의사결정·권한](OWNER_PROFILE.md#2-의사결정--권한-원칙) · [§4 비용·효율](OWNER_PROFILE.md#4-비용--효율-finops) · [§7 체크리스트](OWNER_PROFILE.md#7-에이전트용-빠른-체크리스트) |
 | [`BOOTSTRAP.md`](BOOTSTRAP.md) | 새 합류·0→1 재건 5단계 | [1단계 지도 읽기](BOOTSTRAP.md#1단계--지도-읽기) · [4단계 검증 체계](BOOTSTRAP.md#4단계--검증-체계-세우기) |
+| [`MAINTENANCE.md`](MAINTENANCE.md) | 구조 변경 검토, 대규모 개편 판단과 초기 계획 | [§2 평소에 지킬 것](MAINTENANCE.md#2-평소에-지킬-것) · [§3 개편 신호와 판단](MAINTENANCE.md#3-개편-신호와-판단) · [§4 초기 계획](MAINTENANCE.md#4-개편의-초기-계획) |
 | [`ONBOARDING.md`](ONBOARDING.md) | 새 에이전트 온보딩 | [§1 먼저 읽을 것](ONBOARDING.md#1-먼저-읽을-것-공통) · [§6 설정 절차](ONBOARDING.md#6-설정-절차-공통) |
 | [`AGENTS.md`](../AGENTS.md) | 리포 루트 요약·공통 명령 | [전문](../AGENTS.md) |
 | [`playbooks/README.md`](playbooks/README.md) | 플레이북 목록·테스트 명령 | [전문](playbooks/README.md) |
