@@ -28,7 +28,7 @@ def fixtures():
         case("duplicate_transport",KEY34,[BASE+"/issues/34#issuecomment-7892556690",BASE+"/issues/34#issuecomment-7892584936"],
              canon(KEY34,"open",revision="capture-7892556690-v1",dispositions=[dict(target=KEY34,kind="reviewed",revision="capture-7892556690-v1",proof=BASE+"/issues/34#issuecomment-7892584936")]),
              events=[dict(delivery="mail-direct",key=KEY34,seq=1,state="open"),dict(delivery="mail-relay",key=KEY34,seq=2,state="open")],
-             note="Historical direct/relay and Dot answer; synthetic transport labels."),
+             note="Historical direct/relay and chatgpt-dot answer; synthetic transport labels."),
         case("out_of_order",KEY44,[BASE+"/pull/44#pullrequestreview-6431866885",BASE+"/pull/44"],
              canon(KEY44,"merged",head=HEAD44),
              events=[dict(delivery="merge",key=KEY44,seq=2,state="merged"),dict(delivery="old-opening",key=KEY44,seq=1,state="open")],
@@ -54,7 +54,7 @@ def fixtures():
     ]
 
 def baseline(r):
-    """Deliberately weak comparator, not the current Dot implementation."""
+    """Deliberately weak comparator; not any agent's implementation."""
     events = r.get("events", [])
     state = events[-1].get("state", "unknown") if events else ("open" if r.get("open_after") else "unknown")
     suffix = r["key"].rsplit(":", 1)[-1]
