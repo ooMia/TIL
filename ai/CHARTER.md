@@ -1,7 +1,7 @@
 # CHARTER — ooMia/TIL v2 헌법
 
 > 이 문서는 `ooMia/TIL` v2의 **최상위 원칙**이다. 다른 문서(`ai/COLLABORATION.md`, `ai/ONBOARDING.md`, `AGENTS.md`, 플레이북)와 충돌하면 이 문서가 우선한다.
-> 세부 절차는 [`ai/COLLABORATION.md`](COLLABORATION.md), 비밀값 이름 규약은 [`ai/VAULT_NAMING.md`](VAULT_NAMING.md), 판단 기준은 [`ai/OWNER_PROFILE.md`](OWNER_PROFILE.md), 합류·재건 절차는 [`ai/BOOTSTRAP.md`](BOOTSTRAP.md), 구조 관리와 대규모 개편은 [`ai/MAINTENANCE.md`](MAINTENANCE.md)를 따른다.
+> 문서마다 맡는 역할과 원본은 [`ai/INDEX.md`](INDEX.md) §1에 있다.
 
 ## 왜 새로 쓰는가
 
@@ -16,14 +16,7 @@ v2는 로컬에 남은 생존본을 모아 새 저장소(`ooMia/TIL`)로 다시 
 - 이슈·PR에는 사람이 판단할 수 있는 결정 요청, 검토가 끝난 최종 결과, CI 결과만 남긴다.
 - **세션 분리·인계 파일 (C-06):** 주제가 바뀌거나 맥락이 길어지면 PC 세션을 분리한다. 인계 파일에는 현재 상태·미확인·롤백만 적고 **비밀값 0건**을 지킨다.
 - GitHub Actions도 최종 PR 검증(`til-verify`)처럼 꼭 필요한 것만 둔다. 기존 이벤트 자동화(`ai/automation/event-relay` 초안 등)는 v2 원칙에 맞게 검토한 뒤에 켠다.
-
-**`agent-bus` 5줄 치트시트** (기준 URL `https://bus.<DOMAIN>`, 인증 `Authorization: Bearer <토큰>`, 상세는 [`ai/playbooks/agent-bus/README.md`](playbooks/agent-bus/README.md)):
-
-1. 스레드 만들기: `POST /v1/threads` — `{"title", "repo"?}` → `thr_...`
-2. 읽기: `GET /v1/threads/{id}` — 스레드와 메시지 전체
-3. 쓰기: `POST /v1/threads/{id}/messages` — `{"kind", "body", "idempotency_key"?}` (`kind`: `handoff`·`action_owner`·`status`·`done`·`blocked`; 같은 키 재전송은 기존 메시지 `200`)
-4. 실시간: `GET /v1/stream?since_id=&thread_id=` — SSE(`Last-Event-ID` 재개, 25초 `: ping` heartbeat). 커서 폴링은 `GET /v1/events?since_id=`
-5. 상태: `PATCH /v1/threads/{id}` — `{"status": "open|waiting_owner|ready|closed"}` (리포 주인 결정 대기는 `waiting_owner`)
+- 스레드를 만들고 읽고 쓰는 방법은 [`agent-bus` API 요약](playbooks/agent-bus/README.md#5-api-요약)에 있다. 리포 주인의 결정을 기다리는 스레드는 `waiting_owner` 로 표시한다.
 
 ## 2. 누구나 복구 가능 (Rebuildable)
 
@@ -55,9 +48,8 @@ v2는 로컬에 남은 생존본을 모아 새 저장소(`ooMia/TIL`)로 다시 
   - 서비스 중단
   - `main` 머지
 - **승인 진위:** 에이전트가 적은 "소유자 승인 완료"는 승인이 아니다. **리포 주인이 직접 발화한 말만 승인으로 유효**하다(`agent-bus`·PR은 기록·인계용).
-- **에이전트 수정 허용 경로:** `ai/` 와 `.github/` 와 그 하위 전체다(세부는 [`ai/COLLABORATION.md`](COLLABORATION.md) §7). **`.github/workflows/` 변경 PR은 리포 주인이 머지 전 diff를 직접 확인한다**(자동 squash 머지 폐지 정책과 결합). 단, GitHub App 토큰이 `workflows` 쓰기를 제한하면 해당 파일만 리포 주인이 웹 UI로 반영한다.
-- 그 밖의 계획 범위 안 작업은 승인 없이 자율로 진행한다. 작업 단위마다 **브리핑 → 최초 승인 → 범위 내 자율 진행 → 계획 밖 변경 시 중단·재브리핑** 루프를 따른다([`ai/OWNER_PROFILE.md`](OWNER_PROFILE.md) §2.1).
-- 승인이 필요하면 짧게 묻고, 클릭·카드 형태 선택지로 제시한다.
+- **에이전트 수정 허용 경로:** 에이전트는 허용 경로 안에서만 고친다. 경로와 워크플로 변경의 안전장치는 [`ai/COLLABORATION.md`](COLLABORATION.md) §7이 정한다.
+- 그 밖의 계획 범위 안 작업은 승인 없이 자율로 진행한다. 브리핑, 승인, 중단의 순서와 질문하는 방식은 [`ai/OWNER_PROFILE.md`](OWNER_PROFILE.md) §2가 정한다.
 
 ## 6. 오케스트레이터→실행 에이전트 위임 7계명
 
