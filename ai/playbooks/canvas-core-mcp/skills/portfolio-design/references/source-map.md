@@ -35,7 +35,7 @@
 
 ## 3. 외부 및 연구 참조
 
-- Grilling: <https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md> — Guided Design Review에 쓸 수 있는 사용자 지정 참조. 접근 가능한 원문을 확인하고, 기존 대화 규칙과 디자인 목적에 맞게 적용한다. 원문에 접근하지 못하면 로컬 절차로 진행하고 외부 스킬을 읽었다고 주장하지 않는다.
+- Grilling: <https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/grilling/SKILL.md> — Guided Design Review에 쓸 수 있는 사용자 지정 참조. 접근 가능한 원문을 확인하고, 기존 대화 규칙과 디자인 목적에 맞게 적용한다. 원문에 접근하지 못하면 로컬 절차로 진행하고 외부 스킬을 읽었다고 주장하지 않는다.
 - 사용자가 지정한 포트폴리오 작성법·STAR Method 관련 연구 자료(예: 개인 연구 노트·요약) — 사용자 판단·지시·문제 해결 서사와 문맥·과제·행동·결과 서술 참고. FDE 기준을 대체하지 않는다.
 
 요약은 요약으로 취급하고 원천 기록을 확인한 것으로 표현하지 않는다. 비공개 자료와 내부 locator·식별자·노트 번호는 제출본에 노출하지 않는다.

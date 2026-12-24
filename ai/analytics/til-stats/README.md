@@ -2,7 +2,7 @@
 
 `oomia/TIL`의 협업 지표를 읽기 전용으로 집계하는 도구다. 리포 주인이 v1 Issue #30에서 "일차적으로 [Pulse](https://github.com/ooMia/TIL/pulse) 페이지에서 조회할 수 없는 지표로 정의해야 한다"고 방향을 정했고(v1 Issue #30 댓글 7888875298), Draft PR 기본 제외와 `--exclude` 예외 지정을 승인했다(v1 Issue #30 댓글 7899108774).
 
-`ai/scripts/` 는 "하나의 파일로 독립적으로 의미 있는 결과를 도출하는 도구"만 두는 폴더다. 그래서 단일 파일인 REST 목록 도구 [`ai/scripts/github-rest-list.sh`](https://github.com/ooMia/TIL/blob/main/ai/scripts/github-rest-list.sh)는 그곳에 두고, 수집기·계산·보고가 여러 파일로 나뉜 이 도구는 기능 폴더 `ai/analytics/til-stats/` 에 둔다.
+`ai/scripts/` 는 "하나의 파일로 독립적으로 의미 있는 결과를 도출하는 도구"만 두는 폴더다. 그래서 단일 파일인 REST 목록 도구 [`ai/scripts/github-rest-list.sh`](https://github.com/ooMia/TIL/blob/60b92afdb76ce15d0e34ae9739d710134eb1be68/ai/scripts/github-rest-list.sh)는 그곳에 두고, 수집기·계산·보고가 여러 파일로 나뉜 이 도구는 기능 폴더 `ai/analytics/til-stats/` 에 둔다.
 
 ## 구성
 

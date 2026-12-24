@@ -56,7 +56,7 @@ caddy :8080  ──┬─ GET /health          → 200 OK (무인증)
 
 - `MCP_BEARER_TOKEN`(외부 클라이언트가 보내는 값) 하나만 인증 경계다. `/crawl4ai/*`에서는 caddy가 `CRAWL4AI_API_TOKEN`으로 헤더를 덮어써서 내부 토큰을 외부에 숨긴다.
 - **401에 `WWW-Authenticate`를 의도적으로 보내지 않는다.** 정적 Bearer만 받고 OAuth 2.1 디스커버리를 구현하지 않기 때문이다. 하네스는 OAuth 자동 감지를 끄고 헤더를 직접 넣어야 한다.
-- `searxNcrawl`은 자체 호출자 인증이 없다. 공식 문서도 "공유 HTTP 접근은 인증된 TLS 프록시 뒤에 두라"고 안내한다([searxNcrawl MCP server docs](https://github.com/DasDigitaleMomentum/searxNcrawl/blob/main/docs/usage/mcp-server.md)). 그래서 `FASTMCP_HTTP_HOST_ORIGIN_PROTECTION=false`로 두고 인증 경계를 caddy에 맡긴다(Host/Origin 가드는 DNS 리바인딩 검사일 뿐 인증이 아니고, 공개 호스트명이 매번 바뀐다). 고정 호스트의 Named Tunnel로 옮기면 `true`와 `FASTMCP_HTTP_ALLOWED_HOSTS='["mcp.example.com"]'`로 되돌릴 수 있다.
+- `searxNcrawl`은 자체 호출자 인증이 없다. 공식 문서도 "공유 HTTP 접근은 인증된 TLS 프록시 뒤에 두라"고 안내한다([searxNcrawl MCP server docs](https://github.com/DasDigitaleMomentum/searxNcrawl/blob/e955cb0cadc05df8889ece4e2442af8ee58baa2b/docs/usage/mcp-server.md)). 그래서 `FASTMCP_HTTP_HOST_ORIGIN_PROTECTION=false`로 두고 인증 경계를 caddy에 맡긴다(Host/Origin 가드는 DNS 리바인딩 검사일 뿐 인증이 아니고, 공개 호스트명이 매번 바뀐다). 고정 호스트의 Named Tunnel로 옮기면 `true`와 `FASTMCP_HTTP_ALLOWED_HOSTS='["mcp.example.com"]'`로 되돌릴 수 있다.
 
 ## Quick Tunnel 한계 (공식 문서 기준)
 
