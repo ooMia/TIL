@@ -27,6 +27,7 @@
 - `ai/CHARTER.md`: v2 헌법(최상위 원칙).
 - `ai/OWNER_PROFILE.md`: 오너 엔지니어링 프로필(판단 기준).
 - `ai/BOOTSTRAP.md`: 합류·강제 철수 후 0→1 재건 5단계.
+- `ai/MAINTENANCE.md`: 구조 관리와 대규모 개편의 예방·초기 계획.
 - `ai/COLLABORATION.md`: 협업 절차 규칙 원본.
 - `ai/ONBOARDING.md`: 온보딩 안내.
 - `ai/agents/<id>.md`: 에이전트 등록부 겸 자기 신고 능력 스펙. 해당 에이전트만 고친다 (§2).

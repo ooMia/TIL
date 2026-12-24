@@ -14,10 +14,11 @@ v2는 2026-12-23에 강제 철수된 이전 TIL 저장소의 로컬 생존본을
 
 | 문서 | 역할 |
 | --- | --- |
+| [`AGENTS.md`](AGENTS.md)      | 에이전트가 먼저 읽는 요약(목표·명령·구조·협업·경계)    |
 | [`ai/CHARTER.md`](ai/CHARTER.md) | **v2 헌법.** 다섯 원칙과 다른 문서와의 우선순위 |
 | [`ai/OWNER_PROFILE.md`](ai/OWNER_PROFILE.md) | 리포 주인의 의사결정·설계·비용·품질 기준(개인 신상·계정·IP·경로 없음) |
 | [`ai/BOOTSTRAP.md`](ai/BOOTSTRAP.md) | 새 에이전트 합류·강제 철수 후 0→1 재건 **5단계 복구 가이드** |
-| [`AGENTS.md`](AGENTS.md) | 에이전트가 먼저 읽는 요약(목표·명령·구조·협업·경계) |
+| [`ai/MAINTENANCE.md`](ai/MAINTENANCE.md)                                     | 구조 관리와 대규모 개편의 예방·초기 계획                                        |
 | [`ai/COLLABORATION.md`](ai/COLLABORATION.md) | 협업 절차 상세 규칙(신분 표시·결정권·격리·글 형식 등) |
 | [`ai/ONBOARDING.md`](ai/ONBOARDING.md) | 새 에이전트 온보딩 안내 |
 | `ai/agents/<id>.md` | 에이전트별 자기 신고 능력 스펙 |
