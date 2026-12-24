@@ -23,6 +23,7 @@ from .db import (
     MAX_BODY_LEN,
     MAX_IDEMPOTENCY_KEY_LEN,
     MAX_REF_LEN,
+    MAX_SOURCE_URL_LEN,
     MAX_TITLE_LEN,
     MESSAGE_KINDS,
     THREAD_STATUSES,
@@ -33,7 +34,12 @@ from .errors import BusError
 logger = logging.getLogger("agent_bus")
 
 DEFAULT_DB_PATH = "/data/bus.sqlite3"
+DEFAULT_OWNER_PRINCIPAL = "owner"
 MAX_CURSOR = 2**63 - 1  # SQLite INTEGER upper bound
+# Same pattern as $defs.SourceUrl in schemas/bus.schema.json (tests/test_decision.py compares them).
+SOURCE_URL_PATTERN = (
+    r"^https://[A-Za-z0-9][A-Za-z0-9.-]*(:[0-9]{1,5})?([/?#][A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]*)?$"
+)
 BODY_READ_SECONDS = 15.0  # total time allowed for an accepted request body to arrive
 DISCARD_SECONDS = 1.0  # total time spent discarding a refused request body
 
@@ -47,6 +53,7 @@ class ServerConfig:
     sse_poll_seconds: float = 0.25
     sse_max_seconds: float = 0.0  # 0 = stream until client disconnects or server stops
     max_body_bytes: int = 65536
+    owner_principal: str = DEFAULT_OWNER_PRINCIPAL  # principal whose messages get by_owner=true
 
     @classmethod
     def from_env(cls, env: dict | None = None) -> "ServerConfig":
@@ -59,6 +66,7 @@ class ServerConfig:
             sse_poll_seconds=float(env.get("BUS_SSE_POLL_SECONDS", "0.25")),
             sse_max_seconds=float(env.get("BUS_SSE_MAX_SECONDS", "0")),
             max_body_bytes=int(env.get("BUS_MAX_BODY_BYTES", "65536")),
+            owner_principal=(env.get("BUS_OWNER_PRINCIPAL") or "").strip() or DEFAULT_OWNER_PRINCIPAL,
         )
 
 
@@ -109,8 +117,28 @@ def validate_update_thread(body: dict) -> str:
     return status
 
 
+def _source_url(body: dict, kind: str) -> str | None:
+    value = body.get("source_url")
+    if value is None:
+        if kind == "decision":
+            raise BusError(400, "invalid_source", "kind=decision requires source_url: an https link to the original statement")
+        return None
+    if (
+        not isinstance(value, str)
+        or len(value) > MAX_SOURCE_URL_LEN
+        or not re.fullmatch(SOURCE_URL_PATTERN, value)
+    ):
+        raise BusError(
+            400,
+            "invalid_source",
+            f"source_url must be an https URL of at most {MAX_SOURCE_URL_LEN} characters"
+            " (no userinfo; percent-encode non-ASCII characters)",
+        )
+    return value
+
+
 def validate_create_message(body: dict) -> dict:
-    _reject_unknown(body, {"kind", "body", "idempotency_key"})
+    _reject_unknown(body, {"kind", "body", "source_url", "idempotency_key"})
     kind = body.get("kind")
     if not isinstance(kind, str) or kind not in MESSAGE_KINDS:
         raise BusError(400, "invalid_kind", f"kind must be one of: {', '.join(MESSAGE_KINDS)}")
@@ -128,7 +156,20 @@ def validate_create_message(body: dict) -> dict:
                 f"idempotency_key must be a non-empty string of at most {MAX_IDEMPOTENCY_KEY_LEN} characters",
             )
         key = key.strip()
-    return {"kind": kind, "body": text, "idempotency_key": key}
+    return {"kind": kind, "body": text, "source_url": _source_url(body, kind), "idempotency_key": key}
+
+
+def present_message(message: dict, owner_principal: str) -> dict:
+    """Add the computed `by_owner`. It is never stored, so it always reflects the current configuration."""
+    return {**message, "source_url": message.get("source_url"), "by_owner": message["author"] == owner_principal}
+
+
+def present_event(event: dict, owner_principal: str) -> dict:
+    """Apply present_message to message events, including those logged before source_url existed."""
+    data = event["data"]
+    if "message" not in data:
+        return event
+    return {**event, "data": {**data, "message": present_message(data["message"], owner_principal)}}
 
 
 def _single(query: dict, name: str) -> str | None:
@@ -338,6 +379,7 @@ class BusRequestHandler(BaseHTTPRequestHandler):
 
     def _route_api(self, method: str, segs: list[str], query: dict, principal: Principal) -> None:
         store = self.server.store
+        owner = self.server.config.owner_principal
 
         if segs == ["v1", "threads"]:
             if method == "GET":
@@ -361,7 +403,9 @@ class BusRequestHandler(BaseHTTPRequestHandler):
             if method == "GET":
                 principal.require("read")
                 thread, messages = store.get_thread(thread_id)
-                return self._send_json(200, {"thread": thread, "messages": messages})
+                return self._send_json(
+                    200, {"thread": thread, "messages": [present_message(m, owner) for m in messages]}
+                )
             if method == "PATCH":
                 principal.require("write")
                 body = self._read_json_body()
@@ -379,6 +423,7 @@ class BusRequestHandler(BaseHTTPRequestHandler):
                 body = self._read_json_body()
                 args = validate_create_message(body)
                 message, created = store.add_message(thread_id, actor=principal.name, **args)
+                message = present_message(message, owner)
                 if created:
                     return self._send_json(201, message)
                 return self._send_json(200, message, {"Idempotent-Replayed": "true"})
@@ -392,6 +437,7 @@ class BusRequestHandler(BaseHTTPRequestHandler):
             limit = _int_query(query, "limit", default=50, minimum=1, maximum=200)
             thread_id = _single(query, "thread_id") or None
             events, next_since, has_more = store.list_events(since_id=since_id, limit=limit, thread_id=thread_id)
+            events = [present_event(e, owner) for e in events]
             return self._send_json(200, {"events": events, "next_since_id": next_since, "has_more": has_more})
 
         if segs == ["v1", "stream"]:
@@ -501,7 +547,7 @@ class BusRequestHandler(BaseHTTPRequestHandler):
                 logger.exception("SSE poll failed")
                 events = []
             for event in events:
-                data = json.dumps(event, ensure_ascii=False, separators=(",", ":"))
+                data = json.dumps(present_event(event, cfg.owner_principal), ensure_ascii=False, separators=(",", ":"))
                 frame = f"event: bus_event\nid: {event['id']}\ndata: {data}\n\n".encode("utf-8")
                 if not write(frame):
                     return

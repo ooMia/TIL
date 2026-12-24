@@ -9,7 +9,7 @@ Global options fall back to environment variables:
   BUS_TOKEN  bearer token (preferred over --token so it does not appear in ps/history;
              `--token -` reads the token from the first line of stdin)
 
-Commands: create-thread, post, poll, stream, list, set-status
+Commands: create-thread, post, poll, stream, list, set-status, export-decisions
 """
 from __future__ import annotations
 
@@ -20,8 +20,9 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 
-KINDS = ("handoff", "action_owner", "status", "done", "blocked")
+KINDS = ("handoff", "action_owner", "status", "done", "blocked", "decision")
 STATUSES = ("open", "waiting_owner", "ready", "closed")
 
 
@@ -83,6 +84,8 @@ def cmd_post(args, base_url: str, token: str) -> int:
     body: dict = {"kind": args.kind, "body": _body_value(args.body)}
     if args.idempotency_key is not None:
         body["idempotency_key"] = args.idempotency_key
+    if args.source_url is not None:
+        body["source_url"] = args.source_url
     path = "/v1/threads/" + urllib.parse.quote(args.thread_id, safe="") + "/messages"
     with _open(base_url, token, "POST", path, body) as resp:
         _print_json(_read_json(resp))
@@ -181,6 +184,89 @@ def cmd_stream(args, base_url: str, token: str) -> int:
     return 0
 
 
+def _parse_since(raw: str) -> datetime:
+    """argparse type: ISO 8601 date or timestamp; UTC when no offset is given."""
+    try:
+        value = datetime.fromisoformat(raw)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not an ISO 8601 date or timestamp: {raw!r}") from None
+    return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+
+
+def _one_line(value: object) -> str:
+    return " ".join(str(value).split())
+
+
+def _render_decision(message: dict, thread: dict) -> str:
+    """One MADR record. The body is quoted line by line so it cannot forge headings or metadata."""
+    by_owner = message["by_owner"]
+    quoted = "\n".join(("> " + line).rstrip() for line in message["body"].strip().splitlines())
+    if by_owner:
+        note = "주인이 직접 쓴 글입니다."
+    else:
+        note = "에이전트가 옮긴 글입니다. 이 기록만으로는 승인이 아니므로 원문을 확인하세요."
+    context = f"스레드 `{message['thread_id']}`: {_one_line(thread.get('title') or '(제목 없음)')}"
+    if thread.get("repo"):
+        context += f" ({_one_line(thread['repo'])})"
+    return "\n".join((
+        f"## {message['id']}: {_one_line(thread.get('title') or message['thread_id'])}",
+        "",
+        f"* Status: {'accepted' if by_owner else 'proposed'}",
+        f"* Date: {message['created_at']}",
+        f"* Deciders: {_one_line(message['author']) if by_owner else '원문 확인 필요'}",
+        f"* Recorded by: {_one_line(message['author'])}",
+        f"* by_owner: {'true' if by_owner else 'false'}",
+        f"* source_url: <{message['source_url']}>",
+        "",
+        "### Context and Problem Statement",
+        "",
+        context,
+        "",
+        "### Considered Options",
+        "",
+        "버스에 기록되지 않았습니다. 원문을 참고하세요.",
+        "",
+        "### Decision Outcome",
+        "",
+        quoted,
+        "",
+        note,
+        "",
+    ))
+
+
+def cmd_export_decisions(args, base_url: str, token: str) -> int:
+    threads: dict[str, dict] = {}
+    records: list[str] = []
+    cursor = 0
+    while True:
+        qs = urllib.parse.urlencode({"since_id": str(cursor), "limit": "200"})
+        with _open(base_url, token, "GET", "/v1/events?" + qs) as resp:
+            page = _read_json(resp) or {}
+        for event in page.get("events", []):
+            data = event.get("data") or {}
+            if event.get("type") == "thread.created":
+                threads[event["thread_id"]] = data.get("thread") or {}
+            message = data.get("message") or {}
+            if message.get("kind") != "decision":
+                continue
+            if args.since and datetime.fromisoformat(message["created_at"]) < args.since:
+                continue
+            if not message.get("source_url") or not isinstance(message.get("by_owner"), bool):
+                print(f"error: decision {message.get('id')} lacks source_url or by_owner; nothing exported", file=sys.stderr)
+                return 1
+            records.append(_render_decision(message, threads.get(message["thread_id"], {})))
+        next_cursor = page.get("next_since_id", cursor)
+        if not page.get("has_more") or next_cursor <= cursor:
+            break
+        cursor = next_cursor
+    # The output is a Markdown file for a repository: UTF-8 and LF on every platform.
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    print("# agent-bus 결정 기록\n")
+    print("\n".join(records) if records else "해당 기간의 결정이 없습니다.")
+    return 0
+
+
 # -- argument parsing -------------------------------------------------------- #
 
 def build_parser() -> argparse.ArgumentParser:
@@ -200,6 +286,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--kind", required=True, choices=KINDS)
     p.add_argument("--body", required=True, help="message text, or '-' to read from stdin")
     p.add_argument("--idempotency-key", default=None)
+    p.add_argument("--source-url", default=None, help="https link to the original statement (required for --kind decision)")
     p.set_defaults(func=cmd_post)
 
     p = sub.add_parser("poll", help="cursor-poll events (turn-based agents)")
@@ -225,6 +312,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("thread_id")
     p.add_argument("status", choices=STATUSES)
     p.set_defaults(func=cmd_set_status)
+
+    p = sub.add_parser("export-decisions", help="print decision messages as MADR-style Markdown")
+    p.add_argument("--since", type=_parse_since, default=None, help="only decisions recorded at or after this ISO 8601 date/timestamp (UTC unless an offset is given; default: all)")
+    p.set_defaults(func=cmd_export_decisions)
 
     return parser
 

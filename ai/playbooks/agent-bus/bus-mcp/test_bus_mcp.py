@@ -315,7 +315,7 @@ class ProtocolTests(McpTestCase):
         self.assertEqual(set(schemas["bus_create_thread"]["properties"]), {"title", "repo", "external_ref"})
         self.assertEqual(schemas["bus_post"].get("required"), ["thread_id", "kind", "body"])
         self.assertEqual(schemas["bus_post"]["properties"]["kind"]["enum"], list(bus_mcp.MESSAGE_KINDS))
-        self.assertEqual(set(schemas["bus_post"]["properties"]), {"thread_id", "kind", "body", "idempotency_key"})
+        self.assertEqual(set(schemas["bus_post"]["properties"]), {"thread_id", "kind", "body", "source_url", "idempotency_key"})
         self.assertEqual(schemas["bus_inbox"]["properties"]["limit"]["maximum"], 50)
 
         _, _, payload, _ = self.rpc("no/such/method")
@@ -505,7 +505,8 @@ class ToolTests(McpTestCase):
         for index, kind in enumerate(bus_mcp.MESSAGE_KINDS):
             _, data, _, _, _ = self.call_tool(
                 "bus_post",
-                {"thread_id": thread_id, "kind": kind, "body": f"kind {kind}", "idempotency_key": f"k-{index}"},
+                {"thread_id": thread_id, "kind": kind, "body": f"kind {kind}", "idempotency_key": f"k-{index}",
+                 "source_url": "https://example.com/decision"},
                 req_id=20 + index,
             )
             self.assertTrue(data["created"], kind)
