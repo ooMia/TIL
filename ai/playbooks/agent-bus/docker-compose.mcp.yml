@@ -1,0 +1,34 @@
+# bus-mcp — remote MCP (Streamable HTTP) front end for agent-bus.
+#
+# Overlay on the tunnel stack (same Compose network, no published ports; cloudflared
+# reaches it as http://bus-mcp:8081):
+#   docker compose -f docker-compose.tunnel.yml -f docker-compose.mcp.yml up -d --build
+#
+# Bus-mcp holds no secrets: the client's Authorization header is forwarded to
+# http://agent-bus:8080 on each request and never stored or logged.
+# Resource ceiling: mem_limit 64m, read-only rootfs, all capabilities dropped.
+services:
+  bus-mcp:
+    build: ./bus-mcp
+    image: bus-mcp:local
+    restart: unless-stopped
+    mem_limit: 64m
+    read_only: true
+    # No "ports:" — reachable only on the Compose network by service name.
+    environment:
+      BUS_UPSTREAM_URL: http://agent-bus:8080
+      BUS_MCP_HOST: 0.0.0.0
+      BUS_MCP_PORT: "8081"
+    depends_on:
+      agent-bus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8081/healthz', timeout=2).status == 200 else 1)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
