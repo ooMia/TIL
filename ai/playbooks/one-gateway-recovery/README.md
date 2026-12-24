@@ -192,6 +192,7 @@ python3 -m unittest discover -s scripts -p "test_*.py" -v
 
 # 저장소 루트에서
 python3 -m unittest discover -s ai/playbooks/one-gateway-recovery/scripts -p "test_*.py" -v
+bash ai/playbooks/one-gateway-recovery/scripts/test-grow-root-disk.sh
 ```
 
 - 검증기는 Python 3 표준 라이브러리만 쓴다. 비밀값 패턴·실도메인·공인 IP·실제 이메일 누출, `docker-compose.yml` 의 `restart`/`healthcheck`, `Caddyfile` 구조·플레이스홀더, Terraform 리소스·방화벽 기본값, `startup.sh` 의 `bash -n` 구문, `.env.example`·`.gitignore` 를 정적으로 본다.

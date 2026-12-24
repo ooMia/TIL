@@ -1,3 +1,13 @@
+"""리뷰 이어받기 판단을 합성 사례로 재현한다.
+
+공개 GitHub 링크에서 착안한 합성 사례를 담은 읽기 전용 예제다. Python 3.10 이상과 표준 라이브러리만 사용한다.
+네트워크 요청, 게시, 머지, 승인 또는 운영 설정은 하지 않는다. 실제 앱 권한이나 CI를 검사하지 않으며,
+실전 수신·복구나 스킬 효과를 입증하지 않는다.
+
+사용:
+  python3 -B ai/skills/replay_verifier.py              사례별 판정을 JSON으로 출력
+  python3 -B ai/skills/replay_verifier.py --self-test  자체 시험
+"""
 from __future__ import annotations
 import argparse
 import copy

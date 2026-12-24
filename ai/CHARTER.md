@@ -1,7 +1,6 @@
 # CHARTER — ooMia/TIL v2 헌법
 
 > 이 문서는 `ooMia/TIL` v2의 **최상위 원칙**이다. 다른 문서(`ai/COLLABORATION.md`, `ai/ONBOARDING.md`, `AGENTS.md`, 플레이북)와 충돌하면 이 문서가 우선한다.
-> 문서마다 맡는 역할과 원본은 [`ai/INDEX.md`](INDEX.md) §1에 있다.
 
 ## 왜 새로 쓰는가
 

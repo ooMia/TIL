@@ -18,7 +18,7 @@
 - `ai/VAULT_NAMING.md`(모든 금고 공통 표준 이름)를 읽는다.
 - `ai/playbooks/`의 목록과 각 `README.md` 앞머리를 훑어 무엇이 있는지 안다.
 - **B의 경우 — 생존본 모으기:**
-  1. 맥락 보유자(사람·에이전트·로컬 클론·에이전트 메모리)에게서 생존 파일을 모은다. 기준: 규칙(`CHARTER`·`COLLABORATION`·`ONBOARDING`·`OWNER_PROFILE`·`BOOTSTRAP`·`INDEX`·`VAULT_NAMING`·`MAINTENANCE`) · 루트 `AGENTS.md` · `ai/playbooks/` · `ai/scripts/`·`ai/tests/` · `ai/agents/` · `.github/workflows/`.
+  1. 맥락 보유자(사람·에이전트·로컬 클론·에이전트 메모리)에게서 생존 파일을 모은다. 기준: 루트 문서, `ai/` 전체, `.github/` 전체.
   2. 새 저장소 `ooMia/TIL`을 만들고 `git init -b main` 후 생존본을 그대로 커밋한다.
   3. 개인 신상·실제 IP·비밀값·토큰·개인 경로·실제 도메인이 섞였는지 `grep`으로 스캔해 0건으로 정리한다(자동 스캔 스크립트가 있으면 돌린다).
   4. 옛 저장소 계정명이 박힌 경로 참조가 남아 있으면 `ooMia/...`로 정리한다.
