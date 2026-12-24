@@ -1,7 +1,7 @@
 # CHARTER — ooMia/TIL v2 헌법
 
 > 이 문서는 `ooMia/TIL` v2의 **최상위 원칙**이다. 다른 문서(`ai/COLLABORATION.md`, `ai/ONBOARDING.md`, `AGENTS.md`, 플레이북)와 충돌하면 이 문서가 우선한다.
-> 세부 절차는 [`ai/COLLABORATION.md`](COLLABORATION.md), 비밀값 이름 규약은 [`ai/VAULT_NAMING.md`](VAULT_NAMING.md), 판단 기준은 [`ai/OWNER_PROFILE.md`](OWNER_PROFILE.md), 합류·재건 절차는 [`ai/BOOTSTRAP.md`](BOOTSTRAP.md)를 따른다.
+> 세부 절차는 [`ai/COLLABORATION.md`](COLLABORATION.md), 비밀값 이름 규약은 [`ai/VAULT_NAMING.md`](VAULT_NAMING.md), 판단 기준은 [`ai/OWNER_PROFILE.md`](OWNER_PROFILE.md), 합류·재건 절차는 [`ai/BOOTSTRAP.md`](BOOTSTRAP.md), 구조 관리와 대규모 개편은 [`ai/MAINTENANCE.md`](MAINTENANCE.md)를 따른다.
 
 ## 왜 새로 쓰는가
 
@@ -85,6 +85,7 @@ v2는 로컬에 남은 생존본을 모아 새 저장소(`ooMia/TIL`)로 다시 
 
 ## 적용과 변경
 
+- 구조의 불일치는 쌓이기 전에 고치고, 대규모 개편은 계획을 확정한 뒤에만 시작한다. 예방 원칙, 개편을 판단하는 신호, 초기 계획의 단계는 [`ai/MAINTENANCE.md`](MAINTENANCE.md)가 기준이다.
 - 이 문서의 변경은 리포 주인 승인이 필요하다. 제안은 이슈·PR과 근거로 남긴다.
 - 기존 `ai/COLLABORATION.md`·`ai/ONBOARDING.md`·플레이북은 v1 시절의 생존 문서다. 세부 절차로 쓸 수 있지만 이 헌법과 충돌하면 이 문서가 우선한다.
 - v1 문서에 남은 계정 이원화 서술(작성 계정 / 본계정 승인)은 v1 기록이다. v2의 계정·승인 운용은 리포 주인이 정한다.
