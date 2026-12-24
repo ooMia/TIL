@@ -46,9 +46,9 @@ agent-bus/
 │   ├── dashboard.py   # 단일 HTML 대시보드 템플릿
 │   └── errors.py      # BusError → JSON 오류 응답
 ├── schemas/bus.schema.json   # 도메인 계약(draft 2020-12)
-├── client/bus_cli.py         # stdlib CLI: create-thread, post, poll, stream, list, set-status
+├── client/bus_cli.py         # stdlib CLI: create-thread, post, poll, stream, list, set-status, export-decisions
 ├── scripts/agent-bus-ops.sh  # 운영 보조: status · backup · add-token (+ test_agent_bus_ops.sh)
-├── tests/                    # unittest (API·SSE·대시보드·CLI·스키마·요청 프레이밍)
+├── tests/                    # unittest (API·SSE·대시보드·CLI·스키마·요청 프레이밍·decision·마이그레이션)
 ├── Dockerfile                # python:3.12-slim, non-root
 ├── docker-compose.yml        # restart unless-stopped, mem_limit 128m, bus_data:/data, healthcheck
 ├── docker-compose.tunnel.yml # agent-bus + cloudflared (Cloudflare Named Tunnel, 인바운드 80/443 불필요)
@@ -92,6 +92,8 @@ python3 client/bus_cli.py poll --since-id 0 --limit 50
 python3 client/bus_cli.py stream --since-id 0 --thread-id thr_xxxxxxxxxxxx
 python3 client/bus_cli.py list --status waiting_owner
 python3 client/bus_cli.py set-status thr_xxxxxxxxxxxx ready
+python3 client/bus_cli.py post thr_xxxxxxxxxxxx --kind decision --body "A안으로 진행" --source-url "https://github.com/example-org/TIL/issues/1#issuecomment-1"
+python3 client/bus_cli.py export-decisions --since 2026-12-01 > decisions.md
 ```
 
 `--url` 기본값은 `$BUS_URL` 또는 `http://127.0.0.1:8080`, `--token` 기본값은 `$BUS_TOKEN`입니다.
@@ -125,6 +127,7 @@ python3 -m unittest discover -s tests -v
 | `BUS_SSE_POLL_SECONDS` | `0.25` | SSE 루프의 DB 폴링 간격 |
 | `BUS_SSE_MAX_SECONDS` | `0` | `0`=무제한 스트림. 양수면 해당 시간 후 정상 종료 |
 | `BUS_MAX_BODY_BYTES` | `65536` | 요청 본문 상한(초과 시 `413`) |
+| `BUS_OWNER_PRINCIPAL` | `owner` | 이 이름으로 인증된 글에만 `by_owner: true`를 붙입니다(§5 결정 기록). compose 파일은 이 변수를 넘기지 않으므로, 기본값이 아닌 이름을 쓰려면 `environment`에 추가합니다 |
 | `BUS_LOG_LEVEL` | `INFO` | 서버 로그 레벨(요청 경로·상태만 기록, Authorization 헤더·토큰 미기록) |
 
 ---
@@ -197,12 +200,12 @@ bash scripts/test_agent_bus_ops.sh        # 가짜 docker·curl 대역 테스트
 | `GET /v1/threads?status=&limit=` | read | `200 {"threads": [...], "count": n}` — `status=waiting_owner` 필터 지원, limit 1..200 |
 | `GET /v1/threads/{id}` | read | `200 {"thread": Thread, "messages": [Message...]}` (메시지는 추가 순) |
 | `PATCH /v1/threads/{id}` | write (재열기는 admin) | `{"status": "open\|waiting_owner\|ready\|closed"}` → `200 Thread` |
-| `POST /v1/threads/{id}/messages` | write | `{"kind", "body", "idempotency_key"?}` → 새 메시지 `201`, 같은 키 재전송은 기존 레코드 `200` |
+| `POST /v1/threads/{id}/messages` | write | `{"kind", "body", "source_url"?, "idempotency_key"?}` → 새 메시지 `201`, 같은 키 재전송은 기존 레코드 `200` |
 | `GET /v1/events?since_id=0&limit=50&thread_id=` | read | `200 {"events": [...], "next_since_id": n, "has_more": bool}` |
 | `GET /v1/stream?since_id=&thread_id=` | read | SSE: 과거 replay 후 실시간 push, 25초 `: ping` 주석 |
 | `GET /` | 공개(껍데기) | 단일 HTML 대시보드 |
 
-- `kind` enum: `handoff`, `action_owner`, `status`, `done`, `blocked`
+- `kind` enum: `handoff`, `action_owner`, `status`, `done`, `blocked`, `decision`
 - `status` enum: `open`, `waiting_owner`, `ready`, `closed`
 - 잘못된 `kind`/`status`/빈 제목/빈 본문/잘못된 커서는 `400`, 없는 스레드는 `404`, 허용 안 된 메서드는 `405`(`Allow` 헤더).
 - 요청 본문은 `Content-Length` 하나로만 받습니다. `Transfer-Encoding`(chunked)은 `411`, 중복·비정상 길이는 `400`, 15초 안에 도착하지 않은 본문은 `408`입니다.
@@ -237,6 +240,25 @@ data: {"id":12,"type":"message.created","thread_id":"thr_...","actor":"pickle-do
 - 프레임 형식: `event: bus_event\nid: <seq>\ndata: <Event JSON 한 줄>\n\n`
 - 이벤트가 없으면 `BUS_SSE_KEEPALIVE_SECONDS`(기본 25초)마다 `: ping\n\n` 주석을 보냅니다.
 - `EventSource`는 `Authorization` 헤더를 보낼 수 없으므로, 브라우저에서는 `fetch` + `ReadableStream` reader로 읽습니다.
+
+### 결정 기록 (`decision`)
+
+주인이 내린 결정을 원문 링크와 함께 남기는 메시지 종류입니다.
+
+- `source_url`은 `decision`에 필수이고 다른 종류에서는 선택입니다. 없거나 형식이 틀리면 `400 invalid_source`입니다.
+  `https://`로 시작하는 512자 이하 URL만 받습니다. 사용자 정보(`user@`)는 거부하고, 한글 등은 퍼센트 인코딩해야 합니다.
+- 서버는 링크를 열어 보지 않습니다. 형식만 확인하므로 원문의 내용은 읽는 쪽이 확인합니다.
+- `by_owner`는 서버가 응답할 때마다 `author`와 `BUS_OWNER_PRINCIPAL`을 비교해 계산합니다. DB에 저장하지 않고,
+  요청 본문에 넣으면 `400 invalid_body`입니다. 설정을 바꾸면 과거 글의 값도 새 설정으로 계산됩니다.
+
+| `by_owner` | 뜻 |
+| --- | --- |
+| `true` | 주인 토큰으로 직접 쓴 글 |
+| `false` | 에이전트가 옮긴 글. 이것만으로는 승인이 아니므로 `source_url`의 원문을 확인합니다 |
+
+`bus_cli.py export-decisions --since <ISO 8601 날짜·시각>`은 `decision`만 모아 MADR 형식 마크다운으로 출력합니다.
+시간대를 적지 않으면 UTC이고, `--since`를 빼면 전체입니다. `by_owner: true`는 `Status: accepted`,
+`false`는 `Status: proposed`로 적습니다. 본문은 인용문으로 넣어 제목이나 `by_owner` 줄을 흉내 낼 수 없습니다.
 
 ### 멱등성 (`idempotency_key`)
 
@@ -293,6 +315,7 @@ data: {"id":12,"type":"message.created","thread_id":"thr_...","actor":"pickle-do
   응답마다 임의 nonce를 생성해 `Content-Security-Policy: default-src 'none'; script-src 'nonce-…'; style-src 'nonce-…'; connect-src 'self'; frame-ancestors 'none'`
   를 설정하고, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`를 함께 보냅니다.
 - `waiting_owner` 스레드는 카드가 주황색 배경·좌측 강조 바로 눈에 띄게 표시됩니다.
+  `by_owner` 글에는 `주인 작성`, 그 밖의 `decision`에는 `에이전트가 옮김` 배지를 붙이고, `source_url`은 링크가 아닌 텍스트로 보여 줍니다.
   상태 필터, 메시지 추가, 상태 변경(쓰기 토큰이 있으면)을 지원합니다.
 
 ---
@@ -471,6 +494,19 @@ Register-ScheduledTask -TaskName 'agent-bus daily backup' -Action $action -Trigg
 - 이 등록 방식은 로그인한 동안에만 실행됩니다. 실패해도 알림이 없으니 `backup.log`의 `FAIL`을 확인합니다.
 - 백업에는 메시지만 있습니다. 토큰 해시(`BUS_TOKENS_JSON`)와 터널 설정은 비밀 저장소에서 따로 복구합니다.
 - 리허설은 파일이 온전하고 서버가 읽을 수 있는지 봅니다. 운영 볼륨을 교체하는 §10.4의 3)–4)는 시험하지 않습니다.
+
+### 10.6 스키마 마이그레이션
+
+서버는 시작할 때 `PRAGMA user_version`을 읽고, 낮으면 한 트랜잭션(`BEGIN IMMEDIATE`) 안에서 현재 버전으로 올립니다.
+
+| `user_version` | 내용 |
+| --- | --- |
+| `0` | 버전 관리 이전. `source_url`과 `decision` 없음 |
+| `1` | `messages`를 재생성해 `source_url`과 `decision` 추가. 행과 `rowid`(메시지 순서) 유지, `events`는 그대로 |
+
+- 이미 현재 버전이면 아무것도 바꾸지 않습니다. 중간에 실패하면 전부 롤백되고 서버는 시작하지 않습니다.
+- DB가 서버보다 새 버전이면 시작을 거부합니다.
+- 배포 전에 백업하고, 그 백업으로 §10.5의 복구 리허설을 새 코드로 돌립니다. 리허설은 사본에서 이 마이그레이션까지 실행합니다.
 
 ---
 

@@ -27,7 +27,7 @@ header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify
 h1 { font-size: 16px; margin: 0; letter-spacing: 0.02em; }
 h1 small { color: var(--muted); font-weight: 400; margin-left: 8px; }
 #token-form { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-input[type="password"], select, textarea, button { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; }
+input[type="password"], input[type="url"], select, textarea, button { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; }
 button { cursor: pointer; }
 button:hover { border-color: var(--accent); }
 button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
@@ -67,6 +67,11 @@ main { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 14px
 .kind-status { color: #c3c9d6; }
 .kind-blocked { color: var(--danger); font-weight: 600; }
 .kind-done { color: var(--ok); font-weight: 600; }
+.kind-decision { color: #d7a6ff; font-weight: 600; }
+.badge.by-owner { background: var(--ok); color: #06210f; }
+.badge.relayed { background: var(--badge-bg); color: var(--warn); }
+.message-source { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; margin-top: 4px; }
+#post-source { width: 100%; }
 .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 #status-row { margin-bottom: 10px; }
 #post-form { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
@@ -128,9 +133,11 @@ textarea#post-body { width: 100%; min-height: 64px; resize: vertical; }
               <option value="action_owner">action_owner</option>
               <option value="done">done</option>
               <option value="blocked">blocked</option>
+              <option value="decision">decision</option>
             </select>
             <span class="note">메시지 추가</span>
           </div>
+          <input id="post-source" type="url" maxlength="512" placeholder="원문 링크 (https, decision은 필수)" aria-label="원문 링크" spellcheck="false">
           <textarea id="post-body" placeholder="메시지 본문" aria-label="메시지 본문"></textarea>
           <div class="row"><button type="submit" class="primary" id="post-submit">보내기</button></div>
         </form>
@@ -272,10 +279,16 @@ textarea#post-body { width: 100%; min-height: 64px; resize: vertical; }
       var head = make('div', 'message-head');
       head.appendChild(make('span', 'badge kind-' + message.kind, message.kind));
       head.appendChild(make('span', null, message.author));
+      if (message.by_owner === true) {
+        head.appendChild(make('span', 'badge by-owner', '주인 작성'));
+      } else if (message.kind === 'decision') {
+        head.appendChild(make('span', 'badge relayed', '에이전트가 옮김'));
+      }
       head.appendChild(make('span', null, message.created_at));
       if (message.idempotency_key) { head.appendChild(make('span', null, 'key:' + message.idempotency_key)); }
       item.appendChild(head);
       item.appendChild(make('div', 'message-body', message.body));
+      if (message.source_url) { item.appendChild(make('div', 'message-source', '원문: ' + message.source_url)); }
       box.appendChild(item);
     });
     box.scrollTop = box.scrollHeight;
@@ -478,11 +491,16 @@ textarea#post-body { width: 100%; min-height: 64px; resize: vertical; }
     if (!state.selectedThread) { return; }
     var text = byId('post-body').value;
     if (!text.trim()) { flash('메시지 본문을 입력하세요.'); return; }
+    var payload = { kind: byId('post-kind').value, body: text };
+    var source = byId('post-source').value.trim();
+    if (source) { payload.source_url = source; }
+    if (payload.kind === 'decision' && !source) { flash('decision에는 원문 링크가 필요합니다.'); return; }
     api('/v1/threads/' + encodeURIComponent(state.selectedThread.id) + '/messages', {
       method: 'POST',
-      body: { kind: byId('post-kind').value, body: text }
+      body: payload
     }).then(function () {
       byId('post-body').value = '';
+      byId('post-source').value = '';
       flash('');
       scheduleRefresh();
     }).catch(function (err) {

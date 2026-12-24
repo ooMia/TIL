@@ -16,15 +16,21 @@ from datetime import datetime, timezone
 from .errors import BusError
 
 THREAD_STATUSES = ("open", "waiting_owner", "ready", "closed")
-MESSAGE_KINDS = ("handoff", "action_owner", "status", "done", "blocked")
+MESSAGE_KINDS = ("handoff", "action_owner", "status", "done", "blocked", "decision")
 EVENT_TYPES = ("thread.created", "thread.status_changed", "message.created")
 
 MAX_TITLE_LEN = 200
 MAX_BODY_LEN = 32768
 MAX_REF_LEN = 256
+MAX_SOURCE_URL_LEN = 512
 MAX_IDEMPOTENCY_KEY_LEN = 128
 
-_SCHEMA_SQL = """
+# PRAGMA user_version of the current table layout.
+#   0  before versioning: messages without source_url, five message kinds
+#   1  messages.source_url and the `decision` kind
+SCHEMA_VERSION = 1
+
+_THREADS_SQL = """
 CREATE TABLE IF NOT EXISTS threads (
     id TEXT PRIMARY KEY,
     title TEXT NOT NULL,
@@ -34,23 +40,23 @@ CREATE TABLE IF NOT EXISTS threads (
     created_by TEXT NOT NULL,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
-);
+)
+"""
 
-CREATE TABLE IF NOT EXISTS messages (
+_MESSAGES_SQL = """
+CREATE TABLE {name} (
     id TEXT PRIMARY KEY,
     thread_id TEXT NOT NULL REFERENCES threads(id) ON DELETE CASCADE,
-    kind TEXT NOT NULL CHECK (kind IN ('handoff', 'action_owner', 'status', 'done', 'blocked')),
+    kind TEXT NOT NULL CHECK (kind IN ('handoff', 'action_owner', 'status', 'done', 'blocked', 'decision')),
     body TEXT NOT NULL,
     author TEXT NOT NULL,
+    source_url TEXT CHECK (kind <> 'decision' OR source_url IS NOT NULL),
     idempotency_key TEXT,
     created_at TEXT NOT NULL
-);
+)
+"""
 
-CREATE UNIQUE INDEX IF NOT EXISTS idx_messages_idempotency
-    ON messages(thread_id, idempotency_key)
-    WHERE idempotency_key IS NOT NULL;
-CREATE INDEX IF NOT EXISTS idx_messages_thread ON messages(thread_id);
-
+_EVENTS_SQL = """
 CREATE TABLE IF NOT EXISTS events (
     seq INTEGER PRIMARY KEY AUTOINCREMENT,
     type TEXT NOT NULL,
@@ -58,9 +64,53 @@ CREATE TABLE IF NOT EXISTS events (
     actor TEXT NOT NULL,
     payload TEXT NOT NULL,
     created_at TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS idx_events_thread ON events(thread_id, seq);
+)
 """
+
+_INDEX_SQL = (
+    "CREATE UNIQUE INDEX IF NOT EXISTS idx_messages_idempotency"
+    " ON messages(thread_id, idempotency_key) WHERE idempotency_key IS NOT NULL",
+    "CREATE INDEX IF NOT EXISTS idx_messages_thread ON messages(thread_id)",
+    "CREATE INDEX IF NOT EXISTS idx_events_thread ON events(thread_id, seq)",
+)
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """Bring the database to SCHEMA_VERSION. Must run inside one write transaction.
+
+    SQLite cannot alter a CHECK constraint, so `messages` is rebuilt. rowid is copied
+    because it defines the message order within a thread.
+    """
+    # Re-read under the write lock: another process may have migrated in the meantime.
+    if _checked_version(conn) == SCHEMA_VERSION:
+        return
+    conn.execute(_THREADS_SQL)
+    conn.execute(_EVENTS_SQL)
+    old = conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'messages'").fetchone()
+    if old is None:
+        conn.execute(_MESSAGES_SQL.format(name="messages"))
+    else:
+        columns = "id, thread_id, kind, body, author, idempotency_key, created_at"
+        before = conn.execute("SELECT COUNT(*) FROM messages").fetchone()[0]
+        conn.execute(_MESSAGES_SQL.format(name="messages_new"))
+        conn.execute(
+            f"INSERT INTO messages_new (rowid, {columns}) SELECT rowid, {columns} FROM messages ORDER BY rowid"
+        )
+        after = conn.execute("SELECT COUNT(*) FROM messages_new").fetchone()[0]
+        if after != before:
+            raise RuntimeError(f"messages migration copied {after} of {before} rows")
+        conn.execute("DROP TABLE messages")
+        conn.execute("ALTER TABLE messages_new RENAME TO messages")
+    for statement in _INDEX_SQL:
+        conn.execute(statement)
+    conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+
+
+def _checked_version(conn: sqlite3.Connection) -> int:
+    version = conn.execute("PRAGMA user_version").fetchone()[0]
+    if version > SCHEMA_VERSION:
+        raise RuntimeError(f"database schema version {version} is newer than this server supports ({SCHEMA_VERSION})")
+    return version
 
 
 def utc_now() -> str:
@@ -88,6 +138,7 @@ def _message_from_row(row: sqlite3.Row) -> dict:
         "kind": row["kind"],
         "body": row["body"],
         "author": row["author"],
+        "source_url": row["source_url"],
         "idempotency_key": row["idempotency_key"],
         "created_at": row["created_at"],
     }
@@ -115,9 +166,11 @@ class BusStore:
         try:
             conn.execute("PRAGMA journal_mode=WAL")
             conn.execute("PRAGMA synchronous=NORMAL")
-            conn.executescript(_SCHEMA_SQL)
+            current = _checked_version(conn) == SCHEMA_VERSION
         finally:
             conn.close()
+        if not current:
+            self._write(_migrate)
 
     def _connect(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self.db_path, timeout=10.0, isolation_level=None)
@@ -264,7 +317,7 @@ class BusStore:
 
     # -- messages ---------------------------------------------------------- #
 
-    def add_message(self, thread_id: str, *, kind: str, body: str, idempotency_key: str | None, actor: str) -> tuple[dict, bool]:
+    def add_message(self, thread_id: str, *, kind: str, body: str, idempotency_key: str | None, actor: str, source_url: str | None = None) -> tuple[dict, bool]:
         """Insert a message. Returns (message, created); created=False means an idempotent replay."""
         now = utc_now()
 
@@ -281,9 +334,9 @@ class BusStore:
                     return _message_from_row(existing), False
             message_id = "msg_" + secrets.token_hex(6)
             conn.execute(
-                "INSERT INTO messages (id, thread_id, kind, body, author, idempotency_key, created_at)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (message_id, thread_id, kind, body, actor, idempotency_key, now),
+                "INSERT INTO messages (id, thread_id, kind, body, author, source_url, idempotency_key, created_at)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (message_id, thread_id, kind, body, actor, source_url, idempotency_key, now),
             )
             conn.execute("UPDATE threads SET updated_at = ? WHERE id = ?", (now, thread_id))
             message = {
@@ -292,6 +345,7 @@ class BusStore:
                 "kind": kind,
                 "body": body,
                 "author": actor,
+                "source_url": source_url,
                 "idempotency_key": idempotency_key,
                 "created_at": now,
             }

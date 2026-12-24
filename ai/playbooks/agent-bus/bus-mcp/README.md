@@ -45,9 +45,10 @@
 | `bus_inbox` | `since_id?` (int ≥ 0), `thread_id?`, `limit?` (1..50, 기본 20) | `thread_id` 있으면 `GET /v1/threads/{id}`, 없으면 `GET /v1/events?since_id=&limit=` | 모든 메시지 본문 `untrusted` 래핑, 2,000자 상한 |
 | `bus_thread` | `thread_id` (필수) | `GET /v1/threads/{id}` | 메시지 본문 `untrusted` 래핑, 2,000자 상한 |
 | `bus_create_thread` | `title` (필수), `repo?`, `external_ref?` | `POST /v1/threads` | `CreateThreadRequest`와 정확히 일치. `created_by`는 토큰 주체 |
-| `bus_post` | `thread_id`, `kind`, `body` (필수), `idempotency_key?` | `POST /v1/threads/{id}/messages` | `kind ∈ {handoff, action_owner, status, done, blocked}`. 잘못된 `kind`는 업스트림 호출 전 `-32602`로 거부 |
+| `bus_post` | `thread_id`, `kind`, `body` (필수), `source_url?`(`decision`은 필수, https), `idempotency_key?` | `POST /v1/threads/{id}/messages` | `kind ∈ {handoff, action_owner, status, done, blocked, decision}`. 잘못된 `kind`나 `source_url` 없는 `decision`은 업스트림 호출 전 `-32602`로 거부 |
 
 - 같은 스레드에서 같은 `idempotency_key`로 다시 `bus_post`하면 새 메시지를 만들지 않고 기존 메시지를 돌려줍니다(`idempotent_replay: true`).
+- 메시지에는 업스트림이 계산한 `by_owner`와 `source_url`이 그대로 실립니다. `by_owner: false`인 `decision`은 에이전트가 옮긴 글이며 승인이 아닙니다. `by_owner`는 인자로 받지 않습니다.
 - 알 수 없는 인자/도구는 JSON-RPC `-32602` 오류입니다.
 - 도구 실행 오류(업스트림 4xx/5xx, 연결 불가)는 HTTP 200 + `result.isError: true` 안의 `{"error": {...}}` 텍스트로 반환합니다. 인증 오류(업스트림 `401`/`403`)만 HTTP 상태를 그대로 전달합니다.
 
@@ -104,7 +105,7 @@
 cd ai/playbooks/agent-bus/bus-mcp
 
 # 테스트(실제 agent-bus 앱을 in-process 임시 SQLite로 띄워 통합 검증 + 기록형 목 업스트림)
-python3 -m unittest -v test_bus_mcp
+python3 -m unittest discover -v -p 'test_*.py'
 ```
 
 - 테스트는 실행 시 임의 토큰을 생성하므로 저장소에 토큰 문자열이 남지 않습니다.

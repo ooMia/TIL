@@ -51,8 +51,8 @@ DEFAULT_HOST = "0.0.0.0"
 DEFAULT_PORT = 8081
 DEFAULT_UPSTREAM_TIMEOUT = 10.0
 MAX_OUTPUT_CHARS_DEFAULT = 2000
-# Room for the JSON-RPC envelope around the tool text block (measured ~100 chars).
-RESULT_ENVELOPE_RESERVE = 200
+# Room for the JSON-RPC envelope around the tool text block (88 chars + up to 8 for the id).
+RESULT_ENVELOPE_RESERVE = 100
 MIN_TEXT_BUDGET = 256
 MAX_REQUEST_BYTES = 131072
 MAX_UPSTREAM_BYTES = 2_000_000
@@ -66,8 +66,9 @@ MAX_TITLE_LEN = 200
 MAX_REF_LEN = 256
 MAX_BODY_LEN = 32768
 MAX_KEY_LEN = 128
+MAX_SOURCE_URL_LEN = 512
 
-MESSAGE_KINDS = ("handoff", "action_owner", "status", "done", "blocked")
+MESSAGE_KINDS = ("handoff", "action_owner", "status", "done", "blocked", "decision")
 THREAD_ID_RE = re.compile(r"^thr_[0-9a-f]{12}$")
 SUPPORTED_PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
 LATEST_PROTOCOL_VERSION = SUPPORTED_PROTOCOL_VERSIONS[0]
@@ -273,6 +274,20 @@ def _validate_body(value) -> str:
     return value
 
 
+def _validate_source_url(args: dict, kind: str) -> str | None:
+    """Presence and basic shape only; agent-bus owns the full URL rule (400 invalid_source)."""
+    value = args.get("source_url")
+    if value is None:
+        if kind == "decision":
+            raise JsonRpcError(-32602, "kind=decision requires source_url (https link to the original statement)")
+        return None
+    if not isinstance(value, str) or not value.startswith("https://"):
+        raise JsonRpcError(-32602, "source_url must be an https URL")
+    if len(value) > MAX_SOURCE_URL_LEN:
+        raise JsonRpcError(-32602, f"source_url must be at most {MAX_SOURCE_URL_LEN} characters")
+    return value
+
+
 def _validate_idempotency_key(args: dict) -> str | None:
     if "idempotency_key" not in args or args["idempotency_key"] is None:
         return None
@@ -310,7 +325,7 @@ def _norm_thread(thread) -> dict:
 def _norm_message(message) -> dict:
     out: dict = {}
     if isinstance(message, dict):
-        for key in ("id", "thread_id", "kind", "author", "idempotency_key", "created_at"):
+        for key in ("id", "thread_id", "kind", "author", "by_owner", "source_url", "idempotency_key", "created_at"):
             if key in message:
                 out[key] = message[key]
         body = message.get("body")
@@ -352,7 +367,10 @@ def _untrusted_nodes(obj, found: list) -> None:
 
 
 def fit_payload(payload: dict, *, list_key: str | None, max_chars: int) -> dict:
-    """Shrink payload until its compact serialization is <= max_chars.
+    """Shrink payload until it takes <= max_chars inside the JSON-RPC response.
+
+    The payload is embedded there as a JSON string, so its size is measured after
+    escaping: every quote in the serialized payload costs two characters.
 
     Trailing list items are dropped first (``truncated: true``); when a single
     item is still too large, its ``untrusted.text`` is shortened in place and
@@ -361,7 +379,7 @@ def fit_payload(payload: dict, *, list_key: str | None, max_chars: int) -> dict:
     payload = copy.deepcopy(payload)
     payload.setdefault("truncated", False)
     for _ in range(2000):
-        over = len(_compact(payload)) - max_chars
+        over = len(_compact(_compact(payload))) - 2 - max_chars
         if over <= 0:
             break
         items = payload.get(list_key) if list_key else None
@@ -556,14 +574,17 @@ class BusMcpTools:
         return fit_payload(payload, list_key=None, max_chars=max_chars)
 
     def bus_post(self, auth_header: str, args: dict, max_chars: int) -> dict:
-        _reject_unknown(args, {"thread_id", "kind", "body", "idempotency_key"})
+        _reject_unknown(args, {"thread_id", "kind", "body", "source_url", "idempotency_key"})
         if "thread_id" not in args:
             raise JsonRpcError(-32602, "thread_id is required")
         thread_id = _validate_thread_id(args.get("thread_id"))
         kind = _validate_kind(args.get("kind"))
         body_text = _validate_body(args.get("body"))
+        source_url = _validate_source_url(args, kind)
         idempotency_key = _validate_idempotency_key(args)
         body: dict = {"kind": kind, "body": body_text}
+        if source_url is not None:
+            body["source_url"] = source_url
         if idempotency_key is not None:
             body["idempotency_key"] = idempotency_key
         secrets_ = _secrets_from_header(auth_header)
@@ -635,13 +656,23 @@ TOOLS = [
     },
     {
         "name": "bus_post",
-        "description": "Post a message to an agent-bus thread (POST /v1/threads/{thread_id}/messages). Repeating the same idempotency_key returns the existing message.",
+        "description": (
+            "Post a message to an agent-bus thread (POST /v1/threads/{thread_id}/messages). Repeating the same idempotency_key returns the existing message. "
+            "kind=decision records a decision the human owner made and requires source_url, an https link to the original statement. "
+            "The response field by_owner is computed by the server: false means an agent relayed it, which is not an owner approval."
+        ),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "thread_id": {"type": "string", "pattern": "^thr_[0-9a-f]{12}$"},
                 "kind": {"type": "string", "enum": list(MESSAGE_KINDS)},
                 "body": {"type": "string", "minLength": 1, "maxLength": MAX_BODY_LEN},
+                "source_url": {
+                    "type": ["string", "null"],
+                    "maxLength": MAX_SOURCE_URL_LEN,
+                    "pattern": "^https://",
+                    "description": "https link to the original statement; required when kind=decision.",
+                },
                 "idempotency_key": {"type": ["string", "null"], "minLength": 1, "maxLength": MAX_KEY_LEN},
             },
             "required": ["thread_id", "kind", "body"],
