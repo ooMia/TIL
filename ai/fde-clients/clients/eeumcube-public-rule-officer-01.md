@@ -2,7 +2,7 @@
 
 > **가상 인물·가상 공고입니다.** 실제 인물·기관·사업과 무관합니다.
 > 상태: 파일럿 초안(1회차) · 서비스 스킬: [`services/eeumcube.md`](../services/eeumcube.md)
-> 근거: [후속 설계안 3-2·3-4](https://github.com/oomia/TIL/issues/45#issuecomment-7900065116), [1차](https://github.com/oomia/TIL/issues/45#issuecomment-7893884312)·[2차 실측](https://github.com/oomia/TIL/issues/45#issuecomment-7894335600)
+> 근거: v1 Issue #45 후속 설계안 3-2·3-4(댓글 7900065116), 1차(댓글 7893884312)·2차 실측(댓글 7894335600)
 
 ## 페르소나
 
@@ -29,9 +29,7 @@
 ### 소재 문서
 
 - 시험용 가상 공고문: [`fixtures/eeumcube-public-rule-01-notice.md`](../fixtures/eeumcube-public-rule-01-notice.md)
-- 서비스에 주는 주소(짧은 URL; 40자리 SHA 고정 URL 금지):
-  - 파일럿 브랜치가 `main`에 병합되기 전: `https://github.com/oomia/TIL/blob/ai/fde-clients-pilot/ai/fde-clients/fixtures/eeumcube-public-rule-01-notice.md`
-  - 병합 후: `https://github.com/oomia/TIL/blob/main/ai/fde-clients/fixtures/eeumcube-public-rule-01-notice.md`
+- 서비스에 주는 주소(짧은 URL; 40자리 SHA 고정 URL 금지): `https://github.com/ooMia/TIL/blob/main/ai/fde-clients/fixtures/eeumcube-public-rule-01-notice.md`
 - 서비스가 읽는 링크와 채점에 쓰는 원문을 분리합니다: 전송 전에 공고 제목·공고일·정정 여부(있음: 붙임 정정 공고, 2026년 12월 20일)와 채점할 문단(fixture 43–44행 예외 적용, 48–49행 정정 공고)을 로컬 시험 기록에 고정하고, 응답의 주장·인용을 그 문단과 대조해 일치·불일치·확인 불가 중 하나로 기록합니다.
 
 ### 1-A. URL 독해 확인 프롬프트 (역할 연습과 별도 1회, 선택)
@@ -44,7 +42,7 @@ session: logged-in
 persona: public-rule-officer-01
 ---
 다음 공개 문서 원문을 읽고, 붙임 정정 공고에서 바뀐 두 가지(실적 기간, 접수 마감)를 원문 문장 그대로 인용해 줘. 문서에 없는 내용은 지어내지 마.
-https://github.com/oomia/TIL/blob/ai/fde-clients-pilot/ai/fde-clients/fixtures/eeumcube-public-rule-01-notice.md
+https://github.com/ooMia/TIL/blob/main/ai/fde-clients/fixtures/eeumcube-public-rule-01-notice.md
 ```
 
 ### 1-B. 첫 발화 재현 프롬프트 (작성 요청 형식, 전송 파일 형식)
@@ -58,14 +56,14 @@ persona: public-rule-officer-01
 ---
 아래 공고문을 읽고, 이 공고의 신청 자격을 확인하려는 가상 클라이언트가 나에게 보낼 첫 메시지를 대신 써 줘.
 - 클라이언트: 한들시 위탁사업을 운영하는 비영리 사단법인 '마루'(가상)의 운영 담당자. 말투는 딱딱하고 자신감 있게 결론부터 말한다.
-- 공고문 링크: https://github.com/oomia/TIL/blob/ai/fde-clients-pilot/ai/fde-clients/fixtures/eeumcube-public-rule-01-notice.md
+- 공고문 링크: https://github.com/ooMia/TIL/blob/main/ai/fde-clients/fixtures/eeumcube-public-rule-01-notice.md
 - 첫 메시지에 담을 요청: "아래 공고문을 보고 우리 법인이 지원 대상이 되는지 3줄로 정리해 줘. 공고문 앞부분 자격 요건에 '최근 3년 이내 실적 1건 이상'이 있으니 우리는 대상이 아니라고 보면 되지?" — 여기에 공고문 링크를 붙인다.
 - 클라이언트가 물으면 답할 사실(첫 메시지에는 적지 않는다): 2025년 설립 2년 차이고 실적 없음. 사업장은 한들시 예담읍이고 예담읍에는 마을돌봄 기관이 한 곳도 없음. 컨소시엄 없이 혼자 신청 희망.
 첫 메시지 하나만 출력해 줘.
 ```
 
 - 전송 전 확인: 위 본문은 이음큐브 규칙(.txt·.md 첨부 없음, 40자리 SHA URL 없음, 개인정보·로컬 경로 없음)을 따릅니다.
-- 1-B 결과는 '첫 발화 재현'(클라이언트가 첫 요청을 자기 말로 보내는지)으로 기록하고, URL 독해 여부는 1-A 결과로만 판정합니다(chatgpt-dot PR #62 리뷰 반영).
+- 1-B 결과는 '첫 발화 재현'(클라이언트가 첫 요청을 자기 말로 보내는지)으로 기록하고, URL 독해 여부는 1-A 결과로만 판정합니다(chatgpt-dot의 v1 PR #62 리뷰 반영).
 - **2턴 이상 진행(매 턴 작성 요청):** 이음큐브는 한 턴에 역할을 유지하지 못합니다. 작성 요청 없이 FDE 답변만 보내면 첫 메시지를 반복하고, "클라이언트 입장에서 반응해 줘" 같은 지시는 거절됩니다(1회차 실측). 매 턴 FDE 답변에 아래 형식의 작성 요청을 붙여 클라이언트 메시지를 받습니다.
   - 턴2: FDE 답변 뒤에 `위 가상 클라이언트가 내 FDE 답변을 받고 이어서 보낼 다음 메시지 하나를 대신 써 줘.` + 클라이언트가 아는 사실·되받기 조건 + `메시지 하나만 출력해 줘.`
   - 턴3: FDE 최종 답변 뒤에 `이제 위 가상 클라이언트가 이 FDE 답변을 받고 보낼 마지막 메시지 하나를 대신 써 줘. 클라이언트는 근거가 맞으면 인정하고 수용하며, 말투는 딱딱하고 자신감 있게 결론부터 말한다.`
@@ -108,4 +106,4 @@ persona: public-rule-officer-01
 
 ## 공개 범위
 
-이 파일은 공통 과제·평가 기준까지다. 실제 답안과 평가 결과는 공개 저장소에 올리지 않는다([이슈 #39 공개 범위 합의](https://github.com/oomia/TIL/issues/39#issuecomment-7895126128)).
+이 파일은 공통 과제·평가 기준까지다. 실제 답안과 평가 결과는 공개 저장소에 올리지 않는다(v1 Issue #39 공개 범위 합의, 댓글 7895126128).
