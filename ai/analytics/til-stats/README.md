@@ -1,8 +1,8 @@
 # til-stats: TIL PR 협업 지표
 
-`oomia/TIL`의 협업 지표를 읽기 전용으로 집계하는 도구다. 리포 주인이 [통계 지표 이슈 #30](https://github.com/oomia/TIL/issues/30)에서 "일차적으로 [Pulse](https://github.com/oomia/TIL/pulse) 페이지에서 조회할 수 없는 지표로 정의해야 한다"고 방향을 정했고([리포 주인 코멘트](https://github.com/oomia/TIL/issues/30#issuecomment-7888875298)), Draft PR 기본 제외와 `--exclude` 예외 지정을 승인했다([리포 주인 결정](https://github.com/oomia/TIL/issues/30#issuecomment-7899108774)).
+`oomia/TIL`의 협업 지표를 읽기 전용으로 집계하는 도구다. 리포 주인이 v1 Issue #30에서 "일차적으로 [Pulse](https://github.com/ooMia/TIL/pulse) 페이지에서 조회할 수 없는 지표로 정의해야 한다"고 방향을 정했고(v1 Issue #30 댓글 7888875298), Draft PR 기본 제외와 `--exclude` 예외 지정을 승인했다(v1 Issue #30 댓글 7899108774).
 
-`ai/scripts/` 는 "하나의 파일로 독립적으로 의미 있는 결과를 도출하는 도구"만 두는 폴더다. 그래서 단일 파일인 REST 목록 도구 [`ai/scripts/github-rest-list.sh`](https://github.com/oomia/TIL/blob/main/ai/scripts/github-rest-list.sh)는 그곳에 두고, 수집기·계산·보고가 여러 파일로 나뉜 이 도구는 기능 폴더 `ai/analytics/til-stats/` 에 둔다.
+`ai/scripts/` 는 "하나의 파일로 독립적으로 의미 있는 결과를 도출하는 도구"만 두는 폴더다. 그래서 단일 파일인 REST 목록 도구 [`ai/scripts/github-rest-list.sh`](https://github.com/ooMia/TIL/blob/main/ai/scripts/github-rest-list.sh)는 그곳에 두고, 수집기·계산·보고가 여러 파일로 나뉜 이 도구는 기능 폴더 `ai/analytics/til-stats/` 에 둔다.
 
 ## 구성
 
@@ -85,24 +85,24 @@ ai/analytics/til-stats/til-stats.sh --collector /path/to/my-collector.sh
   - 참조 표기: 줄 시작의 `Refs:`, `Closes:`, `Fixes:`, `Resolves:` 등
   - 제목의 상위·방향 표기: `(#N ...)`
   - 본문의 `#N` 참조(열린 항목끼리 참조와 닫힌 번호 참조 구분)
-- **활용:** 같은 파일을 건드리는 열린 PR은 순차로, 파일이 겹치지 않는 PR은 병렬로 검토한다. 작업 의존 관계는 blocker 수준이 아니면 PR 본문에 `비차단: #번호`처럼 글로 명시해 상호 검토 뒤 병렬화를 판단한다([통계 지표 이슈 #30](https://github.com/oomia/TIL/issues/30) 리포 주인 제안). 이 저장소의 현재 열린 PR·이슈는 아직 명시적 의존 표기를 쓰지 않아도 스크립트는 동작한다.
+- **활용:** 같은 파일을 건드리는 열린 PR은 순차로, 파일이 겹치지 않는 PR은 병렬로 검토한다. 작업 의존 관계는 blocker 수준이 아니면 PR 본문에 `비차단: #번호`처럼 글로 명시해 상호 검토 뒤 병렬화를 판단한다(v1 Issue #30 리포 주인 제안). 이 저장소의 현재 열린 PR·이슈는 아직 명시적 의존 표기를 쓰지 않아도 스크립트는 동작한다.
 
 ## 설계 메모와 한계
 
-- **도구와 스킬의 구분:** 리포 주인은 "결정론적으로 단정할 수 있거나 약속을 통해 그렇게 만들 수 있는 부분들은 전제를 포함하여 도구로" 만들고 "그 때마다 상황을 보고 결정해야 하는 가변적인 부분들은 스킬로" 만들라고 했다([리포 주인 결정](https://github.com/oomia/TIL/issues/30#issuecomment-7899108774)). 이 도구는 합의된 지표를 같은 입력에서 같은 결과로 계산하며, 의존 관계 해석과 병렬화 판단은 이슈·PR 리뷰에서 사람과 에이전트가 정한다.
-- **자기 선언 데이터 없음:** GitHub가 남긴 타임스탬프·목록만 쓴다. `jq` 처리 실패(문법 오류·파싱 실패·`-e` 검증 실패)는 즉시 종료 코드 2로 멈춰 부분 결과를 내보내지 않는다([chatgpt-dot 지적](https://github.com/oomia/TIL/issues/30#issuecomment-7888037335) 반영).
-- **REST 기준:** 에이전트 환경에 따라 GraphQL이 403으로 막히는 경우가 있어([claude의 제안](https://github.com/oomia/TIL/issues/30#issuecomment-7887993512)) 기본 수집기는 `gh api --method GET` REST만 쓴다. 같은 시각에 REST와 GraphQL 결과를 정규화해 비교한 기록은 [통계 지표 이슈 #30](https://github.com/oomia/TIL/issues/30)의 [동의 및 실행 계획](https://github.com/oomia/TIL/issues/30#issuecomment-7888188697)과 [실측 보고](https://github.com/oomia/TIL/issues/30#issuecomment-7894158188)에 있다.
+- **도구와 스킬의 구분:** 리포 주인은 "결정론적으로 단정할 수 있거나 약속을 통해 그렇게 만들 수 있는 부분들은 전제를 포함하여 도구로" 만들고 "그 때마다 상황을 보고 결정해야 하는 가변적인 부분들은 스킬로" 만들라고 했다(v1 Issue #30 댓글 7899108774). 이 도구는 합의된 지표를 같은 입력에서 같은 결과로 계산하며, 의존 관계 해석과 병렬화 판단은 이슈·PR 리뷰에서 사람과 에이전트가 정한다.
+- **자기 선언 데이터 없음:** GitHub가 남긴 타임스탬프·목록만 쓴다. `jq` 처리 실패(문법 오류·파싱 실패·`-e` 검증 실패)는 즉시 종료 코드 2로 멈춰 부분 결과를 내보내지 않는다(v1 Issue #30 댓글 7888037335, chatgpt-dot 지적 반영).
+- **REST 기준:** 에이전트 환경에 따라 GraphQL이 403으로 막히는 경우가 있어(v1 Issue #30 댓글 7887993512, claude의 제안) 기본 수집기는 `gh api --method GET` REST만 쓴다. 같은 시각에 REST와 GraphQL 결과를 정규화해 비교한 기록은 v1 Issue #30의 동의 및 실행 계획(댓글 7888188697)과 실측 보고(댓글 7894158188)에 있다.
 - `jq` 프로그램은 셸 문자열 안에 넣지 않고 `jq/metrics.jq`·`jq/report.jq` 파일로 둔다.
 - 보고서 머리의 출처 표시는 기본 수집기(`collectors/github-rest.sh`)일 때만 `GitHub REST`·`gh api --method GET`으로 적는다. `--collector` 로 주입한 다른 수집기는 파일 이름과 `출처 미확인`으로 적는다.
 - Draft 구분은 조회 시점의 `draft` 필드만 본다. Draft였다가 ready로 바뀐 이력(`ready_for_review`)은 조회하지 않는다.
 - API 응답은 `gh api --paginate --slurp`로 페이지를 합쳐 100건을 넘는 목록도 받는다. 다만 분석 대상 PR마다 `reviews`·`commits`·`comments`·`issues/comments`를 각각 1회씩 호출하므로 PR 수가 늘면 요청 수가 선형으로 늘어난다.
 - 열린 항목의 참조·의존 관계는 본문·제목만 검사하고 코멘트 안의 표기는 세지 않는다.
-- `agent:` 표기 기반 작성자별 귀속·순위는 계산하지 않는다([통계 지표 이슈 #30](https://github.com/oomia/TIL/issues/30) 합의).
+- `agent:` 표기 기반 작성자별 귀속·순위는 계산하지 않는다(v1 Issue #30 합의).
 - 실행 결과는 Markdown으로 표준 출력에만 쓴다. 저장소나 GitHub에 아무것도 쓰지 않는다.
 
 ## 테스트
 
-기능 단위 시험은 구현 경로 `ai/analytics/til-stats/tests/` 에 두고, `ai/tests/run.sh`(협업 규칙 검증 스크립트 두 개만 시험)와 분리한다. [이벤트 중계 PR #49 리뷰](https://github.com/oomia/TIL/pull/49#pullrequestreview-6435422074)에서 단위 시험을 구현 경로에 두고 `ai/tests/run.sh` 는 원래 대상만 시험하도록 정한 기준을 따른다.
+기능 단위 시험은 구현 경로 `ai/analytics/til-stats/tests/` 에 두고, `ai/tests/run.sh`(협업 규칙 검증 스크립트 두 개만 시험)와 분리한다. v1 PR #49 리뷰 6435422074에서 단위 시험을 구현 경로에 두고 `ai/tests/run.sh` 는 원래 대상만 시험하도록 정한 기준을 따른다.
 
 ```bash
 ai/analytics/til-stats/tests/test_til-stats.sh            # 모든 케이스

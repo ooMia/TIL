@@ -4,12 +4,13 @@ import copy
 import json
 import unittest
 
-BASE = "https://github.com/oomia-dev/TIL"
-KEY42 = "oomia-dev/TIL:issue:42:7892637741"
-KEY34 = "oomia-dev/TIL:issue:34:7892556690"
-KEY44 = "oomia-dev/TIL:pr:44"
-KEY43 = "oomia-dev/TIL:pr:43"
-KEY19 = "oomia-dev/TIL:pr:19"
+# v1 링크는 강제 철수로 사라져, 합성 식별자를 RFC 2606의 example.invalid로 고정한다.
+BASE = "https://example.invalid/v1-til"
+KEY42 = "v1-til:issue:42:7892637741"
+KEY34 = "v1-til:issue:34:7892556690"
+KEY44 = "v1-til:pr:44"
+KEY43 = "v1-til:pr:43"
+KEY19 = "v1-til:pr:19"
 HEAD44 = "8543baec96da7d667a749e59abeab862e84b63343bddbba1356f360606df5b8b"
 
 def case(name, key, sources, canonical=None, events=(), **extra):

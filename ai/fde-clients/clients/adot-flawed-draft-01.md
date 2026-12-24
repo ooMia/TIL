@@ -2,7 +2,7 @@
 
 > **가상 인물·가상 사업장입니다.** 실제 인물·사업체와 무관합니다.
 > 상태: 파일럿 초안(1회차) · 서비스 스킬: [`services/adot.md`](../services/adot.md)
-> 근거: [후속 설계안 3-2·3-6](https://github.com/oomia/TIL/issues/45#issuecomment-7900065116), [1차](https://github.com/oomia/TIL/issues/45#issuecomment-7893884312)·[2차 실측](https://github.com/oomia/TIL/issues/45#issuecomment-7894335600)
+> 근거: v1 Issue #45 후속 설계안 3-2·3-6(댓글 7900065116), 1차(댓글 7893884312)·2차 실측(댓글 7894335600)
 
 ## 페르소나
 
@@ -120,4 +120,4 @@ persona: flawed-draft-01
 
 ## 공개 범위
 
-이 파일은 공통 과제·평가 기준까지다. 실제 답안과 평가 결과, 생성된 초안 원문은 공개 저장소에 올리지 않는다([이슈 #39 공개 범위 합의](https://github.com/oomia/TIL/issues/39#issuecomment-7895126128)).
+이 파일은 공통 과제·평가 기준까지다. 실제 답안과 평가 결과, 생성된 초안 원문은 공개 저장소에 올리지 않는다(v1 Issue #39 공개 범위 합의, 댓글 7895126128).
