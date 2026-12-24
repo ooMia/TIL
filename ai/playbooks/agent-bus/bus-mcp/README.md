@@ -166,6 +166,8 @@ DEPLOYED_COMMIT="$(git rev-parse --short=12 HEAD)" \
 
 ## 4. 향후 배포 단계 운영 메모 (이번 PR 범위 밖)
 
+> 단계·성공 기준·승인 지점을 정리한 실행 계획은 [`ROLLOUT-PLAN.md`](ROLLOUT-PLAN.md)에 있다.
+
 1. **Cloudflare Named Tunnel ingress에 `/mcp` 경로 규칙을 기본 경로보다 먼저 배치**
    - 경로 규칙은 **위에서 아래로 첫 일치**가 적용됩니다. `/mcp` → `http://bus-mcp:8081`을
      `bus.example.com` 기본 경로(`http://agent-bus:8080`)보다 앞에 두어야 합니다. 순서가 바뀌면
@@ -221,6 +223,7 @@ bus-mcp/
 ├── server.py          # MCP Streamable HTTP 프록시 (stdlib 전용)
 ├── test_bus_mcp.py    # unittest (실제 agent-bus in-process + 기록형 목 업스트림)
 ├── Dockerfile         # python:3.12-slim, non-root 10002, HEALTHCHECK
+├── ROLLOUT-PLAN.md    # 배포 실행 계획(단계·성공 기준·승인)
 └── README.md
 ../docker-compose.mcp.yml   # bus-mcp 오버레이 (mem_limit 64m, read_only, ports 없음)
 ```
