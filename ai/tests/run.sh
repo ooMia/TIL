@@ -161,5 +161,10 @@ new_repo
 { g checkout -q --orphan lone && g commit -q -m lone --allow-empty; } || setup_fail "orphan 브랜치"
 expect "경로: 공통 조상 없음"      3 run_paths main
 
+# --- ai/skills/replay_verifier.py (python3 가 있을 때만) ---
+if command -v python3 >/dev/null 2>&1; then
+  expect "재현기: 자체 시험" 0 python3 -B "$root/skills/replay_verifier.py" --self-test
+fi
+
 printf '\n통과 %d, 실패 %d\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]
