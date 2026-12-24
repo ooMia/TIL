@@ -52,7 +52,6 @@
 | 리뷰 스킬 고르기·리뷰 재현 | [skills](skills/README.md) · [replay_verifier.py](skills/replay_verifier.py) |
 | PR 협업 지표 뽑기 | [til-stats](analytics/til-stats/README.md) |
 | 이슈·PR 댓글 중계(검토 전 초안) | [event-relay](automation/event-relay/README.md) |
-| macOS 수동 검증에 승인된 SHA만 쓰기(적용 전 후보) | [ai-tests-approved-sha.patch](macos-dispatch/ai-tests-approved-sha.patch) |
 | 모두의 AI 서비스 스킬·클라이언트 초안 보기 | [fde-clients](fde-clients/README.md) |
 
 ## 저장소와 에이전트 운영
