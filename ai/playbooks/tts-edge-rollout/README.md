@@ -167,7 +167,7 @@ python3 test_validate.py -v
 - Cloudflare DNS 프록시 상태(DNS-only가 원본 IP를 응답): <https://developers.cloudflare.com/dns/proxy-status/>
 - Cloudflare Access Service Token(`CF-Access-Client-Id`/`CF-Access-Client-Secret`): <https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/>
 - Cloudflare Tunnel run 파라미터(`--token`, `TUNNEL_TOKEN`): <https://developers.cloudflare.com/tunnel/reference/run-parameters/>
-- GPT-SoVITS `api_v2.py`: <https://github.com/RVC-Boss/GPT-SoVITS/blob/main/api_v2.py>
+- GPT-SoVITS `api_v2.py`: <https://github.com/RVC-Boss/GPT-SoVITS/blob/6d51ffceafbf240145619af4c92408a6e54b7924/api_v2.py>
 - Caddy `reverse_proxy`(active/passive health check, transport timeouts): <https://caddyserver.com/docs/caddyfile/directives/reverse_proxy>
 - Caddy CLI(`reload`, `validate`): <https://caddyserver.com/docs/command-line>
 - Cloud Run 요청 타임아웃(기본 300초, 최대 3,600초): <https://cloud.google.com/run/docs/configuring/request-timeout>

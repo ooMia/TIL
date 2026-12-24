@@ -1,6 +1,6 @@
 # 에이닷올 (`adot`) — 서비스 스킬 문서
 
-> 상태: 파일럿 초안 · 실측 근거: [1차 탐색 시험](https://github.com/oomia/TIL/issues/45#issuecomment-7893884312), [2차 탐색 시험](https://github.com/oomia/TIL/issues/45#issuecomment-7894335600), [실측 요약 표](https://github.com/oomia/TIL/issues/45)
+> 상태: 파일럿 초안 · 실측 근거: v1 Issue #45 1차 탐색 시험(댓글 7893884312), 2차 탐색 시험(댓글 7894335600), 실측 요약 표
 
 - 서비스: 모두의 AI 에이닷올 (공개 웹 채팅 UI · https://all.adot.ai/)
 - 이 파일럿에서의 역할: **FDE의 도움을 구하는 클라이언트 시뮬레이션** — 서비스가 만든 결과물을 클라이언트가 직접 가져온 **미흡한 1차 결과물(Flawed Draft)**로 역전해 FDE의 개선 역량을 유도하는 문제 공급

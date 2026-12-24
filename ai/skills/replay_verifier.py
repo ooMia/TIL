@@ -1,15 +1,26 @@
+"""리뷰 이어받기 판단을 합성 사례로 재현한다.
+
+공개 GitHub 링크에서 착안한 합성 사례를 담은 읽기 전용 예제다. Python 3.10 이상과 표준 라이브러리만 사용한다.
+네트워크 요청, 게시, 머지, 승인 또는 운영 설정은 하지 않는다. 실제 앱 권한이나 CI를 검사하지 않으며,
+실전 수신·복구나 스킬 효과를 입증하지 않는다.
+
+사용:
+  python3 -B ai/skills/replay_verifier.py              사례별 판정을 JSON으로 출력
+  python3 -B ai/skills/replay_verifier.py --self-test  자체 시험
+"""
 from __future__ import annotations
 import argparse
 import copy
 import json
 import unittest
 
-BASE = "https://github.com/oomia-dev/TIL"
-KEY42 = "oomia-dev/TIL:issue:42:7892637741"
-KEY34 = "oomia-dev/TIL:issue:34:7892556690"
-KEY44 = "oomia-dev/TIL:pr:44"
-KEY43 = "oomia-dev/TIL:pr:43"
-KEY19 = "oomia-dev/TIL:pr:19"
+# v1 링크는 강제 철수로 사라져, 합성 식별자를 RFC 2606의 example.invalid로 고정한다.
+BASE = "https://example.invalid/v1-til"
+KEY42 = "v1-til:issue:42:7892637741"
+KEY34 = "v1-til:issue:34:7892556690"
+KEY44 = "v1-til:pr:44"
+KEY43 = "v1-til:pr:43"
+KEY19 = "v1-til:pr:19"
 HEAD44 = "8543baec96da7d667a749e59abeab862e84b63343bddbba1356f360606df5b8b"
 
 def case(name, key, sources, canonical=None, events=(), **extra):

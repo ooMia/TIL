@@ -283,4 +283,4 @@ curl.exe -sS -o tts_edge_bearer.wav -w "%{http_code} %{content_type}\n" `
 - [Cloudflare Tunnel run parameters](https://developers.cloudflare.com/tunnel/reference/run-parameters/)
 - [Cloudflare Access Service tokens](https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/)
 - [Cloudflare 연결 타임아웃](https://developers.cloudflare.com/fundamentals/reference/connection-limits/)
-- [GPT-SoVITS api_v2.py](https://github.com/RVC-Boss/GPT-SoVITS/blob/main/api_v2.py)
+- [GPT-SoVITS api_v2.py](https://github.com/RVC-Boss/GPT-SoVITS/blob/6d51ffceafbf240145619af4c92408a6e54b7924/api_v2.py)
