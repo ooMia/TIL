@@ -59,12 +59,58 @@
 - **Tier 1:** 꼭 필요한 핵심 프로젝트만 전용 리소스에 투자한다.
 - 서비스마다 어느 Tier 인지와 Tier 1 로 승격할 조건을 ADR 에 적는다. 승격은 필요가 확인됐을 때만 검토한다.
 
+### 3.5 도메인별 위임: GCP 내부는 Compute Advisor, 설계는 에이전트
+
+- **GCP 내부 튜닝·최적화는 무료 GCP Compute Advisor 에 맡긴다.** 머신 타입·프로비저닝 모델 비교, 배포 비용 추정, 권장 구성 평가는 Compute Advisor 에 묻고 결과를 검토만 한다.
+- 에이전트의 몫은 **역할 기반의 추상 인프라 설계**와 **GCP 기능의 표면적 이해·결과 검토**다. GCP 는 그 설계의 구현체이므로 내부 활용은 Compute Advisor 가 맡는다.
+- 이 위임은 인프라 작업 전체를 넘긴다는 뜻이 아니다. 라우팅·배치·역할 경계·비용 기준 같은 설계 판단은 에이전트(피클)가 주도한다.
+- 근거: [Compute Advisor 공식 문서](https://docs.cloud.google.com/compute/docs/design-with-gemini)(Preview, 콘솔 프롬프트로 리소스 생성·수정·삭제 불가, `roles/compute.viewer` 필요), [Gemini Cloud Assist 가격](https://cloud.google.com/products/gemini/cloud-assist)(Preview 기간 무료, 정식 출시 때 일부 기능 유료) — 2026-12-26 확인. 절차는 [gcp-finops 플레이북](playbooks/gcp-finops/README.md#gcp-compute-advisor-위임-경계)에 둔다.
+
+### 3.6 배치 2분류: GCP 상시 vs 로컬 PC + 터널
+
+- 서비스를 어디에 둘지는 두 갈래로 먼저 나눈다.
+  - **경량·상시 운영:** GCP `one-gateway`(예: `mcp-web-stack` 코어, `agent-bus`).
+  - **실험적이거나 작은 인스턴스에 무거운 것:** 로컬 PC Docker + `cloudflared` 터널(예: GPU 가 필요한 TTS, 무거운 렌더·크롤링 MCP).
+- 저장소 책임도 셋으로 나눈다.
+  - `ooMia/mcp-web-stack`: `one-gateway` 에서 도는 **경량·상시 코어 MCP 서버 코드와 Caddy 설정 정본**.
+  - `ooMia/ops-infra`: 어떤 서비스를 GCP(상시)와 로컬 PC+터널(실험·무거움) 중 어디에 올릴지 **선언·오케스트레이션**하는 운영 저장소.
+  - `ooMia/TIL`: 구현 코드가 없는 **지식·플레이북 계층**.
+- 세부는 [mcp-web-stack 플레이북](playbooks/mcp-web-stack/README.md#정체성과-책임-경계)에 둔다.
+
+### 3.7 도구는 겹치지 않게 역할을 나눈다
+
+- 같은 그림 도구라도 겹치는 기능을 남기지 않는다.
+  - **일반 화이트보드·스트리밍 스케치·대화형 편집:** `excalidraw-mcp`(공식 원격 `mcp.excalidraw.com` 또는 셀프호스트).
+  - **정밀 조판·A4/PDF 출력·`canvas_validate` 인쇄 품질 검사·서명 내보내기:** `canvas-core-mcp`.
+- **읽기 전용 운영 도식**(게이트웨이·인프라·오케스트레이션 상태): `.excalidraw` JSON 을 Git 정본으로 두고 정적 `Excalidraw` 뷰어(`viewModeEnabled: true`)로 서빙한다. 웹 서버·DB 0개, `$0`, 읽기 전용.
+- 세부는 [canvas-core-mcp 플레이북](playbooks/canvas-core-mcp/README.md#역할-경계--excalidraw-mcp와-겹치지-않게)에 둔다.
+
+### 3.8 자격 증명은 사람과 에이전트를 분리한다 (Human-Error 제거)
+
+- **사람**은 브라우저 SSO 하나(Cloudflare Access 또는 IAP)로 들어간다. 토큰을 복사·붙여넣지 않는다.
+- **에이전트·서버**는 `Vault`/`Secret Manager` 에 둔 표준 이름(`<SCOPE>_<SERVICE>_<ROLE>`) 값을 `token_ctl.py` 같은 단일 도구로 주입한다.
+- 수동 `.env` 편집·SSH 접속·토큰 복사는 최소화한다. 어떤 토큰을 어떻게 전달할지 사람이 매번 신경 쓰는 상태를 결함으로 본다.
+- 이름 규칙은 [`VAULT_NAMING.md`](VAULT_NAMING.md#0-누가-어떻게-인증하는가-사람-실수-제거)에 둔다.
+
 ## 4. 비용 · 효율 (FinOps)
 
 - **프리티어 우선:** 클라우드는 프리티어와 무료 한도 안에서 설계한다. 한도를 넘기는 구성은 이유와 예상 비용을 먼저 제시한다.
 - **불필요한 고정 과금 경계:** 쓰지 않아도 남는 과금을 피한다. 예를 들어 무료 한도가 활성 버전 6개인 Secret Manager 의 한도를 넘기는 것, 사용하지 않는 IP 주소를 유지하는 것, 꺼 두어도 과금되는 리소스가 그렇다.
 - **비용 근거:** 비용이 드는 제안에는 공식 가격 문서에 근거한 예상 비용과 무료 한도를 붙인다.
+- **요구사항 충족 최소 비용 우선:** 요구사항을 만족하는 선에서 비용이 가장 낮은 구성을 고른다. 조건이 같으면(동률) 아래 역할 경계로 고르고 선택 근거를 남긴다.
 - **일괄 처리와 즉시 대응:** 묶을 일과 바로 처리할 일의 구분은 [`ai/CHARTER.md`](CHARTER.md) §3이 정한다.
+
+### 4.1 역할 경계 — Cloudflare vs GCP vs 로컬 PC (동률일 때 선택 기준)
+
+| 맡길 일 | 우선 | 근거 |
+| --- | --- | --- |
+| Edge·DNS·HTTPS·정적 CDN 캐시·DDoS 흡수 | Cloudflare Free | 설정 0, VM 메모리 0, 무료 |
+| Named Tunnel 공개 입구(아웃바운드, 포트 포워딩·집 IP 노출 없음) | Cloudflare Named Tunnel | `$0/월`. 단 터널은 인증 경계가 아니므로 Access·Bearer 게이트를 따로 둔다 |
+| 짧은 엣지 로직·A/B 분배 | Cloudflare Workers Free | 일 100,000 요청, 요청당 CPU 10 ms |
+| 상태·DB·영속 스토리지·비밀값·내부망(VPC/IAP)·장시간 실행 | GCP | Cloudflare 프록시는 Proxy Read 125초·Write 30초, Workers CPU 10 ms 한계. GCP 는 디스크·IAM·Secret Manager(무료 활성 버전 6개)·IAP 를 한 곳에서 준다 |
+| 무거운 연산·GPU·실험적 MCP | 로컬 PC Docker + `cloudflared` Tunnel | 상시 VM 과금 `$0`. GPU 비용을 클라우드로 옮기지 않는다 |
+
+- 한도를 확인한 표는 [tts-edge-rollout 플레이북의 공식 한도 비교](playbooks/tts-edge-rollout/README.md#공식-한도-비교-2026-12-23-확인), GCP 요금 근거는 [one-gateway-recovery 플레이북](playbooks/one-gateway-recovery/README.md#공식-비용-근거)에 있다.
 
 ## 5. 품질 · 협업 · 검증 기준
 
@@ -83,6 +129,7 @@
 ### 5.3 재사용 가능한 절차는 환류
 
 - 작업 중 유용하거나 재사용 가능한 지식·절차가 생기면 묻지 않고 `ooMia/TIL` 에 **replay 가능한 모듈형 플레이북**으로 환류한다. 환류 PR 은 건마다 열지 않고 **Phase 완료·Batch 주기에 모아 1회 PR**로 올린다(긴급 장애·보안 런북만 즉시 PR; CHARTER §3).
+- **문서 정합성 환류 운영 (2026-12-26):** 리포 주인의 통찰·결정이 문서에 빠지거나 낡지 않았는지 `ooMia/TIL` 문서 정합성 환류를 **매일 06:00 KST 에 1회** 점검한다. 상시 감시(6시간 주기 폴링)는 폐지하고 **이슈 발행 → 위임 → PR** 구조로 처리한다(CHARTER §3 저빈도·배치 원칙).
 - 플레이북은 전체 내용을 기록하되 스킬처럼 단위별 모듈로 쓰고 링크로 잇는 하나의 진입점으로 만든다. 사용한 스크립트와 용도를 명시하고, 설치·배포를 위한 scaffolding script 를 둔다.
 - 논의와 작업 기록은 재사용할 수 있게 리포에 남긴다. 상황마다 판단이 필요한 부분은 스킬로, 결정론적으로 정할 수 있는 부분은 전제를 포함한 도구(스크립트·테스트)로 만든다(v1 Issue #30 댓글 7899108774의 기록 환류 지침).
 
@@ -107,6 +154,10 @@
 - [ ] 새 도구 대신 기존 통합 구조(1-Gateway)에 흡수할 수 있는지 먼저 검토했는가
 - [ ] 되살리기 수단(Terraform·Docker·Runbook)과 짧은 ADR 을 남겼는가
 - [ ] 프리티어·무료 한도와 예상 비용 근거를 적었는가
+- [ ] 비용이 같으면 역할 경계(Cloudflare/GCP/로컬 PC) 기준으로 골랐는가
+- [ ] GCP 내부 튜닝·최적화는 Compute Advisor 에 맡기고 표면 이해·결과 검토만 했는가
+- [ ] 서비스 배치를 GCP 상시 vs 로컬 PC+터널 2분류로 판단했는가
+- [ ] 사람은 SSO 하나, 에이전트는 금고 표준 이름으로만 인증하도록 두었는가
 - [ ] 공식 문서·실측 근거와 미검증 내용을 구분했는가
 - [ ] 리뷰·의견의 채택·미채택 이유와 판단 과정을 먼저 기록했는가
 - [ ] 재사용 가능한 절차를 모듈형 플레이북으로 환류했는가

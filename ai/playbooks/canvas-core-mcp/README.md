@@ -4,6 +4,23 @@
 
 > 이 문서에는 실제 접속 값(호스트·계정·토큰·키·터널 URL)을 적지 않는다. 값은 **변수명으로만** 안내하고, 실제 값은 GitHub Actions Secrets/Variables · GCP Secret Manager · 로컬 vault · VM의 `.env`(chmod 600, gitignore)에만 둔다.
 
+## 역할 경계 — excalidraw-mcp와 겹치지 않게
+
+그림 도구는 겹치는 기능을 남기지 않고 역할을 나눈다.
+
+| 하려는 일 | 도구 |
+| --- | --- |
+| 일반 화이트보드·스트리밍 스케치·대화형 전체 화면 편집 | `excalidraw-mcp`([excalidraw/excalidraw-mcp](https://github.com/excalidraw/excalidraw-mcp), 원격 `https://mcp.excalidraw.com` 또는 셀프호스트) |
+| 정밀 조판·용지별(A4/PDF) 출력·`canvas_validate` 인쇄 품질 검사(300ppi·서체)·서명 내보내기 | `canvas-core-mcp`(이 플레이북) |
+
+### Read-Only 운영·Admin 도식
+
+게이트웨이·인프라·오케스트레이션 상태처럼 관리에 쓰는 도식은 **읽기 전용**으로 둔다.
+
+- `.excalidraw` JSON 을 Git 정본으로 두고, 정적 `Excalidraw` 뷰어(`viewModeEnabled: true`)로 서빙한다.
+- 웹 서버·DB·백엔드는 0개, 추가 비용 `$0`. 편집은 JSON 을 고쳐 커밋한다.
+- `viewModeEnabled` 는 [Excalidraw 공식 Props 문서](https://github.com/excalidraw/excalidraw/blob/master/dev-docs/docs/%40excalidraw/excalidraw/api/props/props.mdx)에서 확인했다(2026-12-26): 호스트가 뷰 모드를 제어하며 사용자가 앱 안에서 토글할 수 없다.
+
 ## 한눈에 보기 — 에이전틱 파이프라인
 
 ```mermaid
