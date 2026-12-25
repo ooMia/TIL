@@ -4,6 +4,7 @@
 설계 정본 `drafts/track4-offline-contract-tests.md` §3(오류 분류 계약)·D-T4-1·§7 이
 "지금 구현은 계약과 다르고 보완한다"고 기록한 항목을 `@unittest.expectedFailure` 로 고정한다.
 보완 PR 이 들어오면 이 테스트들은 "unexpected success" 로 드러나 표식을 제거한다.
+표식이 없는 검사는 이미 보완된 항목이며, 되돌아가지 않는지 지킨다.
 """
 from __future__ import annotations
 
@@ -55,7 +56,6 @@ class DesignGapTests(ContractTestCase, unittest.TestCase):
         proc = box.run([BASH, str(script), "--json"], env=env)
         self.assertNotEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
-    @unittest.expectedFailure
     def test_mcp_scaffold_missing_option_value_is_usage_error_2(self):
         """§3·§5(8행): 사용법 오류(옵션 값 누락)는 2 로 분류한다."""
         box = self.make_sandbox()
@@ -63,7 +63,6 @@ class DesignGapTests(ContractTestCase, unittest.TestCase):
         proc = box.bash(script, "--dry-run", "--modules")
         self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
 
-    @unittest.expectedFailure
     def test_one_gateway_validate_never_skips_silently_without_bash(self):
         """§3·§6: bash 부재 시 startup 검사를 조용히 건너뛰지 않는다(생략 대신 3)."""
         box = self.make_sandbox()

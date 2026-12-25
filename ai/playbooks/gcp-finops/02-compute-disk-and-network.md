@@ -209,7 +209,7 @@ ssh -p "$SSH_PORT" "${SSH_USER}@${SSH_HOST}" 'bash -s -- --json' \
 
 - JSON 스키마: `gcp-finops-vm-audit/v1`. 주요 키: `disk`, `memory`, `swap`, `docker.system_df`, `docker.containers`, `cloudflared`, `warnings`, `warning_count`.
 - 텍스트 출력은 `[disk]`, `[memory]`, `[swap]`, `[docker]`, `[cloudflared]`, `[warnings]` 섹션으로 같은 내용을 보여 준다.
-- `--strict`가 없으면 경고가 있어도 종료 코드 0(점검 성공)이다. `--strict`에서 경고가 하나라도 있으면 1, 사용법 오류·읽을 수 없는 디스크 경로는 2다.
+- `--strict`가 없으면 경고가 있어도 종료 코드 0(점검 성공)이다. `--strict`에서 경고가 하나라도 있으면 1, 사용법 오류·읽을 수 없는 디스크 경로는 2, Linux가 아닌 OS는 수집 전에 멈추고 3이다.
 - Docker가 없거나 데몬에 연결하지 못하면 디스크·메모리·swap만 점검하고 `docker.available=false`로 기록한다.
 - `docker stats` 수집이 실패하면 정상 빈 값과 구분해 `docker.error`에 남기고 경고를 기록하므로 `--strict`는 종료 코드 1로 끝난다.
 - `cloudflared` 후보는 컨테이너 이름뿐 아니라 이미지에서도 찾고, `docker ps`로 컨테이너를 실제로 셌을 때만 호스트 `ps`의 컨테이너 안 프로세스를 cgroup으로 걸러 이중 집계하지 않는다.

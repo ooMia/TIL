@@ -20,6 +20,7 @@ Python 3 표준 라이브러리만 쓴다. 실제 Windows·WSL·Docker Desktop �
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -40,6 +41,8 @@ def run_script(*args) -> subprocess.CompletedProcess:
         text=True,
         encoding="utf-8",
         errors="replace",
+        # 비Windows 에서도 본문 동작을 시험하도록 OS 판정만 주입한다.
+        env={**os.environ, "DWC_PLATFORM_OVERRIDE": "win32"},
     )
 
 

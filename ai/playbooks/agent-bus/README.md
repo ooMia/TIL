@@ -184,7 +184,7 @@ bash scripts/test_agent_bus_ops.sh        # 가짜 docker·curl 대역 테스트
 - `backup [DEST_DIR]`: `docker compose exec`로 SQLite `backup()` 스냅샷을 만든 뒤 `docker compose cp`로 호스트에 `bus-backup-<UTC>.sqlite3`(`600`)로 복사하고, SQLite 헤더·`PRAGMA integrity_check`·`threads`/`messages` 카운트를 검사합니다. 검사에 실패하면 손상된 사본을 지우고 종료 코드 `1`로 끝냅니다. 기본 `DEST_DIR`은 `$AGENT_BUS_DIR/backups`입니다.
 - `status`: `.env` 권한이 `600`이 아니면 `WARN`을 출력하고, 토큰 해시·평문은 출력하지 않습니다. `docker-compose.tunnel.yml`은 호스트에 포트를 publish하지 않으므로 컨테이너 안 `urllib`로 `http://127.0.0.1:8080/healthz`를 확인하고, `AGENT_BUS_HEALTH_URL`을 주면 그 URL을 `curl`로 확인합니다.
 - 환경변수: `AGENT_BUS_DIR`, `AGENT_BUS_ENV_FILE`, `AGENT_BUS_COMPOSE_FILE`(기본: `docker-compose.tunnel.yml`이 있으면 그것, 없으면 `docker-compose.yml`), `AGENT_BUS_SERVICE`, `AGENT_BUS_HEALTH_URL`, `AGENT_BUS_BACKUP_DIR`, `AGENT_BUS_DOCKER`(기본 `docker`, docker 실행 파일).
-- 종료 코드: `0` 성공, `1` 실행·검사 실패, `2` 사용법·사전 조건 오류.
+- 종료 코드: `0` 성공, `1` 실행·검사 실패, `2` 사용법·사전 조건 오류, `3` 비지원 OS(Linux에서만 동작).
 
 ---
 

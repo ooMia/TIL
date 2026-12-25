@@ -17,7 +17,8 @@
 #   AGENT_BUS_BACKUP_DIR    backup 기본 DEST_DIR (기본: $AGENT_BUS_DIR/backups)
 #   AGENT_BUS_DOCKER        docker 실행 파일 (기본: docker)
 #
-# 종료 코드: 0 성공, 1 실행·검사 실패, 2 사용법·사전 조건 오류
+# 지원 OS: Linux(배포 VM). 다른 OS에서는 명령을 실행하기 전에 멈춘다(--help는 어디서나 동작).
+# 종료 코드: 0 성공, 1 실행·검사 실패, 2 사용법·사전 조건 오류, 3 비지원 OS
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" && pwd)"
@@ -54,6 +55,16 @@ EOF
 die() {
   printf '오류: %s\n' "$1" >&2
   exit "${2:-1}"
+}
+
+# 파일·docker·python3보다 먼저 부른다. OS 확인에는 uname만 쓴다.
+require_linux() {
+  local os
+  os="$(uname -s 2>/dev/null || true)"
+  [ "$os" != "Linux" ] || return 0
+  printf '오류: 지원하지 않는 OS입니다: %s\n' "${os:-확인 불가}" >&2
+  printf '지원 OS: Linux. agent-bus를 배포한 Linux VM에 SSH로 접속해 다시 실행하세요.\n' >&2
+  exit 3
 }
 
 require_python() {
@@ -421,6 +432,7 @@ main() {
     usage >&2
     exit 2
   fi
+  require_linux
   local cmd="${args[0]}"
   local rest=()
   if [ "${#args[@]}" -gt 1 ]; then

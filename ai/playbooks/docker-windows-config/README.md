@@ -242,7 +242,7 @@ python scripts\apply_docker_config.py `
 5. `settings-store.json`이 없으면 만들지 않고 종료 코드 2로 멈춘다. Docker Desktop을 한 번 실행했는지, 구버전이라 `settings.json`인지 점검한다.
 6. `--target-dir`는 상대 경로, 드라이브 없는 경로, UNC(`\\server\share`), 드라이브 루트(`D:\`), `.`/`..` 요소, `<DRIVE>` 플레이스홀더, 사용할 수 없는 문자를 거부한다(종료 코드 2). `--patch-json` 안의 `CustomWslDistroDir`/`DataFolder` 값도 같은 검증을 한다(빈 문자열 `""`은 기본 위치로 되돌리는 값이라 허용).
 7. 변경할 항목이 하나도 없으면 사용법 오류(종료 코드 2)로 멈춘다.
-8. 종료 코드: `0` 정상(변경 없음 포함), `2` 입력·검증 오류, `3` 백업·쓰기 오류.
+8. 종료 코드: `0` 정상(변경 없음 포함), `2` 입력·검증 오류, `3` 백업·쓰기 오류 또는 비지원 OS(Windows에서만 동작, 문구로 구분).
 9. 실측(`4.99.0`)에서 GUI Disk image location 이동은 `DataFolder`와 `CustomWslDistroDir`를 같은 최종 폴더로 함께 기록했다. B안에서 스크립트로 두 키를 맞추려면 `--target-key CustomWslDistroDir`와 `--target-key DataFolder`를 차례로 실행하거나 `--patch-json`에 `DataFolder`를 넣는다(둘 다 같은 경로 검증을 거친다).
 
 - 이 스크립트는 `settings-store.json`의 경로 값만 바꾼다. **기존 `.vhdx`를 옮기지 않는다.** 기존 데이터 이동은 [§5](#move-vhdx)이다.

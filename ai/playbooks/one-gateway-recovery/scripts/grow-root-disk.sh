@@ -5,7 +5,8 @@
 #   --apply 가 없으면 상태와 계획만 보여 주고 아무것도 바꾸지 않는다.
 # 전제: GPT, 512바이트 논리 섹터, ext4, 넓힐 파티션이 디스크의 마지막 파티션.
 # growpart 가 있으면 쓰고, 없으면 parted 로 한다(새 패키지를 설치하지 않는다).
-# 종료 코드: 0 완료 또는 할 일 없음, 1 실행 실패, 2 사용법·사전 조건 오류
+# 지원 OS: Linux. 다른 OS에서는 디스크 도구를 부르기 전에 멈춘다.
+# 종료 코드: 0 완료 또는 할 일 없음, 1 실행 실패, 2 사용법·사전 조건 오류, 3 비지원 OS
 #
 # 테스트용 환경변수: GROW_SYS(기본 /sys/class/block), GROW_DEV(기본 /dev)
 set -euo pipefail
@@ -27,6 +28,10 @@ while [ $# -gt 0 ]; do
     *) stop 2 "모르는 인자: $1" ;;
   esac
 done
+
+command -v uname >/dev/null || stop 2 "uname 이 없다"
+os="$(uname -s)"
+[ "$os" = Linux ] || stop 3 "지원하지 않는 OS다: $os. 지원 OS: Linux(ext4 루트 디스크). 디스크를 늘린 Linux VM 안에서 다시 실행한다"
 
 for c in findmnt lsblk parted resize2fs dd; do
   command -v "$c" >/dev/null || stop 2 "$c 가 없다"

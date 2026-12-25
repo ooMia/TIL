@@ -27,7 +27,7 @@ python3 ai/tests/contracts/run.py
 | `test_offline_guard.py` | 오프라인 가드 자체 시험(7) |
 | `test_k_contracts.py` | 18묶음 × K-1~K-6 = 75검사 |
 | `test_option_b.py` | 옵션 B 7묶음 × B-1~B-4 = 28검사 |
-| `test_design_gaps.py` | 설계 §3·D-T4-1 보완 대상 표식(4, expectedFailure) |
+| `test_design_gaps.py` | 설계 §3·D-T4-1 보완 대상(4, 그중 2건 expectedFailure) |
 | `test_matrix.py` | 선언과 테스트 클래스 수 대조(4) |
 
 ## 계약 집계 (설계 §5)
@@ -61,26 +61,31 @@ python3 ai/tests/contracts/run.py
 
 ## 옵션 B 현황 (설계 §6)
 
-| 묶음 | 상태 | 처리 |
-| --- | --- | --- |
-| `tts-voice-spec` | 준수(도구 부재 → 2) | 회귀 방지 4검사 통과 |
-| `agent-bus` | 미준수 | B-1~B-3 · B-4 드라이런은 통과 |
-| `docker-windows-config` | 미준수 | B-1~B-3 · B-4 드라이런은 통과 |
-| `gcp-finops` | 미준수 | B-1~B-4 예상 실패 |
-| `windows-cloud-bootstrap` | 미준수 | B-1~B-4 예상 실패(ps1 정적) |
-| `mcp-web-stack` | 부분 | B-1~B-3 · B-4 드라이런은 통과 |
-| `one-gateway-recovery` | 부분 | B-1~B-4 예상 실패 |
+7묶음 모두 준수하며 28검사가 모두 통과한다. 가드가 사라지거나 첫 부작용 뒤로 밀리면 실패한다.
 
-보완 대상 검사는 **계약 자체를 단언**하고 `@unittest.expectedFailure` 로 표시한다.
-가드가 구현되면 unittest 가 "unexpected success" 로 드러낸다(실행기 마지막 줄에 개수 표시).
-현재: 28검사 중 통과 7, 예상 실패 21.
+| 묶음 | 지원 환경 | 비지원 환경에서 |
+| --- | --- | --- |
+| `tts-voice-spec` | `ffmpeg`·`ffprobe` 설치 | 도구 부재 → 2 |
+| `agent-bus` | `agent-bus-ops.sh` 는 Linux, `daily-backup.ps1` 은 Windows | 3 (ps1 은 정적 검사) |
+| `docker-windows-config` | Windows | 3 |
+| `gcp-finops` | Linux | 3 |
+| `windows-cloud-bootstrap` | Windows | 3 (ps1 정적 검사) |
+| `mcp-web-stack` | Linux | 3 |
+| `one-gateway-recovery` | Linux(`validate_gateway.py` 는 `bash` 도 필요) | 3 |
+
+`docker-windows-config` 의 K 계약은 Linux 에서 본문을 검사하려고 환경변수 `DWC_PLATFORM_OVERRIDE=win32` 를
+주입한다. 옵션 B 검사는 주입 없이 가드 자체를 본다.
+
+전체 118검사: 통과 116, 예상 실패 2(아래 두 항목).
 
 ## 설계와 다른 지점 (보완 대상 표식, `test_design_gaps.py`)
 
-- `docker-windows-config`: 파일 쓰기 오류 종료 코드 3 → D-T4-1 은 1 로 흡수 예정.
+- `docker-windows-config`: 파일 쓰기 오류 종료 코드 3 → D-T4-1 은 1 로 흡수 예정. 이 검사는 OS 판정을
+  주입하지 않아 지금은 쓰기 오류가 아니라 OS 가드에서 먼저 멈춘다. 보완할 때 주입을 함께 넣어야
+  "unexpected success" 로 드러난다.
 - `gcp-finops`: `free` 부재 시 경고+0 → §3 은 전제 조건 오류 2.
-- `mcp-web-stack`: `--modules` 값 누락 → 1, §3 은 2.
-- `one-gateway-recovery`: `bash` 부재 시 `validate_gateway.py` 가 조용히 경고+0 → 생략 대신 3.
+
+보완된 2건(`mcp-web-stack` 옵션 값 누락 → 2, `one-gateway-recovery` `bash` 부재 → 3)은 표식 없이 회귀를 막는다.
 
 ## 확인 안 함
 

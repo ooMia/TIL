@@ -19,6 +19,7 @@ import json
 import os
 import re
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from harness import (
@@ -418,6 +419,13 @@ class DockerWindowsConfigContracts(ContractTestCase, unittest.TestCase):
     SCRIPT = P / "docker-windows-config" / "scripts" / "apply_docker_config.py"
     SETTINGS = '{\n  "AutoStart": true,\n  "UseResourceSaver": true,\n  "WslEngineEnabled": true\n}\n'
     PATCH = '{"UseResourceSaver": false}'
+
+    def setUp(self):
+        # Linux 에서도 본문 계약을 검사하도록 OS 판정만 주입한다. 가드 자체는 test_option_b 가 주입 없이 본다.
+        super().setUp()
+        override = unittest.mock.patch.dict(os.environ, {"DWC_PLATFORM_OVERRIDE": "win32"})
+        override.start()
+        self.addCleanup(override.stop)
 
     def _fixture(self, box):
         settings = box.work / "settings-store.json"

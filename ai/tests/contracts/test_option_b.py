@@ -7,13 +7,7 @@
   B-3 안내 출력: 지원 OS/도구 목록 + 필요한 조치 1줄 이상(stderr, 비밀값 0)
   B-4 부작용 0: 파일 스냅샷 동일, 원격·명령 기록 대역 호출 0회
 
-현재 상태(설계 §6 기준): 준수 1(`tts-voice-spec`) · 보완 대상 6
-(`agent-bus`·`docker-windows-config`·`gcp-finops`·`windows-cloud-bootstrap` 미준수,
-`mcp-web-stack`·`one-gateway-recovery` 부분 준수).
-
-보완 대상 6묶음의 검사는 **계약 자체를 단언**하고 `@unittest.expectedFailure` 로 표시한다.
-가드가 구현되면 해당 검사는 "unexpected success"로 드러나며 표식을 제거하면 된다.
-지금 통과하는 항목(B-4 드라이런 부작용 0 등)은 표식을 달지 않는다.
+현재 상태: 7묶음 모두 준수. 가드가 사라지거나 첫 부작용 뒤로 밀리면 이 검사들이 실패로 드러낸다.
 """
 from __future__ import annotations
 
@@ -33,7 +27,6 @@ from harness import (
 )
 
 P = PLAYBOOKS
-WindowsUnsupported = unittest.expectedFailure  # 의미 표시용 별칭
 
 
 # ---------------------------------------------------------------------------
@@ -79,11 +72,11 @@ def _calls_without(box, allowed=()):
 
 
 # ===========================================================================
-# 1. agent-bus — 미준수 → 보완 (ps1 $IsWindows·bash 셸 OS 확인 → 3)
+# 1. agent-bus — 준수 (ps1 $IsWindows·bash 셸 OS 확인 → 3)
 # ===========================================================================
 class AgentBusOptionB(ContractTestCase, unittest.TestCase):
     OPTION_B_ID = "agent-bus"
-    OPTION_B_STATUS = "noncompliant"
+    OPTION_B_STATUS = "compliant"
     sandbox_name = "ob-agent-bus"
 
     DIR = P / "agent-bus"
@@ -107,7 +100,6 @@ class AgentBusOptionB(ContractTestCase, unittest.TestCase):
             extra_env={"AGENT_BUS_DIR": str(box.work), "AGENT_BUS_ENV_FILE": str(env_file)},
         )
 
-    @unittest.expectedFailure
     def test_b1_immediate_exit_before_effect(self):
         box = self.make_sandbox()
         proc = self._run(box)
@@ -116,13 +108,11 @@ class AgentBusOptionB(ContractTestCase, unittest.TestCase):
         src = self.PS1.read_text(encoding="utf-8")
         self.assertRegex(src, r"(?i)\$IsWindows")
 
-    @unittest.expectedFailure
     def test_b2_fixed_exit_code(self):
         box = self.make_sandbox()
         proc = self._run(box)
         self.assertEqual(proc.returncode, 3, proc.stdout + proc.stderr)
 
-    @unittest.expectedFailure
     def test_b3_guidance_message(self):
         box = self.make_sandbox()
         proc = self._run(box)
@@ -144,11 +134,11 @@ class AgentBusOptionB(ContractTestCase, unittest.TestCase):
 
 
 # ===========================================================================
-# 2. docker-windows-config — 미준수 → 보완 (sys.platform != win32 즉시 3)
+# 2. docker-windows-config — 준수 (sys.platform != win32 즉시 3)
 # ===========================================================================
 class DockerWindowsConfigOptionB(ContractTestCase, unittest.TestCase):
     OPTION_B_ID = "docker-windows-config"
-    OPTION_B_STATUS = "noncompliant"
+    OPTION_B_STATUS = "compliant"
     sandbox_name = "ob-docker-win"
 
     SCRIPT = P / "docker-windows-config" / "scripts" / "apply_docker_config.py"
@@ -160,7 +150,6 @@ class DockerWindowsConfigOptionB(ContractTestCase, unittest.TestCase):
         patch.write_text('{"UseResourceSaver": false}', encoding="utf-8")
         return settings, patch
 
-    @unittest.expectedFailure
     def test_b1_immediate_exit_before_file_access(self):
         box = self.make_sandbox()
         # 없는 settings 경로를 줘도 파일 검사보다 OS 가드가 먼저다(비 Windows)
@@ -176,14 +165,12 @@ class DockerWindowsConfigOptionB(ContractTestCase, unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 3, proc.stdout + proc.stderr)
 
-    @unittest.expectedFailure
     def test_b2_fixed_exit_code(self):
         box = self.make_sandbox()
         settings, patch = self._fixture(box)
         proc = box.py(self.SCRIPT, "--settings-path", settings, "--patch-json", patch, "--dry-run")
         self.assertEqual(proc.returncode, 3, proc.stdout + proc.stderr)
 
-    @unittest.expectedFailure
     def test_b3_guidance_message(self):
         box = self.make_sandbox()
         settings, patch = self._fixture(box)
@@ -203,11 +190,11 @@ class DockerWindowsConfigOptionB(ContractTestCase, unittest.TestCase):
 
 
 # ===========================================================================
-# 3. gcp-finops — 미준수 → 보완 (uname -s != Linux → 3)
+# 3. gcp-finops — 준수 (uname -s != Linux → 3)
 # ===========================================================================
 class GcpFinopsOptionB(ContractTestCase, unittest.TestCase):
     OPTION_B_ID = "gcp-finops"
-    OPTION_B_STATUS = "noncompliant"
+    OPTION_B_STATUS = "compliant"
     sandbox_name = "ob-gcp"
 
     SCRIPT = P / "gcp-finops" / "scripts" / "audit-vm-finops.sh"
@@ -225,7 +212,6 @@ class GcpFinopsOptionB(ContractTestCase, unittest.TestCase):
         box.shim("docker", "exit 0")
         box.reset_calls()
 
-    @unittest.expectedFailure
     def test_b1_immediate_exit_before_subprocesses(self):
         box = self.make_sandbox()
         self._shims(box)
@@ -233,14 +219,12 @@ class GcpFinopsOptionB(ContractTestCase, unittest.TestCase):
         self.assertEqual(proc.returncode, 3, proc.stdout + proc.stderr)
         self.assertEqual(_calls_without(box, allowed=("uname",)), [])
 
-    @unittest.expectedFailure
     def test_b2_fixed_exit_code(self):
         box = self.make_sandbox()
         self._shims(box)
         proc = box.bash(self.SCRIPT, "--json")
         self.assertEqual(proc.returncode, 3, proc.stdout + proc.stderr)
 
-    @unittest.expectedFailure
     def test_b3_guidance_message(self):
         box = self.make_sandbox()
         self._shims(box)
@@ -249,7 +233,6 @@ class GcpFinopsOptionB(ContractTestCase, unittest.TestCase):
         self.assertIn("Linux", text)
         self.assertTrue(any(word in text for word in ("지원", "필요", "대신", "VM", "설치")), text)
 
-    @unittest.expectedFailure
     def test_b4_no_side_effects(self):
         box = self.make_sandbox()
         self._shims(box)
@@ -261,11 +244,11 @@ class GcpFinopsOptionB(ContractTestCase, unittest.TestCase):
 
 
 # ===========================================================================
-# 4. mcp-web-stack — 부분 준수 → 보완 (전 모듈 Linux·distro 확인 → 3)
+# 4. mcp-web-stack — 준수 (전 모듈 Linux·distro 확인 → 3)
 # ===========================================================================
 class McpWebStackOptionB(ContractTestCase, unittest.TestCase):
     OPTION_B_ID = "mcp-web-stack"
-    OPTION_B_STATUS = "partial"
+    OPTION_B_STATUS = "compliant"
     sandbox_name = "ob-mcp-web"
 
     SCAFFOLD = P / "mcp-web-stack" / "scaffold.sh"
@@ -278,20 +261,17 @@ class McpWebStackOptionB(ContractTestCase, unittest.TestCase):
         box.reset_calls()
         return box.bash(self.SCAFFOLD, "--dry-run", "--modules", "swap", extra_env={"SWAPFILE": str(box.work / "swapfile")})
 
-    @unittest.expectedFailure
     def test_b1_immediate_exit_before_effect(self):
         box = self.make_sandbox()
         proc = self._run(box)
         self.assertEqual(proc.returncode, 3, proc.stdout + proc.stderr)
         self.assertEqual(_calls_without(box, allowed=("uname",)), [])
 
-    @unittest.expectedFailure
     def test_b2_fixed_exit_code(self):
         box = self.make_sandbox()
         proc = self._run(box)
         self.assertEqual(proc.returncode, 3, proc.stdout + proc.stderr)
 
-    @unittest.expectedFailure
     def test_b3_guidance_message(self):
         box = self.make_sandbox()
         proc = self._run(box)
@@ -310,11 +290,11 @@ class McpWebStackOptionB(ContractTestCase, unittest.TestCase):
 
 
 # ===========================================================================
-# 5. one-gateway-recovery — 부분 준수 → 보완 (지원 OS 안내 + 생략 대신 3)
+# 5. one-gateway-recovery — 준수 (지원 OS 안내 + 생략 대신 3)
 # ===========================================================================
 class OneGatewayRecoveryOptionB(ContractTestCase, unittest.TestCase):
     OPTION_B_ID = "one-gateway-recovery"
-    OPTION_B_STATUS = "partial"
+    OPTION_B_STATUS = "compliant"
     sandbox_name = "ob-one-gateway"
 
     DIR = P / "one-gateway-recovery"
@@ -327,7 +307,6 @@ class OneGatewayRecoveryOptionB(ContractTestCase, unittest.TestCase):
         box.reset_calls()
         return box.run([BASH, str(self.GROW)], env=env)
 
-    @unittest.expectedFailure
     def test_b1_immediate_exit_before_subprocesses(self):
         box = self.make_sandbox()
         proc = self._run_grow(box)
@@ -337,13 +316,11 @@ class OneGatewayRecoveryOptionB(ContractTestCase, unittest.TestCase):
         proc2 = box.py(self.VALIDATE, "--json")
         self.assertEqual(proc2.returncode, 3, proc2.stdout + proc2.stderr)
 
-    @unittest.expectedFailure
     def test_b2_fixed_exit_code(self):
         box = self.make_sandbox()
         proc = self._run_grow(box)
         self.assertEqual(proc.returncode, 3, proc.stdout + proc.stderr)
 
-    @unittest.expectedFailure
     def test_b3_guidance_message(self):
         box = self.make_sandbox()
         proc = self._run_grow(box)
@@ -351,7 +328,6 @@ class OneGatewayRecoveryOptionB(ContractTestCase, unittest.TestCase):
         self.assertIn("Linux", text)
         self.assertTrue(any(word in text for word in ("지원", "필요", "대신", "VM", "Ubuntu", "Debian")), text)
 
-    @unittest.expectedFailure
     def test_b4_no_side_effects(self):
         box = self.make_sandbox()
         env, sysd = _grow_fixture(box)
@@ -365,11 +341,11 @@ class OneGatewayRecoveryOptionB(ContractTestCase, unittest.TestCase):
 
 
 # ===========================================================================
-# 6. windows-cloud-bootstrap — 미준수 → 보완 (비Windows pwsh 즉시 3)
+# 6. windows-cloud-bootstrap — 준수 (비Windows pwsh 즉시 3)
 # ===========================================================================
 class WindowsCloudBootstrapOptionB(ContractTestCase, unittest.TestCase):
     OPTION_B_ID = "windows-cloud-bootstrap"
-    OPTION_B_STATUS = "noncompliant"
+    OPTION_B_STATUS = "compliant"
     sandbox_name = "ob-win-bootstrap"
 
     PS1 = P / "windows-cloud-bootstrap" / "scripts" / "bootstrap_windows_deploy.ps1"
@@ -384,7 +360,6 @@ class WindowsCloudBootstrapOptionB(ContractTestCase, unittest.TestCase):
     def _src(self):
         return self.PS1.read_text(encoding="utf-8")
 
-    @unittest.expectedFailure
     def test_b1_immediate_exit_guard_present(self):
         src = self._src()
         self.assertIsNotNone(self._GUARD_RE.search(src), "비지원 OS 가드가 ps1 에 없다")
@@ -392,7 +367,6 @@ class WindowsCloudBootstrapOptionB(ContractTestCase, unittest.TestCase):
         m_eff = self._FIRST_EFFECT_RE.search(src)
         self.assertTrue(m_eff is None or m_guard.start() < m_eff.start(), "가드가 첫 부작용보다 뒤에 있다")
 
-    @unittest.expectedFailure
     def test_b2_fixed_exit_code(self):
         src = self._src()
         self.assertRegex(
@@ -401,7 +375,6 @@ class WindowsCloudBootstrapOptionB(ContractTestCase, unittest.TestCase):
             "비Windows 가드가 종료 코드 3 으로 끝나지 않는다",
         )
 
-    @unittest.expectedFailure
     def test_b3_guidance_message(self):
         src = self._src()
         self.assertRegex(
@@ -410,7 +383,6 @@ class WindowsCloudBootstrapOptionB(ContractTestCase, unittest.TestCase):
             "지원 OS·조치 안내 문구가 없다",
         )
 
-    @unittest.expectedFailure
     def test_b4_no_side_effects(self):
         src = self._src()
         m_guard = self._GUARD_RE.search(src)

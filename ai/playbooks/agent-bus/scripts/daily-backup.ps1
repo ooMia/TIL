@@ -1,12 +1,15 @@
 # agent-bus DB 일일 백업(Windows, PowerShell 7): VM에서 온라인 스냅샷 -> SSH로 수신 -> 해시 검증 -> 최신 Keep개만 유지
 # 비밀값 없음. SSH 접속은 ~/.ssh/config 의 Host 별칭을 그대로 쓴다. 결과는 Dir 의 backup.log 에 남긴다.
-# 종료 코드: 0 성공, 1 실패
+# 지원 OS: Windows. 다른 OS에서는 폴더를 만들거나 SSH로 접속하기 전에 멈춘다.
+# 종료 코드: 0 성공, 1 실패, 3 비지원 OS
 param(
     [Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9][A-Za-z0-9._-]*$')][string]$SshHost,
     [Parameter(Mandatory)][string]$Dir,
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9._-]*$')][string]$Container = 'agent-bus-agent-bus-1',
     [ValidateRange(1, 3650)][int]$Keep = 14
 )
+# Windows PowerShell 5.1에는 $IsWindows가 없다. PSEdition을 먼저 봐서 그 변수를 읽지 않게 한다.
+if ($PSVersionTable.PSEdition -eq 'Core' -and -not $IsWindows) { [Console]::Error.WriteLine('Unsupported OS. Supported: Windows 11 with PowerShell 7 or Windows PowerShell 5.1. Run this backup on the Windows PC that keeps the backups.'); exit 3 }
 $ErrorActionPreference = 'Stop'
 $log = Join-Path $Dir 'backup.log'
 function Write-Log($m) { Add-Content -LiteralPath $log -Value "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $m" -Encoding utf8 }
