@@ -22,6 +22,7 @@
 | 실험적이거나 작은 인스턴스에 무거움 | 로컬 PC Docker + `cloudflared` Tunnel | GPU 가 필요한 TTS, 무거운 렌더·크롤링 MCP |
 
 - 판단 기준은 [`../../OWNER_PROFILE.md`](../../OWNER_PROFILE.md#36-배치-2분류-gcp-상시-vs-로컬-pc--터널) 3.6절에 있다.
+- **배치 순서 (2026-12-26 리포 주인 정정):** ① 클라우드 작업물 선백업 → 로컬 반입 → ② 변경이 없는 MCP 는 Docker 이미지화·개인 Registry → ③ 필요할 때만 로컬 기동 + `cloudflared` 터널. 아직 로컬 MCP 를 상시 기동하지 않으므로 선백업·이미지화가 먼저다.
 
 ## 한눈에 보기
 
