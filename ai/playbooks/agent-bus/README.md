@@ -8,7 +8,7 @@
 - **저장소**: SQLite WAL 단일 파일 (`BUS_DB_PATH`, 기본 `/data/bus.sqlite3`)
 - **대시보드**: `GET /` — 외부 CDN·빌드 없는 단일 HTML, `waiting_owner` 강조, `textContent` 렌더링(XSS 차단)
 - **클라이언트**: `client/bus_cli.py` (stdlib 전용 CLI)
-- **현 배포 기본**: B안(Cloudflare Named Tunnel) — 아래 §1·§9의 Caddy TLS 경로는 A안 롤백용이다(§10.1 ADR).
+- **현 배포 기본(2026-12-24 기준)**: B안(Cloudflare Named Tunnel) — 아래 §1·§9의 Caddy TLS 경로는 A안 롤백용이다(§10.1 ADR).
 
 ---
 
@@ -405,16 +405,6 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://bus.example.com/v1/threads # 4
 
 ### 10.3 실배포 기준선과 `DEPLOYED_COMMIT`
 
-one-gateway 1대 Caddy TLS 경로 실배포 실측 기준선:
-
-| 항목 | 실측 |
-| --- | --- |
-| `agent-bus` 메모리 | `19.86 MiB` (`mem_limit: 128m`) |
-| Caddy 메모리 | `21.24 MiB` |
-| 합계 | `41.10 MiB` |
-| SSE 전달 지연(중앙값) | `180 ms` |
-| SSE 30초 유휴 | 연결 유지 (`: ping` heartbeat) |
-
 - 배포한 커밋을 컨테이너 라벨 `deployed_commit`에 남깁니다(`docker-compose.tunnel.yml`의 `${DEPLOYED_COMMIT:-unknown}`). 배포 명령에 커밋을 넘겨 기동하고, 나중에 라벨로 확인합니다.
 
 ```bash
@@ -423,19 +413,7 @@ DEPLOYED_COMMIT="$(git rev-parse --short=12 HEAD)" docker compose -f docker-comp
 docker inspect --format '{{index .Config.Labels "deployed_commit"}}' "$(docker compose -f docker-compose.tunnel.yml ps -q agent-bus)"
 ```
 
-Cloudflare Named Tunnel 경로로 전환한 뒤의 실측(2026-12-24):
-
-| 항목 | 실측 |
-| --- | --- |
-| `agent-bus` 메모리 | `15.2 MiB` (`mem_limit: 128m`) |
-| `cloudflared` 메모리 | `29.47 MiB` (`mem_limit: 64m`) |
-| SSE 전달 지연(3회) | `417 · 430 · 505 ms` |
-| SSE 145초 유휴 | 연결 유지, 이후 이벤트를 `352 ms`에 수신 |
-| heartbeat 간격 | `25.0초` |
-| DNS 전환 중 `/healthz` | 226회 확인, 실패 0회 |
-
-- 두 표의 지연은 같은 조건에서 쟀는지 확인하지 않았으므로 경로 차이로 단정하지 않습니다.
-- `cloudflared`가 이 서비스와 다른 스택을 함께 연결하면 메모리도 함께 쓴 값입니다.
+- 실측 기준선 표 2개(Caddy TLS 경로, 2026-12-24 Cloudflare Named Tunnel 경로)는 날짜·측정 조건과 함께 [`MEASUREMENTS.md`](MEASUREMENTS.md)에 둡니다. 수치를 다시 재면 그 파일만 고칩니다.
 
 ### 10.4 SQLite 백업·복구 5줄 런북
 

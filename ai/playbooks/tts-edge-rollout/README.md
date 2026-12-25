@@ -1,8 +1,14 @@
 # TTS 엣지 배포 플레이북 — 3단계 사다리 (Named Tunnel → Workers Free → GCP Caddy DNS-only)
 
-집 Windows PC의 Docker 컨테이너 `GPT-SoVITS-CU128`에서 도는 TTS 추론 API(`api_v2.py`, 기본 포트 `9880`)를 외부 HTTPS 엔드포인트로 공개하는 **3단계 사다리**를 모듈형으로 정리한 플레이북이다. 2026-12-23(KST)에 공식 문서로 한도를 확인했다.
+집 Windows PC의 Docker 컨테이너 `GPT-SoVITS-CU128`에서 도는 TTS 추론 API(`api_v2.py`, 기본 포트 `9880`)를 외부 HTTPS 엔드포인트로 공개하는 **3단계 사다리**를 모듈형으로 정리한 플레이북이다.
 
-> **상태 (2026-12-26): 보류(pending).** `ooMia/korean-tts-kit` 방향이 **`GPT-SoVITS`·`gsv-v5-pretrained` 의존성을 분리하고 모델을 골라 끼우는 독립 백엔드를 구현하는 로드맵**으로 정정됐다. `tts.example.com` 외부 터널 공개는 그 구현이 완료된 뒤로 미룬다. 이 문서는 그때까지 Cloudflare·GCP 한도 비교와 터널 구조의 참고 자료로 유지한다.
+## 현재 상태
+
+| 상태 | 확인 날짜 | 내용 |
+| --- | --- | --- |
+| **보류(pending)** | 2026-12-26 | `ooMia/korean-tts-kit` 방향이 **`GPT-SoVITS`·`gsv-v5-pretrained` 의존성을 분리하고 모델을 골라 끼우는 독립 백엔드를 구현하는 로드맵**으로 정정됐다. `tts.example.com` 외부 터널 공개는 그 구현이 완료된 뒤로 미룬다. 이 문서는 그때까지 Cloudflare·GCP 한도 비교와 터널 구조의 참고 자료로 유지한다. |
+
+## 3단계 요약
 
 - **Stage 1 (기본값)**: Cloudflare Named Tunnel로 `tts.example.com`을 집 PC `:9880`에 연결한다. 추가 비용 $0/월, 라우터 포트 포워딩 없음, 집 IP는 숨는다.
 - **Stage 2 (필요할 때만)**: Cloudflare Workers Free 라우터를 앞에 둬 A/B 카나리 분배·자동 폴백을 한다.
@@ -52,7 +58,9 @@ Stage 3  GCP e2-small Caddy + DNS-only A 레코드   VM 공개 IP 노출, Caddy 
 - Stage 2는 A/B·폴백이 필요 없으면 **켜지 않는다**. 단계가 하나 늘면 장애 지점과 지연이 하나 늘어난다.
 - Stage 3은 DNS-only만으로 끝나지 않는다. **Caddy→집 PC 구간이 Cloudflare 프록시를 다시 지나면 125초/30초 한도가 그대로 남는다**(`upstream_path: direct_mesh_or_ssh` 필요). [03 모듈](03-stage3-gcp-caddy-dnsonly.md) 참고.
 
-## 공식 한도 비교 (2026-12-23 확인)
+## 공식 한도 비교
+
+확인 날짜: 2026-12-23(공식 문서를 직접 열어 확인, 링크는 [공식 문서](#공식-문서)).
 
 | 항목 | Cloudflare 프록시(Free) | Workers Free | GCP `e2-small` Caddy DNS-only | Cloud Run |
 | --- | --- | --- | --- | --- |

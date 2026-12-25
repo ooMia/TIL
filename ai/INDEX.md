@@ -54,6 +54,7 @@
 | 공통 검사 실행 | [AGENTS.md 명령](../AGENTS.md#명령) |
 | 리뷰 스킬 고르기·리뷰 재현 | [skills](skills/README.md) · [replay_verifier.py](skills/replay_verifier.py) |
 | PR 협업 지표 뽑기 | [til-stats](analytics/til-stats/README.md) |
+| 파일 churn 기준선(Hot·Cold 후보) 뽑기 | [churn-baseline](analytics/churn-baseline/README.md) |
 | 이슈·PR 댓글 중계(검토 전 초안) | [event-relay](automation/event-relay/README.md) |
 | 도식·화이트보드 도구를 구분하고 읽기 전용 운영 도식 두기 | [역할 경계 — excalidraw-mcp](playbooks/canvas-core-mcp/README.md#역할-경계--excalidraw-mcp와-겹치지-않게) · [Read-Only 운영·Admin 도식](playbooks/canvas-core-mcp/README.md#read-only-운영admin-도식) |
 | 모두의 AI 서비스 스킬·클라이언트 초안 보기 | [fde-clients](fde-clients/README.md) |
