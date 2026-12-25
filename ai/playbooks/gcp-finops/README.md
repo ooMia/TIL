@@ -16,6 +16,22 @@
 [네트워크] Premium/Standard 등급 검토  ──►  legacy Quick Tunnel 정리 후보 기록
 ```
 
+## GCP Compute Advisor 위임 경계
+
+**GCP 내부 튜닝·최적화는 무료 GCP Compute Advisor 에 맡기고, 에이전트는 추상 설계와 결과 검토만 한다.** 판단 기준은 [`../../OWNER_PROFILE.md`](../../OWNER_PROFILE.md#35-도메인별-위임-gcp-내부는-compute-advisor-설계는-에이전트) 3.5절에 있다.
+
+| 맡기는 쪽 | 하는 일 |
+| --- | --- |
+| 에이전트(피클) | 역할 기반 추상 인프라 설계, GCP 기능의 표면적 이해, Compute Advisor 결과의 검토·채택 판단, Terraform·비용 근거 기록 |
+| GCP Compute Advisor | 머신 타입·프로비저닝 모델 비교, 배포 비용 추정, 권장 구성 평가. 프로젝트의 할당량·예약·CUD·기본 리전/존·위치 제약을 자동으로 살핀다 |
+
+- **공식 문서 확인(2026-12-26):**
+  - [Design compute infrastructure with Compute Advisor](https://docs.cloud.google.com/compute/docs/design-with-gemini): Gemini 기반 Preview 기능. Google Cloud 콘솔 Overview 의 "Design your infrastructure with Compute Advisor" 에서 프롬프트로 쓰고 `roles/compute.viewer`(Compute Viewer)가 필요하다. 콘솔 프롬프트로는 **리소스를 직접 생성·수정·삭제할 수 없다.** 응답에 gcloud·REST·Terraform 코드 조각이 온다.
+  - [Gemini Cloud Assist 가격](https://cloud.google.com/products/gemini/cloud-assist): Gemini Cloud Assist 는 Preview 기간 무료로 제공되고, 정식 출시(GA) 때 일부 기능이 유료가 된다.
+  - [Apply machine type recommendations](https://docs.cloud.google.com/compute/docs/instances/apply-machine-type-recommendations-for-instances): VM 사용률(이전 8일 데이터) 기반 머신 타입 권장은 무료다.
+- **주의:** 생성형 AI 응답은 틀릴 수 있다. 생성·수정·삭제에 반영하기 전에 우리 Terraform 과 `validate_gateway.py`·`audit-vm-finops.sh`, 공식 가격 문서로 다시 확인한다.
+- **경계:** 이 위임은 GCP 도메인 안쪽에만 해당한다. Cloudflare 와의 역할 경계, GCP 상시 vs 로컬 PC 배치, 추상 설계는 [`../../OWNER_PROFILE.md`](../../OWNER_PROFILE.md#41-역할-경계--cloudflare-vs-gcp-vs-로컬-pc-동률일-때-선택-기준) 4.1절을 따른다.
+
 ## 빠른 점검 체크리스트
 
 | # | 확인할 것 | 어디서 | 통과 기준 | 상세 |

@@ -2,6 +2,8 @@
 
 집 Windows PC의 Docker 컨테이너 `GPT-SoVITS-CU128`에서 도는 TTS 추론 API(`api_v2.py`, 기본 포트 `9880`)를 외부 HTTPS 엔드포인트로 공개하는 **3단계 사다리**를 모듈형으로 정리한 플레이북이다. 2026-12-23(KST)에 공식 문서로 한도를 확인했다.
 
+> **상태 (2026-12-26): 보류(pending).** `ooMia/korean-tts-kit` 방향이 **`GPT-SoVITS`·`gsv-v5-pretrained` 의존성을 분리하고 모델을 골라 끼우는 독립 백엔드를 구현하는 로드맵**으로 정정됐다. `tts.example.com` 외부 터널 공개는 그 구현이 완료된 뒤로 미룬다. 이 문서는 그때까지 Cloudflare·GCP 한도 비교와 터널 구조의 참고 자료로 유지한다.
+
 - **Stage 1 (기본값)**: Cloudflare Named Tunnel로 `tts.example.com`을 집 PC `:9880`에 연결한다. 추가 비용 $0/월, 라우터 포트 포워딩 없음, 집 IP는 숨는다.
 - **Stage 2 (필요할 때만)**: Cloudflare Workers Free 라우터를 앞에 둬 A/B 카나리 분배·자동 폴백을 한다.
 - **Stage 3 (1·2단계 한도가 실제로 발목을 잡을 때만)**: 기존 상시 GCP `e2-small` VM에서 **Caddy 리버스 프록시만** 돌리고 DNS-only(회색 구름) A 레코드로 공개한다. 추론은 집 RTX 4060에 그대로 둔다.

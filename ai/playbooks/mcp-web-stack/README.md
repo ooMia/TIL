@@ -4,6 +4,25 @@
 
 > 이 문서에는 실제 접속 값(호스트·계정·키·토큰·Quick Tunnel URL)을 적지 않는다. 값은 변수명으로만 안내하고, 실제 값은 GitHub Actions Secrets/Variables · GCP Secret Manager · 로컬 vault · VM의 `.env`(chmod 600, gitignore)에만 둔다.
 
+## 정체성과 책임 경계
+
+`ooMia/mcp-web-stack` 은 **`one-gateway` 에서 상시 도는 경량 코어 MCP 서버 코드와 Caddy 엣지 설정의 정본**이다. 배치·오케스트레이션과 지식은 다른 두 저장소가 맡는다.
+
+| 계층 | 저장소 | 맡는 것 |
+| --- | --- | --- |
+| 코어 스택(제품) | `ooMia/mcp-web-stack` | 코어 MCP 서버 코드(`/mcp` 검색·크롤링, `/cite/mcp`, `/crawl4ai/*`)와 Caddy 설정 |
+| 배치·오케스트레이션 | `ooMia/ops-infra` | 어떤 서비스를 어디에 올릴지 선언(`service.yaml`·라우트), 헬스·시크릿·백업 |
+| 지식·플레이북 | `ooMia/TIL` | 절차·기준·플레이북(구현 코드 없음) |
+
+### 배치 2분류
+
+| 서비스 성격 | 배치 | 예 |
+| --- | --- | --- |
+| 경량·상시 운영 | GCP `one-gateway` | `mcp-web-stack` 코어, `agent-bus` |
+| 실험적이거나 작은 인스턴스에 무거움 | 로컬 PC Docker + `cloudflared` Tunnel | GPU 가 필요한 TTS, 무거운 렌더·크롤링 MCP |
+
+- 판단 기준은 [`../../OWNER_PROFILE.md`](../../OWNER_PROFILE.md#36-배치-2분류-gcp-상시-vs-로컬-pc--터널) 3.6절에 있다.
+
 ## 한눈에 보기
 
 ```mermaid

@@ -3,6 +3,18 @@
 > **모든 금고에서 같은 비밀값은 1:1 동일한 이름을 쓴다.** Pickle Vault · Windows PowerShell `SecretManagement`(`LocalVault`) · `.env` · CI Secrets(GitHub Actions 등) · 클라우드 시크릿 저장소가 모두 같은 이름을 쓰므로, 어느 환경에서 어떤 도구로 읽어도 이름을 바꿀 필요가 없다.
 > 이 문서에는 **이름만** 적는다. 비밀값·실제 도메인·IP·계정 식별자는 적지 않는다.
 
+## 0. 누가 어떻게 인증하는가 (사람 실수 제거)
+
+이름을 정하기 전에, 값을 **누구를 거쳐 어디로 보내는지**를 먼저 나눈다.
+
+| 주체 | 인증 방식 | 최소화할 일 |
+| --- | --- | --- |
+| 사람(브라우저) | Cloudflare Access 또는 IAP **SSO 로그인 1개** | 토큰 복사·붙여넣기, 콘솔·금고에서 값을 꺼내 다른 곳에 넣기 |
+| 에이전트·서버 | 금고(`Vault`·`Secret Manager`)의 표준 이름 값을 `token_ctl.py` 같은 단일 도구로 주입 | 수동 `.env` 편집, SSH 접속, 채팅으로 토큰 전달 |
+
+- 어떤 토큰을 어떻게 전달할지 사람이 매번 신경 써야 하는 상태를 결함으로 본다(판단 기준: [`OWNER_PROFILE.md`](OWNER_PROFILE.md#38-자격-증명은-사람과-에이전트를-분리한다-human-error-제거)).
+- 토큰 발급·해시·회전 도구는 [`playbooks/agent-bus/tools/token_ctl.py`](playbooks/agent-bus/tools/token_ctl.py)와 [`playbooks/agent-bus/README.md`](playbooks/agent-bus/README.md#4-인증권한)를 따른다.
+
 ## 1. 이름 규칙
 
 - **형식:** 공백 없는 영문 대문자 `UPPER_SNAKE_CASE`, **`<SCOPE>_<SERVICE>_<ROLE>`** 3단 이상.

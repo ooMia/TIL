@@ -27,6 +27,8 @@
 | VM 디스크 온라인 확장(재부팅 없음) | [RUNBOOK §6](playbooks/one-gateway-recovery/RUNBOOK.md#6-디스크-온라인-확장-재부팅-없음) · [grow-root-disk.sh](playbooks/one-gateway-recovery/scripts/grow-root-disk.sh) |
 | SSH를 IAP 전용으로 좁히기 | [RUNBOOK §7](playbooks/one-gateway-recovery/RUNBOOK.md#7-ssh-를-iap-로-좁히기-잠기지-않는-순서) |
 | GCP FinOps 점검(예산·숨은 과금) | [gcp-finops](playbooks/gcp-finops/README.md) · [단위 모듈](playbooks/gcp-finops/README.md#단위-모듈) |
+| GCP Compute Advisor에 설계·최적화 맡기기 | [GCP Compute Advisor 위임 경계](playbooks/gcp-finops/README.md#gcp-compute-advisor-위임-경계) |
+| 서비스 배치(GCP 상시 vs 로컬 PC)와 저장소 책임 경계 | [정체성과 책임 경계](playbooks/mcp-web-stack/README.md#정체성과-책임-경계) |
 | Windows Docker 설정 점검·패치 | [§4 패치 스크립트](playbooks/docker-windows-config/README.md#4-패치-스크립트-사용법-scriptsapply_docker_configpy) · [§5 vhdx 이동](playbooks/docker-windows-config/README.md#5-기존-vhdx-안전-이동-절차) |
 
 ## 웹 공개와 배포
@@ -42,6 +44,7 @@
 | 하고 싶은 일 | 바로 가기 |
 | --- | --- |
 | 로컬 TTS 엔진 이미지 선택·첫 요청 지연 | [04 로컬 엔진 실측](playbooks/tts-edge-rollout/04-local-engine-notes.md) |
+| TTS 엔진 의존성 분리 방향·외부 공개 보류 상태 | [tts-edge-rollout](playbooks/tts-edge-rollout/README.md) |
 
 ## 검증과 협업 도구
 
@@ -52,6 +55,7 @@
 | 리뷰 스킬 고르기·리뷰 재현 | [skills](skills/README.md) · [replay_verifier.py](skills/replay_verifier.py) |
 | PR 협업 지표 뽑기 | [til-stats](analytics/til-stats/README.md) |
 | 이슈·PR 댓글 중계(검토 전 초안) | [event-relay](automation/event-relay/README.md) |
+| 도식·화이트보드 도구를 구분하고 읽기 전용 운영 도식 두기 | [역할 경계 — excalidraw-mcp](playbooks/canvas-core-mcp/README.md#역할-경계--excalidraw-mcp와-겹치지-않게) · [Read-Only 운영·Admin 도식](playbooks/canvas-core-mcp/README.md#read-only-운영admin-도식) |
 | 모두의 AI 서비스 스킬·클라이언트 초안 보기 | [fde-clients](fde-clients/README.md) |
 
 ## 저장소와 에이전트 운영
@@ -67,4 +71,6 @@
 | Claude 세션 사용량 줄이기 | [사용량 줄이기](agents/claude.md#사용량-줄이기) |
 | 작업 전후에 빠르게 점검하기 | [빠른 체크리스트](OWNER_PROFILE.md#7-에이전트용-빠른-체크리스트) |
 | Windows에서 비밀값 저장하고 읽기 | [DPAPI 스니펫](VAULT_NAMING.md#3-windows-powershell-dpapilocalvault-3줄-스니펫) |
+| 사람은 SSO·에이전트는 금고로 인증 나누기 | [누가 어떻게 인증하는가](VAULT_NAMING.md#0-누가-어떻게-인증하는가-사람-실수-제거) |
+| TIL 문서 정합성 환류 점검하기 | [문서 정합성 환류 운영](OWNER_PROFILE.md#53-재사용-가능한-절차는-환류) |
 | 비밀값 이름 바꾸거나 지우기 | [안전 절차](VAULT_NAMING.md#4-이름-변경삭제-안전-절차-4단계) |
