@@ -15,6 +15,9 @@
     - With -DryRun it makes no gcloud config changes and no ACL changes.
     - It never creates keys, never uploads secrets, and never prints private key contents.
 
+  Supported OS: Windows 11 (Windows PowerShell 5.1 or PowerShell 7).
+  Exit codes: 0 OK, 1 missing tools or failed checks, 3 unsupported OS (stops before any check or change).
+
 .PARAMETER DryRun
   Show planned actions and commands only. No gcloud config changes and no takeown/icacls.
 
@@ -61,7 +64,7 @@ param(
 
     [ValidateNotNullOrEmpty()]
     [ValidatePattern('^[A-Za-z]:\\|^\\\\|^/')]
-    [string]$KeyPath = (Join-Path $env:USERPROFILE '.ssh\id_ed25519_deploy'),
+    [string]$KeyPath = "$env:USERPROFILE\.ssh\id_ed25519_deploy",
 
     [ValidatePattern('^$|^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$')]
     [string]$Repo = '',
@@ -77,6 +80,9 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+# Windows PowerShell 5.1 has no $IsWindows. Testing PSEdition first keeps StrictMode from reading it there.
+if ($PSVersionTable.PSEdition -eq 'Core' -and -not $IsWindows) { [Console]::Error.WriteLine('Unsupported OS. Supported: Windows 11 with Windows PowerShell 5.1 or PowerShell 7. Run this script on the Windows PC you deploy from.'); exit 3 }
 
 $script:FailureCount = 0
 

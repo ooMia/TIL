@@ -23,14 +23,14 @@ OPTION_B_ITEMS = (
 
 # (id, 표시 이름, 계약 tuple, 옵션 B 상태, 문서 전용 여부)
 MATRIX = (
-    ("agent-bus", "agent-bus", ("K-1", "K-2", "K-3", "K-4", "K-5", "K-6"), "noncompliant", False),
+    ("agent-bus", "agent-bus", ("K-1", "K-2", "K-3", "K-4", "K-5", "K-6"), "compliant", False),
     ("agent-collab-poc", "agent-collab-poc", ("K-3", "K-4"), "none", True),
     ("canvas-core-mcp", "canvas-core-mcp", ("K-3", "K-4"), "none", True),
     (
         "docker-windows-config",
         "docker-windows-config",
         ("K-1", "K-2", "K-3", "K-4", "K-5", "K-6"),
-        "noncompliant",
+        "compliant",
         False,
     ),
     (
@@ -40,7 +40,7 @@ MATRIX = (
         "none",
         False,
     ),
-    ("gcp-finops", "gcp-finops", ("K-1", "K-2", "K-3", "K-4", "K-6"), "noncompliant", False),
+    ("gcp-finops", "gcp-finops", ("K-1", "K-2", "K-3", "K-4", "K-6"), "compliant", False),
     (
         "gemini-free-router",
         "gemini-free-router",
@@ -48,13 +48,13 @@ MATRIX = (
         "none",
         False,
     ),
-    ("mcp-web-stack", "mcp-web-stack", ("K-1", "K-2", "K-3", "K-4", "K-5"), "partial", False),
+    ("mcp-web-stack", "mcp-web-stack", ("K-1", "K-2", "K-3", "K-4", "K-5"), "compliant", False),
     ("mcp-web-ui-and-cf-tunnel", "mcp-web-ui-and-cf-tunnel", ("K-3", "K-4"), "none", True),
     (
         "one-gateway-recovery",
         "one-gateway-recovery",
         ("K-1", "K-2", "K-3", "K-4", "K-5"),
-        "partial",
+        "compliant",
         False,
     ),
     (
@@ -104,7 +104,7 @@ MATRIX = (
         "windows-cloud-bootstrap",
         "windows-cloud-bootstrap",
         ("K-1", "K-2", "K-3", "K-4"),
-        "noncompliant",
+        "compliant",
         False,
     ),
 )
@@ -112,7 +112,7 @@ MATRIX = (
 # 설계 §5 표의 계약 집계(대조용)
 EXPECTED_CONTRACT_TOTAL = 75
 EXPECTED_PER_CONTRACT = {"K-1": 15, "K-2": 7, "K-3": 18, "K-4": 18, "K-5": 6, "K-6": 11}
-EXPECTED_OPTION_B = {"compliant": 1, "partial": 2, "noncompliant": 4, "none": 11}
+EXPECTED_OPTION_B = {"compliant": 7, "none": 11}
 EXPECTED_OPTION_B_CHECKS = 7 * 4  # 28
 
 

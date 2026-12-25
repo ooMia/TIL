@@ -8,7 +8,8 @@
 # 사용: audit-vm-finops.sh [--json|--text] [--strict] [--disk-path PATH]
 #                          [--disk-warn-pct N] [--disk-crit-pct N] [--swap-warn-pct N]
 # 종료 코드: 0 점검 성공(경고는 warnings에 기록), 1 --strict에서 경고 있음,
-#            2 사용법·디스크 경로 오류
+#            2 사용법·디스크 경로 오류, 3 비지원 OS
+# 지원 OS: Linux. 다른 OS에서는 수집을 시작하기 전에 멈춘다(--help는 어디서나 동작).
 # 의존성: bash 3.2+, df, free, ps. docker는 있으면 사용하고 없으면 건너뛴다.
 set -u
 
@@ -79,6 +80,20 @@ is_pct() {
 is_pct "$DISK_WARN_PCT" || die_usage "--disk-warn-pct는 0–100 정수여야 한다"
 is_pct "$DISK_CRIT_PCT" || die_usage "--disk-crit-pct는 0–100 정수여야 한다"
 is_pct "$SWAP_WARN_PCT" || die_usage "--swap-warn-pct는 0–100 정수여야 한다"
+
+# 수집 명령보다 먼저 확인한다. macOS에는 free가 없어 메모리 항목이 빈 채로 성공할 수 있었다.
+# uname 명령이 없는 최소 환경에서만 커널이 알려 주는 이름을 읽는다. 그것도 없으면 비지원으로 본다.
+OS_NAME=""
+if command -v uname >/dev/null 2>&1; then
+  OS_NAME="$(uname -s)"
+elif [ -r /proc/sys/kernel/ostype ]; then
+  read -r OS_NAME </proc/sys/kernel/ostype
+fi
+if [ "$OS_NAME" != "Linux" ]; then
+  printf '오류: 지원하지 않는 OS다: %s\n' "${OS_NAME:-확인 불가}" >&2
+  printf '지원 OS: Linux. 점검할 Linux VM에 SSH로 접속해 다시 실행한다.\n' >&2
+  exit 3
+fi
 
 json_escape() {
   printf '%s' "$1" | tr '\r\n\t' '   ' | sed 's/\\/\\\\/g; s/"/\\"/g'

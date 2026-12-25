@@ -32,10 +32,15 @@ Python 표준 라이브러리만 쓴다. 기본은 dry-run(쓰기 없음)이고,
       --target-dir "D:\\Docker" --memory-gb 16 --swap-gb 4 --auto-memory-reclaim gradual
   python apply_docker_config.py ... --apply
 
+지원 OS
+  Windows 11(Docker Desktop). 다른 OS 에서는 인자만 확인하고, 파일을 읽거나 쓰기 전에 멈춘다.
+  환경변수 DWC_PLATFORM_OVERRIDE(win32·linux·darwin)는 테스트가 OS 판정을 주입하는 경계다.
+  실제 설정을 바꿀 때는 쓰지 않는다.
+
 종료 코드
   0 정상(변경 없음 포함)
   2 입력·검증 오류(잘못된 경로, 잘못된 수치, 파일 없음, JSON 오류, 변경 항목 없음)
-  3 파일 쓰기·백업 오류
+  3 비지원 OS, 파일 쓰기·백업 오류(stderr 문구로 구분한다)
 """
 
 from __future__ import annotations
@@ -54,6 +59,11 @@ from pathlib import Path
 EXIT_OK = 0
 EXIT_INPUT = 2
 EXIT_IO = 3
+EXIT_UNSUPPORTED_OS = 3
+
+SUPPORTED_PLATFORM = "win32"
+PLATFORM_OVERRIDE_ENV = "DWC_PLATFORM_OVERRIDE"
+PLATFORM_OVERRIDE_CHOICES = ("win32", "linux", "darwin")
 
 TARGET_KEY_CHOICES = ("CustomWslDistroDir", "DataFolder")
 AUTO_RECLAIM_CHOICES = ("disabled", "gradual", "dropCache")
@@ -63,6 +73,11 @@ PATH_KEYS_LOWER = {
     "customwsldistrodir": "CustomWslDistroDir",
     "datafolder": "DataFolder",
 }
+
+NOTHING_TO_CHANGE = (
+    "변경할 항목이 없다: --patch-json, --target-dir, --memory-gb, --swap-gb, "
+    "--auto-memory-reclaim 중 하나 이상을 지정한다."
+)
 
 DRIVE_RE = re.compile(r"^[A-Za-z]:[\\/]")
 BAD_PATH_CHARS_RE = re.compile(r'[<>:"|?*\x00-\x1f]')
@@ -75,6 +90,19 @@ class InputError(Exception):
 
 class WriteError(Exception):
     """파일 백업·쓰기 실패(종료 코드 3)."""
+
+
+def detect_platform() -> str:
+    """sys.platform 을 돌려준다. 테스트가 DWC_PLATFORM_OVERRIDE 를 주입했으면 그 값을 쓴다.
+
+    허용하지 않는 값은 무시하지 않고 InputError 로 거부한다.
+    """
+    override = os.environ.get(PLATFORM_OVERRIDE_ENV)
+    if not override:
+        return sys.platform
+    if override not in PLATFORM_OVERRIDE_CHOICES:
+        raise InputError(f"{PLATFORM_OVERRIDE_ENV}: {', '.join(PLATFORM_OVERRIDE_CHOICES)} 중 하나여야 한다")
+    return override
 
 
 def default_settings_path() -> Path:
@@ -393,6 +421,18 @@ def main(argv: list[str] | None = None) -> int:
         target_dir = validate_target_dir(args.target_dir) if args.target_dir is not None else None
         memory_gb = parse_gb(args.memory_gb, "--memory-gb", allow_zero=False) if args.memory_gb is not None else None
         swap_gb = parse_gb(args.swap_gb, "--swap-gb", allow_zero=True) if args.swap_gb is not None else None
+        # 인자만 보고 알 수 있는 오류(2)는 여기까지다. 아래부터 파일을 읽으므로 그 전에 OS 를 확인한다.
+        if (args.patch_json, target_dir, memory_gb, swap_gb, args.auto_memory_reclaim) == (None,) * 5:
+            raise InputError(NOTHING_TO_CHANGE)
+        platform_name = detect_platform()
+        if platform_name != SUPPORTED_PLATFORM:
+            print(
+                f"오류: 지원하지 않는 OS다: {platform_name}\n"
+                "지원 OS: Windows 11(Docker Desktop). Docker Desktop 을 쓰는 Windows PC 의 "
+                "PowerShell 7 이나 Windows PowerShell 에서 다시 실행한다.",
+                file=sys.stderr,
+            )
+            return EXIT_UNSUPPORTED_OS
         patch = load_patch(args.patch_json) if args.patch_json is not None else None
 
         settings_requested: dict = dict(patch) if patch else {}
@@ -412,10 +452,7 @@ def main(argv: list[str] | None = None) -> int:
             wsl_updates.append(("experimental", "autoMemoryReclaim", args.auto_memory_reclaim))
 
         if not settings_requested and not wsl_updates:
-            raise InputError(
-                "변경할 항목이 없다: --patch-json, --target-dir, --memory-gb, --swap-gb, "
-                "--auto-memory-reclaim 중 하나 이상을 지정한다."
-            )
+            raise InputError(NOTHING_TO_CHANGE)
 
         # --- 계획 단계(쓰기 없음) ---
         settings_plan = None

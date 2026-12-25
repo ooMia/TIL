@@ -13,7 +13,7 @@
                   고정 외부 IP, 사설 Worker VM 옵션(enable_private_worker 기본 false,
                   worker_spot 기본 true, access_config 없음, 같은 존 var.zone, IAP SSH 전용),
                   tfvars.example 플레이스홀더
-  6. startup    : bash -n 구문 검사(있을 때), set -euo pipefail, git clone, docker compose up -d
+  6. startup    : bash -n 구문 검사, set -euo pipefail, git clone, docker compose up -d
   7. env        : infra/.env.example 필수 키와 플레이스홀더 값
   8. gitignore  : .env, *.tfstate*, .terraform/, *.tfvars, __pycache__/
   9. link       : 마크다운 상대 링크 대상 파일과 #앵커(제목 슬러그) 존재 확인
@@ -25,6 +25,7 @@
   0 ERROR 없음 (WARN·안내만 있을 수 있음)
   1 ERROR 있음
   2 준비 오류 (root 없음·잘못된 인자)
+  3 비지원 환경 (Linux 가 아니거나 bash 가 없음). 검사를 일부만 하고 통과로 끝내지 않는다.
 """
 
 from __future__ import annotations
@@ -33,6 +34,7 @@ import argparse
 import ipaddress
 import json
 import pathlib
+import platform
 import re
 import shutil
 import subprocess
@@ -569,7 +571,7 @@ def check_terraform(root: pathlib.Path, r: Report) -> None:
 # ---------------------------------------------------------------- startup.sh
 
 
-def check_startup(root: pathlib.Path, r: Report) -> None:
+def check_startup(root: pathlib.Path, r: Report, bash: str) -> None:
     rel = "infra/terraform/startup.sh"
     path = root / rel
     if not path.is_file():
@@ -587,11 +589,6 @@ def check_startup(root: pathlib.Path, r: Report) -> None:
         if needle not in text:
             r.error("startup", rel, None, f"필수 구문 '{label}' 이 없다")
 
-    bash = shutil.which("bash")
-    if not bash:
-        r.warn("startup", rel, None, "bash 가 없어 startup.sh 구문 검사(bash -n)를 건너뛰었다")
-        r.note("startup.sh: bash 미설치로 bash -n 미검증")
-        return
     proc = subprocess.run([bash, "-n", str(path)], capture_output=True, text=True)
     if proc.returncode != 0:
         msg = (proc.stderr or "구문 오류").strip().splitlines()
@@ -751,14 +748,45 @@ def check_markdown_links(root: pathlib.Path, r: Report) -> None:
 # ---------------------------------------------------------------- main
 
 
-def validate(root: pathlib.Path) -> Report:
+class UnsupportedEnvironment(Exception):
+    """모든 검사를 할 수 없는 환경(종료 코드 3)."""
+
+
+def detect_os() -> str:
+    """`uname -s` 결과를 돌려준다. uname 이 없는 환경(Windows 등)에서는 파이썬이 아는 이름을 쓴다."""
+    uname = shutil.which("uname")
+    if uname:
+        proc = subprocess.run([uname, "-s"], capture_output=True, text=True)
+        if proc.returncode == 0 and proc.stdout.strip():
+            return proc.stdout.strip()
+    return platform.system() or "확인 불가"
+
+
+def require_supported_environment() -> str:
+    """Linux 와 bash 를 확인하고 bash 경로를 돌려준다. 아니면 UnsupportedEnvironment 를 낸다."""
+    os_name = detect_os()
+    if os_name != "Linux":
+        raise UnsupportedEnvironment(
+            f"지원하지 않는 OS다: {os_name}\n"
+            "지원 OS: Linux(bash 필요). Linux VM, WSL, Linux CI 러너 가운데 한 곳에서 다시 실행한다."
+        )
+    bash = shutil.which("bash")
+    if not bash:
+        raise UnsupportedEnvironment(
+            "bash 가 없어 startup.sh 구문 검사(bash -n)를 할 수 없다\n"
+            "지원 환경: Linux + bash. bash 를 설치하거나 PATH 에 넣고 다시 실행한다."
+        )
+    return bash
+
+
+def validate(root: pathlib.Path, bash: str) -> Report:
     r = Report()
     check_files(root, r)
     check_leak(root, r)
     check_compose(root, r)
     check_caddyfile(root, r)
     check_terraform(root, r)
-    check_startup(root, r)
+    check_startup(root, r, bash)
     check_env(root, r)
     check_gitignore(root, r)
     check_markdown_links(root, r)
@@ -774,11 +802,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=pathlib.Path, default=DEFAULT_ROOT, help="플레이북 폴더 (기본: 이 스크립트의 상위 폴더)")
     parser.add_argument("--json", action="store_true", help="결과를 JSON 으로 출력")
     args = parser.parse_args(argv)
+    try:
+        bash = require_supported_environment()
+    except UnsupportedEnvironment as exc:
+        print(f"오류: {exc}", file=sys.stderr)
+        return 3
     root = args.root.resolve()
     if not root.is_dir():
         print(f"준비 오류: root 폴더가 없다: {root}", file=sys.stderr)
         return 2
-    report = validate(root)
+    report = validate(root, bash)
     ok = not report.errors
     if args.json:
         payload = {

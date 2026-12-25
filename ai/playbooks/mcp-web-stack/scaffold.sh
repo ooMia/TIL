@@ -25,7 +25,9 @@
 #   WITH_CRAWL4AI=0|1   DEPLOY_USER=<docker 그룹에 넣을 사용자>
 #   verify 전용: MCP_BASE_URL, MCP_BEARER_TOKEN
 #
-# 종료 코드: 0 성공, 1 실행·검증 실패, 2 사용법 오류
+# 지원 OS: Linux(Ubuntu/Debian, Rocky/RHEL 계열). 다른 OS에서는 --dry-run을 포함한 모든 모듈이
+#          시작 전에 멈춘다(--help와 사용법 오류 2는 어디서나 같다).
+# 종료 코드: 0 성공, 1 실행·검증 실패, 2 사용법 오류, 3 비지원 OS
 set -euo pipefail
 
 DRY_RUN=0
@@ -44,6 +46,11 @@ log() { printf '%s\n' "$*"; }
 die() {
   printf 'ERROR: %s\n' "$*" >&2
   exit 1
+}
+
+die_usage() {
+  printf 'ERROR: %s\n' "$*" >&2
+  exit 2
 }
 
 usage() {
@@ -422,13 +429,13 @@ while [ "$#" -gt 0 ]; do
     --all) ALL=1 ;;
     --with-crawl4ai) WITH_CRAWL4AI=1 ;;
     --swappiness)
-      [ "$#" -ge 2 ] || die "--swappiness requires a value"
+      [ "$#" -ge 2 ] || die_usage "--swappiness requires a value"
       SWAPPINESS="$2"
       shift
       ;;
     --swappiness=*) SWAPPINESS="${1#*=}" ;;
     --modules)
-      [ "$#" -ge 2 ] || die "--modules requires a value"
+      [ "$#" -ge 2 ] || die_usage "--modules requires a value"
       MODULES="${MODULES:+${MODULES},}$2"
       shift
       ;;
@@ -470,6 +477,15 @@ for m in "${mod_list[@]}"; do
     *) printf 'ERROR: unknown module: %s (allowed: swap,docker,stack,tunnel,ci,gcp,verify)\n' "$m" >&2; exit 2 ;;
   esac
 done
+
+# 첫 모듈을 실행하기 전에 한 번만 확인한다.
+os_name="$(uname -s 2>/dev/null || true)"
+if [ "$os_name" != "Linux" ]; then
+  printf 'ERROR: unsupported OS: %s\n' "${os_name:-unknown}" >&2
+  printf 'Supported: Linux (distro: Ubuntu/Debian or Rocky/RHEL family). Run this on the target Linux VM or in WSL.\n' >&2
+  exit 3
+fi
+
 seen=","
 ran=""
 for m in "${mod_list[@]}"; do

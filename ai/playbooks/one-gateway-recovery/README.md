@@ -195,6 +195,7 @@ python3 -m unittest discover -s ai/playbooks/one-gateway-recovery/scripts -p "te
 bash ai/playbooks/one-gateway-recovery/scripts/test-grow-root-disk.sh
 ```
 
+- 검증기는 Linux와 `bash`가 있어야 돈다. 없으면 일부 검사를 건너뛰지 않고 종료 코드 3으로 멈춘다. Windows PC에서는 WSL에서 실행한다.
 - 검증기는 Python 3 표준 라이브러리만 쓴다. 비밀값 패턴·실도메인·공인 IP·실제 이메일 누출, `docker-compose.yml` 의 `restart`/`healthcheck`, `Caddyfile` 구조·플레이스홀더, Terraform 리소스·방화벽 기본값, `startup.sh` 의 `bash -n` 구문, `.env.example`·`.gitignore` 를 정적으로 본다.
 - **한계 1 (도구 미설치)**: 이 플레이북을 작성한 환경에는 `terraform`, `docker`, `caddy` CLI 가 없어 `terraform validate`, `docker compose config`, `caddy validate` 를 실행하지 못했다. 검증기가 출력하는 안내 문구에도 미검증 도구를 남긴다. 도구가 있는 환경에서는 추가로 실행한다.
 - **한계 2 (정적 검사)**: 검증기는 텍스트·구조 패턴 검사이며 실제 기동, ACME 발급, Cloudflare 연결, 컨테이너가 응답하는지 확인하지 않는다. `bash -n` 도 구문만 본다.

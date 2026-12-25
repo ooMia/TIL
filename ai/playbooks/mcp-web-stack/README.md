@@ -101,7 +101,8 @@ bash ai/playbooks/mcp-web-stack/scaffold.sh --modules tunnel,ci,gcp
 ```
 
 - `--all`은 `swap,docker,stack,tunnel,ci,gcp,verify` 순서로 돈다.
-- `--modules`는 쉼표 구분 목록이며 여러 번 줄 수 있다. 모르는 이름이면 종료 코드 2로 멈춘다.
+- `--modules`는 쉼표 구분 목록이며 여러 번 줄 수 있다. 모르는 이름이거나 값이 없으면 종료 코드 2로 멈춘다.
+- Linux에서만 돈다. 다른 OS에서는 `verify`와 안내 모듈, `--dry-run`도 시작 전에 종료 코드 3으로 멈춘다. Windows PC에서는 WSL에서 실행한다.
 - `--dry-run`은 환경변수·root 권한 없이도 돈다. 실제 실행에서 `swap`·`docker`는 root가 필요하고, `verify`는 `MCP_BASE_URL`과 토큰이 필요하다.
 - 토큰은 절대 명령줄 인자나 화면에 출력하지 않는다. `verify`는 `Authorization: Bearer` 헤더로만 보낸다.
 
