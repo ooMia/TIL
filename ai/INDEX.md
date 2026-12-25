@@ -61,6 +61,7 @@
 | 다른 에이전트에 일을 맡기기 | [위임 7계명](CHARTER.md#6-오케스트레이터실행-에이전트-위임-7계명) · [직통 패턴](CHARTER.md#61-duet-전화-전달-게임-해소-planner--agent-bus--executor-직통-패턴) |
 | 새 에이전트 연결하고 등록하기 | [설정 절차](ONBOARDING.md#6-설정-절차-공통) · [등록 파일](agents/) |
 | 저장소를 처음부터 다시 세우기 | [1단계 지도 읽기](BOOTSTRAP.md#1단계--지도-읽기) · [4단계 검증 체계](BOOTSTRAP.md#4단계--검증-체계-세우기) |
+| 0→1 재건 리허설 실행·체크리스트 확인 | [rebuild-rehearsal](playbooks/rebuild-rehearsal/README.md) · [체크리스트 C-01–C-20](playbooks/rebuild-rehearsal/README.md#성공실패-체크리스트-c-01c-20) · [매니페스트](playbooks/rebuild-rehearsal/README.md#결정론적-매니페스트-rehearsal-manifestv1) |
 | 대규모 개편이 필요한지 판단하고 계획하기 | [개편 신호와 판단](MAINTENANCE.md#3-개편-신호와-판단) · [초기 계획](MAINTENANCE.md#4-개편의-초기-계획) |
 | 비용 따져 보기 | [비용·효율 기준](OWNER_PROFILE.md#4-비용--효율-finops) |
 | 작업 전후에 빠르게 점검하기 | [빠른 체크리스트](OWNER_PROFILE.md#7-에이전트용-빠른-체크리스트) |
