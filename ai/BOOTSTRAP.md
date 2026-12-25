@@ -16,6 +16,7 @@
 - `ai/CHARTER.md`(최상위 원칙) → `ai/OWNER_PROFILE.md`(판단 기준) → `AGENTS.md` → `ai/COLLABORATION.md` → `ai/ONBOARDING.md` 순서로 읽는다.
 - `ai/MAINTENANCE.md`(구조 관리와 대규모 개편)는 여러 영역을 함께 바꾸는 작업을 맡기 전에 읽는다.
 - `ai/VAULT_NAMING.md`(모든 금고 공통 표준 이름)를 읽는다.
+- `ai/GLOSSARY.md`(낯선 이름 → 맥락 진입점)를 훑어 용어와 첫 맥락을 안다.
 - `ai/playbooks/`의 목록과 각 `README.md` 앞머리를 훑어 무엇이 있는지 안다.
 - **B의 경우 — 생존본 모으기:**
   1. 맥락 보유자(사람·에이전트·로컬 클론·에이전트 메모리)에게서 생존 파일을 모은다. 기준: 루트 문서, `ai/` 전체, `.github/` 전체.
