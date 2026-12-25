@@ -64,6 +64,7 @@
 | 0→1 재건 리허설 실행·체크리스트 확인 | [rebuild-rehearsal](playbooks/rebuild-rehearsal/README.md) · [체크리스트 C-01–C-20](playbooks/rebuild-rehearsal/README.md#성공실패-체크리스트-c-01c-20) · [매니페스트](playbooks/rebuild-rehearsal/README.md#결정론적-매니페스트-rehearsal-manifestv1) |
 | 대규모 개편이 필요한지 판단하고 계획하기 | [개편 신호와 판단](MAINTENANCE.md#3-개편-신호와-판단) · [초기 계획](MAINTENANCE.md#4-개편의-초기-계획) |
 | 비용 따져 보기 | [비용·효율 기준](OWNER_PROFILE.md#4-비용--효율-finops) |
+| Claude 세션 사용량 줄이기 | [사용량 줄이기](agents/claude.md#사용량-줄이기) |
 | 작업 전후에 빠르게 점검하기 | [빠른 체크리스트](OWNER_PROFILE.md#7-에이전트용-빠른-체크리스트) |
 | Windows에서 비밀값 저장하고 읽기 | [DPAPI 스니펫](VAULT_NAMING.md#3-windows-powershell-dpapilocalvault-3줄-스니펫) |
 | 비밀값 이름 바꾸거나 지우기 | [안전 절차](VAULT_NAMING.md#4-이름-변경삭제-안전-절차-4단계) |
