@@ -129,7 +129,7 @@
 | 상태·DB·영속 스토리지·비밀값·내부망(VPC/IAP)·장시간 실행 | GCP | Cloudflare 프록시는 Proxy Read 125초·Write 30초, Workers CPU 10 ms 한계. GCP 는 디스크·IAM·Secret Manager(무료 활성 버전 6개)·IAP 를 한 곳에서 준다 |
 | 무거운 연산·GPU·실험적 MCP | 로컬 PC Docker + `cloudflared` Tunnel | 상시 VM 과금 `$0`. GPU 비용을 클라우드로 옮기지 않는다 |
 
-- 한도를 확인한 표는 [tts-edge-rollout 플레이북의 공식 한도 비교](playbooks/tts-edge-rollout/README.md#공식-한도-비교-2026-12-23-확인), GCP 요금 근거는 [one-gateway-recovery 플레이북](playbooks/one-gateway-recovery/README.md#공식-비용-근거)에 있다.
+- 한도를 확인한 표는 [tts-edge-rollout 플레이북의 공식 한도 비교](playbooks/tts-edge-rollout/README.md#공식-한도-비교), GCP 요금 근거는 [one-gateway-recovery 플레이북](playbooks/one-gateway-recovery/README.md#공식-비용-근거)에 있다.
 
 ## 5. 품질 · 협업 · 검증 기준
 
