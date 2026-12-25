@@ -32,6 +32,10 @@ when_dry_run() { # when_dry_run <이벤트> <주소>
   CLAUDE_ROUTINE_FIRE_URL="$2" CLAUDE_ROUTINE_TOKEN=secret-token bash "$relay" send --event "$tmp/$1.json" --event-name issue_comment \
     --adapter claude --dry-run >"$tmp/out" 2>"$tmp/err"; rc=$?
 }
+when_default() { # when_default <이벤트> <주소>: --live·--dry-run 없이 실행(기본 드라이런)
+  CLAUDE_ROUTINE_FIRE_URL="$2" CLAUDE_ROUTINE_TOKEN=secret-token bash "$relay" send --event "$tmp/$1.json" --event-name issue_comment \
+    --adapter claude >"$tmp/out" 2>"$tmp/err"; rc=$?
+}
 then_exit() { [ "$rc" -eq "$1" ] || { fail "종료 코드 $rc, 기대 $1"; sed 's/^/      | /' "$tmp/err"; }; }
 then_no_token() { ! grep -q 'secret-token' "$tmp/out" || fail "토큰이 출력에 보인다"; }
 
@@ -55,6 +59,13 @@ case_claude_json_escaping() {
   when_dry_run quirky "$FIRE_URL"
   then_exit 0; then_no_token
   tail -1 "$tmp/out" | jq -e '.text | endswith("by=a\"b\\c\nd")' >/dev/null || fail "본문 JSON 이스케이프"
+}
+case_claude_default_without_flag_is_dry_run() {
+  when_default plain "$FIRE_URL"
+  then_exit 0; then_no_token
+  printf '%s\n' "이벤트: $SUMMARY" "POST $FIRE_URL" 'Authorization: Bearer ***' \
+    'anthropic-beta: experimental-cc-routine-2026-04-01' 'anthropic-version: 2023-06-01' 'Content-Type: application/json' '' \
+    "{\"text\": \"$SUMMARY\"}" | cmp -s - "$tmp/out" || { fail "기본 드라이런 요청 모양이 다르다"; sed 's/^/      | /' "$tmp/out"; }
 }
 
 case_claude_not_ready_without_secrets() {

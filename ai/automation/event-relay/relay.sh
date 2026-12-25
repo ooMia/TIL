@@ -11,9 +11,11 @@
 #       본문 첫 줄이 `agent: <id>`(받는 에이전트 자신의 글).
 #   relay.sh summary --event <이벤트 JSON>
 #       보낼 한 줄 요약을 쓴다: `<이벤트>.<동작> thread=<스레드 링크> comment=<글 링크> by=<작성자>`
-#   relay.sh send --event <이벤트 JSON> --adapter <id> [--dry-run] [--max-attempts <n>] [--backoff <초>]
+#   relay.sh send --event <이벤트 JSON> --adapter <id> [--live] [--dry-run] [--max-attempts <n>] [--backoff <초>]
 #       요약을 어댑터의 adapter_send 로 넘긴다. 어댑터의 adapter_ready 가 실패하면(설정 전) 보내지 않고 0 으로
-#       끝난다. --dry-run 은 실제로 보내지 않고 요청을 표준 출력에 쓴다(비밀 값은 *** 로 가림).
+#       끝난다. 기본은 드라이런이다(2026-12-24 정책 변경, event-relay-policy-2026-12-24-01): --live 없이 실행하면
+#       실제로 보내지 않고 요청을 표준 출력에 쓴다(비밀 값은 *** 로 가림). 실제 전송은 --live 를 명시할 때만
+#       한다. --dry-run 은 호환을 위해 남긴다(기본값과 같음).
 #   relay.sh is-agent-post --agent <id>
 #       표준 입력의 본문이 그 에이전트의 글이면 0, 아니면 1.
 # 공통: --event-name <이름> (기본 $GITHUB_EVENT_NAME, 없으면 issue_comment), --adapter-dir <폴더> (기본 ./adapters)
@@ -142,7 +144,8 @@ cmd_send() {
   local text
   text="$(summary_line)"
   printf '이벤트: %s\n' "$text"
-  if [ "$dry" != 1 ] && ! adapter_ready; then
+  # 설정 전에는 드라이런이라도 보내지 않는다(설정 전 시험이 success 로 남는다).
+  if ! adapter_ready; then
     printf '어댑터 %s 의 설정이 없어 보내지 않음 (어댑터 머리말의 설정)\n' "$adapter"; return 0
   fi
   adapter_send "$text"
@@ -156,7 +159,7 @@ cmd_is_agent_post() {
 # ============================================================ 옵션
 sub="${1:-}"; [ $# -gt 0 ] && shift
 event="" event_name="${GITHUB_EVENT_NAME:-issue_comment}" agent="" allow="OWNER,MEMBER,COLLABORATOR"
-adapter="" adapter_dir="$here/adapters" adapter_app="" dry=0 max=4 wait_s=2
+adapter="" adapter_dir="$here/adapters" adapter_app="" dry=1 max=4 wait_s=2
 while [ $# -gt 0 ]; do
   case "$1" in
     --event) event="${2-}"; shift ;;
@@ -165,6 +168,7 @@ while [ $# -gt 0 ]; do
     --allow) allow="${2-}"; shift ;;
     --adapter) adapter="${2-}"; shift ;;
     --adapter-dir) adapter_dir="${2-}"; shift ;;
+    --live) dry=0 ;;
     --dry-run) dry=1 ;;
     --max-attempts) max="${2-}"; shift ;;
     --backoff) wait_s="${2-}"; shift ;;

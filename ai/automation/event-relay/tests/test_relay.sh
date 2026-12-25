@@ -86,10 +86,10 @@ failed=0
 fail() { failed=1; printf '    - %s\n' "$1"; }
 given_responses() { printf '%s\n' "$@" >"$tmp/codes" && : >"$tmp/log" && rm -f "$tmp/log.h"; }
 when_run() { "$@" >"$tmp/out" 2>"$tmp/err"; rc=$?; }
-when_send() { # when_send <어댑터> [옵션...]: 가짜 curl 로 보낸다
+when_send() { # when_send <어댑터> [옵션...]: 가짜 curl 로 보낸다(--live 명시)
   local a="$1"; shift
   when_run env FAKE_CODES="$tmp/codes" FAKE_LOG="$tmp/log" RELAY_CURL="$tmp/fakecurl" MOCK_URL="$URL" MOCK_TOKEN=secret-token \
-    bash "$relay" send --event "$tmp/member.json" --event-name issue_comment --adapter "$a" --adapter-dir "$tmp/adapters" --backoff 0 "$@"
+    bash "$relay" send --event "$tmp/member.json" --event-name issue_comment --adapter "$a" --adapter-dir "$tmp/adapters" --backoff 0 --live "$@"
 }
 then_exit() { [ "$rc" -eq "$1" ] || { fail "종료 코드 $rc, 기대 $1"; sed 's/^/      | /' "$tmp/err"; }; }
 then_stdout() { [ "$(cat "$tmp/out")" = "$1" ] || fail "표준 출력 '$(cat "$tmp/out")', 기대 '$1'"; }
@@ -153,15 +153,23 @@ case_send_adapter_not_ready_is_skipped() {
 case_send_adapter_owns_transport() {
   given_responses 200; : >"$tmp/local.out"
   when_run env FAKE_CODES="$tmp/codes" FAKE_LOG="$tmp/log" RELAY_CURL="$tmp/fakecurl" LOCAL_OUT="$tmp/local.out" \
-    bash "$relay" send --event "$tmp/member.json" --event-name issue_comment --adapter local --adapter-dir "$tmp/adapters"
+    bash "$relay" send --event "$tmp/member.json" --event-name issue_comment --adapter local --adapter-dir "$tmp/adapters" --live
   then_exit 0; then_stdout_has "보냄 (파일)"; then_calls 0
   [ "$(cat "$tmp/local.out")" = "$SUMMARY" ] || fail "어댑터가 받은 요약이 다르다"
 }
 case_send_missing_curl_is_config_error() {
   given_responses 200
-  when_run env RELAY_CURL="$tmp/no-such-curl" MOCK_URL="$URL" MOCK_TOKEN=t bash "$relay" send --event "$tmp/member.json" --adapter agent-a --adapter-dir "$tmp/adapters"
+  when_run env RELAY_CURL="$tmp/no-such-curl" MOCK_URL="$URL" MOCK_TOKEN=t bash "$relay" send --event "$tmp/member.json" --adapter agent-a --adapter-dir "$tmp/adapters" --live
   then_exit 3; then_stderr_has "가 필요하다"
 }
+case_send_default_is_dry_run() {
+  given_responses 200
+  when_run env FAKE_CODES="$tmp/codes" FAKE_LOG="$tmp/log" RELAY_CURL="$tmp/fakecurl" MOCK_URL="$URL" MOCK_TOKEN=secret-token \
+    bash "$relay" send --event "$tmp/member.json" --event-name issue_comment --adapter agent-a --adapter-dir "$tmp/adapters"
+  then_exit 0; then_calls 0
+  then_stdout_has "POST $URL"; then_stdout_has "X-Token: ***"; then_no_token_in "$tmp/out"
+}
+case_send_live_flag_sends_http() { given_responses 200; when_send agent-a; then_exit 0; then_calls 1; }
 case_send_ok_first_try() { given_responses 200; when_send agent-a; then_exit 0; then_calls 1; }
 case_send_retries_5xx() { given_responses 503 200; when_send agent-a; then_exit 0; then_calls 2; }
 case_send_retries_connection_error() { given_responses neterr 200; when_send agent-a; then_exit 0; then_calls 2; }
