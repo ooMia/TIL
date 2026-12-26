@@ -79,3 +79,4 @@
 | 경로 하드코딩 없이 환경변수 Alias 키로 통일하기 | [Alias 키 규칙·저장소 매핑](playbooks/paired-script-env-alias/README.md#alias-keys) · [크로스 셸 주입](playbooks/paired-script-env-alias/README.md#cross-shell) |
 | 요청 스크립트 뒤 전제를 한 번에 확인하기 | [Paired Script 계약](playbooks/paired-script-env-alias/README.md#paired-script-contract) · [에이전트 응답 체크리스트](playbooks/paired-script-env-alias/README.md#agent-checklist) |
 | 공개 저장소에 쓰면 안 되는 실값 구분하기 | [공개/비공개 경계](playbooks/paired-script-env-alias/README.md#public-private-boundary) |
+| 샌드박스 밖 로컬 환경을 한 번에 질문하고 최소 권한으로 검증하기 | [Information-First 체크리스트](playbooks/local-sandbox-validation/README.md#information-first) · [로컬 한정 샌드박스 접속](playbooks/local-sandbox-validation/README.md#sandbox-access) · [Nushell 0.118 함정 5선](playbooks/local-sandbox-validation/README.md#nushell-traps) |
