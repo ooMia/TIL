@@ -1,0 +1,164 @@
+{
+  "description": "Paired Script · 크로스 셸 환경변수 Alias 예시 스키마. 모든 값은 플레이스홀더다. 실제 경로·프로젝트 ID·토큰은 비공개 저장소 Variables·금고·로컬 프로파일에만 둔다.",
+  "schema_version": "1.0",
+  "scope": "example-scope",
+  "shells": {
+    "pwsh": {
+      "profile": "$PROFILE",
+      "marker_start": "# >>> example-scope aliases >>>",
+      "marker_end": "# <<< example-scope aliases <<<",
+      "value_store": "user_env"
+    },
+    "bash": {
+      "profile": "~/.bashrc",
+      "marker_start": "# >>> example-scope aliases >>>",
+      "marker_end": "# <<< example-scope aliases <<<",
+      "value_store": "~/.config/example-scope/aliases.env"
+    },
+    "zsh": {
+      "profile": "~/.zshrc",
+      "marker_start": "# >>> example-scope aliases >>>",
+      "marker_end": "# <<< example-scope aliases <<<",
+      "value_store": "~/.config/example-scope/aliases.env"
+    }
+  },
+  "env_file": {
+    "posix_path": "~/.config/example-scope/aliases.env",
+    "dir_mode": "0700",
+    "mode": "0600",
+    "format": "KEY=value 한 줄에 하나, 빈 줄과 # 주석 허용, 셸 확장 금지, 비밀값 금지"
+  },
+  "aliases": [
+    {
+      "name": "LOCAL_OPS_INFRA_DIR",
+      "kind": "var",
+      "required": true,
+      "storage": ["github_variables", "os_env"],
+      "example": "<workspace>/ops-infra",
+      "description": "운영 저장소 로컬 경로"
+    },
+    {
+      "name": "LOCAL_TIL_DIR",
+      "kind": "var",
+      "required": true,
+      "storage": ["github_variables", "os_env"],
+      "example": "<workspace>/TIL",
+      "description": "TIL 저장소 로컬 경로"
+    },
+    {
+      "name": "LOCAL_DATA_ROOT",
+      "kind": "var",
+      "required": true,
+      "storage": ["github_variables", "os_env"],
+      "example": "<data-root>",
+      "description": "로컬 데이터 루트"
+    },
+    {
+      "name": "LOCAL_TTS_ROOT",
+      "kind": "var",
+      "required": false,
+      "storage": ["github_variables", "os_env"],
+      "example": "<data-root>/tts",
+      "description": "TTS 데이터 루트(선택)"
+    },
+    {
+      "name": "GCP_PROJECT_ID",
+      "kind": "var",
+      "required": true,
+      "storage": ["github_variables", "os_env"],
+      "example": "example-gcp-project",
+      "description": "대상 GCP 프로젝트 ID"
+    },
+    {
+      "name": "GCP_PRIMARY_ZONE",
+      "kind": "var",
+      "required": true,
+      "storage": ["github_variables", "os_env"],
+      "example": "example-zone-a",
+      "description": "기본 영역(zone)"
+    },
+    {
+      "name": "GCP_B_ZONE",
+      "kind": "var",
+      "required": false,
+      "storage": ["github_variables", "os_env"],
+      "example": "example-zone-b",
+      "description": "보조 영역(zone)"
+    },
+    {
+      "name": "GCP_PRIMARY_INSTANCE",
+      "kind": "var",
+      "required": false,
+      "storage": ["github_variables", "os_env"],
+      "example": "example-gateway",
+      "description": "대표 인스턴스 이름"
+    },
+    {
+      "name": "GCP_V3_INSTANCE",
+      "kind": "var",
+      "required": false,
+      "storage": ["github_variables", "os_env"],
+      "example": "example-gateway-v3",
+      "description": "보조 인스턴스 이름"
+    },
+    {
+      "name": "CF_TUNNEL_GW_EDGE_NAME",
+      "kind": "var",
+      "required": false,
+      "storage": ["github_variables", "os_env"],
+      "example": "example-tunnel",
+      "description": "Cloudflare Named Tunnel 이름"
+    },
+    {
+      "name": "CF_TUNNEL_GW_LOCAL_HOST",
+      "kind": "var",
+      "required": false,
+      "storage": ["github_variables", "os_env"],
+      "example": "<local-host>",
+      "description": "터널이 가리키는 로컬 호스트"
+    },
+    {
+      "name": "AGENT_BUS_CODE_TOKEN",
+      "kind": "secret",
+      "required": true,
+      "storage": ["github_secrets", "vault"],
+      "description": "예시 비밀 키(이름만; 이름 규칙은 VAULT_NAMING.md §2). 값은 넣지 않고 마스킹 상태만 쓴다",
+      "mask": ["<set>", "<missing>", "<empty>"]
+    },
+    {
+      "name": "TIL_GITHUB_WEBHOOK_SECRET",
+      "kind": "secret",
+      "required": false,
+      "storage": ["github_secrets", "vault"],
+      "description": "예시 비밀 키(이름만; 이름 규칙은 VAULT_NAMING.md §2). 값은 넣지 않고 마스킹 상태만 쓴다",
+      "mask": ["<set>", "<missing>", "<empty>"]
+    }
+  ],
+  "tools": [
+    {"name": "git", "required": true},
+    {"name": "gh", "required": true},
+    {"name": "python3", "required": false},
+    {"name": "pwsh", "required": false},
+    {"name": "docker", "required": false},
+    {"name": "gcloud", "required": false},
+    {"name": "terraform", "required": false}
+  ],
+  "verify_result_example": {
+    "schema_version": "1.0",
+    "generated_at": "2026-01-01T00:00:00Z",
+    "ok": false,
+    "exit_code": 1,
+    "summary": {"pass": 7, "warn": 1, "fail": 1},
+    "checks": [
+      {"id": "tool.git", "label": "git", "status": "PASS", "detail": "2.x"},
+      {"id": "tool.gh", "label": "gh", "status": "PASS", "detail": "2.x"},
+      {"id": "tool.python3", "label": "python3 (선택)", "status": "WARN", "detail": "not found"},
+      {"id": "env.LOCAL_OPS_INFRA_DIR", "label": "LOCAL_OPS_INFRA_DIR", "status": "PASS", "detail": "<workspace>/ops-infra"},
+      {"id": "env.LOCAL_DATA_ROOT", "label": "LOCAL_DATA_ROOT", "status": "PASS", "detail": "<data-root>"},
+      {"id": "env.GCP_PROJECT_ID", "label": "GCP_PROJECT_ID", "status": "PASS", "detail": "example-gcp-project"},
+      {"id": "secret.AGENT_BUS_CODE_TOKEN", "label": "AGENT_BUS_CODE_TOKEN", "status": "FAIL", "detail": "<missing>"},
+      {"id": "secret.TIL_GITHUB_WEBHOOK_SECRET", "label": "TIL_GITHUB_WEBHOOK_SECRET", "status": "PASS", "detail": "<set>"},
+      {"id": "profile.zsh", "label": "~/.zshrc 마커 블록", "status": "PASS", "detail": "example-scope aliases 블록 있음"}
+    ]
+  }
+}
