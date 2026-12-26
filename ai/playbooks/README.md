@@ -21,6 +21,7 @@
 | [`mcp-web-ui-and-cf-tunnel`](mcp-web-ui-and-cf-tunnel/README.md) | MCP 실사용자 웹 스튜디오·Cloudflare 무료 Named Tunnel |
 | [`one-gateway-recovery`](one-gateway-recovery/README.md) | 1-Gateway 복구 중심 플레이북(Terraform + Docker Compose + Caddy) |
 | [`openrouter-reviewer`](openrouter-reviewer/README.md) | OpenRouter 무료 라우터 Webhook 리뷰어 |
+| [`paired-script-env-alias`](paired-script-env-alias/README.md) | Paired Script(`setup` ↔ `verify`)·크로스 셸 환경변수 Alias(`pwsh`·`bash`·`zsh`) |
 | [`rebuild-rehearsal`](rebuild-rehearsal/README.md) | 0→1 재건 리허설(사본 기반 드라이런·체크리스트·결정론 매니페스트) |
 | [`tts-edge-rollout`](tts-edge-rollout/README.md) | TTS 엣지 배포 3단계 사다리(Named Tunnel → Workers Free → GCP Caddy DNS-only) |
 | [`tts-vc-pipeline`](tts-vc-pipeline/README.md) | 내 목소리 TTS 데이터 준비와 평가 |

@@ -76,3 +76,6 @@
 | 사람은 SSO·에이전트는 금고로 인증 나누기 | [누가 어떻게 인증하는가](VAULT_NAMING.md#0-누가-어떻게-인증하는가-사람-실수-제거) |
 | TIL 문서 정합성 환류 점검하기 | [문서 정합성 환류 운영](OWNER_PROFILE.md#53-재사용-가능한-절차는-환류) |
 | 비밀값 이름 바꾸거나 지우기 | [안전 절차](VAULT_NAMING.md#4-이름-변경삭제-안전-절차-4단계) |
+| 경로 하드코딩 없이 환경변수 Alias 키로 통일하기 | [Alias 키 규칙·저장소 매핑](playbooks/paired-script-env-alias/README.md#alias-keys) · [크로스 셸 주입](playbooks/paired-script-env-alias/README.md#cross-shell) |
+| 요청 스크립트 뒤 전제를 한 번에 확인하기 | [Paired Script 계약](playbooks/paired-script-env-alias/README.md#paired-script-contract) · [에이전트 응답 체크리스트](playbooks/paired-script-env-alias/README.md#agent-checklist) |
+| 공개 저장소에 쓰면 안 되는 실값 구분하기 | [공개/비공개 경계](playbooks/paired-script-env-alias/README.md#public-private-boundary) |
