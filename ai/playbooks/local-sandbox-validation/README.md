@@ -1,12 +1,13 @@
 # 로컬 한정 샌드박스 검증 · Nushell 0.118 실측 함정 플레이북 (local-sandbox-validation)
 
-에이전트의 샌드박스 안에서 직접 실행할 수 없는 OS·런타임(Windows Native `pwsh`/`nu`, Windows DPAPI, 로컬 GPU 등)을 **추측 명령 왕복으로 사후 디버깅하지 않도록**, 세 가지를 한 폴더에 모은 모듈형 플레이북이다.
+에이전트의 샌드박스 안에서 직접 실행할 수 없는 OS·런타임(Windows Native `pwsh`/`nu`, Windows DPAPI, 로컬 GPU 등)을 **추측 명령 왕복으로 사후 디버깅하지 않도록**, 네 가지를 한 폴더에 모은 모듈형 플레이북이다.
 
 1. **Information-First** — 내부에서 실행·검증할 수 없는 환경은 추측 명령을 여러 번 던지지 않고, 필요한 환경 팩트를 **한 번에 구체적으로** 요청한다([§2](#information-first)).
-2. **로컬 한정 샌드박스 접속(최소 권한)** — 사용자가 허용한 **단일 디렉터리(`<sandbox-dir>`) 안**에서만 실험·검증하도록 전송·인증·계정·경로 경계를 설계한다([§3](#sandbox-access)).
-3. **Nushell 0.118 + Windows Native 실측 함정 5선** — 2026-12-26에 실환경에서 확인한 증상·원인·해결책([§5](#nushell-traps)).
+2. **로컬 한정 샌드박스 접속(최소 권한)** — 권장 아키텍처는 **Docker Sandboxes(`sbx`) microVM + Tailscale SSH**(OpenSSH `sshd` 불필요)다. `<sandbox-workspace>` 한 폴더만 마운트한 microVM 안에서만 실험·검증하고, 전송(tailnet)·ACL·`sbx` 네트워크 정책·계정·경로 경계를 겹쳐 닫는다([§3](#sandbox-access), [§3.1](#sbx-microvm)).
+3. **Tailscale Auth Key 생명주기 자동화(Nushell 단일 스택)** — OAuth client로 Auth Key를 **발급(`new-ts-authkey`) · 목록(`list-ts-authkeys`) · 폐기(`revoke-ts-authkey`) · 교체(`rotate-ts-authkey`)** 한다. Nushell 내장 `http post`/`http get`/`http delete`만 쓰므로 Go가 필요 없다([§3.4](#tailscale-authkey)).
+4. **Nushell 0.118 + Windows Native 실측 함정 6선** — 2026-12-26에 실환경에서 확인한 증상·원인·해결책([§5](#nushell-traps)).
 
-> **개인정보·실값 없음.** 이 폴더의 경로·키 이름·호스트·계정은 전부 플레이스홀더다: `<sandbox-dir>`, `<sandbox-user>`, `<sandbox-host>`, `<tunnel-host>`, `<plugin>`, `EXAMPLE_KEY`, `ENV_VAR`. 개인 PC 실경로(`<drive>:\...`, `<user-home>\...`), 실제 비밀키 이름 목록, 실제 프로젝트 ID·IP·도메인·이메일은 공개 저장소에 쓰지 않는다([§6](#public-private-boundary)).
+> **개인정보·실값 없음.** 이 폴더의 경로·키 이름·호스트·계정은 전부 플레이스홀더다: `<sandbox-workspace>`, `<sandbox-dir>`, `<sandbox-name>`, `<sandbox-user>`, `<sandbox-host>`, `<agent-host>`, `<host-drive>`, `<vault-dir>`, `<tunnel-host>`, `<plugin>`, `<client_id>`, `<client_secret>`, `EXAMPLE_KEY`, `ENV_VAR`. 개인 PC 실경로(`<drive>:\...`, `<user-home>\...`), 실제 tailnet 도메인·Tailscale IP, 실제 OAuth/Auth Key 값, 실제 비밀키 이름 목록, 실제 프로젝트 ID·이메일은 공개 저장소에 쓰지 않는다([§6](#public-private-boundary)).
 
 ## 모듈 지도
 
@@ -14,11 +15,14 @@
 | --- | --- | --- |
 | 목적·적용 조건·안티패턴 | 언제 쓰고, 무엇을 없애는가 | [§1](#purpose) |
 | Information-First 체크리스트 | 한 번에 받아올 최소 환경 팩트 4종과 질문 템플릿 | [§2](#information-first) |
-| 로컬 한정 샌드박스 접속 | 전송·인증·계정/경로 경계·금지선·감사/종료 | [§3](#sandbox-access) |
+| 로컬 한정 샌드박스 접속 | 격리 계층·전송·인증·계정/경로·금지선·감사/종료 | [§3](#sandbox-access) |
+| 권장 아키텍처: `sbx` microVM + Tailscale SSH | 호스트/VM 실측 스펙·네트워크 정책·ACL 예시·실측 검증 결과 | [§3.1](#sbx-microvm) |
+| 대안: 호스트 `sshd` + tailnet/Cloudflare | `sshd_config`·`authorized_keys`·`icacls` 최소 예시 | [§3.2](#host-sshd) |
+| Tailscale Auth Key 생명주기(OAuth·Nushell) | `new`/`list`/`revoke`/`rotate-ts-authkey`, 비밀값 보호 | [§3.4](#tailscale-authkey) |
 | 사전 질문 체크리스트 | 사용자·PC 에이전트가 먼저 답할 것 | [§4](#preflight-questions) |
-| Nushell 0.118 함정 5선 | 2026-12-26 실측: 증상 → 원인 → 해결 → 확인 | [§5](#nushell-traps) |
+| Nushell 0.118 함정 6선 | 2026-12-26 실측: 증상 → 원인 → 해결 → 확인 | [§5](#nushell-traps) |
 | 공개/비공개 경계 | 공개 저장소에 남기지 않는 값 | [§6](#public-private-boundary) |
-| 빠른 시작 | 접속 확인·실험·회수 호출 형태 | [§7](#quick-start) |
+| 빠른 시작 (`sbx-bootstrap`) | 기동 → 정책 → Tailscale 설치 → 키 발급 → Tailscale SSH → 검증 → 회수 | [§7](#quick-start) |
 | 공식 근거 | 확인한 공식 문서와 사실 | [§8](#sources) |
 | 한계·확인 안 함 | 다루지 않는 것 | [§9](#limits) |
 
@@ -28,19 +32,20 @@
 ### 목적
 
 - 샌드박스에서 실행할 수 없는 환경은 **질문을 먼저** 하고, 질문에는 다른 에이전트(PC 쪽)가 대신 답할 수 있을 만큼 구체적인 명령과 기대 출력을 붙인다.
-- 로컬 확인이 필요할 때는 **사용자가 허용한 디렉터리 1개**만 열고, 나머지는 권한·경로·네트워크 세 층에서 닫는다.
-- 실측으로 확인한 셸·플러그인 함정은 같은 실수를 되풀이하지 않도록 기록한다.
+- 로컬 확인이 필요할 때는 **사용자가 허용한 워크스페이스 `<sandbox-workspace>` 1개만 마운트한 `sbx` microVM**만 열고, 나머지는 격리·권한·경로·네트워크 네 층에서 닫는다.
+- 실측으로 확인한 셸·플러그인·격리 함정은 같은 실수를 되풀이하지 않도록 기록한다.
 
 ### 적용 조건 (이럴 때 쓴다)
 
 - Windows Native `pwsh`/`nu`, DPAPI, 로컬 GPU, 데스크톱 앱처럼 **샌드박스 밖에서만 실행**되는 검증이 필요할 때
 - 사용자가 만든 로컬 산출물(플러그인 빌드, 암호문, 로그)을 실환경에서 확인해야 할 때
+- 다른 에이전트가 사용자 PC에서 **실험·검증만 하도록** 최소 권한 통로를 열어야 할 때
 - "이 명령이 왜 실패했는지"를 추측으로 여러 번 되묻고 있을 때 — **멈추고 Information-First 질문으로 전환한다**
 
 ### 적용하지 않을 때
 
 - 샌드박스 안에서 그대로 실행·검증할 수 있는 작업(파일 편집, GitHub API, 테스트 실행)
-- 사람이 직접 해야 하는 결정·승인(비밀값 값 공개, 계정 비밀번호, 결제) — 이 플레이북은 **최소 권한 검증 통로**만 다루고, 비밀값 **값 자체**는 다루지 않는다
+- 사람이 직접 해야 하는 결정·승인(비밀값 값 공개, 계정 비밀번호, 결제) — 이 플레이북은 **최소 권한 검증 통로**와 키 생명주기만 다루고, 비밀값 **값 자체**를 문서·로그에 남기지 않는다
 
 ### 안티패턴 (이 플레이북이 없애려는 것)
 
@@ -48,9 +53,11 @@
 | --- | --- | --- |
 | 추측 명령을 여러 차례 던지며 사후 디버깅 | 사용자·PC 에이전트와의 왕복이 길어지고, 틀린 명령이 비밀값 노출 사고로 이어질 수 있다 | [§2](#information-first) Information-First 질문 한 묶음 |
 | 질문마다 정보를 하나씩 핑퐁 | 버전·OS·에러 원문이 한 번에 모이지 않아 진단이 느리다 | 4종 팩트(OS/셸 버전·도구 버전·에러 원문·경로 존재)를 한 번에 묻는다 |
+| 호스트 PC에 에이전트를 직접 들임(`sshd` 셸) | 경로 안내만으로는 Windows DPAPI 금고·브라우저 프로필·다른 프로젝트를 커널 수준에서 막기 어렵다 | [`sbx` microVM + 단일 워크스페이스 마운트](#sbx-microvm) |
 | 공유기 포트포워딩·DMZ로 22번 공개 | 스캔·무차별 대입에 바로 노출된다 | Tailscale tailnet 또는 Cloudflare Access+Tunnel([§3](#sandbox-access)) |
-| 비밀번호 인증·메인 로그인 계정 사용 | 유출 시 개인 계정 전체가 열린다 | Ed25519 키 전용 + 전용 비권한 계정 + `<sandbox-dir>` 경계 |
-| 비밀값을 명령 인자·화면·로그에 출력 | 셸 히스토리·터미널 버퍼·에이전트 기록에 남는다 | 값은 파이프로만 흐르게 하고, 판정은 `<set>`/`<missing>`·길이·`true/false` |
+| 비밀번호 인증·메인 로그인 계정 사용 | 유출 시 개인 계정 전체가 열린다 | Tailscale SSH(`autogroup:nonroot`) 또는 Ed25519 키 전용 + 전용 계정 + `<sandbox-workspace>` 경계 |
+| 장기 Auth Key 하나를 계속 재사용 | 유출 시 90일 내내 새 노드 등록이 가능하다 | OAuth client로 단기·일회용 키를 발급·폐기·교체([§3.4](#tailscale-authkey)) |
+| 비밀값을 명령 인자·화면·로그에 출력 | 셸 히스토리·터미널 버퍼·에이전트 기록에 남는다 | 값은 `let`·파이프·환경변수(`--auth-key="$TS_KEY"`·`sbx exec -e`)로만 흐르게 하고, 판정은 `<set>`/`<missing>`·길이·`true/false` |
 | `catch { false }`로 에러를 삼킴 | 원인 추적 불가 | `catch {\|e\| $e.msg }`로 메시지만 받는다([§5.5](#nushell-trap-5)) |
 | 검증 없이 "됐을 겁니다"로 다음 단계 | 실패를 늦게 알게 된다 | 성공 기준(기대 출력)을 적고 출력을 받아 판정 |
 
@@ -106,32 +113,172 @@
 
 ### 목표
 
-사용자가 허용한 **특정 디렉터리 `<sandbox-dir>` 안**에서만 실험·검증할 수 있게 한다. 열지 않아도 되는 것은 네트워크·인증·계정·경로 네 층에서 닫는다.
+사용자가 허용한 **워크스페이스 `<sandbox-workspace>` 1개**만 마운트한 격리 환경에서만 실험·검증할 수 있게 한다. 열지 않아도 되는 것은 격리·전송·인증·계정·경로·네트워크 층에서 닫는다.
 
 ### 계층별 설계
 
 | 계층 | 선택지 | 해야 하는 것 | 하지 않는 것 |
 | --- | --- | --- | --- |
+| **격리** | **Docker Sandboxes(`sbx`) microVM(권장)** · 호스트 `sshd`(대안) | 워크스페이스 `<sandbox-workspace>` 단독 마운트, `Ports: none published`·`Secrets: none`·`MCP servers: none`, 활성 세션 유지 | 호스트 PC에 `sshd` 셸 직접 개방, 탐색기 드라이브 전체 마운트, VM에 비밀값 주입 |
 | **전송** | A. **Tailscale** tailnet · B. **Cloudflare Access + Tunnel** (`cloudflared`) | tailnet 안 또는 Access 정책 뒤에서만 SSH에 도달. Cloudflare Tunnel은 **아웃바운드 전용** 연결 | 공개 인터넷에 22 노출, 공유기 포트포워딩·UPnP·DMZ, `0.0.0.0` 바인딩 |
-| **인증** | **Ed25519 키 전용** (또는 Access for Infrastructure 단기 인증서) | `ssh-keygen -t ed25519`, `PasswordAuthentication no`, `PubkeyAuthentication yes`, `AuthenticationMethods publickey`, `authorized_keys`에 `restrict`·`from=`·`command=` | 비밀번호·키보드 대화형 인증, 메인 계정 키 공유, 재사용하는 장기 키 |
-| **계정** | 전용 비권한 계정 `<sandbox-user>` | 관리자 권한 없음, 홈·ACL을 `<sandbox-dir>` 중심으로 제한 | 개인 로그인 계정으로 접속, 관리자 그룹 소속 |
-| **경로 경계** | OS ACL + (선택) `ForceCommand`/`ChrootDirectory` | `<sandbox-dir>`만 읽기·쓰기, 시작 `cwd` 고정 | 사용자 홈 전체·다른 프로젝트 폴더 접근 |
-| **감사·종료** | 세션 기록 + 즉시 폐기 | 명령 로그·세션 기록, 작업 끝나면 키 줄 삭제·계정 비활성·ACL 회수 | 로그에 비밀값 기록, 키 방치 |
+| **인증** | **Tailscale SSH**(`tailscale up --ssh`, `autogroup:nonroot`) 또는 **Ed25519 키 전용**(호스트 `sshd` 대안) | Tailscale ACL `ssh.action=accept`·`users: autogroup:nonroot`; Ed25519라면 `PasswordAuthentication no`, `AuthenticationMethods publickey`, `authorized_keys`에 `restrict`·`from=`·`command=` | 비밀번호·키보드 대화형 인증, 메인 계정 키 공유, 재사용하는 장기 키 |
+| **계정** | 전용 비권한 계정 `<sandbox-user>` (`sbx` `shell` 킷은 기본 `agent`, `uid=1000`) | 관리자 권한 없음, 홈을 워크스페이스 중심으로 사용 | 개인 로그인 계정으로 접속 |
+| **경로 경계** | microVM 파일시스템 + `<sandbox-workspace>` 단독 마운트 · (대안) OS ACL + `ForceCommand` | `<sandbox-workspace>`만 읽기·쓰기, 시작 `cwd` 고정 | 사용자 홈 전체·다른 프로젝트 폴더·호스트 드라이브 접근 |
+| **네트워크** | `sbx` 정책(`default-deny-all` fallback + Tailscale 전용 규칙) + tailnet ACL | 최소 호스트·포트만 허용(`tag:agent → tag:sandbox tcp:22` 단방향) | `balanced` 기본 허용을 그대로 둔 채 인터넷 전면 개방, 역방향·`:443` 허용 |
+| **감사·종료** | 세션 기록 + 즉시 폐기 | Auth Key 폐기(`revoke-ts-authkey`), microVM 정지·제거(`sbx stop`/`sbx rm`), 호스트 `sshd` 대안이면 키 줄 삭제·계정 비활성·ACL 회수 | 로그에 비밀값 기록, 키 방치 |
 
-### A. Tailscale 경로
+<a id="sbx-microvm"></a>
+### 3.1 권장 아키텍처 — Docker Sandboxes(`sbx`) microVM + Tailscale SSH (2026-12-26~27 실측)
+
+호스트 OS의 `sshd`에 에이전트를 직접 들이는 대신 **`sbx` microVM을 격리 계층**으로 쓴다. VM 안에는 OpenSSH `sshd`를 띄우지 않고, VM 안에서 띄운 `tailscaled`의 `--ssh`(Tailscale SSH)가 `tcp:22`를 직접 처리한다.
+
+#### 실측 스펙
+
+| 항목 | 실측값 (2026-12-26~27) |
+| --- | --- |
+| CLI·데몬 | `sbx v0.57.0` (`sbx create` · `sbx exec` · `sbx inspect` · `sbx policy`) |
+| 에이전트·킷 | `shell` (agent-less Bash 로그인 셸) · 이미지 `docker.io/sbx/shell` |
+| VM OS·커널 | Docker Hardened Images / Debian GNU/Linux `13 (trixie)` · microVM 커널 `7.0.14-sailor.15-x86_64-4k` (`uname -a`) |
+| `/dev/net/tun` | **없음** → `tailscaled --tun=userspace-networking` 필수 |
+| 기본 도구 | `bash`·`git`·`python3`·`docker`·`curl`·`jq` (미설치: `node`·`npm`·`nu`·`cargo`) |
+| VM 계정 | `agent` (`uid=1000`, 비-root, 그룹 `sudo`·`docker` — 일회용 microVM 안이라 호스트 영향 없음) |
+| 호스트 마운트 | `<sandbox-workspace>` → VM 내부 경로 **단 1개만** |
+| 노출 | `Ports: none published` · `Secrets: none` · `MCP servers: none` |
+| VM 안 Tailscale | `tailscaled 1.106.8` userspace + `--ssh`, 태그 `tag:sandbox` |
+| OpenSSH `sshd` | **불필요** (`tailscaled be-child ssh-monitor --uid=1000 … --local-user=agent` 프로세스로 확인) |
+
+#### 호스트 준비 (Windows, 공식 문서 기준)
+
+- Windows 11 + 64-bit x86 CPU + **Windows Hypervisor Platform** 활성화(`Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All`). `sbx`는 Docker Desktop·Docker Engine 없이 설치한다.
+- 설치: `winget install -h Docker.sbx` → `sbx login` → `sbx create --name <sandbox-name> shell <sandbox-workspace>` → `sbx inspect <sandbox-name>`.
+- **성공 기준**: `sbx inspect`에 `Ports: none published` · `Secrets: none` · `MCP servers: none` · `Sessions: 1`(활성 세션 유지) · `Configured host mounts: <sandbox-workspace>` 1개만 보인다.
+
+#### VM 내부에 Tailscale 설치 (Debian 13 · 실측 성공 명령)
+
+Docker Hardened Images Debian 13 microVM 안에는 `tailscale`이 기본 설치돼 있지 않다. 아래는 2026-12-27 VM 안에서 **실제로 성공한 apt 명령**이다(사전 조건: `/etc/apt/sources.list.d/tailscale.list` Tailscale apt 저장소 목록이 준비된 상태 — 이 목록을 만든 경로는 확인 안 함).
+
+```bash
+# VM 내부 (sbx exec <sandbox-name> bash -lc '...')
+# apt 캐시를 VM 워크스페이스($PWD/.cache/apt) 안에 두어 호스트가 아닌 VM 안에만 쌓이게 한다
+set -e
+mkdir -p ./.cache/apt/partial
+sudo apt-get update \
+  -o Dir::Etc::sourcelist="sources.list.d/tailscale.list" \
+  -o Dir::Etc::sourceparts="-" \
+  -o APT::Get::List-Cleanup="0"
+sudo apt-get install -y \
+  -o Dir::Cache::archives="$PWD/.cache/apt" \
+  tailscale tailscale-archive-keyring
+```
+
+- 이미 설치돼 있으면 건너뛴다(`if ! command -v tailscale >/dev/null 2>&1; then … fi` — `sbx-ts-install`([§7](#quick-start))).
+- `*.tailscale.com` TCP 허용 규칙(`pkgs.tailscale.com` 포함)과 `default-os-packages`(Debian 저장소) 허용 묶음 안에서 설치된다.
+
+#### VM 내부에서 `tailscaled` + Tailscale SSH 기동
+
+```bash
+# VM 내부 (sbx exec <sandbox-name> bash -lc '...') — /dev/net/tun 이 없으므로 userspace 모드
+sudo mkdir -p /var/lib/tailscale /var/run/tailscale
+sudo nohup tailscaled --tun=userspace-networking \
+  --state=/var/lib/tailscale/tailscaled.state \
+  --socket=/var/run/tailscale/tailscaled.sock >/tmp/tailscaled.log 2>&1 </dev/null &
+
+# --ssh · --advertise-tags 는 tailscaled 가 아니라 tailscale up 의 플래그다
+# 키는 리터럴이 아니라 환경변수($TS_AUTH_KEY)로만 참조한다
+sudo tailscale --socket=/var/run/tailscale/tailscaled.sock up \
+  --auth-key="$TS_AUTH_KEY" --hostname="<sandbox-host>" \
+  --ssh --advertise-tags="tag:sandbox" --timeout=30s
+
+sudo tailscale --socket=/var/run/tailscale/tailscaled.sock status
+```
+
+- **비밀값 전달 표준(기본):** `--auth-key="..."`에 키를 **리터럴로 쓰지 않는다.** 호스트 DPAPI 금고(`ops-secret` 등) → 환경변수 주입 → 1회 명령 실행의 형태로, 명령에는 항상 **`--auth-key="$TS_AUTH_KEY"`**(또는 `$TS_KEY`)처럼 환경변수 이름만 쓴다. 호스트에서는 `sbx exec -e TS_AUTH_KEY`(값이 아닌 **이름**만 넘김 — sbx 0.39.0+)로 VM에 전달한다. 명령줄·파일·셸 히스토리·로그에 평문 0바이트 → 환류·마스킹 작업이 필요 없다.
+- **수명주기 주의:** `sbx`는 활성 세션이 0이 되면 자동 정지된다(공식 문서: 세션이 없으면 정지, 실측 `Sessions: 1`). **VM을 다시 띄우면 내부 `tailscaled`도 다시 띄워야 한다** → `sbx-ts-start`로 한 줄 자동화([§7](#quick-start)).
+- 참고: `sbx`는 `create` 뒤 세션이 없으면 정지 상태이므로, 재기동은 `sbx exec`(정지된 샌드박스를 먼저 시작) 또는 `sbx run`으로 한다.
+
+#### 네트워크 정책 (`sbx` 로컬 정책 — 실측)
+
+- `sbx policy ls <sandbox-name>` 실측: **`fallback: deny when no rule decides from default-deny-all`** + `allow 199 hosts from … local-policy`.
+- 199개 허용 = **`balanced` 프리셋 기본 6묶음** (`default-ai-services` · `default-package-managers` · `default-code-and-containers` · `default-cloud-infrastructure` · `default-os-packages` · `default-cert-validation`) + **Tailscale 전용 5규칙**(sandbox-scoped):
+
+```nu
+# 실행 환경: Windows Native Nushell · cwd 무관 — `<sandbox-name>`은 실제 이름으로 치환
+sbx policy allow network "*.tailscale.com" --protocol tcp --sandbox <sandbox-name>
+sbx policy allow network "*.tailscale.io"  --protocol tcp --sandbox <sandbox-name>
+sbx policy allow network "tailscale.com"   --protocol tcp,udp --sandbox <sandbox-name>
+sbx policy allow network "*.tailscale.com" --protocol udp --sandbox <sandbox-name>
+sbx policy allow network "*.tailscale.io"  --protocol udp --sandbox <sandbox-name>
+sbx policy ls <sandbox-name>
+```
+
+- **UDP 주의(공식 문서):** 로컬 샌드박스의 UDP egress는 실험 기능이며 기본 꺼짐이다. UDP 규칙을 쓰려면 `sbx settings set platform.allowExperimentalFeatures true` · `sbx settings set feature.udp-egress true`가 필요하다. TCP 3규칙만으로도 DERP(TCP 443) 경유 연결은 성립한다(실측: direct 연결은 미성립, `DERP(tok)` 경유 131ms).
+- **더 엄격히 잠그려면:** `balanced`를 끄고(프리셋 Locked Down = `sbx policy init deny-all`) 작업에 필요한 레지스트리·Tailscale 규칙만 추가한다. 프리셋은 `sbx policy init allow-all|balanced|deny-all`로 최초 1회 정하고, 이미 정한 뒤 바꾸려면 `sbx policy reset`(모든 로컬 정책을 비우고 다시 시작) 또는 `sbx policy rm network`로 개별 규칙을 뺀다(공식 문서). `balanced`가 켜져 있으면 AI 서비스·패키지 매니저 등 194개 호스트가 열린 상태이므로, 실험 밖으로 나가지 않게 하려면 Locked Down에서 시작하는 편이 낫다.
+
+#### ACL 경계 (Tailscale, 예시 JSON)
+
+```json
+{
+  "tagOwners": {
+    "tag:agent": ["autogroup:admin"],
+    "tag:sandbox": ["autogroup:admin"]
+  },
+  "grants": [
+    {"src": ["autogroup:member"], "dst": ["autogroup:self", "tag:sandbox"], "ip": ["*"]},
+    {"src": ["tag:agent"], "dst": ["tag:sandbox"], "ip": ["tcp:22"]}
+  ],
+  "ssh": [
+    {
+      "action": "accept",
+      "src": ["autogroup:member", "tag:agent"],
+      "dst": ["tag:sandbox"],
+      "users": ["autogroup:nonroot"]
+    }
+  ],
+  "tests": [
+    {"src": "tag:agent", "accept": ["tag:sandbox:22"], "deny": ["tag:sandbox:443"]},
+    {"src": "tag:sandbox", "deny": ["tag:agent:22"]}
+  ]
+}
+```
+
+- **`tag:agent` → `tag:sandbox` `tcp:22` 단방향만** 허용한다. `:443` 및 역방향 `tag:sandbox → tag:agent:22`는 차단하고, `tests`로 저장 시 확인한다.
+- Tailscale SSH는 `action: accept`, `users: ["autogroup:nonroot"]`로 **비-root 계정(`<sandbox-user>`)만** 연다.
+- `autogroup:member` → `tag:sandbox` `*` 규칙은 tailnet 구성원의 운영용 접근이다. 구성원도 막고 싶으면 이 규칙을 빼고 필요한 `tag:*`만 남긴다.
+
+#### 실측 검증 결과 (에이전트 → `sbx` microVM)
+
+에이전트 측도 `/dev/net/tun`이 없어 **userspace `tailscaled` + SOCKS5(`127.0.0.1:1055`)** 로 붙었다.
+
+| 검증 항목 | 결과 | 실측 근거 |
+| --- | --- | --- |
+| `tag:agent` → `tag:sandbox` `tcp:22` (IP·MagicDNS) | **허용** | SOCKS5 경유 `socks_rep=0`, 배너 `SSH-2.0-Tailscale` |
+| `tcp:443` | **차단** | `socks_rep=1` |
+| Tailscale SSH 로그인 (`<sandbox-user>@<sandbox-host>`) | **성공** | 시스템 `ssh` 없이 Python `paramiko` `auth_none` → `AUTH OK: True`, `exit 0` · `uid=1000(agent)` · `pwd=/home/agent` |
+| 호스트 드라이브 | **격리** | `/mnt/<host-drive>` → `No such file or directory` |
+| 호스트 DPAPI 금고 | **격리** | `<vault-dir>` → `No such file or directory` |
+| 외부 인터넷 | **차단** | `curl https://example.com` → `Could not resolve host` · `HTTP=000` |
+| 피어 연결 | DERP 경유 | `pong from <sandbox-host> via DERP(tok) in 131ms` (direct 미성립) |
+
+- `paramiko`는 시스템 `ssh` 바이너리가 없는 에이전트 환경에서도 SOCKS5 소켓을 그대로 `paramiko.Transport`에 넘겨 `auth_none`으로 Tailscale SSH에 로그인한다([§7](#quick-start) C).
+
+<a id="host-sshd"></a>
+### 3.2 대안 — 호스트 `sshd` + tailnet / Cloudflare Access + Tunnel
+
+`sbx` microVM을 쓸 수 없을 때만 쓰는 대안이다. 호스트 `sshd` 직접 셸은 경로 안내만으로 민감 경로를 커널 수준에서 막기 어렵다는 점을 전제로, 최소한 전송·인증·계정·경로를 겹쳐 건다.
+
+#### A. Tailscale 경로
 
 - Tailscale은 tailnet(WireGuard) 안에서만 기기에 도달한다. Windows에서는 **일반 OpenSSH Server를 tailnet 인터페이스로만** 열고, Tailscale ACL로 접속 가능한 소스 기기를 제한한다.
-- **Tailscale SSH 서버는 Linux와 macOS(open-source `tailscaled`)만 지원한다**(2026-01 공식 문서 기준). Windows는 Tailscale SSH 서버가 될 수 없으므로 `sshd` + tailnet 조합을 쓴다.
+- **Tailscale SSH 서버는 Linux와 macOS(open-source `tailscaled`)만 지원한다**(2026-01 공식 문서 기준). Windows 호스트를 Tailscale SSH 서버로 만들 수 없으므로 `sshd` + tailnet 조합을 쓴다. (Linux/macOS 호스트라면 `tailscale up --ssh`가 Tailscale SSH 서버를 제공한다.)
 - 방화벽 인바운드 규칙도 tailnet 인터페이스(예: Tailscale 어댑터)로만 좁힌다. tailnet 밖 주소에서 22에 닿지 않는지 실측한다.
-- Tailscale SSH를 쓸 수 있는 환경(Linux/macOS)에서는 tailnet에서만 22를 점유하고, 세션 기록(SSH recording)을 켤 수 있다.
 
-### B. Cloudflare Access + Tunnel 경로
+#### B. Cloudflare Access + Tunnel 경로
 
 - `cloudflared`가 Cloudflare 글로벌 네트워크로 **아웃바운드 연결만** 맺으므로 인바운드 포트를 열지 않는다. 공유기 포트포워딩이 필요 없다.
 - SSH는 Tunnel의 공개 호스트명(`<tunnel-host>`)에 매핑하고 **Access 정책**으로 허용 사용자·기기를 제한한다. 클라이언트는 `ProxyCommand`로 `cloudflared access ssh`를 쓴다.
 - **Access for Infrastructure**를 쓰면 대상·SSH 사용자·허용 동작(대화형 셸/원격 명령/SFTP/포트 포워딩)을 정책으로 좁히고, SSH 명령 로깅을 남기며, 장기 키 대신 단기 인증서를 쓸 수 있다. (요금·플랜 조건은 [§9](#limits) 참고)
 
-### `sshd_config` 최소 예시 (플레이스홀더)
+#### `sshd_config` 최소 예시 (플레이스홀더)
 
 ```text
 # 예시 — 실제 계정·경로·호스트는 비공개로 두고 플레이스홀더로만 적는다
@@ -142,7 +289,7 @@ AuthenticationMethods publickey
 AllowUsers <sandbox-user>
 AllowTcpForwarding no
 AllowAgentForwarding no
-# 선택: 시작 셸을 <sandbox-dir>에 가두는 래퍼
+# 선택: 시작 셸을 <sandbox-dir>에 가두는 래퍼 (Windows OpenSSH에서의 동작은 실측 필요)
 ForceCommand <sandbox-shell-wrapper>
 ```
 
@@ -159,26 +306,185 @@ restrict,command="<sandbox-shell-wrapper>" ssh-ed25519 AAAA...<sandbox-key>
 icacls "<sandbox-dir>" /inheritance:r /grant:r "<sandbox-user>:(OI)(CI)M"
 ```
 
-### 접근 금지선
+<a id="sandbox-boundaries"></a>
+### 3.3 접근 금지선
 
-`<sandbox-dir>` 밖은 **열지 않는다.** 아래는 특히 건드리지 않는다.
+`<sandbox-workspace>` 밖은 **열지 않는다.** `sbx` microVM에는 호스트 드라이브·금고가 아예 마운트되지 않지만(위 실측), 호스트 `sshd` 대안에서는 아래를 특히 건드리지 않는다.
 
-- 개인 금고·DPAPI 저장소(암호문 `.osec`·로컬 비밀 저장소 파일·자격 증명 관리자 항목). DPAPI(`CryptProtectData`)는 같은 로그온 자격 증명·같은 컴퓨터에서만 복호화되지만, 그 조건이 맞는 프로세스는 읽을 수 있다 — 그래서 **경로와 계정으로 막는다**.
+- 개인 금고·DPAPI 저장소(암호문 `.osec`·로컬 비밀 저장소 파일·자격 증명 관리자 항목 — 예: `<vault-dir>`). DPAPI(`CryptProtectData`)는 같은 로그온 자격 증명·같은 컴퓨터에서만 복호화되지만, 그 조건이 맞는 프로세스는 읽을 수 있다 — 그래서 **경로와 계정(그리고 microVM)으로 막는다**.
 - 브라우저 프로필·쿠키·비밀번호 저장소
 - 시스템 경로(`C:\Windows`, `C:\Program Files`, `/etc`, `/usr`, `/System`)
 - 다른 프로젝트 폴더·저장소 클론
 - SSH 키·클라우드 자격 증명(`~/.ssh`, `~/.aws`, `~/.config/gcloud`, `%APPDATA%` 등)
 - 메인 사용자의 홈 디렉터리 전체
 
-> 원칙은 **허용 목록(allowlist)만 연다**이다. 금지 목록은 사고 방지용 참고이고, 경계 자체는 OS ACL·계정 권한·`ForceCommand`로 강제한다.
+> 원칙은 **허용 목록(allowlist)만 연다**이다. 금지 목록은 사고 방지용 참고이고, 경계 자체는 OS ACL·계정 권한·`ForceCommand`·microVM 마운트로 강제한다.
 
-### 감사·종료 절차
+<a id="tailscale-authkey"></a>
+### 3.4 Tailscale Auth Key 생명주기 자동화 — OAuth client + Nushell 내장 `http`
 
-1. **작업 전** — 전용 키(`sandbox-<날짜>` 등)를 새로 만들고, 공개키만 `authorized_keys`에 `restrict`·`from=`·`command=` 옵션과 함께 등록한다. 키 파일·비밀번호는 채팅에 붙이지 않는다.
-2. **작업 중** — 비밀값은 명령줄 인자가 아니라 **파이프·환경변수로만** 흐르게 한다. 명령 기록·세션 로그에 값이 남지 않게 한다.
-3. **작업 끝** — `authorized_keys`에서 해당 키 줄을 **삭제** → 새 세션이 `Permission denied (publickey)`인지 실측 → 계정 비활성 → ACL 회수 → 로그 보관.
-4. **유출 의심** — 전용 키였으므로 키 줄 삭제만으로 차단되고, 값이 화면·로그에 나갔다면 해당 비밀값을 **폐기·재발급**한다. 터미널 버퍼는 `clear` 후 창을 닫는다.
-5. **회수 확인** — 남은 세션이 없는지, `authorized_keys`에 다른 키가 없는지 다시 읽는다.
+장기 Auth Key를 고정해 두지 않는다. **OAuth client**(`auth_keys` 쓰기 권한 + 허용 태그)를 한 번 만들어 두고, 필요할 때마다 **Nushell 내장 `http post`/`http get`/`http delete`** 로 토큰 교환 → 키 발급 → 목록 → 폐기 → 교체를 수행한다(Go·외부 CLI 불필요).
+
+#### 사전 준비 (최초 1회, 공식 문서)
+
+1. Tailscale Admin Console → **Trust credentials** → **Credential** → **OAuth**.
+2. Scopes에서 **Auth Keys 쓰기(`auth_keys`)** 를 켜고, 허용 태그로 **`tag:sandbox` · `tag:agent`** 를 지정한다.
+3. Client ID와 Client secret을 복사한다. **secret은 생성 화면을 닫으면 다시 볼 수 없다.** 대소문자를 구분한다.
+4. 보관 위치: `TS_API_CLIENT_ID` / `TS_API_CLIENT_SECRET`을 **호스트 PC 환경변수 또는 DPAPI 금고**에만 둔다. 공개 저장소·에이전트·샌드박스 VM에 넣지 않는다.
+
+#### 엔드포인트 (공식 문서 확인, 2026-12-27)
+
+| 단계 | 요청 | 비고 |
+| --- | --- | --- |
+| 토큰 | `POST https://api.tailscale.com/api/v2/oauth/token` | `application/x-www-form-urlencoded` · `client_id` · `client_secret` · `grant_type=client_credentials`. 액세스 토큰은 **1시간 만료** |
+| 발급 | `POST https://api.tailscale.com/api/v2/tailnet/-/keys` | `Authorization: Bearer <access_token>` · JSON `capabilities.devices.create.{reusable, ephemeral, preauthorized, tags}` · `expirySeconds` · 선택 `description`(≤50자). `-` = 토큰의 기본 tailnet. OAuth(client)가 만든 키는 **tags 필수**(OAuth client 허용 태그와 일치) |
+| 목록 | `GET https://api.tailscale.com/api/v2/tailnet/-/keys` | `{"keys": [{"id": "..."}]}` — **ID만** 반환. 메타데이터는 `GET .../keys/{keyId}` |
+| 폐기 | `DELETE https://api.tailscale.com/api/v2/tailnet/-/keys/{keyId}` | 성공 시 200(본문 없음). 폐기는 **새 등록만 막고** 이미 등록된 노드는 해제하지 않는다(노드 해제는 Machines에서 별도) |
+
+- 키 원문(`key`)은 **생성 응답에서 한 번만** 돌려주고, 이후 조회·목록으로는 복구할 수 없다. 잃어버리면 폐기하고 새로 발급한다.
+- 키 유효기간은 요청의 `expirySeconds`(또는 발급 UI에서 1~90일)로 정한다. OAuth로 만든 키도 90일을 넘길 수 없다.
+
+#### Nushell 함수 (`sandbox-ctl.nu`에 함께 둔다)
+
+```nu
+# 실행 환경: Windows Native Nushell 0.118+ · cwd 무관
+# 사전 조건: $env.TS_API_CLIENT_ID / $env.TS_API_CLIENT_SECRET (호스트 환경변수 또는 DPAPI 금고에서 로드)
+#            — 값은 print·로그·명령 인자로 절대 내보내지 않는다.
+const TS_API = "https://api.tailscale.com/api/v2"
+
+# 1) OAuth client credentials → API access token (액세스 토큰은 1시간 만료)
+export def ts-access-token [] {
+  http post --content-type application/x-www-form-urlencoded
+    $"($TS_API)/oauth/token"
+    {
+      client_id: $env.TS_API_CLIENT_ID
+      client_secret: $env.TS_API_CLIENT_SECRET
+      grant_type: "client_credentials"
+    }
+  | get access_token
+}
+
+# 2) Auth Key 발급 — 기본: 일회용 · ephemeral · 사전 승인, expirySeconds 86400
+#    반환값은 키 원문이다. 반드시 `let k = (...)`로 받고 화면에 출력하지 않는다.
+export def new-ts-authkey [
+  tag: string                      # 예: tag:sandbox / tag:agent (OAuth client 허용 태그 안에서)
+  --reusable                       # 기본 false = 일회용
+  --expiry-seconds: int = 86400    # 1~90일 범위(초)
+  --description: string = ""
+] {
+  let token = (ts-access-token)
+  let body = {
+    capabilities: {
+      devices: {
+        create: {
+          reusable: $reusable
+          ephemeral: true
+          preauthorized: true
+          tags: [$tag]
+        }
+      }
+    }
+    expirySeconds: $expiry_seconds
+  }
+  let body = if ($description | is-empty) { $body } else { $body | insert description $description }
+  http post --content-type application/json
+    --headers { Authorization: $"Bearer ($token)" }
+    $"($TS_API)/tailnet/-/keys"
+    $body
+  | get key
+}
+
+# 3) 목록 — 서버가 key 원문을 다시 주지 않으므로 메타데이터만 조회한다(무노출)
+export def list-ts-authkeys [] {
+  let token = (ts-access-token)
+  let hdr = { Authorization: $"Bearer ($token)" }
+  let ids = (http get --headers $hdr $"($TS_API)/tailnet/-/keys" | get keys | get id)
+  $ids | each {|id|
+    let k = (http get --headers $hdr $"($TS_API)/tailnet/-/keys/($id)")
+    {
+      id: $k.id
+      description: ($k.description? | default "")
+      created: $k.created
+      expires: $k.expires
+      revoked: ($k.revoked? | default "")
+      ephemeral: ($k.capabilities.devices.create.ephemeral? | default false)
+      reusable: ($k.capabilities.devices.create.reusable? | default false)
+      preauthorized: ($k.capabilities.devices.create.preauthorized? | default false)
+      tags: ($k.capabilities.devices.create.tags? | default [])
+    }
+  }
+}
+
+# 4) 폐기 — status 200 이면 성공. 이미 등록된 노드는 해제되지 않는다(공식 문서).
+export def revoke-ts-authkey [key_id: string] {
+  let token = (ts-access-token)
+  let r = (http delete --full
+    --headers { Authorization: $"Bearer ($token)" }
+    $"($TS_API)/tailnet/-/keys/($key_id)")
+  { id: $key_id, status: $r.status }
+}
+
+# 5) 교체 — 새 키 발급에 성공한 뒤에만 기존 키를 폐기한다(발급 실패 시 기존 키 유지)
+export def rotate-ts-authkey [
+  old_id: string
+  tag: string
+  --reusable
+  --expiry-seconds: int = 86400
+] {
+  let new_key = (
+    if $reusable {
+      new-ts-authkey $tag --reusable --expiry-seconds $expiry_seconds
+    } else {
+      new-ts-authkey $tag --expiry-seconds $expiry_seconds
+    }
+  )
+  let r = (revoke-ts-authkey $old_id)
+  { old_id: $r.id, revoke_status: $r.status, new_key: $new_key }
+}
+```
+
+#### 사용 예 (평문 키 무출력)
+
+```nu
+# let으로만 받는다 — 반환값을 REPL에 그대로 두면 키가 화면·히스토리에 남는다
+let sbx_key   = (new-ts-authkey "tag:sandbox" --expiry-seconds 3600)
+let agent_key = (new-ts-authkey "tag:agent" --reusable --expiry-seconds 86400)
+
+# 목록·폐기·교체 — key 원문 필드는 없다
+list-ts-authkeys | select id description expires revoked tags ephemeral reusable
+revoke-ts-authkey <key-id>
+let r = (rotate-ts-authkey <old-key-id> "tag:sandbox")
+print $"폐기: ($r.old_id) status=($r.revoke_status)"    # 키 값 없음
+# 새 키는 $r.new_key — 다음 sbx-ts-start에 그대로 넘긴다(출력 금지)
+```
+
+#### 비밀값 보호 규칙
+
+- **명령 표준(기본):** 키를 명령줄에 리터럴로 넣지 않는다. 로컬 DPAPI 금고(`ops-secret` 등) → 환경변수 주입 → 1회 명령 실행으로 통일하고, 명령은 항상 **`--auth-key="$TS_KEY"`**처럼 환경변수만 참조한다. 환류·마스킹용 텍스트에 키가 등장하지 않는다(파일·히스토리 평문 0).
+- `TS_API_CLIENT_SECRET`은 **호스트 PC에만** 둔다(환경변수 또는 DPAPI 금고). 외부 에이전트·샌드박스 VM·공개 저장소에 넘기지 않는다.
+- 외부 에이전트에는 **`tag:agent` + `ephemeral` + 짧은 `expirySeconds`**(예: 3600~86400초)로 발급한 Auth Key만 전달한다. 재사용이 꼭 필요할 때만 `--reusable`을 붙인다(공식 문서도 재사용 키는 더 위험하다고 경고한다).
+- 키 발급 응답의 `key` 값은 `let`으로 받아 **`sbx exec -e TS_AUTH_KEY` 같은 환경변수로만** 넘긴다. `print`·리다이렉트·로그·명령 인자·셸 히스토리·커밋에 남기지 않는다. `list-ts-authkeys`는 `key` 필드를 반환하지 않는다.
+- `rotate-ts-authkey`는 **새 키 발급 성공 뒤에만** 기존 키를 폐기한다. 폐기는 기존 노드 연결을 끊지 않으므로, 노드를 없애려면 Admin Console → Machines에서 따로 삭제한다(공식 문서).
+- `ephemeral` 키로 등록한 노드는 오프라인 후 자동 정리된다(공식 문서). 일회성 검증용으로 적합하다.
+
+#### 공식 대안 (1줄 참고)
+
+Go 1.23+ `get-authkey` CLI(공식 문서): `TS_API_CLIENT_ID`·`TS_API_CLIENT_SECRET`을 설정한 뒤
+
+```bash
+go run tailscale.com/cmd/get-authkey@latest -tags tag:sandbox -ephemeral -preauth
+```
+
+- 공식 기본값: `-reusable=false`, `-ephemeral=false`, `-preauth=true`. 재사용 키는 `-reusable`을 추가한다. 이 플레이북의 기본 스택은 Go가 필요 없는 위의 Nushell 단일 스택이다.
+
+<a id="audit-close"></a>
+### 3.5 감사·종료 절차
+
+1. **작업 전** — OAuth client로 일회용·ephemeral Auth Key를 발급한다(`new-ts-authkey` — 값은 `let`으로만 받는다). 호스트 `sshd` 대안이면 전용 Ed25519 키(`sandbox-<날짜>`)를 새로 만들고 공개키만 `authorized_keys`에 `restrict`·`from=`·`command=` 옵션과 함께 등록한다. 키 파일·비밀번호는 채팅에 붙이지 않는다.
+2. **작업 중** — 비밀값은 명령줄 인자가 아니라 **파이프·환경변수(`sbx exec -e`, `--auth-key="$TS_KEY"`)로만** 흐르게 한다. DPAPI 금고/`ops-secret`에서 환경변수로 주입해 1회 명령만 실행하고, 명령 기록·세션 로그·히스토리에 값이 남지 않게 한다.
+3. **작업 끝** — `revoke-ts-authkey <key-id>`로 키를 폐기한다(목록에서 `list-ts-authkeys`로 ID 확인) → `sbx stop <sandbox-name>`(파일 유지) 또는 `sbx rm <sandbox-name>`(제거). 호스트 `sshd` 대안이면 `authorized_keys`에서 해당 키 줄을 **삭제** → 새 세션이 `Permission denied (publickey)`인지 실측 → 계정 비활성 → ACL 회수 → 로그 보관.
+4. **유출 의심** — 키를 즉시 폐기하고 `rotate-ts-authkey`로 교체한다. **폐기는 이미 등록된 노드를 해제하지 않으므로** Machines에서 노드도 삭제한다. 값이 화면·로그에 나갔다면 터미널 버퍼는 `clear` 후 창을 닫고, 다른 비밀값이었다면 폐기·재발급한다.
+5. **회수 확인** — `list-ts-authkeys`에 미폐기 키가 남지 않았는지, 남은 세션이 없는지, `authorized_keys`에 다른 키가 없는지 다시 읽는다.
 
 <a id="preflight-questions"></a>
 ## 4. 사용자·PC 에이전트 사전 질문 체크리스트
@@ -188,25 +494,27 @@ icacls "<sandbox-dir>" /inheritance:r /grant:r "<sandbox-user>:(OI)(CI)M"
 | # | 질문 | 답이 결정하는 것 | 답이 없으면 못 하는 것 |
 | --- | --- | --- | --- |
 | 1 | **전송 경로**: Tailscale tailnet vs Cloudflare Access+Tunnel 중 어느 쪽인가 | 접속 주소·클라이언트 명령·ACL/정책 위치 | 접속 명령을 정할 수 없다 |
-| 2 | **허용 디렉터리 1개**: 비어 있는 `<sandbox-dir>`로 무엇을 쓸 수 있는가(실경로는 비공개로만) | 경로 경계·ACL 대상 | 어디까지 쓸 수 있는지 정할 수 없다 |
-| 3 | **SSH 서버 위치**: Windows Native OpenSSH(`sshd`) vs WSL `sshd` (`Get-Service sshd` / `which sshd`) | `sshd_config` 경로·셸·인증 방식 | 서버 설정을 어디에 적용할지 모른다 |
-| 4 | **인증 방식**: 비밀번호 OFF·전용 Ed25519 공개키 등록이 가능한가 | 키 등록·회수 절차 | 비밀번호 인증 없이 붙을 수 없다 |
-| 5 | **계정**: 전용 비권한 계정을 새로 만들 수 있는가(관리자 승인 필요 여부) | 계정 경계·ACL | 메인 계정으로만 접속하게 돼 폭발 반경이 커진다 |
-| 6 | **접근 금지선 확인**: 금고·브라우저 프로필·다른 프로젝트가 `<sandbox-dir>` 밖에 있는가 | 금지선·ACL 설계 | 경계를 확정할 수 없다 |
-| 7 | **회수 담당자**: 작업 종료 후 키 줄 삭제·계정 비활성을 누가 확인하는가 | 종료 절차 | 키가 방치될 수 있다 |
+| 2 | **격리 계층**: Docker Sandboxes `sbx` microVM vs 호스트 `sshd` (`sbx --version` / `Get-Service sshd`) | microVM 마운트·네트워크 정책 vs OS ACL·`ForceCommand` | 격리 경계를 정할 수 없다 |
+| 3 | **허용 디렉터리 1개**: `<sandbox-workspace>`로 무엇을 쓸 수 있는가(실경로는 비공개로만) | 경로 경계·마운트·ACL 대상 | 어디까지 쓸 수 있는지 정할 수 없다 |
+| 4 | **SSH 서버·인증**: Tailscale SSH(`tailscaled --ssh`) vs OpenSSH Ed25519 키 전용(비밀번호 OFF·전용 공개키 등록 가능 여부) | `tailscale up --ssh`·ACL `ssh` 규칙 vs `sshd_config`·`authorized_keys` | 인증 없이 붙을 수 없다 |
+| 5 | **OAuth client 준비**: Trust credentials에 `auth_keys` 쓰기 + 허용 태그(`tag:sandbox`, `tag:agent`) OAuth client가 있는가 | 키 생명주기 자동화(`new`/`list`/`revoke`/`rotate-ts-authkey`) | 키를 매번 수동 발급해야 한다 |
+| 6 | **계정**: `<sandbox-user>`(또는 `sbx` `shell` 킷 기본 `agent`)로 충분한가, 관리자 권한이 필요한가 | 계정 경계·ACL | 메인 계정으로만 접속하게 돼 폭발 반경이 커진다 |
+| 7 | **접근 금지선 확인**: 금고(`<vault-dir>`)·브라우저 프로필·다른 프로젝트가 `<sandbox-workspace>` 밖에 있는가 | 금지선·마운트·ACL 설계 | 경계를 확정할 수 없다 |
+| 8 | **회수 담당자**: 작업 종료 후 키 폐기(`revoke-ts-authkey`)·microVM 정지(`sbx stop`/`rm`)·키 줄 삭제를 누가 확인하는가 | 종료 절차 | 키가 방치될 수 있다 |
 
 ### 질문 예시 (짧게)
 
 ```text
 - 전송: Tailscale tailnet / Cloudflare Tunnel+Access 중 어느 쪽? (권장: <한 쪽>)
-- 샌드박스 디렉터리: 실험 전용 빈 폴더 1개를 허용해 주실 수 있나요? (실경로는 비공개로)
-- SSH 서버: Windows Native `sshd` / WSL `sshd` 중 어느 쪽? (`Get-Service sshd` 또는 `which sshd`)
-- 인증: 비밀번호 OFF + 전용 Ed25519 공개키 등록 가능한가요?
-- 계정: 전용 비권한 계정을 새로 만들 수 있나요? (관리자 권한 필요?)
+- 격리: Docker Sandboxes `sbx` microVM / 호스트 `sshd` 중 어느 쪽? (`sbx --version` 또는 `Get-Service sshd`)
+- 샌드박스 워크스페이스: 실험 전용 빈 폴더 1개를 허용해 주실 수 있나요? (실경로는 비공개로)
+- 인증: Tailscale SSH(`--ssh`, nonroot) / OpenSSH Ed25519 키 전용 중 어느 쪽?
+- OAuth client: Trust credentials에 `auth_keys` 쓰기 + `tag:sandbox`·`tag:agent` 허용 태그로 만들어 두셨나요?
+- 회수: 작업 끝나면 `revoke-ts-authkey`·`sbx stop`을 누가 확인하나요?
 ```
 
 <a id="nushell-traps"></a>
-## 5. 원칙 3 — Nushell 0.118 + Windows Native 실측 함정 5선 (2026-12-26 검증됨)
+## 5. 원칙 3 — Nushell 0.118 + Windows Native 실측 함정 6선 (2026-12-26 검증됨)
 
 > 실측 환경: **Nushell 0.118.0 · Windows Native**. 아래 코드의 `<plugin>`, `<dir>`, `EXAMPLE_KEY`, `ENV_VAR`는 플레이스홀더다.
 
@@ -219,6 +527,7 @@ icacls "<sandbox-dir>" /inheritance:r /grant:r "<sandbox-user>:(OI)(CI)M"
 | 3 | `$"..."` 안에 PowerShell 괄호 `(...)`를 직접 보간하면 외부 명령 실패 | `EXAMPLE_NAME=$name ^pwsh -Command '... $env:EXAMPLE_NAME ...'` |
 | 4 | 문자열 경로가 `ls`에서 glob으로 확장되지 않음 | `ls (($dir \| path join "*.ext") \| into glob)` |
 | 5 | `try { ... } catch { false }`가 원인을 삼킴 | `catch {\|e\| $e.msg }` + 비밀값이 에러 메시지에 없게 설계 |
+| 6 | `where { not $it.ok }` → `nu::shell::variable_not_found` | `where { not $in.ok }` 또는 `where ok == false` |
 
 <a id="nushell-trap-1"></a>
 ### 5.1 `plugin add ./target/release/<plugin>.exe` → `broken_pipe`
@@ -313,20 +622,42 @@ try { <파이프라인>; "OK" } catch {|e| $e.msg }
 - **확인**: 성공 기준 — 성공 시 `OK`, 실패 시 `External command failed`·`nu::shell::...` 같은 문구 한 줄. 문구 안에 비밀값이 없어야 한다.
 - **참고**: Nushell 0.118부터 `try`를 `catch` 없이 쓴 경우의 `$env.LAST_EXIT_CODE` 동작이 달라졌다(공식 `try`/`catch` 문서). 성공·실패 판정은 종료 코드 의존 대신 `try`의 반환값으로 명시한다.
 
+<a id="nushell-trap-6"></a>
+### 5.6 `where { not $it.ok }` → `variable_not_found`
+
+- **증상**: 레코드 목록에서 실패 행만 세려고 `$checks | where { not $it.ok } | length`를 쓰자 `Error: nu::shell::variable_not_found` — `× Variable not found`.
+- **원인**: 이 환경(Nushell 0.118.0 · Windows Native)의 `where { ... }` 클로저에서 `$it`가 정의되지 않았다. 같은 줄의 `where ok`(열 이름 조건)는 정상 동작했다.
+- **해결**: 클로저 입력은 `$in`으로 받거나, 열 이름 조건으로 쓴다.
+
+```nu
+# 실패 — $it 없음 (variable_not_found)
+$checks | where { not $it.ok } | length
+
+# 성공 1 — $in
+$checks | where { not $in.ok } | length
+
+# 성공 2 — 열 이름 조건 (클로저 불필요)
+$checks | where ok == false | length
+```
+
+- **확인**: 성공 기준 — 에러 없이 실패 건수 숫자가 출력된다(`총 34개 / 성공 34개 / 실패 0개` 형식).
+- **참고**: `where`에 식을 바로 넘기는 형태(`where ($it | ...)`)나 다른 Nushell 버전에서 `$it`가 되는지는 확인하지 않았다. 이 환경 기준으로는 `$in`/열 이름 비교만 쓴다.
+
 <a id="public-private-boundary"></a>
 ## 6. 공개/비공개 경계
 
 | 무엇 | 공개 `ooMia/TIL` | 비공개 저장소·로컬 PC |
 | --- | :---: | :---: |
 | 절차·템플릿·에러 코드·플레이스홀더 | ✅ | ✅ |
-| 개인 PC 실경로(`<drive>:\...`, 사용자 홈 경로) | ❌ `<sandbox-dir>` | ✅ |
-| 실제 비밀키 **이름 목록**·금고 이름·암호문 경로 | ❌ `EXAMPLE_KEY` | ✅ |
-| 비밀값 **값** | ❌ | ❌ 상주 금지(금고에서 프로세스 환경변수로만) |
+| 개인 PC 실경로(`<drive>:\...`, `<sandbox-workspace>` 실경로, 사용자 홈 경로) | ❌ `<sandbox-workspace>`·`<host-drive>` | ✅ |
+| 실제 tailnet 도메인·Tailscale IP·샌드박스 노드 이름 | ❌ `<sandbox-host>`·`<agent-host>` | ✅ |
+| 실제 OAuth client ID/secret·Auth Key 값(`tskey-auth-…`) | ❌ `<client_id>`·`<client_secret>`·`<tskey-auth-key>` | ❌ 상주 금지(호스트 환경변수·DPAPI 금고에서 프로세스 환경변수로만) |
+| 실제 비밀키 **이름 목록**·금고 이름·암호문 경로 | ❌ `EXAMPLE_KEY`·`<vault-dir>` | ✅ |
 | 실제 프로젝트 ID·계정·호스트·IP·도메인·이메일 | ❌ `<sandbox-user>`·`<tunnel-host>` | ✅ 필요한 것만 |
 | 세션 로그·명령 기록 | ❌ | ✅ 비밀값 마스킹 후 |
 
 - 공개 저장소는 검색·포크·캐시로 남는다. 커밋에서 지워도 히스토리에 남는다.
-- 플레이북 예시는 항상 `<sandbox-dir>`, `<sandbox-user>`, `<sandbox-host>`, `<tunnel-host>`, `<plugin>`, `EXAMPLE_KEY`, `ENV_VAR` 같은 추상 이름만 쓴다.
+- 플레이북 예시는 항상 `<sandbox-workspace>`, `<sandbox-name>`, `<sandbox-user>`, `<sandbox-host>`, `<tunnel-host>`, `<plugin>`, `<client_id>`, `<client_secret>`, `EXAMPLE_KEY`, `ENV_VAR` 같은 추상 이름만 쓴다.
 
 <a id="quick-start"></a>
 ## 7. 빠른 시작 (호출 형태)
@@ -335,7 +666,158 @@ try { <파이프라인>; "OK" } catch {|e| $e.msg }
 
 - 질문 템플릿은 [§2](#information-first), 사전 질문은 [§4](#preflight-questions).
 
-### B. 접속 준비 (사용자·PC 에이전트)
+### B. `sbx-bootstrap` — microVM 기동부터 경계 검증까지 한 흐름
+
+- **실행 환경**: Windows Native Nushell(`nu`) · **cwd**: `sandbox-ctl.nu`가 있는 폴더 · **사전 조건**: `sbx login` 완료, Tailscale ACL([§3.1](#sbx-microvm)) 적용, `$env.TS_API_CLIENT_ID`/`$env.TS_API_CLIENT_SECRET` 준비([§3.4](#tailscale-authkey)).
+- 아래 `sbx-*` 함수와 [§3.4](#tailscale-authkey)의 `ts-access-token`·`new-ts-authkey`·`list-ts-authkeys`·`revoke-ts-authkey`·`rotate-ts-authkey`를 **같은 `sandbox-ctl.nu` 파일**에 둔다.
+
+```nu
+# sandbox-ctl.nu — sbx microVM + Tailscale SSH (호스트: Windows Native Nushell 0.118+)
+const SBX_NAME = "sandbox"                       # 예시 이름 — 실제 이름으로 바꾼다
+const SBX_HOST = "sbx-sandbox"                   # Tailscale 노드 호스트명
+const SBX_TAG  = "tag:sandbox"
+
+def sbx-cfg [] {
+  {
+    name: ($env.SBX_NAME? | default $SBX_NAME)
+    hostname: ($env.SBX_HOST? | default $SBX_HOST)
+    workspace: ($env.SBX_WORKSPACE? | default "<sandbox-workspace>")
+    tag: ($env.SBX_TS_TAG? | default $SBX_TAG)
+  }
+}
+
+# 1) microVM 생성/확인 — 워크스페이스 1개만 마운트
+export def sbx-up [] {
+  let c = (sbx-cfg)
+  if not ($c.workspace | path exists) { mkdir $c.workspace }
+  let exists = (try { ((^sbx ls) | str contains $c.name) } catch { false })
+  if not $exists { ^sbx create --name $c.name shell $c.workspace }
+  ^sbx inspect $c.name
+}
+
+# 2) Tailscale 전용 네트워크 5규칙 (sandbox-scoped)
+export def sbx-policy-ts [] {
+  let c = (sbx-cfg)
+  ^sbx policy allow network "*.tailscale.com" --protocol tcp --sandbox $c.name
+  ^sbx policy allow network "*.tailscale.io"  --protocol tcp --sandbox $c.name
+  ^sbx policy allow network "tailscale.com"   --protocol tcp,udp --sandbox $c.name
+  ^sbx policy allow network "*.tailscale.com" --protocol udp --sandbox $c.name
+  ^sbx policy allow network "*.tailscale.io"  --protocol udp --sandbox $c.name
+  ^sbx policy ls $c.name
+}
+
+# 3) VM 안에 Tailscale 설치 (Debian 13 실측 명령 — 이미 있으면 건너뜀)
+#    apt 캐시는 VM 워크스페이스($PWD/.cache/apt) 안에만 쌓인다.
+export def sbx-ts-install [] {
+  let c = (sbx-cfg)
+  let install = 'set -e; if ! command -v tailscale >/dev/null 2>&1; then mkdir -p ./.cache/apt/partial; sudo apt-get update -o Dir::Etc::sourcelist="sources.list.d/tailscale.list" -o Dir::Etc::sourceparts="-" -o APT::Get::List-Cleanup="0"; sudo apt-get install -y -o Dir::Cache::archives="$PWD/.cache/apt" tailscale tailscale-archive-keyring; fi; tailscale version'
+  ^sbx exec $c.name bash -lc $install
+}
+
+# 4) VM 안 userspace tailscaled + Tailscale SSH 기동
+#    키는 `sbx exec -e` 환경변수로만 넘긴다 — 명령줄·로그·화면에 값이 남지 않는다.
+export def sbx-ts-start [key: string] {
+  let c = (sbx-cfg)
+  let start = 'mkdir -p /var/lib/tailscale /var/run/tailscale; if ! pgrep -x tailscaled >/dev/null 2>&1; then sudo nohup tailscaled --tun=userspace-networking --state=/var/lib/tailscale/tailscaled.state --socket=/var/run/tailscale/tailscaled.sock >/tmp/tailscaled.log 2>&1 </dev/null & sleep 2; fi'
+  ^sbx exec $c.name bash -lc $start
+  let up = 'sudo tailscale --socket=/var/run/tailscale/tailscaled.sock up --auth-key="$TS_AUTH_KEY" --hostname="$TS_HOSTNAME" --ssh --advertise-tags="$TS_ADVERTISE_TAG" --timeout=30s'
+  TS_AUTH_KEY=$key TS_HOSTNAME=$c.hostname TS_ADVERTISE_TAG=$c.tag ^sbx exec -e TS_AUTH_KEY -e TS_HOSTNAME -e TS_ADVERTISE_TAG $c.name bash -lc $up
+}
+
+export def sbx-status [] {
+  let c = (sbx-cfg)
+  ^sbx ls
+  ^sbx inspect $c.name
+  ^sbx exec $c.name bash -lc 'sudo tailscale --socket=/var/run/tailscale/tailscaled.sock status 2>&1 || true'
+}
+
+export def sbx-verify [] {
+  let c = (sbx-cfg)
+  ^sbx policy ls $c.name
+  let check = 'echo "=== ID ==="; id; echo "=== HOST DRIVES ==="; ls /mnt/<host-drive> 2>&1 || true; echo "=== VAULT ==="; ls "$HOME/<vault-dir>" 2>&1 || true; echo "=== OUTBOUND ==="; curl -sS --max-time 4 https://example.com -o /dev/null -w "HTTP=%{http_code}\n" 2>&1 || echo "OUTBOUND_BLOCKED"'
+  ^sbx exec $c.name bash -lc $check
+}
+
+# 5) up → policy-ts → ts-install → key 발급 → ts-start → status → verify
+export def sbx-bootstrap [] {
+  let c = (sbx-cfg)
+  sbx-up
+  sbx-policy-ts
+  sbx-ts-install
+  let key = (new-ts-authkey $c.tag --expiry-seconds 3600)   # 일회용·ephemeral·preauth, 1시간
+  sbx-ts-start $key
+  sbx-status
+  sbx-verify
+}
+```
+
+호출은 한 줄이다:
+
+```nu
+use ./sandbox-ctl.nu *
+sbx-bootstrap
+```
+
+- **성공 기준**:
+  - `sbx-up` → `sbx inspect`에 `Ports: none published` · `Secrets: none` · `MCP servers: none` · `Sessions: 1` · `Configured host mounts` 1개.
+  - `sbx-policy-ts` → `sbx policy ls`에 Tailscale 5규칙 + `fallback: deny … default-deny-all`.
+  - `sbx-ts-install` → `tailscale version`이 출력(이미 있으면 설치를 건너뜀).
+  - `sbx-status` → VM 안 `tailscale status`에 `<sandbox-host>`가 노드로 보임(`tag:sandbox`).
+  - `sbx-verify` → 호스트 드라이브·`<vault-dir>` `No such file or directory`, `example.com` `HTTP=000`(`OUTBOUND_BLOCKED`).
+
+### C. 에이전트 측 접속·경계 검증 (userspace `tailscaled` + SOCKS5)
+
+에이전트 환경에 `/dev/net/tun`이 없을 때의 실측 경로다. **실행 환경**: Linux 컨테이너 셸(bash) · cwd 무관.
+
+```bash
+# 에이전트 측 userspace tailscaled + SOCKS5 (127.0.0.1:1055)
+tailscaled --tun=userspace-networking \
+  --state=<state-path> --socket=<socket-path> \
+  --socks5-server=127.0.0.1:1055 &
+# 키는 리터럴이 아니라 환경변수로만 — TS_KEY는 금고/DPAPI에서 주입되어 환경에만 존재한다
+tailscale --socket=<socket-path> up \
+  --auth-key="$TS_KEY" --hostname="<agent-host>"
+tailscale --socket=<socket-path> status
+```
+
+```python
+# ACL 포트 경계 확인 — 표준 라이브러리만 사용. 0 = 연결됨(허용), 1 = 차단
+import socket, struct
+
+def socks5_connect(host, port):
+    s = socket.create_connection(("127.0.0.1", 1055), timeout=10)
+    s.sendall(b"\x05\x01\x00")
+    assert s.recv(2) == b"\x05\x00"
+    hb = host.encode()
+    s.sendall(b"\x05\x01\x00\x03" + bytes([len(hb)]) + hb + struct.pack("!H", port))
+    rep = s.recv(10)[1]
+    return s, rep
+
+for port in (22, 443):
+    s, rep = socks5_connect("<sandbox-host>", port)
+    banner = s.recv(128) if rep == 0 else b""
+    print(port, "socks_rep=", rep, "banner=", banner)
+# 실측 기대: 22 → rep 0 · banner b'SSH-2.0-Tailscale\r\n' / 443 → rep 1
+```
+
+```python
+# 시스템 ssh 바이너리가 없을 때 — paramiko auth_none (키 파일 없이 tailnet 신원으로 인증)
+import paramiko
+sock, rep = socks5_connect("<sandbox-host>", 22)
+assert rep == 0
+t = paramiko.Transport(sock)
+t.connect(username="<sandbox-user>")
+t.auth_none("<sandbox-user>")
+print("AUTH OK:", t.is_authenticated())
+ch = t.open_session()
+ch.exec_command("uname -a && id && pwd")
+print(ch.makefile("r", -1).read())
+# 실측 기대: AUTH OK: True · uid=1000(<sandbox-user>) · exit 0
+```
+
+- **성공 기준**: `tcp:22` 허용(`SSH-2.0-Tailscale`) · `tcp:443` 차단 · Tailscale SSH 로그인 성공 · VM 안에서 호스트 드라이브·`<vault-dir>` 없음 · `example.com` 차단.
+
+### D. 대안 — 호스트 `sshd` 경로 빠른 시작
 
 - **클라이언트 키 만들기** (키 파일·비밀번호는 채팅에 붙이지 않는다):
 
@@ -369,7 +851,7 @@ ssh -i <key-path> <sandbox-user>@<tunnel-host>
 
 - **성공 기준**: `<sandbox-dir>`로 시작하고, `whoami`가 `<sandbox-user>`, `<sandbox-dir>` 밖 접근이 거부된다.
 
-### C. 실험 환경 확인 (한 줄)
+### E. 실험 환경 확인 (한 줄) — Nushell 0.118 자체 점검
 
 ```nu
 # Windows Native Nushell 0.118.0 예시 — 모두 한 줄로 실행한다
@@ -381,14 +863,15 @@ try { ("roundtrip-check" | ops-secret encrypt --context EXAMPLE_KEY | ops-secret
 
 - **성공 기준**: `0.118.x` · 무에러 등록 · 파일 표 · `true`.
 
-### D. 종료·회수
+### F. 종료·회수
 
-1. `authorized_keys`에서 `<sandbox-key>` 줄 삭제.
-2. 새 세션 거부 확인: `ssh -i <key-path> <sandbox-user>@<sandbox-host>` → **`Permission denied (publickey)`**.
-3. 계정 비활성·ACL 회수·로그 보관.
+1. `list-ts-authkeys`로 키 ID를 확인하고 `revoke-ts-authkey <key-id>`로 폐기.
+2. `sbx stop <sandbox-name>`(파일 유지) 또는 `sbx rm <sandbox-name>`(제거). 호스트 `sshd` 대안이면 `authorized_keys`에서 `<sandbox-key>` 줄 삭제.
+3. 새 세션 거부 확인: `ssh -i <key-path> <sandbox-user>@<sandbox-host>` → **`Permission denied (publickey)`** (SSH 경로), 노드 상태는 `tailscale status`/Admin Console Machines에서 확인.
+4. 계정 비활성·ACL 회수·로그 보관.
 
 <a id="sources"></a>
-## 8. 공식 근거 (2026-12-26 확인)
+## 8. 공식 근거 (2026-12-26~27 확인)
 
 | 사실 | 공식 출처 | 확인한 것 |
 | --- | --- | --- |
@@ -396,20 +879,37 @@ try { ("roundtrip-check" | ops-secret encrypt --context EXAMPLE_KEY | ops-secret
 | 보간 문자열과 `(...)` | [Nushell Working with Strings](https://www.nushell.sh/book/working_with_strings.html) | `$"..."`은 `(...)`를 Nushell 식으로 평가하므로 리터럴 `()`는 이스케이프가 필요하다 |
 | `try`/`catch` 문법과 에러 레코드 | [Nushell `try`/`catch`](https://www.nushell.sh/lang-guide/chapters/flow_control/try-catch.html) · [`try` 명령](https://www.nushell.sh/commands/docs/try.html) | `catch`·`finally`는 `}`와 같은 줄에 있어야 한다. 에러 레코드에 `msg`·`details.code`·`exit_code`가 있다 |
 | 플러그인 프로토콜 버전 | [Nushell Plugins](https://www.nushell.sh/book/plugins.html) | 플러그인은 Nushell의 `nu-plugin` 프로토콜 버전과 같아야 한다. `plugin add`는 절대 경로를 허용한다 |
+| `http` 명령(폼 인코딩·헤더·`--full`) | [Nushell HTTP cookbook](https://www.nushell.sh/cookbook/http.html) · [`http post`](https://www.nushell.sh/commands/docs/http_post.html) · [`http get`](https://www.nushell.sh/commands/docs/http_get.html) · [`http delete`](https://www.nushell.sh/commands/docs/http_delete.html) | `application/x-www-form-urlencoded` + 레코드 = URL 인코딩 폼, `application/json` + 레코드 = JSON. `--headers {Authorization: "Bearer ..."}`, `--full`은 `status`·`body`·`headers` 레코드 |
+| Nushell 0.118 변경점 | [Nushell 0.118.0 릴리스 노트](https://www.nushell.sh/blog/2026-12-19-nushell_v0_118_0.html) | `$in` 스트리밍, `http --content-type` MIME 완성, `http delete` list stream 오류 등 |
 | OpenSSH 서버 옵션 | [sshd_config(5)](https://man.openbsd.org/sshd_config) | `AllowUsers`, `PasswordAuthentication`, `PubkeyAuthentication`, `AuthenticationMethods`, `ForceCommand`, `ChrootDirectory`, `AllowTcpForwarding` |
 | Windows OpenSSH 설정 위치 | [OpenSSH Server configuration for Windows](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_server_configuration) | 기본 설정 파일은 `%ProgramData%\ssh\sshd_config` |
 | Windows ACL | [icacls](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls) | 파일·디렉터리 DACL을 표시·수정한다 |
 | Tailscale SSH | [Tailscale SSH](https://tailscale.com/docs/features/tailscale-ssh) | tailnet에서만 22를 점유하고 WireGuard로 암호화한다. 서버 구성 요소는 Linux와 macOS open-source만 지원한다. 세션 기록을 지원한다 |
+| Tailscale OAuth clients | [OAuth clients](https://tailscale.com/docs/features/oauth-clients) | OAuth client 생성(Trust credentials), `auth_keys` scope + 허용 태그 필수, 토큰 엔드포인트 `https://api.tailscale.com/api/v2/oauth/token`(액세스 토큰 1시간 만료), `get-authkey`(Go 1.23+, `-reusable=false`·`-ephemeral=false`·`-preauth=true` 기본) |
+| Tailscale Trust credentials·scopes | [Trust credentials](https://tailscale.com/docs/reference/trust-credentials) | `auth_keys`(쓰기, 읽기 포함) scope는 `POST/GET/DELETE /api/v2/tailnet/{tailnet}/keys`를 허용한다 |
+| Tailscale API — tailnet keys | [Tailscale API](https://tailscale.com/docs/reference/tailscale-api) | `GET /api/v2/tailnet/-/keys`(ID만), `POST .../keys`(`capabilities.devices.create`·`expirySeconds`, `key`는 응답에서 한 번만), `GET/DELETE .../keys/{keyId}`(삭제 200) |
+| Tailscale Auth keys | [Auth keys](https://tailscale.com/docs/features/access-control/auth-keys) | 키 만료 1~90일, 일회용/재사용, ephemeral·pre-approved·tags, **폐기는 이미 등록된 노드를 해제하지 않음**("Revoking a key does not deauthorize nodes using the key") |
 | Cloudflare Tunnel | [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) | `cloudflared`가 아웃바운드 전용 연결을 맺는다(인바운드 포트 불필요) |
 | Cloudflare SSH 접속 | [SSH with Access for Infrastructure](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/) · [client-side cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-cloudflared-authentication/) | 단기 인증서·SSH 사용자/동작 제한·명령 로깅. `ProxyCommand cloudflared access ssh --hostname %h` |
 | Windows DPAPI | [CryptProtectData](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) | 일반적으로 같은 로그온 자격 증명·같은 컴퓨터에서만 복호화한다. `CRYPTPROTECT_LOCAL_MACHINE`은 컴퓨터 범위 |
+| Docker Sandboxes | [Docker Sandboxes](https://docs.docker.com/sandboxes/) · [Install Docker Sandboxes](https://docs.docker.com/sandboxes-cli/install/) | 로컬 샌드박스는 경량 microVM. Windows 11·Windows Hypervisor Platform 필요, `winget install -h Docker.sbx`, `sbx login` |
+| Docker Sandboxes CLI 사용 | [Usage](https://docs.docker.com/sandboxes-cli/usage/) | `sbx create --name <name> shell <workspace>`(경로 1개 마운트, 생략 시 마운트 없음), `sbx exec`, 세션이 없으면 자동 정지 |
+| `sbx exec` | [sbx exec](https://docs.docker.com/reference/cli/sbx/exec/) | `-e/--env`(sbx 0.39.0+): 명령 1회 환경변수. 이름만 주면 호스트 환경변수 값을 복사 |
+| `sbx` 로컬 정책 프리셋 | [Local policy](https://docs.docker.com/ai-governance/local/) · [sbx policy init](https://docs.docker.com/reference/cli/sbx/policy/init/) | 프리셋 `allow-all`(Open)·`balanced`·`deny-all`(Locked Down), `sbx policy init`은 최초 1회 |
+| `sbx` 네트워크 규칙 | [Manage local network rules](https://docs.docker.com/ai/governance/local/network-rules) · [sbx policy allow network](https://docs.docker.com/reference/cli/sbx/policy/allow/network/) | `--sandbox` 범위, `--protocol` 값 `tcp` · `udp` · `tcp,udp`, UDP egress는 실험 기능(`sbx settings set platform.allowExperimentalFeatures true` · `feature.udp-egress true`), deny가 allow보다 우선 |
 
 <a id="limits"></a>
 ## 9. 한계·확인 안 함
 
-- 실측 함정 5선은 **Nushell 0.118.0 · Windows Native** 한 환경에서 2026-12-26에 확인한 것이다. 다른 Nushell 버전·OS에서는 문법·동작이 다를 수 있다.
+- 실측 함정 6선은 **Nushell 0.118.0 · Windows Native** 한 환경에서 2026-12-26에 확인한 것이다. 다른 Nushell 버전·OS에서는 문법·동작이 다를 수 있다. 특히 `where { ... }` 클로저의 `$it`는 이 환경에서 `variable_not_found`였고, 다른 버전·문맥에서의 지원 여부는 확인하지 않았다([§5.6](#nushell-trap-6)).
 - 플러그인 이름·명령(`<plugin>`, `ops-secret`)은 예시다. 실제 플러그인·암호문 형식의 정본은 실행 저장소(예: 비공개 `ooMia/ops-infra`)에 둔다.
-- Tailscale SSH 서버는 Linux/macOS(open-source `tailscaled`)만 지원한다(2026-01 기준). Windows에서는 일반 OpenSSH Server를 tailnet 위에서 쓴다. 이후 버전에서 바뀔 수 있으니 공식 문서를 다시 확인한다.
+- `sbx` 실측은 `v0.57.0` · Windows 11 호스트 · `shell` 킷 한 환경의 결과다. 버전에 따라 CLI 옵션·정책 이름·기본 이미지가 바뀔 수 있으니 `sbx --version`과 공식 문서를 다시 확인한다.
+- VM 안 Tailscale 설치 명령(`apt-get update`/`install` + `tailscale tailscale-archive-keyring`)은 2026-12-27 VM 셸에서 실제 성공한 명령을 옮긴 것이다. 사전에 필요했던 `/etc/apt/sources.list.d/tailscale.list`를 만든 경로는 확인 안 했다. `sbx-ts-install`을 비롯한 `sandbox-ctl.nu` 함수는 문서 예제로만 작성했고 Windows `nu`에서 실행하지 않았다.
+- `sbx` 로컬 UDP egress 실험 플래그(`platform.allowExperimentalFeatures`·`feature.udp-egress`)는 공식 문서 기준이며 이 PR에서 직접 켜서 검증하지 않았다. 실측 호스트의 `sbx policy ls --wide`에는 UDP 2규칙이 `active`로 보였고, 연결은 `DERP(tok)` 경유로 성립했다(direct 미성립).
+- Tailscale OAuth·keys API의 토큰·발급·목록·폐기는 **공식 문서(2026-12-27)** 로 확인했고, 이 PR에서 실제 계정으로 호출해 검증하지는 않았다. 처음 실행할 때는 `list-ts-authkeys`(읽기)부터 확인하고, 키 발급/폐기 결과를 꼭 화면이 아닌 개수·상태로 판정한다.
+- `get-authkey` 대안(Go 1.23+)은 공식 문서의 명령·기본값만 확인했고 이 환경에서 실행하지 않았다.
+- Tailscale SSH 서버는 Linux/macOS(open-source `tailscaled`)만 지원한다(2026-01 기준). Windows 호스트 직접 경로에서는 일반 OpenSSH Server를 tailnet 위에서 쓴다. 이후 버전에서 바뀔 수 있으니 공식 문서를 다시 확인한다.
+- `sbx` microVM 안의 `agent` 계정은 `sudo`·`docker` 그룹에 속한다(실측). 일회용 microVM이라 호스트 영향은 없지만, VM 안에서 root 권한이 필요한 작업은 그룹 권한 경계를 따로 검토한다.
 - Cloudflare Access for Infrastructure·단기 인증서·SSH 명령 로깅의 플랜·요금 조건은 확인하지 않았다. 무료 범위를 고르려면 실제 계정에서 먼저 확인한다(FinOps).
 - OS ACL·`ForceCommand`로 경로를 좁혀도, 전용 계정이 같은 PC의 다른 파일에 OS 수준으로 완전히 차단되는지는 ACL 설정에 달렸다. 실제 적용 뒤 **허용 밖 경로 접근이 거부되는지 실측**한다.
 - 브라우저·지문·백신·MDM 정책, VPN·프록시 환경에서의 Tunnel 동작은 다루지 않았다.
