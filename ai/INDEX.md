@@ -45,6 +45,7 @@
 | --- | --- |
 | 로컬 TTS 엔진 이미지 선택·첫 요청 지연 | [04 로컬 엔진 실측](playbooks/tts-edge-rollout/04-local-engine-notes.md) |
 | TTS 엔진 의존성 분리 방향·외부 공개 보류 상태 | [tts-edge-rollout](playbooks/tts-edge-rollout/README.md) |
+| GPU·가중치 없이 TTS 독립 UI 띄우고 새 벤더 붙이기 | [독립 UI·멀티 벤더 어댑터](playbooks/tts-edge-rollout/README.md#standalone-backend) |
 
 ## 검증과 협업 도구
 
@@ -73,6 +74,7 @@
 | Claude 세션 사용량 줄이기 | [사용량 줄이기](agents/claude.md#사용량-줄이기) |
 | 작업 전후에 빠르게 점검하기 | [빠른 체크리스트](OWNER_PROFILE.md#7-에이전트용-빠른-체크리스트) |
 | Windows에서 비밀값 저장하고 읽기 | [DPAPI 스니펫](VAULT_NAMING.md#3-windows-powershell-dpapilocalvault-3줄-스니펫) |
+| Nushell에서 OS 암호화 백엔드로 비밀값을 `.osec`에 저장·복호화하기 | [`ops-secret`·`.osec` 3-OS 백엔드](playbooks/local-sandbox-validation/README.md#ops-secret) |
 | 사람은 SSO·에이전트는 금고로 인증 나누기 | [누가 어떻게 인증하는가](VAULT_NAMING.md#0-누가-어떻게-인증하는가-사람-실수-제거) |
 | TIL 문서 정합성 환류 점검하기 | [문서 정합성 환류 운영](OWNER_PROFILE.md#53-재사용-가능한-절차는-환류) |
 | 비밀값 이름 바꾸거나 지우기 | [안전 절차](VAULT_NAMING.md#4-이름-변경삭제-안전-절차-4단계) |
@@ -80,3 +82,6 @@
 | 요청 스크립트 뒤 전제를 한 번에 확인하기 | [Paired Script 계약](playbooks/paired-script-env-alias/README.md#paired-script-contract) · [에이전트 응답 체크리스트](playbooks/paired-script-env-alias/README.md#agent-checklist) |
 | 공개 저장소에 쓰면 안 되는 실값 구분하기 | [공개/비공개 경계](playbooks/paired-script-env-alias/README.md#public-private-boundary) |
 | 샌드박스 밖 로컬 환경을 한 번에 질문하고 최소 권한으로 검증하기 | [Information-First 체크리스트](playbooks/local-sandbox-validation/README.md#information-first) · [로컬 한정 샌드박스 접속](playbooks/local-sandbox-validation/README.md#sandbox-access) · [sbx microVM + Tailscale SSH](playbooks/local-sandbox-validation/README.md#sbx-microvm) · [Tailscale Auth Key 생명주기(Nushell)](playbooks/local-sandbox-validation/README.md#tailscale-authkey) · [Nushell 0.118 함정 6선](playbooks/local-sandbox-validation/README.md#nushell-traps) |
+| `sbx` 호스트 영구 캐시(`:ro` 참조 · `rw` 아카이브 · `-e` 5개) 나누기 | [호스트 영구 캐시 분리](playbooks/local-sandbox-validation/README.md#host-cache) |
+| 샌드박스 밖으로 데이터 번들 이관하고 named volume 백업하기 | [간접 SSH 번들·named volume `:ro` 백업](playbooks/local-sandbox-validation/README.md#indirect-ssh-backup) |
+| 자유 캔버스 도식을 규격 슬라이드로 투영하기 | [Excalidraw 통합 경계](playbooks/canvas-core-mcp/README.md#excalidraw-board-to-slides) |

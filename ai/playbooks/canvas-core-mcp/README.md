@@ -12,6 +12,7 @@
 | --- | --- |
 | 일반 화이트보드·스트리밍 스케치·대화형 전체 화면 편집 | `excalidraw-mcp`([excalidraw/excalidraw-mcp](https://github.com/excalidraw/excalidraw-mcp), 원격 `https://mcp.excalidraw.com` 또는 셀프호스트) |
 | 정밀 조판·용지별(A4/PDF) 출력·`canvas_validate` 인쇄 품질 검사(300ppi·서체)·서명 내보내기 | `canvas-core-mcp`(이 플레이북) |
+| 자유 캔버스 도식(`board`)을 규격 슬라이드로 투영 | `canvas-core-mcp` Excalidraw 통합([아래 절](#excalidraw-board-to-slides)) |
 
 ### Read-Only 운영·Admin 도식
 
@@ -20,6 +21,19 @@
 - `.excalidraw` JSON 을 Git 정본으로 두고, 정적 `Excalidraw` 뷰어(`viewModeEnabled: true`)로 서빙한다.
 - 웹 서버·DB·백엔드는 0개, 추가 비용 `$0`. 편집은 JSON 을 고쳐 커밋한다.
 - `viewModeEnabled` 는 [Excalidraw 공식 Props 문서](https://github.com/excalidraw/excalidraw/blob/master/dev-docs/docs/%40excalidraw/excalidraw/api/props/props.mdx)에서 확인했다(2026-12-26): 호스트가 뷰 모드를 제어하며 사용자가 앱 안에서 토글할 수 없다.
+
+<a id="excalidraw-board-to-slides"></a>
+## Excalidraw 통합 경계 — `board` SSOT → `Frame` 슬라이드 단방향 투영 (2026-12-27 확정)
+
+`ooMia/canvas-core-mcp`에 Excalidraw 통합이 머지됐다 — PR #8(정적 브리지·포트폴리오 4사례), PR #9(확장 요소·MCP 왕복·Studio 미리보기). 그 위에서 자유 캔버스와 규격 페이지의 관계를 아래 1안(단방향 투영)으로 확정했다.
+
+- **SSOT는 자유 캔버스 하나뿐이다:** 한 프로젝트 안에 **무한 자유 캔버스(Excalidraw `board`)**를 편집 원본으로 두고, 규격화된 HTML 레이어·페이지(슬라이드/A4)는 그 보드에서 투영해 내는 결과다. 슬라이드 안에서 도식을 고쳐 원본으로 되돌리는 **양방향 동기화는 하지 않는다**(편집 원본 1곳).
+- **`Frame` 1개 = 슬라이드 1장:** Excalidraw `Frame`을 규격 페이지 1장으로 매핑하고, 재투영은 결정적 단방향 투영이다(같은 보드 → 같은 슬라이드). 프레임이 0개인 보드는 크래시 대신 전체 장면을 단일 기본 슬라이드로 투영하거나 안내 경고를 반환한다.
+- **수동·고아 페이지 보존:** 재투영 시 `live` Frame 슬라이드만 정렬하고, 손으로 만든 페이지와 원본 Frame이 사라진 고아 페이지(`ORPHAN_FRAME_PAGE`)는 위치·레이어를 그대로 유지하며 경고로만 남긴다(데이터 유실 방지).
+- **공유 자산 Copy-on-Write:** 수동 레이어·목업이 참조 중인 이미지 스냅샷은 덮어쓰지 않고 자동 포크(Copy-on-Write)해 보존한다.
+- **무거운 편집기는 지연 로딩:** 공식 편집기(`@excalidraw/excalidraw` 기반 `BoardEditor` 약 1,082 kB)와 로컬 WOFF2 폰트 234개(약 13.11 MB)는 **보드 탭에 진입할 때만** 로드한다(`React.lazy`). 초기 번들 증가는 +6.65 kB(+2.62 kB gzip).
+- **안전성·비용:** 슬라이드 100쪽 상한, 긴 `frameId`는 SHA 해시로 매핑, 미지원 요소·회전 Frame은 거부, 외부 요청 0건, 추가 비용 `$0`.
+- **상태:** PR #8·#9는 머지됐고, `Frame` 투영 구현(`feat/excalidraw-board-to-slides`) PR은 2026-12-27 기준 아직 생성 전이다(확인 안 함).
 
 ## 한눈에 보기 — 에이전틱 파이프라인
 

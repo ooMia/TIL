@@ -1,11 +1,12 @@
 # 로컬 한정 샌드박스 검증 · Nushell 0.118 실측 함정 플레이북 (local-sandbox-validation)
 
-에이전트의 샌드박스 안에서 직접 실행할 수 없는 OS·런타임(Windows Native `pwsh`/`nu`, Windows DPAPI, 로컬 GPU 등)을 **추측 명령 왕복으로 사후 디버깅하지 않도록**, 네 가지를 한 폴더에 모은 모듈형 플레이북이다.
+에이전트의 샌드박스 안에서 직접 실행할 수 없는 OS·런타임(Windows Native `pwsh`/`nu`, Windows DPAPI, 로컬 GPU 등)을 **추측 명령 왕복으로 사후 디버깅하지 않도록**, 다섯 가지를 한 폴더에 모은 모듈형 플레이북이다.
 
 1. **Information-First** — 내부에서 실행·검증할 수 없는 환경은 추측 명령을 여러 번 던지지 않고, 필요한 환경 팩트를 **한 번에 구체적으로** 요청한다([§2](#information-first)).
 2. **로컬 한정 샌드박스 접속(최소 권한)** — 권장 아키텍처는 **Docker Sandboxes(`sbx`) microVM + Tailscale SSH**(OpenSSH `sshd` 불필요)다. `<sandbox-workspace>` 한 폴더만 마운트한 microVM 안에서만 실험·검증하고, 전송(tailnet)·ACL·`sbx` 네트워크 정책·계정·경로 경계를 겹쳐 닫는다([§3](#sandbox-access), [§3.1](#sbx-microvm)).
 3. **Tailscale Auth Key 생명주기 자동화(Nushell 단일 스택)** — OAuth client로 Auth Key를 **발급(`new-ts-authkey`) · 목록(`list-ts-authkeys`) · 폐기(`revoke-ts-authkey`) · 교체(`rotate-ts-authkey`)** 한다. Nushell 내장 `http post`/`http get`/`http delete`만 쓰므로 Go가 필요 없다([§3.4](#tailscale-authkey)).
 4. **Nushell 0.118 + Windows Native 실측 함정 6선** — 2026-12-26에 실환경에서 확인한 증상·원인·해결책([§5](#nushell-traps)).
+5. **비밀값·캐시·데이터 이관 경계** — `ops-secret`·`.osec` 3-OS 암호화 백엔드([§3.6](#ops-secret)), `sbx` 호스트 영구 캐시 분리([§3.7](#host-cache)), 간접 SSH 번들·Docker named volume `:ro` 백업([§3.8](#indirect-ssh-backup)).
 
 > **개인정보·실값 없음.** 이 폴더의 경로·키 이름·호스트·계정은 전부 플레이스홀더다: `<sandbox-workspace>`, `<sandbox-dir>`, `<sandbox-name>`, `<sandbox-user>`, `<sandbox-host>`, `<agent-host>`, `<host-drive>`, `<vault-dir>`, `<tunnel-host>`, `<plugin>`, `<client_id>`, `<client_secret>`, `EXAMPLE_KEY`, `ENV_VAR`. 개인 PC 실경로(`<drive>:\...`, `<user-home>\...`), 실제 tailnet 도메인·Tailscale IP, 실제 OAuth/Auth Key 값, 실제 비밀키 이름 목록, 실제 프로젝트 ID·이메일은 공개 저장소에 쓰지 않는다([§6](#public-private-boundary)).
 
@@ -19,6 +20,9 @@
 | 권장 아키텍처: `sbx` microVM + Tailscale SSH | 호스트/VM 실측 스펙·네트워크 정책·ACL 예시·실측 검증 결과 | [§3.1](#sbx-microvm) |
 | 대안: 호스트 `sshd` + tailnet/Cloudflare | `sshd_config`·`authorized_keys`·`icacls` 최소 예시 | [§3.2](#host-sshd) |
 | Tailscale Auth Key 생명주기(OAuth·Nushell) | `new`/`list`/`revoke`/`rotate-ts-authkey`, 비밀값 보호 | [§3.4](#tailscale-authkey) |
+| `ops-secret`·`.osec` 3-OS 암호화 백엔드 | `nu_plugin_ops_secret`(Windows DPAPI·Linux/macOS 별도 백엔드), 파이프 전용 저장·복호화 | [§3.6](#ops-secret) |
+| `sbx` 호스트 영구 캐시 분리 | Windows `:ro` 참조 · Linux `rw` 압축 아카이브 · `-e` 캐시 env 5개 고정 | [§3.7](#host-cache) |
+| 간접 SSH 번들 이관 · named volume `:ro` 백업 | SSH 키는 호스트에만, 임시 컨테이너 `:ro` tar·검증 후 정리 | [§3.8](#indirect-ssh-backup) |
 | 사전 질문 체크리스트 | 사용자·PC 에이전트가 먼저 답할 것 | [§4](#preflight-questions) |
 | Nushell 0.118 함정 6선 | 2026-12-26 실측: 증상 → 원인 → 해결 → 확인 | [§5](#nushell-traps) |
 | 공개/비공개 경계 | 공개 저장소에 남기지 않는 값 | [§6](#public-private-boundary) |
@@ -486,6 +490,65 @@ go run tailscale.com/cmd/get-authkey@latest -tags tag:sandbox -ephemeral -preaut
 4. **유출 의심** — 키를 즉시 폐기하고 `rotate-ts-authkey`로 교체한다. **폐기는 이미 등록된 노드를 해제하지 않으므로** Machines에서 노드도 삭제한다. 값이 화면·로그에 나갔다면 터미널 버퍼는 `clear` 후 창을 닫고, 다른 비밀값이었다면 폐기·재발급한다.
 5. **회수 확인** — `list-ts-authkeys`에 미폐기 키가 남지 않았는지, 남은 세션이 없는지, `authorized_keys`에 다른 키가 없는지 다시 읽는다.
 
+<a id="ops-secret"></a>
+### 3.6 비밀값 1차 저장소 — `nu_plugin_ops_secret`(`ops-secret`) · `.osec` (3-OS Rust 플러그인)
+
+호스트 PC의 비밀값을 Nushell 파이프라인 안에서 다루는 표준 도구는 **`nu_plugin_ops_secret`**(명령 접두 `ops-secret`)다. Nushell 0.118용 Rust 플러그인 하나가 OS별 암호화 백엔드를 통합 추상화한다. 정본 코드·빌드 문서는 비공개 [`ooMia/ops-infra`](https://github.com/ooMia/ops-infra) `plugins/nu_plugin_ops_secret/`에 있다.
+
+| OS | 암호화 백엔드 | 마스터키 보관 |
+| --- | --- | --- |
+| Windows | DPAPI(`CryptProtectData`/`CryptUnprotectData`, current user) | 없음(stateless — 로그온 세션 키) |
+| macOS | Keychain generic password + AES-256-GCM | macOS Keychain |
+| Linux | Secret Service(D-Bus) + AES-256-GCM | GNOME Keyring / KDE KWallet |
+
+- **버전·백엔드:** Nushell **0.118.x**와 플러그인 프로토콜(`nu-plugin` 0.118.0) minor가 같아야 한다. Windows DPAPI를 쓰려면 **Windows Native Nushell + Windows `.exe`**로 빌드·실행한다(WSL에서 빌드하면 Linux 백엔드가 된다).
+- **명령 3개:** `ops-secret encrypt`(stdin `string`/`binary` → `binary`), `ops-secret decrypt`(`--utf8` 선택), `ops-secret backend`(비밀값 0건 진단). `--context`는 같은 키를 다른 용도와 섞지 않는 도메인 분리값이다.
+- **평문 무노출·파이프 전용:** 비밀값은 평문 환경변수·명령 인자·터미널 출력에 내보내지 않고 **파이프로만** 흐른다. 금고(`LocalVault`)에서 읽은 값은 한 줄 `(...)` 파이프로 `ops-secret encrypt --context EXAMPLE_KEY | save -f <out>.osec`에 넣고, 복호화도 파이프 안에서 끝내 `bytes length`·비교 `true/false` 같은 판정값만 꺼낸다. 암호문 파일 확장자는 **`.osec`**다.
+- **저장 위치:** 사용자 설정 디렉터리 아래 전용 폴더(공개 문서에는 `<vault-dir>`로만)에 두고, 실제 `.osec` 경로·키 이름 목록은 공개 저장소에 쓰지 않는다.
+- **Nushell 0.118 함정과 함께 쓴다:** 이 파이프에서 밟는 함정 3개 — REPL 줄 바꿈 `|`([§5.2](#nushell-trap-2)), 보간 문자열 `$"..."` 안의 PowerShell 괄호 `(...)`를 Nushell이 먼저 해석하는 문제([§5.3](#nushell-trap-3) — `NAME=$name ^pwsh ... $env:NAME` 환경변수 주입으로 우회), 에러 메시지에서 값이 새지 않게 `catch {|e| $e.msg }`([§5.5](#nushell-trap-5)).
+- **실측 범위:** 2026-12-27 Windows Native에서 `ops-secret backend`=`windows-dpapi`, 문자열 라운드트립 `true`, 기존 DPAPI 금고 키 전부를 `.osec`로 이관·복호화 검증(실패 0)했다. Linux 백엔드는 Secret Service 데몬이 없는 샌드박스에서 env opt-in 경로로 라운드트립을 확인했고, macOS Keychain 실행은 확인 안 함이다.
+
+<a id="host-cache"></a>
+### 3.7 호스트 영구 캐시 분리 원칙 (`sbx create` 마운트·`-e` 캐시 env)
+
+VM을 다시 만들어도 다운로드가 반복되지 않게 캐시를 호스트에 두되, **참조 전용(`:ro`)과 쓰기 캐시(`rw`)를 섞지 않는다.** 공식 문법은 `sbx create ... [-e KEY=VALUE] [PATH:TARGET[:ro]]`다([`sbx create`](https://docs.docker.com/reference/cli/sbx/create/)).
+
+| 호스트 폴더 (예시 env) | VM 마운트 | 모드 | 용도 |
+| --- | --- | --- | --- |
+| Windows 패키지 폴더(`SBX_WIN_PACKAGES`) | `/opt/win-packages` | `:ro` | Windows에서 받아 둔 설치 파일 **참조 전용**. 쓰기 캐시 env(`PIP_CACHE_DIR`·`CARGO_HOME` 등)로 직접 연결하지 않는다 — 패키지 매니저는 읽는 중에도 `.lock`·임시 파일·인덱스 메타데이터를 쓰려 해서 `:ro`에서 실패한다 |
+| Linux 영구 캐시(`SBX_LINUX_CACHE`) | `/opt/linux-cache` | `rw` | **압축 아카이브** 전용 캐시(`pip/`·`uv/`·`npm/`·`go/mod/`·`cargo/`·`apt/`) |
+
+- **`create` 시점에 고정하는 캐시 env 5개** (`-e`, Linux 캐시 마운트가 있을 때만): `PIP_CACHE_DIR=/opt/linux-cache/pip` · `UV_CACHE_DIR=/opt/linux-cache/uv` · `NPM_CONFIG_CACHE=/opt/linux-cache/npm` · `GOMODCACHE=/opt/linux-cache/go/mod` · `CARGO_HOME=/opt/linux-cache/cargo`.
+- **전개 트리 금지:** `node_modules`·`.venv`·`target/`처럼 파일 수천 개·symlink·실행 권한·하드링크가 섞인 트리는 호스트 마운트 경계에서 깨지기 쉽다 → VM 내부 디스크에 둔다. 호스트 캐시에는 압축 아카이브만 둔다.
+- **병렬 샌드박스:** 동시 쓰기 충돌을 막으려면 샌드박스별 하위 폴더(`<host-linux-cache>\<sandbox-name>`)를 캐시 소스로 준다.
+- **실패해도 호스트 캐시 삭제 금지:** VM 생성이 실패하면 불완전 VM(`sbx rm`)과 이번에 새로 만든 빈 워크스페이스만 원복하고, 호스트 캐시 폴더는 없을 때 만들어 두기만 한다. 정리(`rm -rf`) 대상이 호스트 캐시 경로나 그 하위와 겹치면 거부한다.
+- **마운트 생략:** 해당 env를 빈 문자열로 주면 그 마운트를 생략한다. Linux 캐시는 마운트와 `-e` 5개를 **함께** 생략한다(마운트 없는 경로를 쓰기 캐시로 가리키면 패키지 매니저가 실패한다).
+- **성공 기준(VM 안):** `/opt/win-packages`에 쓰기가 거부되고(`:ro`), `/opt/linux-cache`에 임시 파일 쓰기·삭제가 되며, 캐시 env 5개 값이 `create` 시점 값과 같다.
+- **실기 상태:** 문법(`-e`·`PATH:TARGET[:ro]`)은 공식 문서와 mock 테스트로 확인했고, 실제 Windows `sbx`에서의 첫 생성 확인이 남아 있다.
+
+<a id="indirect-ssh-backup"></a>
+### 3.8 간접 SSH 번들 이관 · Docker named volume `:ro` 백업
+
+샌드박스(VM)는 SSH 자격증명을 갖지 않는다. **개인 SSH 키(`~/.ssh/*`)와 SSH config는 호스트에만 유지하고 샌드박스 공유 폴더로 복사하지 않는다.** VM에 데이터를 넘길 때는 호스트가 SSH를 대신 수행해 검증된 **번들(`.zip` + `.sha256`)**만 공유 폴더 `<sandbox-workspace>\import\`에 떨어뜨린다.
+
+- **간접 SSH 이관 흐름:** 호스트 `gcloud compute ssh`(IAP) → 원격 읽기 전용 `tar` → `gcloud compute scp` → 호스트 `%TEMP%` 스테이징 전개 → 경로·내용 검사 → `zip` → `sha256` → 원자적 이동. 개인키는 읽지도, 복사하지도 않는다.
+- **Docker named volume `:ro` 백업:** 클라우드 컨테이너의 실제 누적 데이터는 소스 디렉터리가 아니라 **Docker named volume**에 있다. 소스 디렉터리를 `tar`하지 말고, 볼륨을 임시 컨테이너에 **`:ro`로 마운트**해 `tar`를 만든다.
+
+```bash
+# 원격 VM 위 임시 컨테이너 — 네트워크 없음 · named volume은 읽기 전용
+# 실행 환경: SSH로 들어간 Linux VM · cwd 무관 · 사전 조건: docker 사용 가능
+# 실제 볼륨 이름은 `<named-volume>` 자리에 넣는다
+docker run --rm --network none \
+  -v <named-volume>:/data:ro \
+  alpine:3.20 tar --exclude='.env' --exclude='*.key' --exclude='*.osec' -czf - -C /data . \
+  > /tmp/backup.tar.gz
+```
+
+- **제외 3겹·검증:** `.env`·시크릿·키 파일(`*.key`·`*.pem`·`*.osec`·`id_ed25519*` 등)은 원격 `tar --exclude`, 추출 경로 검사, 압축 전 내용 스캔 3겹으로 거른다. 받은 아카이브는 `tar -tzf`(목록)와 크기·`sha256`으로 검증한다.
+- **정리 순서:** `tar -tzf`와 크기 검증이 통과한 뒤에만 임시 아카이브를 정리한다. **원본 named volume은 어떤 경우에도 삭제하지 않는다**(`:ro` 마운트만 쓴다). 실패하면 이번 실행이 만든 산출물만 지우고 원래 상태로 되돌린다(`success-or-reset-on-failure`).
+- **스트리밍 주의:** Windows PowerShell 파이프로 아카이브를 스트리밍(`> backup.tar.gz`)하면 인코딩이 깨질 수 있다 → 원격 임시 파일 생성 → `scp` 1→2단계가 안전하다.
+- **정본·검증 범위:** 간접 SSH `.zip` 번들은 `ooMia/ops-infra` `tools/gcp-zip-transfer/`에 있고 정적·mock 테스트만 통과했다. 실제 GCP 추출·`terraform plan`은 로컬 실기 대기다(확인 안 함).
+
 <a id="preflight-questions"></a>
 ## 4. 사용자·PC 에이전트 사전 질문 체크리스트
 
@@ -902,7 +965,7 @@ try { ("roundtrip-check" | ops-secret encrypt --context EXAMPLE_KEY | ops-secret
 ## 9. 한계·확인 안 함
 
 - 실측 함정 6선은 **Nushell 0.118.0 · Windows Native** 한 환경에서 2026-12-26에 확인한 것이다. 다른 Nushell 버전·OS에서는 문법·동작이 다를 수 있다. 특히 `where { ... }` 클로저의 `$it`는 이 환경에서 `variable_not_found`였고, 다른 버전·문맥에서의 지원 여부는 확인하지 않았다([§5.6](#nushell-trap-6)).
-- 플러그인 이름·명령(`<plugin>`, `ops-secret`)은 예시다. 실제 플러그인·암호문 형식의 정본은 실행 저장소(예: 비공개 `ooMia/ops-infra`)에 둔다.
+- `<plugin>`은 예시 이름이고, `ops-secret`은 비공개 `ooMia/ops-infra`의 `nu_plugin_ops_secret` 실제 명령 접두다. 암호문 형식·실제 경로의 정본도 `ooMia/ops-infra`에 둔다.
 - `sbx` 실측은 `v0.57.0` · Windows 11 호스트 · `shell` 킷 한 환경의 결과다. 버전에 따라 CLI 옵션·정책 이름·기본 이미지가 바뀔 수 있으니 `sbx --version`과 공식 문서를 다시 확인한다.
 - VM 안 Tailscale 설치 명령(`apt-get update`/`install` + `tailscale tailscale-archive-keyring`)은 2026-12-27 VM 셸에서 실제 성공한 명령을 옮긴 것이다. 사전에 필요했던 `/etc/apt/sources.list.d/tailscale.list`를 만든 경로는 확인 안 했다. `sbx-ts-install`을 비롯한 `sandbox-ctl.nu` 함수는 문서 예제로만 작성했고 Windows `nu`에서 실행하지 않았다.
 - `sbx` 로컬 UDP egress 실험 플래그(`platform.allowExperimentalFeatures`·`feature.udp-egress`)는 공식 문서 기준이며 이 PR에서 직접 켜서 검증하지 않았다. 실측 호스트의 `sbx policy ls --wide`에는 UDP 2규칙이 `active`로 보였고, 연결은 `DERP(tok)` 경유로 성립했다(direct 미성립).
