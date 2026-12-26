@@ -81,6 +81,11 @@ python3 -m unittest discover -s ai/analytics/churn-baseline/tests -v
 | Cold 후보 (`commits == 1`) | 144 |
 | Hot 상위 7 | `ai/playbooks/agent-bus/README.md` 9 · `ai/INDEX.md` 7 · `ai/CHARTER.md` 6 · `ai/COLLABORATION.md` 5 · `ai/playbooks/README.md` 5 · `ai/playbooks/one-gateway-recovery/README.md` 5 · `ai/playbooks/tts-edge-rollout/README.md` 5 |
 
+## `legacy` 보관 재검토 — 2027-01-09 이후
+
+- 저장소 수명이 짧아 지금의 Cold 후보를 `legacy` 로 판정하지 않는다. 지우지도, 옮기지도, 태그하지도 않는다.
+- **2027-01-09 이후** `--rev origin/main`으로 이 기준선을 다시 실행해 수치가 바뀐 뒤 Cold 후보의 `legacy` 보관(이동·태그) 여부를 판단한다(리포 주인 결정, 2026-12-27 · [이슈 #44](https://github.com/ooMia/TIL/issues/44)).
+
 ## 해석과 한계
 
 - **관측 창이 짧으면 Cold 가 많다.** 2026-12-23 시드 이후 4일이라 "생성 뒤 0회 수정"은 조직적 legacy 와 "아직 손이 안 간 파일"을 구분하지 못한다. Cold 는 지우거나 `legacy` 로 옮기는 판정이 아니다.
