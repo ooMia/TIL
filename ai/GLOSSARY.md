@@ -33,6 +33,7 @@
 | `mcp-web-stack` | [`mcp-web-stack` 플레이북](playbooks/mcp-web-stack/README.md) · [코드 `ooMia/mcp-web-stack`(비공개)](https://github.com/ooMia/mcp-web-stack) | `one-gateway`에서 상시 도는 경량 코어 MCP(검색·크롤) + Caddy 정본 |
 | `canvas-core-mcp` | [`canvas-core-mcp` 플레이북](playbooks/canvas-core-mcp/README.md) · [코드 `ooMia/canvas-core-mcp`(비공개)](https://github.com/ooMia/canvas-core-mcp) | 정밀 조판·A4/PDF·`canvas_validate`·서명 내보내기 캔버스 MCP |
 | `excalidraw-mcp` | [역할 경계 — `canvas-core-mcp`](playbooks/canvas-core-mcp/README.md#역할-경계--excalidraw-mcp와-겹치지-않게) | 일반 화이트보드·스트리밍 스케치·대화형 편집(겹치지 않게 역할 분리한 상대) |
+| Excalidraw 통합 (`board` → `Frame` 슬라이드) | [`canvas-core-mcp` — Excalidraw 통합 경계](playbooks/canvas-core-mcp/README.md#excalidraw-board-to-slides) | 자유 캔버스(`board`)가 편집 SSOT, `Frame` 1개를 슬라이드 1장으로 단방향 투영. 수동·고아(`ORPHAN_FRAME_PAGE`) 페이지 보존 |
 | Cloudflare Named Tunnel | [`mcp-web-ui-and-cf-tunnel`](playbooks/mcp-web-ui-and-cf-tunnel/README.md) · [`agent-bus` §10](playbooks/agent-bus/README.md#10-cloudflare-named-tunnel-운영-finops--무중단-cutover) | 아웃바운드 전용 공개 입구(포트 포워딩·집 IP 노출 없음). 인증 경계는 아니다 |
 | IAP | [`RUNBOOK` §7](playbooks/one-gateway-recovery/RUNBOOK.md#7-ssh-를-iap-로-좁히기-잠기지-않는-순서) | GCP SSH 인바운드를 IAP 대역만 허용하는 경로 |
 | FinOps | [`OWNER_PROFILE.md` §4](OWNER_PROFILE.md#4-비용--효율-finops) | 프리티어 우선·고정 과금 경계·요구사항 충족 최소 비용·역할 경계 |
@@ -42,6 +43,8 @@
 | Cattle Node · Zero-SSH · `service.yaml` | [`ooMia/ops-infra`(비공개)](https://github.com/ooMia/ops-infra) | 서버를 하나의 노드로 다루는 실행·운영 3기둥. 정본은 TIL이 아니라 ops-infra에 있다 |
 | `<SCOPE>_<SERVICE>_<ROLE>` | [`VAULT_NAMING.md`](VAULT_NAMING.md) | 비밀값 표준 이름(`UPPER_SNAKE_CASE`, vault·로컬·`.env` 1:1 동일) |
 | DPAPI `LocalVault` | [`VAULT_NAMING.md` §3](VAULT_NAMING.md#3-windows-powershell-dpapilocalvault-3줄-스니펫) | Windows PowerShell DPAPI로 비밀값을 로컬에 저장하는 3줄 스니펫 |
+| `nu_plugin_ops_secret` · `ops-secret` · `.osec` | [`local-sandbox-validation` §3.6](playbooks/local-sandbox-validation/README.md#ops-secret) · [`ooMia/ops-infra`(비공개)](https://github.com/ooMia/ops-infra) | Nushell 0.118용 3-OS Rust 시크릿 플러그인(Windows DPAPI · Linux/macOS 각각 별도 백엔드). 비밀값은 파이프로만 흘러 `.osec` 암호문 파일로 저장된다 |
+| `sbx` 호스트 영구 캐시 | [`local-sandbox-validation` §3.7](playbooks/local-sandbox-validation/README.md#host-cache) | Windows 패키지는 `:ro` 참조 전용, Linux 영구 캐시는 `rw` 압축 아카이브 · `-e` 캐시 env 5개를 `sbx create` 시점에 고정 |
 | `DEPLOYED_COMMIT` | [`agent-bus` §10.3](playbooks/agent-bus/README.md#103-실배포-기준선과-deployed_commit) | 배포 커밋을 컨테이너 라벨 `deployed_commit`에 남기는 값 |
 
 ## 도구·음성·사이트 계열
@@ -50,6 +53,7 @@
 | --- | --- | --- |
 | Readray (LilysAI) | [`ooMia/oomia.github.io.engine`(비공개)](https://github.com/ooMia/oomia.github.io.engine) | 요약·URL 본문 읽기 MCP(`mcp.readray.ai`). 사이트 계열 저장소가 정본 |
 | `korean-tts-kit` | [`ooMia/korean-tts-kit`(비공개)](https://github.com/ooMia/korean-tts-kit) · [`tts-edge-rollout`](playbooks/tts-edge-rollout/README.md) | 한국어 TTS·보이스 클로닝 프로젝트. 외부 공개는 보류(pending) |
+| `TTS_BACKEND` · 독립 UI | [`tts-edge-rollout` — 독립 UI·멀티 벤더 어댑터](playbooks/tts-edge-rollout/README.md#standalone-backend) | `git clone` 직후 GPU·가중치 없이 독립 실행하는 TTS UI. `mock` · `http-vendor` · `gpt-sovits` · `all` 백엔드와 범용 HTTP 벤더 계약(`/health`·`/capabilities`·`/synthesize`) |
 | `tts-edge-rollout` | [`tts-edge-rollout`](playbooks/tts-edge-rollout/README.md) | TTS 엣지 공개 3단계 사다리(Named Tunnel → Workers → GCP Caddy DNS-only) |
 | `tts-voice-spec` · `tts-vc-pipeline` · `tts-vc-recorder` | [playbooks 목록](playbooks/README.md#목록) | 음성 스펙·데이터 파이프라인·로컬 녹음 UI |
 | `gemini-free-router` · `openrouter-reviewer` | [playbooks 목록](playbooks/README.md#목록) | 무료 티어 LLM 라우터·리뷰어 |

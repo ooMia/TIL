@@ -8,6 +8,18 @@
 | --- | --- | --- |
 | **보류(pending)** | 2026-12-26 | `ooMia/korean-tts-kit` 방향이 **`GPT-SoVITS`·`gsv-v5-pretrained` 의존성을 분리하고 모델을 골라 끼우는 독립 백엔드를 구현하는 로드맵**으로 정정됐다. `tts.example.com` 외부 터널 공개는 그 구현이 완료된 뒤로 미룬다. 이 문서는 그때까지 Cloudflare·GCP 한도 비교와 터널 구조의 참고 자료로 유지한다. |
 
+<a id="standalone-backend"></a>
+## 독립 UI·멀티 벤더 어댑터 (`TTS_BACKEND`) — 2026-12-27 전환
+
+`ooMia/korean-tts-kit`은 외부 모델 레포(`GPT-SoVITS`·`gsv-v5-pretrained`) 내부에 배치하던 가정을 버리고, **`git clone` 직후 GPU·가중치·형제 폴더 0개로 독립 실행**하는 UI를 기준으로 전환했다(Phase 1, `ooMia/korean-tts-kit` PR #22 머지).
+
+- **백엔드 선택:** 환경변수 `TTS_BACKEND` = `mock` · `http-vendor` · `gpt-sovits` · `all`(미설정 시 기존 동작 호환). `mock`·`http-vendor` 모드에서는 `engines/gpt_sovits/` 모듈을 **임포트조차 하지 않는다**(`sys.modules`에 없는 것을 subprocess 테스트로 강제).
+- **독립 기동:** `python3 scripts/serve_standalone.py` 1줄로 `127.0.0.1:9880` 독립 콘솔이 뜬다(기본 `TTS_BACKEND=mock`). `compose.standalone.yaml`·`Dockerfile.standalone`은 CPU-on 모드다.
+- **범용 HTTP 벤더 계약:** `GET /health` · `GET /capabilities`(없으면 안전한 기본값) · `POST /synthesize`(`{text, style, options}` → **16-bit PCM WAV** 바이트). 새 벤더는 이 어댑터나 같은 `TtsEngine` 구현체 1개로 붙인다.
+- **오류 매핑:** 입력 검증 실패·벤더 `400/413/422` → `400 invalid_request`; `401/403/404/429/5xx/3xx`·타임아웃·연결 실패·잘못된 WAV·무음 → `502 engine_error`.
+- **토큰 마스킹:** 벤더 토큰은 헤더·환경변수 이름으로만 전달하고, 오류 본문·`/health`·`/capabilities`·로그에서 `***`로 마스킹한다(평문 노출 0건).
+- **검증 범위:** `engines` 110/110 OK(`test_boundaries.py` 80 · `test_http_vendor.py` 30), `scripts` 342/342 OK, `serve_standalone.py` mock·http-vendor 실기동 스모크 200 OK. 실제 외부 벤더 서버·Docker 빌드·Windows PowerShell 실기동·브라우저 UI는 확인 안 함.
+
 ## 3단계 요약
 
 - **Stage 1 (기본값)**: Cloudflare Named Tunnel로 `tts.example.com`을 집 PC `:9880`에 연결한다. 추가 비용 $0/월, 라우터 포트 포워딩 없음, 집 IP는 숨는다.
