@@ -206,6 +206,7 @@
       </div>
       <div class="progress" aria-hidden="true"><div id="roomProgressFill"></div></div>
       <p class="hint" id="roomStatus">아직 방 체크를 하지 않았습니다. ①을 눌러 시작하세요.</p>
+      <p class="hint" id="roomGuide"><strong>권장 거리 15~20cm</strong> · 목표 최대 음량(피크) <strong>-12 ~ -6 dBFS</strong> — 가까우면 저음이 커져 먹먹해집니다.</p>
       <div class="stat-grid">
         <div class="stat"><div class="k">배경 소음 (RMS)</div><div class="v" id="roomNoiseValue">측정 전</div></div>
         <div class="stat"><div class="k">테스트 발성 (RMS·피크)</div><div class="v" id="roomSpeechValue">측정 전</div></div>
@@ -219,10 +220,25 @@
       <p class="hint" id="noiseFloorNote" style="margin-top:10px">방 체크를 건너뛰면 각 녹음 파일의 조용한 구간으로 잡음을 추정합니다.</p>
     </section>
 
+    <!-- 1-b. 실제 적용된 마이크 설정 -->
+    <section class="card" aria-labelledby="micSettingsTitle">
+      <h2 id="micSettingsTitle"><span class="step">🎤</span>실제 적용된 마이크 설정</h2>
+      <p class="sub">마이크를 열 때 브라우저가 요청한 값이 아니라 <code>track.getSettings()</code>로 <strong>실제 적용된 값</strong>을 읽어 보여줍니다.</p>
+      <div class="stat-grid" id="micSettingsGrid">
+        <div class="stat"><div class="k">장치명</div><div class="v" id="micDeviceValue">마이크를 열기 전</div></div>
+        <div class="stat"><div class="k">샘플레이트</div><div class="v" id="micSampleRateValue">-</div></div>
+        <div class="stat"><div class="k">에코 제거</div><div class="v" id="micEchoValue">-</div></div>
+        <div class="stat"><div class="k">노이즈 억제</div><div class="v" id="micNoiseValue">-</div></div>
+        <div class="stat"><div class="k">자동 게인</div><div class="v" id="micAgcValue">-</div></div>
+      </div>
+      <div class="banner warnbox" id="micSettingsWarning" hidden role="alert"></div>
+      <p class="hint" id="micSettingsStatus">방 체크 ①이나 녹음을 시작하면 실제 적용된 마이크 설정을 확인합니다.</p>
+    </section>
+
     <!-- 2. 대본·파일명 -->
     <section class="card" aria-labelledby="promptTitle">
       <h2 id="promptTitle"><span class="step">2</span>대본 관리 &amp; 자동 파일명</h2>
-      <p class="sub">PR #77의 <code>prompts.jsonl</code> / <code>prompts.tsv</code>를 불러오거나 내장 샘플 5문장으로 바로 시험해 보세요. 파일명은 직접 입력하지 않습니다.</p>
+      <p class="sub">pipeline의 <code>prompts.jsonl</code> / <code>prompts.tsv</code>를 불러오거나 내장 샘플 5문장으로 바로 시험해 보세요. 파일명은 직접 입력하지 않습니다.</p>
       <div class="row">
         <input id="promptFileInput" type="file" accept=".jsonl,.tsv,.txt,application/json,text/tab-separated-values" hidden>
         <button id="promptFileBtn" type="button">대본 파일 불러오기 (.jsonl/.tsv)</button>
@@ -298,7 +314,7 @@
           <ul class="checks" id="resultReasons"></ul>
         </div>
         <div>
-          <strong style="font-size:0.88rem">자동 검사 5항목</strong>
+          <strong style="font-size:0.88rem">자동 검사 항목</strong>
           <ul class="checks" id="resultChecks"></ul>
         </div>
         <audio id="resultAudio" controls preload="metadata"></audio>
@@ -339,7 +355,7 @@
   </div>
 
   <footer>
-    TTS·VC 로컬 녹음 UI PoC · 단일 HTML(외부 CDN·빌드·백엔드·npm 0개) · 매니페스트는 PR #77 스키마와 호환됩니다.
+    TTS·VC 로컬 녹음 UI PoC · 단일 HTML(외부 CDN·빌드·백엔드·npm 0개) · 매니페스트는 pipeline 스키마와 호환됩니다.
   </footer>
 </div>
 <div class="toast" id="toast" hidden role="status"></div>
@@ -360,7 +376,28 @@ const GATE_LIMITS = Object.freeze({
   activityMarginDb: 6,
   padFloorDbfs: -50,
   padCapDbfs: -30,
-  dbFloor: -120
+  dbFloor: -120,
+  // Issue #8 v2 추가 기준 (quality_gate_cli.py 와 같은 값)
+  peakWarnDbfs: -3.0,
+  peakFailDbfs: -1.0,
+  clarityLowBand: [100, 500],
+  clarityHighBand: [2000, 5000],
+  clarityWarnDb: 4.0,
+  clarityFailDb: 6.0,
+  activeRmsWarnDb: 4.0,
+  activeRmsFailDb: 6.0,
+  activeRmsRecommendLowDbfs: -27.0,
+  activeRmsRecommendHighDbfs: -17.0,
+  baselineMinSamples: 10,
+  bandCutoffHz: 3400.0,
+  bandWarnDb: -35.0,
+  bandFailDb: -42.0,
+  dcOffsetWarn: 0.01,
+  internalSilenceWarnMs: 800.0,
+  spectralFftHighSr: 2048,
+  spectralFftLowSr: 1024,
+  spectralFftTinySr: 512,
+  spectralMaxFrames: 32
 });
 
 const GATE_VERDICTS = Object.freeze({
@@ -376,7 +413,12 @@ const ROOM_LIMITS = Object.freeze({
   snrWarnMinDb: 20,
   speechPeakClipDbfs: -0.1,
   speechRmsWarnDbfs: -28,
-  speechRmsFailDbfs: -35
+  speechRmsFailDbfs: -35,
+  // Issue #8: 방 체크 권장 거리(15~20cm)와 목표 최대 음량(-12 ~ -6 dBFS)
+  speechPeakTargetLowDbfs: -12,
+  speechPeakTargetHighDbfs: -6,
+  recommendDistanceCmMin: 15,
+  recommendDistanceCmMax: 20
 });
 
 function roundTo(value, digits) {
@@ -428,7 +470,7 @@ function nextTakeNumber(rows, purpose, promptId) {
 
 /**
  * prompts.jsonl(JSONL: {"prompt_id"|"id"|"utt_id", "text"|"transcript", "license"}) 또는
- * prompts.tsv(헤더 유무 모두, PR #77 헤더 prompt_id/char_len/stratum/text 포함)를 파싱한다.
+ * prompts.tsv(헤더 유무 모두, pipeline 헤더 prompt_id/char_len/stratum/text 포함)를 파싱한다.
  * 반환: { format: 'jsonl'|'tsv', prompts: [{prompt_id, text, license, source_line}], errors: [...] }
  */
 function parsePromptsText(text, fileName) {
@@ -588,6 +630,10 @@ function evaluateRoomCheck(input) {
   }
   if (speechPeak >= ROOM_LIMITS.speechPeakClipDbfs) {
     hints.push('테스트 발성 피크가 0 dBFS에 닿았습니다. 입력 게인을 3~6 dB 낮추거나 마이크를 5~10cm 멀리하세요.');
+  } else if (speechPeak > ROOM_LIMITS.speechPeakTargetHighDbfs) {
+    hints.push('목표 최대 음량(-12 ~ -6 dBFS)보다 큽니다(피크 ' + speechPeak.toFixed(1) + ' dBFS). 입력 게인을 2~4 dB 낮추거나 마이크를 15~20cm로 멀리하세요. 가까우면 저음이 커져 먹먹해집니다.');
+  } else if (speechPeak < ROOM_LIMITS.speechPeakTargetLowDbfs && speechRms >= ROOM_LIMITS.speechRmsFailDbfs) {
+    hints.push('목표 최대 음량(-12 ~ -6 dBFS)보다 작습니다(피크 ' + speechPeak.toFixed(1) + ' dBFS). 입력 게인을 2~3 dB 올리세요.');
   }
   if (speechRms < ROOM_LIMITS.speechRmsFailDbfs) {
     hints.push('목소리가 너무 작게 들어옵니다(RMS -35 dBFS 미만). 마이크를 15~20cm로 당기거나 입력 게인을 올리세요.');
@@ -609,9 +655,181 @@ function evaluateRoomCheck(input) {
   };
 }
 
+/** 기준값(dict)에서 쓸 수 있는 숫자만 꺼낸다. 비교할 값이 없으면 null. Python normalize_baseline() 과 같다. */
+function normalizeBaseline(baseline) {
+  if (!baseline || typeof baseline !== 'object') return null;
+  function num(key) {
+    const v = Number(baseline[key]);
+    return Number.isFinite(v) ? v : null;
+  }
+  const clarity = num('clarity_db');
+  const active = num('active_rms_dbfs');
+  if (clarity == null && active == null) return null;
+  let count = Math.trunc(Number(baseline.samples) || 0);
+  if (!Number.isFinite(count) || count < 0) count = 0;
+  return { samples: count, clarity_db: clarity, active_rms_dbfs: active };
+}
+
+const FFT_TABLE_CACHE = {};
+/** (비트 반전 순서, cos/sin 회전인자, 4항 Blackman-Harris 창). Python _fft_tables() 와 같다. */
+function fftTables(size) {
+  if (FFT_TABLE_CACHE[size]) return FFT_TABLE_CACHE[size];
+  const bits = Math.log2(size);
+  const rev = new Int32Array(size);
+  for (let i = 0; i < size; i++) {
+    let r = 0;
+    for (let b = 0; b < bits; b++) if ((i >> b) & 1) r |= 1 << (bits - 1 - b);
+    rev[i] = r;
+  }
+  const cosT = new Float64Array(size / 2);
+  const sinT = new Float64Array(size / 2);
+  for (let k = 0; k < size / 2; k++) {
+    const ang = -2 * Math.PI * k / size;
+    cosT[k] = Math.cos(ang);
+    sinT[k] = Math.sin(ang);
+  }
+  const win = new Float64Array(size);
+  for (let i = 0; i < size; i++) {
+    const a = 2 * Math.PI * i / (size - 1);
+    win[i] = 0.35875 - 0.48829 * Math.cos(a) + 0.14128 * Math.cos(2 * a) - 0.01168 * Math.cos(3 * a);
+  }
+  const table = { rev: rev, cosT: cosT, sinT: sinT, window: win };
+  FFT_TABLE_CACHE[size] = table;
+  return table;
+}
+
+/** 기수-2 DIT FFT. re·im 은 이미 비트 반전 순서로 채워져 있어야 하고, 결과는 자연 순서다. */
+function fftInPlace(re, im, cosT, sinT) {
+  const size = re.length;
+  let span = 2;
+  while (span <= size) {
+    const half = span >> 1;
+    const step = size / span;
+    for (let start = 0; start < size; start += span) {
+      let k = 0;
+      for (let j = start; j < start + half; j++) {
+        const tr = re[j + half] * cosT[k] - im[j + half] * sinT[k];
+        const ti = re[j + half] * sinT[k] + im[j + half] * cosT[k];
+        re[j + half] = re[j] - tr;
+        im[j + half] = im[j] - ti;
+        re[j] += tr;
+        im[j] += ti;
+        k += step;
+      }
+    }
+    span <<= 1;
+  }
+}
+
+function ratioDb(numerator, denominator) {
+  if (!(numerator > 0) || !(denominator > 0)) return GATE_LIMITS.dbFloor;
+  return Math.max(GATE_LIMITS.dbFloor, Math.min(-GATE_LIMITS.dbFloor, 10 * Math.log10(numerator / denominator)));
+}
+
 /**
- * PCM 샘플을 5항목 "최악 불량 게이트"로 분석한다. Python `quality_gate_cli.py`와 같은 임계값·필드.
- * options: { noiseFloorDbfs?: number|null, minSec?: number, maxSec?: number }
+ * 활성 프레임의 스펙트럼에서 선명도·고역 비율을 잰다. Python spectral_bands() 와 같은 창·빈 경계.
+ *  · 활성 프레임: FFT 창 RMS가 floorDb + 6dB 를 넘는 창 (고르게 최대 32개)
+ *  · 선명도(dB) = 10log10(2~5kHz 에너지 / 100~500Hz 에너지)
+ *  · 고역 비율(dB) = 10log10(3.4kHz 이상 에너지 / 3.4kHz 미만 에너지)
+ */
+function spectralBands(samples, sampleRate, floorDb) {
+  const n = samples.length;
+  const size = sampleRate >= 32000 ? GATE_LIMITS.spectralFftHighSr
+    : (sampleRate >= 16000 ? GATE_LIMITS.spectralFftLowSr : GATE_LIMITS.spectralFftTinySr);
+  const empty = { frames: 0, fft_size: size, clarity_db: null, high_ratio_db: null };
+  if (n < size || !(sampleRate > 0)) return empty;
+  const tables = fftTables(size);
+  const rev = tables.rev, cosT = tables.cosT, sinT = tables.sinT, win = tables.window;
+  const activeThreshold = floorDb + GATE_LIMITS.activityMarginDb;
+  const starts = [];
+  for (let start = 0; start + size <= n; start += size) {
+    let ss = 0;
+    for (let i = start; i < start + size; i++) {
+      const s = Number(samples[i]) || 0;
+      ss += s * s;
+    }
+    if (dbfs(Math.sqrt(ss / size)) > activeThreshold) starts.push(start);
+  }
+  let picked = starts;
+  if (starts.length > GATE_LIMITS.spectralMaxFrames) {
+    const last = starts.length - 1;
+    picked = [];
+    for (let k = 0; k < GATE_LIMITS.spectralMaxFrames; k++) {
+      const start = starts[Math.round(k * last / (GATE_LIMITS.spectralMaxFrames - 1))];
+      if (!picked.length || picked[picked.length - 1] !== start) picked.push(start);
+    }
+  }
+  if (!picked.length) return empty;
+  const lowLo = GATE_LIMITS.clarityLowBand[0], lowHi = GATE_LIMITS.clarityLowBand[1];
+  const clarLo = GATE_LIMITS.clarityHighBand[0], clarHi = GATE_LIMITS.clarityHighBand[1];
+  const binWidth = sampleRate / size;
+  const half = size / 2;
+  let eLow = 0, eClarity = 0, eHigh = 0, eTotal = 0;
+  const re = new Float64Array(size), im = new Float64Array(size);
+  for (let f = 0; f < picked.length; f++) {
+    const start = picked[f];
+    re.fill(0); im.fill(0);
+    for (let i = 0; i < size; i++) re[rev[i]] = (Number(samples[start + i]) || 0) * win[i];
+    fftInPlace(re, im, cosT, sinT);
+    for (let k = 1; k <= half; k++) {
+      const freq = k * binWidth;
+      const p = re[k] * re[k] + im[k] * im[k];
+      eTotal += p;
+      if (freq >= lowLo && freq < lowHi) eLow += p;
+      if (freq >= clarLo && freq < clarHi) eClarity += p;
+      if (freq >= GATE_LIMITS.bandCutoffHz) eHigh += p;
+    }
+  }
+  return {
+    frames: picked.length,
+    fft_size: size,
+    clarity_db: ratioDb(eClarity, eLow),
+    high_ratio_db: ratioDb(eHigh, eTotal - eHigh)
+  };
+}
+
+/**
+ * track.getSettings() 결과와 장치명을 화면용 항목과 경고로 바꾼다(순수 함수).
+ * 브라우저 오디오 보정(에코 제거·노이즈 억제·자동 게인)이 하나라도 켜져 있으면 any_on·warning 이 참이 된다.
+ */
+function evaluateMicSettings(input) {
+  const s = input || {};
+  function flagText(value) {
+    if (value === true) return 'ON (켜짐)';
+    if (value === false) return 'OFF (꺼짐)';
+    return '알 수 없음';
+  }
+  const rate = Number(s.sampleRate);
+  const items = [
+    { key: 'device', label: '장치명', value: s.deviceLabel ? String(s.deviceLabel) : '알 수 없음' },
+    { key: 'sampleRate', label: '샘플레이트', value: Number.isFinite(rate) && rate > 0 ? Math.round(rate) + ' Hz' : '알 수 없음' },
+    { key: 'echoCancellation', label: '에코 제거 (echoCancellation)', value: flagText(s.echoCancellation) },
+    { key: 'noiseSuppression', label: '노이즈 억제 (noiseSuppression)', value: flagText(s.noiseSuppression) },
+    { key: 'autoGainControl', label: '자동 게인 (autoGainControl)', value: flagText(s.autoGainControl) }
+  ];
+  const onKeys = ['echoCancellation', 'noiseSuppression', 'autoGainControl'].filter(function (key) {
+    return s[key] === true;
+  });
+  const names = { echoCancellation: '에코 제거', noiseSuppression: '노이즈 억제', autoGainControl: '자동 게인' };
+  const anyOn = onKeys.length > 0;
+  return {
+    any_on: anyOn,
+    on: onKeys,
+    device_label: s.deviceLabel ? String(s.deviceLabel) : '',
+    sample_rate: Number.isFinite(rate) && rate > 0 ? Math.round(rate) : null,
+    echo_cancellation: s.echoCancellation === true ? true : (s.echoCancellation === false ? false : null),
+    noise_suppression: s.noiseSuppression === true ? true : (s.noiseSuppression === false ? false : null),
+    auto_gain_control: s.autoGainControl === true ? true : (s.autoGainControl === false ? false : null),
+    items: items,
+    warning: anyOn
+      ? '브라우저 오디오 보정이 켜져 있습니다: ' + onKeys.map(function (k) { return names[k]; }).join(', ') + '. 참조 음성과 학습 데이터가 왜곡되므로 브라우저·OS 마이크 설정에서 끄세요.'
+      : ''
+  };
+}
+
+/**
+ * PCM 샘플을 11항목 "최악 불량 게이트"로 분석한다. Python `quality_gate_cli.py`와 같은 임계값·필드.
+ * options: { noiseFloorDbfs?: number|null, minSec?: number, maxSec?: number, baseline?: {samples, clarity_db, active_rms_dbfs} }
  */
 function analyzePcmSamples(samples, sampleRate, options) {
   const opts = options || {};
@@ -625,17 +843,24 @@ function analyzePcmSamples(samples, sampleRate, options) {
   let peak = 0;
   let sumSq = 0;
   let clipCount = 0;
+  let totalSum = 0;
   for (let i = 0; i < n; i++) {
     const s = Number(samples[i]) || 0;
     const a = Math.abs(s);
     if (a > peak) peak = a;
     if (a >= GATE_LIMITS.clipAbs) clipCount++;
     sumSq += s * s;
+    totalSum += s;
   }
   const rms = n > 0 ? Math.sqrt(sumSq / n) : 0;
+  const mean = n > 0 ? totalSum / n : 0;
   const peakDb = dbfs(peak);
   const rmsDb = dbfs(rms);
+  const dcDb = dbfs(Math.abs(mean));
   const clipRatio = n > 0 ? clipCount / n : 0;
+  const base = normalizeBaseline(opts.baseline);
+  const baseCount = base ? base.samples : 0;
+  const baseReady = baseCount >= GATE_LIMITS.baselineMinSamples;
 
   const checks = [];
 
@@ -776,6 +1001,159 @@ function analyzePcmSamples(samples, sampleRate, options) {
     }
   });
 
+  // 6) 최대 음량(피크) — 클리핑(-0.999)보다 먼저 미리 막는다
+  let peakStatus = 'pass';
+  let peakDetail = '피크 ' + peakDb.toFixed(2) + ' dBFS (기준 ' + GATE_LIMITS.peakWarnDbfs + ' dBFS 이하)';
+  if (peakDb > GATE_LIMITS.peakFailDbfs) {
+    peakStatus = 'fail';
+    peakDetail = '피크 ' + peakDb.toFixed(2) + ' dBFS — 너무 큼 (불량 기준 ' + GATE_LIMITS.peakFailDbfs + ' dBFS 초과, 경고 ' + GATE_LIMITS.peakWarnDbfs + ' dBFS 초과)';
+  } else if (peakDb > GATE_LIMITS.peakWarnDbfs) {
+    peakStatus = 'warn';
+    peakDetail = '피크 ' + peakDb.toFixed(2) + ' dBFS — 다소 큼 (권장 ' + GATE_LIMITS.peakWarnDbfs + ' dBFS 이하, 목표 -12 ~ -6 dBFS)';
+  }
+  checks.push({
+    id: 'peak', label: '최대 음량', status: peakStatus, detail: peakDetail,
+    metrics: {
+      peak_dbfs: roundTo(peakDb, 2),
+      warn_above_dbfs: GATE_LIMITS.peakWarnDbfs,
+      fail_above_dbfs: GATE_LIMITS.peakFailDbfs
+    }
+  });
+
+  // 7) 선명도(2~5kHz − 100~500Hz) — 본인 기준 중앙값과 비교
+  const spectral = spectralBands(samples, sr, floorDb);
+  const clarityDb = spectral.clarity_db;
+  let clarityStatus = 'pass';
+  let clarityDetail = '활성 구간이 없어 선명도를 재지 못했다';
+  let clarityDelta = null;
+  let clarityBase = null;
+  if (clarityDb != null) {
+    clarityBase = base ? base.clarity_db : null;
+    if (clarityBase == null) {
+      clarityDetail = '선명도 ' + clarityDb.toFixed(2) + ' dB — 본인 기준 없음. 통과 녹음 ' + baseCount + '/' + GATE_LIMITS.baselineMinSamples + '개가 모이면 -' + GATE_LIMITS.clarityWarnDb + '/-' + GATE_LIMITS.clarityFailDb + ' dB 비교를 켠다';
+    } else {
+      clarityDelta = clarityDb - clarityBase;
+      if (clarityDelta < -GATE_LIMITS.clarityFailDb) {
+        clarityStatus = baseReady ? 'fail' : 'warn';
+        clarityDetail = '선명도 ' + clarityDb.toFixed(2) + ' dB — 본인 기준 ' + clarityBase.toFixed(2) + ' dB 보다 ' + Math.abs(clarityDelta).toFixed(2) + ' dB 낮음 (불량 기준 -' + GATE_LIMITS.clarityFailDb + ' dB 초과)';
+      } else if (clarityDelta < -GATE_LIMITS.clarityWarnDb) {
+        clarityStatus = 'warn';
+        clarityDetail = '선명도 ' + clarityDb.toFixed(2) + ' dB — 본인 기준 ' + clarityBase.toFixed(2) + ' dB 보다 ' + Math.abs(clarityDelta).toFixed(2) + ' dB 낮음 (경고 기준 -' + GATE_LIMITS.clarityWarnDb + ' dB 초과)';
+      } else {
+        clarityDetail = '선명도 ' + clarityDb.toFixed(2) + ' dB (본인 기준 ' + clarityBase.toFixed(2) + ' dB 대비 ' + (clarityDelta >= 0 ? '+' : '') + clarityDelta.toFixed(2) + ' dB)';
+      }
+      if (!baseReady && clarityStatus === 'warn' && clarityDelta < -GATE_LIMITS.clarityFailDb) {
+        clarityDetail += ' — 기준 표본 ' + baseCount + '개(' + GATE_LIMITS.baselineMinSamples + '개 미만)라 경고로만 알린다';
+      }
+    }
+  }
+  checks.push({
+    id: 'clarity', label: '선명도', status: clarityStatus, detail: clarityDetail,
+    metrics: {
+      clarity_db: clarityDb != null ? roundTo(clarityDb, 2) : null,
+      baseline_db: clarityBase != null ? roundTo(clarityBase, 2) : null,
+      delta_db: clarityDelta != null ? roundTo(clarityDelta, 2) : null,
+      baseline_samples: baseCount,
+      baseline_ready: baseReady
+    }
+  });
+
+  // 8) 말소리 음량 일관성(활성 구간 평균 RMS) — 본인 기준 중앙값과 비교
+  const activeBase = base ? base.active_rms_dbfs : null;
+  let activeStatus = 'pass';
+  let activeDetail;
+  let activeDelta = null;
+  if (activeBase == null) {
+    const inRange = activeRmsDb >= GATE_LIMITS.activeRmsRecommendLowDbfs && activeRmsDb <= GATE_LIMITS.activeRmsRecommendHighDbfs;
+    activeDetail = '말소리 음량 ' + activeRmsDb.toFixed(2) + ' dBFS — 본인 기준 없음. 권장 범위 ' + GATE_LIMITS.activeRmsRecommendLowDbfs + '~' + GATE_LIMITS.activeRmsRecommendHighDbfs + ' dBFS (지금 ' + (inRange ? '범위 안' : '범위 밖') + ')';
+  } else {
+    activeDelta = activeRmsDb - activeBase;
+    const sign = activeDelta >= 0 ? '+' : '';
+    if (Math.abs(activeDelta) > GATE_LIMITS.activeRmsFailDb) {
+      activeStatus = baseReady ? 'fail' : 'warn';
+      activeDetail = '말소리 음량 ' + activeRmsDb.toFixed(2) + ' dBFS — 본인 기준 ' + activeBase.toFixed(2) + ' dBFS 대비 ' + sign + activeDelta.toFixed(2) + ' dB (불량 기준 ±' + GATE_LIMITS.activeRmsFailDb + ' dB 초과)';
+    } else if (Math.abs(activeDelta) > GATE_LIMITS.activeRmsWarnDb) {
+      activeStatus = 'warn';
+      activeDetail = '말소리 음량 ' + activeRmsDb.toFixed(2) + ' dBFS — 본인 기준 ' + activeBase.toFixed(2) + ' dBFS 대비 ' + sign + activeDelta.toFixed(2) + ' dB (경고 기준 ±' + GATE_LIMITS.activeRmsWarnDb + ' dB 초과)';
+    } else {
+      activeDetail = '말소리 음량 ' + activeRmsDb.toFixed(2) + ' dBFS (본인 기준 ' + activeBase.toFixed(2) + ' dBFS 대비 ' + sign + activeDelta.toFixed(2) + ' dB)';
+    }
+    if (!baseReady && activeStatus === 'warn' && Math.abs(activeDelta) > GATE_LIMITS.activeRmsFailDb) {
+      activeDetail += ' — 기준 표본 ' + baseCount + '개(' + GATE_LIMITS.baselineMinSamples + '개 미만)라 경고로만 알린다';
+    }
+  }
+  checks.push({
+    id: 'active_rms', label: '말소리 음량 일관성', status: activeStatus, detail: activeDetail,
+    metrics: {
+      active_rms_dbfs: roundTo(activeRmsDb, 2),
+      baseline_db: activeBase != null ? roundTo(activeBase, 2) : null,
+      delta_db: activeDelta != null ? roundTo(activeDelta, 2) : null,
+      baseline_samples: baseCount,
+      baseline_ready: baseReady,
+      recommend_low_dbfs: GATE_LIMITS.activeRmsRecommendLowDbfs,
+      recommend_high_dbfs: GATE_LIMITS.activeRmsRecommendHighDbfs
+    }
+  });
+
+  // 9) 대역폭 — 3.4kHz 이상 고역 비율. 3.4kHz 저역통과 컷 감지.
+  const highRatio = spectral.high_ratio_db;
+  let bandStatus = 'pass';
+  let bandDetail = '활성 구간이 없어 대역폭을 재지 못했다';
+  if (highRatio != null) {
+    if (highRatio < GATE_LIMITS.bandFailDb) {
+      bandStatus = 'fail';
+      bandDetail = '고역(3.4kHz 이상) 비율 ' + highRatio.toFixed(2) + ' dB — 먹먹함 (불량 기준 ' + GATE_LIMITS.bandFailDb + ' dB 미만). 3.4kHz 저역통과 필터가 걸렸는지 확인한다';
+    } else if (highRatio < GATE_LIMITS.bandWarnDb) {
+      bandStatus = 'warn';
+      bandDetail = '고역(3.4kHz 이상) 비율 ' + highRatio.toFixed(2) + ' dB — 다소 먹먹함 (권장 ' + GATE_LIMITS.bandWarnDb + ' dB 이상)';
+    } else {
+      bandDetail = '고역(3.4kHz 이상) 비율 ' + highRatio.toFixed(2) + ' dB (기준 ' + GATE_LIMITS.bandWarnDb + ' dB 이상)';
+    }
+  }
+  checks.push({
+    id: 'bandwidth', label: '녹음 대역폭', status: bandStatus, detail: bandDetail,
+    metrics: {
+      high_ratio_db: highRatio != null ? roundTo(highRatio, 2) : null,
+      warn_below_db: GATE_LIMITS.bandWarnDb,
+      fail_below_db: GATE_LIMITS.bandFailDb,
+      frames: spectral.frames,
+      fft_size: spectral.fft_size
+    }
+  });
+
+  // 10) DC 오프셋 (보조, 경고까지만)
+  let dcStatus = 'pass';
+  let dcDetail = 'DC 오프셋 ' + (mean >= 0 ? '+' : '') + mean.toFixed(5) + ' (' + dcDb.toFixed(2) + ' dBFS, 기준 ±' + GATE_LIMITS.dcOffsetWarn + ' 이내)';
+  if (Math.abs(mean) > GATE_LIMITS.dcOffsetWarn) {
+    dcStatus = 'warn';
+    dcDetail = 'DC 오프셋 ' + (mean >= 0 ? '+' : '') + mean.toFixed(5) + ' (' + dcDb.toFixed(2) + ' dBFS) — 기준 ±' + GATE_LIMITS.dcOffsetWarn + ' 초과';
+  }
+  checks.push({
+    id: 'dc_offset', label: 'DC 오프셋', status: dcStatus, detail: dcDetail,
+    metrics: { dc_offset: roundTo(mean, 6), dc_dbfs: roundTo(dcDb, 2), warn_above: GATE_LIMITS.dcOffsetWarn }
+  });
+
+  // 11) 과도한 내부 침묵 (보조, 경고까지만): 활성 프레임 사이 가장 긴 빈 구간
+  const activeIdx = [];
+  for (let i = 0; i < frameDbs.length; i++) {
+    if (frameDbs[i] > floorDb + GATE_LIMITS.activityMarginDb) activeIdx.push(i);
+  }
+  let longestGapMs = 0;
+  for (let i = 1; i < activeIdx.length; i++) {
+    const gap = (activeIdx[i] - activeIdx[i - 1] - 1) * GATE_LIMITS.frameMs;
+    if (gap > longestGapMs) longestGapMs = gap;
+  }
+  let gapStatus = 'pass';
+  let gapDetail = '가장 긴 내부 침묵 ' + Math.round(longestGapMs) + 'ms (기준 ' + GATE_LIMITS.internalSilenceWarnMs + 'ms 이하)';
+  if (longestGapMs > GATE_LIMITS.internalSilenceWarnMs) {
+    gapStatus = 'warn';
+    gapDetail = '가장 긴 내부 침묵 ' + Math.round(longestGapMs) + 'ms — 기준 ' + GATE_LIMITS.internalSilenceWarnMs + 'ms 초과';
+  }
+  checks.push({
+    id: 'internal_silence', label: '과도한 내부 침묵', status: gapStatus, detail: gapDetail,
+    metrics: { longest_gap_ms: roundTo(longestGapMs, 1), warn_above_ms: GATE_LIMITS.internalSilenceWarnMs }
+  });
+
   const rank = { pass: 0, warn: 1, fail: 2 };
   let worstStatus = 'pass';
   checks.forEach(function (c) {
@@ -793,6 +1171,9 @@ function analyzePcmSamples(samples, sampleRate, options) {
     sample_count: n,
     peak_dbfs: roundTo(peakDb, 2),
     rms_dbfs: roundTo(rmsDb, 2),
+    clarity_db: clarityDb != null ? roundTo(clarityDb, 2) : null,
+    active_rms_dbfs: roundTo(activeRmsDb, 2),
+    high_ratio_db: highRatio != null ? roundTo(highRatio, 2) : null,
     clipping: { status: clipStatus, count: clipCount, ratio: roundTo(clipRatio, 6) },
     volume: { status: volStatus, rms_dbfs: roundTo(rmsDb, 2), peak_dbfs: roundTo(peakDb, 2) },
     duration: { status: durStatus, duration_sec: roundTo(durationSec, 3), min_sec: minSec, max_sec: maxSec },
@@ -809,6 +1190,42 @@ function analyzePcmSamples(samples, sampleRate, options) {
       noise_floor_source: floorSource,
       active_rms_dbfs: roundTo(activeRmsDb, 2)
     },
+    peak: { status: peakStatus, peak_dbfs: roundTo(peakDb, 2), warn_above_dbfs: GATE_LIMITS.peakWarnDbfs, fail_above_dbfs: GATE_LIMITS.peakFailDbfs },
+    clarity: {
+      status: clarityStatus,
+      clarity_db: clarityDb != null ? roundTo(clarityDb, 2) : null,
+      baseline_db: clarityBase != null ? roundTo(clarityBase, 2) : null,
+      delta_db: clarityDelta != null ? roundTo(clarityDelta, 2) : null,
+      baseline_samples: baseCount,
+      baseline_ready: baseReady
+    },
+    active_rms: {
+      status: activeStatus,
+      active_rms_dbfs: roundTo(activeRmsDb, 2),
+      baseline_db: activeBase != null ? roundTo(activeBase, 2) : null,
+      delta_db: activeDelta != null ? roundTo(activeDelta, 2) : null,
+      baseline_samples: baseCount,
+      baseline_ready: baseReady,
+      recommend_low_dbfs: GATE_LIMITS.activeRmsRecommendLowDbfs,
+      recommend_high_dbfs: GATE_LIMITS.activeRmsRecommendHighDbfs
+    },
+    bandwidth: {
+      status: bandStatus,
+      high_ratio_db: highRatio != null ? roundTo(highRatio, 2) : null,
+      warn_below_db: GATE_LIMITS.bandWarnDb,
+      fail_below_db: GATE_LIMITS.bandFailDb,
+      frames: spectral.frames,
+      fft_size: spectral.fft_size
+    },
+    dc_offset: { status: dcStatus, dc_offset: roundTo(mean, 6), dc_dbfs: roundTo(dcDb, 2), warn_above: GATE_LIMITS.dcOffsetWarn },
+    internal_silence: { status: gapStatus, longest_gap_ms: roundTo(longestGapMs, 1), warn_above_ms: GATE_LIMITS.internalSilenceWarnMs },
+    baseline: {
+      applied: base != null,
+      samples: baseCount,
+      ready: baseReady,
+      clarity_db: base && base.clarity_db != null ? roundTo(base.clarity_db, 2) : null,
+      active_rms_dbfs: base && base.active_rms_dbfs != null ? roundTo(base.active_rms_dbfs, 2) : null
+    },
     checks: checks,
     reasons: reasons,
     limits: {
@@ -820,7 +1237,21 @@ function analyzePcmSamples(samples, sampleRate, options) {
       pad_fail_ms: GATE_LIMITS.padFailMs,
       pad_warn_ms: GATE_LIMITS.padWarnMs,
       snr_fail_db: GATE_LIMITS.snrFailDb,
-      snr_warn_db: GATE_LIMITS.snrWarnDb
+      snr_warn_db: GATE_LIMITS.snrWarnDb,
+      peak_warn_dbfs: GATE_LIMITS.peakWarnDbfs,
+      peak_fail_dbfs: GATE_LIMITS.peakFailDbfs,
+      clarity_warn_db: GATE_LIMITS.clarityWarnDb,
+      clarity_fail_db: GATE_LIMITS.clarityFailDb,
+      active_rms_warn_db: GATE_LIMITS.activeRmsWarnDb,
+      active_rms_fail_db: GATE_LIMITS.activeRmsFailDb,
+      active_rms_recommend_low_dbfs: GATE_LIMITS.activeRmsRecommendLowDbfs,
+      active_rms_recommend_high_dbfs: GATE_LIMITS.activeRmsRecommendHighDbfs,
+      baseline_min_samples: GATE_LIMITS.baselineMinSamples,
+      band_cutoff_hz: GATE_LIMITS.bandCutoffHz,
+      band_warn_db: GATE_LIMITS.bandWarnDb,
+      band_fail_db: GATE_LIMITS.bandFailDb,
+      dc_offset_warn: GATE_LIMITS.dcOffsetWarn,
+      internal_silence_warn_ms: GATE_LIMITS.internalSilenceWarnMs
     }
   };
 }
@@ -863,7 +1294,7 @@ function encodeMono16Wav(samples, sampleRate) {
   return bytes;
 }
 
-/** PR #77 recordings.jsonl 스키마와 호환되는 매니페스트 행을 만든다. */
+/** pipeline recordings.jsonl 스키마와 호환되는 매니페스트 행을 만든다. */
 function buildManifestRow(input) {
   const i = input || {};
   return {
@@ -917,6 +1348,9 @@ function buildManifestRow(input) {
     roomProgressFill: $('roomProgressFill'), roomStatus: $('roomStatus'),
     roomNoiseValue: $('roomNoiseValue'), roomSpeechValue: $('roomSpeechValue'), roomSnrValue: $('roomSnrValue'),
     roomVerdictBadge: $('roomVerdictBadge'), roomHints: $('roomHints'), noiseFloorNote: $('noiseFloorNote'),
+    micDeviceValue: $('micDeviceValue'), micSampleRateValue: $('micSampleRateValue'),
+    micEchoValue: $('micEchoValue'), micNoiseValue: $('micNoiseValue'), micAgcValue: $('micAgcValue'),
+    micSettingsWarning: $('micSettingsWarning'), micSettingsStatus: $('micSettingsStatus'),
     promptFileInput: $('promptFileInput'), promptFileBtn: $('promptFileBtn'), samplePromptsBtn: $('samplePromptsBtn'),
     promptStatus: $('promptStatus'), promptCounter: $('promptCounter'), promptIdLabel: $('promptIdLabel'),
     currentPromptText: $('currentPromptText'), prevPromptBtn: $('prevPromptBtn'), nextPromptNavBtn: $('nextPromptNavBtn'),
@@ -943,7 +1377,9 @@ function buildManifestRow(input) {
     noiseFloorDbfs: null,
     roomResult: null,
     takes: [],
-    currentTake: null
+    currentTake: null,
+    baseline: null,
+    micSettings: null
   };
 
   let activeRecording = null;
@@ -1005,6 +1441,44 @@ function buildManifestRow(input) {
     }
   }
 
+  /** 실제 적용된 마이크 설정(getSettings)을 화면에 그리고, 보정이 하나라도 ON이면 경고 배너를 띄운다. */
+  function renderMicSettings(described) {
+    if (!described) return;
+    el.micDeviceValue.textContent = described.device_label || '알 수 없음';
+    el.micSampleRateValue.textContent = described.sample_rate ? described.sample_rate + ' Hz' : '알 수 없음';
+    const byKey = {};
+    described.items.forEach(function (item) { byKey[item.key] = item.value; });
+    el.micEchoValue.textContent = byKey.echoCancellation || '알 수 없음';
+    el.micNoiseValue.textContent = byKey.noiseSuppression || '알 수 없음';
+    el.micAgcValue.textContent = byKey.autoGainControl || '알 수 없음';
+    if (described.any_on) {
+      el.micSettingsWarning.hidden = false;
+      el.micSettingsWarning.textContent = '⚠️ ' + described.warning;
+      el.micSettingsStatus.textContent = '브라우저 오디오 보정이 켜져 있습니다. 끄기 전까지 이 마이크 설정으로 녹음한 파일은 참조·학습용으로 쓰지 마세요.';
+    } else {
+      el.micSettingsWarning.hidden = true;
+      el.micSettingsWarning.textContent = '';
+      el.micSettingsStatus.textContent = '보정(에코 제거·노이즈 억제·자동 게인)이 모두 꺼져 있거나 알 수 없음입니다. 장치명·샘플레이트를 확인하세요.';
+    }
+  }
+
+  function reportMicSettings(stream) {
+    let track = null;
+    try { track = stream && stream.getAudioTracks ? stream.getAudioTracks()[0] : null; } catch (err) { track = null; }
+    if (!track) return;
+    let settings = {};
+    try { settings = typeof track.getSettings === 'function' ? track.getSettings() : {}; } catch (err) { settings = {}; }
+    const described = evaluateMicSettings({
+      deviceLabel: track.label,
+      sampleRate: settings.sampleRate,
+      echoCancellation: settings.echoCancellation,
+      noiseSuppression: settings.noiseSuppression,
+      autoGainControl: settings.autoGainControl
+    });
+    state.micSettings = described;
+    renderMicSettings(described);
+  }
+
   function refreshControlStates() {
     const recording = !!activeRecording;
     const capturing = recording || roomBusy;
@@ -1044,6 +1518,7 @@ function buildManifestRow(input) {
       el.filenamePreview.textContent = '대본을 불러오면 자동 생성됩니다.';
       el.takeHint.textContent = '';
       refreshControlStates();
+      notifyPrompt();
       return;
     }
     el.promptCounter.textContent = '문장 ' + (state.promptIndex + 1) + ' / ' + state.prompts.length;
@@ -1060,6 +1535,12 @@ function buildManifestRow(input) {
     el.filenamePreview.textContent = filename;
     el.takeHint.textContent = 'take ' + String(nextTake).padStart(2, '0') + ' · 파일명은 자동으로 정해지며 take는 겹치지 않습니다.';
     refreshControlStates();
+    notifyPrompt();
+  }
+
+  /** 지금 문장이 바뀌면 연결 스크립트(통합 화면)에 알린다. 혼자 열었으면 듣는 이가 없다. */
+  function notifyPrompt() {
+    document.dispatchEvent(new CustomEvent('recorder:prompt', { detail: { prompt: currentPrompt(), index: state.promptIndex, total: state.prompts.length } }));
   }
 
   function renderPromptList() {
@@ -1253,7 +1734,7 @@ function buildManifestRow(input) {
       saveBtn.className = 'small';
       saveBtn.textContent = '저장';
       saveBtn.addEventListener('click', function () {
-        triggerDownload(take.blob, row.filename);
+        saveTake(take);
       });
       div.appendChild(badge);
       div.appendChild(fname);
@@ -1262,6 +1743,12 @@ function buildManifestRow(input) {
       div.appendChild(saveBtn);
       el.takeHistory.appendChild(div);
     });
+  }
+
+  /** 통합 화면에서 열었으면 연결 스크립트가 받아 가고, 혼자 열었으면 내려받는다. */
+  function saveTake(take) {
+    const event = new CustomEvent('recorder:save', { cancelable: true, detail: { row: take.manifestRow, blob: take.blob } });
+    if (document.dispatchEvent(event)) triggerDownload(take.blob, take.manifestRow.filename);
   }
 
   function triggerDownload(blob, filename) {
@@ -1328,6 +1815,7 @@ function buildManifestRow(input) {
   async function startCapture(options) {
     const opts = options || {};
     const stream = await ensureMic();
+    reportMicSettings(stream);
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) {
       stream.getTracks().forEach(function (t) { t.stop(); });
@@ -1581,7 +2069,7 @@ function buildManifestRow(input) {
       setRecordStatus('녹음된 샘플이 없습니다. 다시 시도하세요.', true);
       return;
     }
-    const report = analyzePcmSamples(samples, sampleRate, { noiseFloorDbfs: state.noiseFloorDbfs });
+    const report = analyzePcmSamples(samples, sampleRate, { noiseFloorDbfs: state.noiseFloorDbfs, baseline: state.baseline });
     const wavBytes = encodeMono16Wav(samples, sampleRate);
     const blob = new Blob([wavBytes], { type: 'audio/wav' });
     const purpose = state.purpose;
@@ -1672,6 +2160,23 @@ function buildManifestRow(input) {
       loadPromptsFromText(jsonl, 'sample_prompts.jsonl', '내장 샘플 대본 5문장');
     });
 
+    document.addEventListener('recorder:load', function (event) {
+      if (activeRecording) return;
+      loadPromptsFromText(event.detail.text, 'prompts.jsonl', event.detail.label);
+      selectPrompt(event.detail.index || 0);
+    });
+
+    document.addEventListener('recorder:select', function (event) {
+      if (activeRecording) return;
+      if (event.detail && typeof event.detail.index === 'number') selectPrompt(event.detail.index);
+    });
+
+    // 통합 화면(connect-recorder.js)이 서버의 본인 기준(baseline)을 넘겨 준다.
+    document.addEventListener('recorder:baseline', function (event) {
+      const detail = event && event.detail;
+      state.baseline = detail && typeof detail === 'object' ? normalizeBaseline(detail.baseline || detail) : null;
+    });
+
     el.prevPromptBtn.addEventListener('click', function () {
       if (activeRecording) return;
       selectPrompt(state.promptIndex - 1);
@@ -1707,7 +2212,7 @@ function buildManifestRow(input) {
     });
     el.saveWavBtn.addEventListener('click', function () {
       if (!state.currentTake) return;
-      triggerDownload(state.currentTake.blob, state.currentTake.manifestRow.filename);
+      saveTake(state.currentTake);
     });
     el.downloadManifestBtn.addEventListener('click', function () {
       if (!state.takes.length) return;
@@ -1739,6 +2244,25 @@ function buildManifestRow(input) {
     }
   }
 
+  const REF_VOICE_TABLE_SIZE = 4096;
+  let refVoiceTableCache = null;
+  /** 목소리 모사 파형표: 132Hz + 40개 배음(1/h^1.2). Python generate_bad_examples.harmonic_weights() 와 같은 기울기. */
+  function getRefVoiceTable() {
+    if (refVoiceTableCache) return refVoiceTableCache;
+    const weights = [];
+    for (let h = 1; h <= 40; h++) weights.push(Math.pow(h, -1.2));
+    const table = new Float64Array(REF_VOICE_TABLE_SIZE + 1);
+    for (let i = 0; i < REF_VOICE_TABLE_SIZE; i++) {
+      const ph = 2 * Math.PI * i / REF_VOICE_TABLE_SIZE;
+      let v = 0;
+      for (let h = 0; h < weights.length; h++) v += weights[h] * Math.sin((h + 1) * ph);
+      table[i] = v;
+    }
+    table[REF_VOICE_TABLE_SIZE] = table[0];
+    refVoiceTableCache = table;
+    return table;
+  }
+
   function synthReferenceSamples(profile) {
     const sr = SAMPLE_RATE_TARGET;
     const duration = 5.0;
@@ -1750,7 +2274,7 @@ function buildManifestRow(input) {
     const syll = 0.45;
     const gap = 0.10;
     const cycle = syll + gap;
-    const weights = [1.0, 0.55, 0.35, 0.22, 0.14, 0.09, 0.06];
+    const table = getRefVoiceTable();
     let phase = 0;
     for (let i = 0; i < n; i++) {
       const t = i / sr;
@@ -1763,8 +2287,12 @@ function buildManifestRow(input) {
       const env = Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), 0.6);
       const f0 = 132 + 10 * Math.sin(2 * Math.PI * 0.8 * t + sylIdx) + 3 * Math.sin(2 * Math.PI * 5 * t);
       phase += 2 * Math.PI * f0 / sr;
-      let v = 0;
-      for (let h = 0; h < weights.length; h++) v += weights[h] * Math.sin((h + 1) * phase);
+      let turns = (phase / (2 * Math.PI)) % 1;
+      if (turns < 0) turns += 1;
+      const scaled = turns * REF_VOICE_TABLE_SIZE;
+      const idx = Math.floor(scaled);
+      const frac = scaled - idx;
+      const v = table[idx] + (table[idx + 1] - table[idx]) * frac;
       out[i] = v * env;
     }
     let ss = 0;

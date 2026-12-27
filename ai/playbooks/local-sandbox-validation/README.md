@@ -547,6 +547,15 @@ docker run --rm --network none \
 - **제외 3겹·검증:** `.env`·시크릿·키 파일(`*.key`·`*.pem`·`*.osec`·`id_ed25519*` 등)은 원격 `tar --exclude`, 추출 경로 검사, 압축 전 내용 스캔 3겹으로 거른다. 받은 아카이브는 `tar -tzf`(목록)와 크기·`sha256`으로 검증한다.
 - **정리 순서:** `tar -tzf`와 크기 검증이 통과한 뒤에만 임시 아카이브를 정리한다. **원본 named volume은 어떤 경우에도 삭제하지 않는다**(`:ro` 마운트만 쓴다). 실패하면 이번 실행이 만든 산출물만 지우고 원래 상태로 되돌린다(`success-or-reset-on-failure`).
 - **스트리밍 주의:** Windows PowerShell 파이프로 아카이브를 스트리밍(`> backup.tar.gz`)하면 인코딩이 깨질 수 있다 → 원격 임시 파일 생성 → `scp` 1→2단계가 안전하다.
+- **BusyBox `find` 호환 (2026-12-27 실측):** `alpine:3.20` 임시 컨테이너에서 `find /src -maxdepth 4 -ls`는 `find: unrecognized: -ls`로 실패한다(**BusyBox v1.38.0**, 2026-12-01 빌드 — GNU `find`의 `-ls`가 없다). `-exec ls -ld {} +`로 바꾼다. 같은 명령에서 `du -sh /src/*`는 정상 동작했다.
+
+```bash
+# 실행 환경: SSH로 들어간 Linux VM · cwd 무관 · 사전 조건: docker 사용 가능
+# BusyBox alpine의 find에는 -ls가 없으므로 -exec ls -ld {} + 를 쓴다
+docker run --rm --network none -v <named-volume>:/src/data:ro alpine:3.20 \
+  sh -c 'du -sh /src/* && find /src -maxdepth 4 -exec ls -ld {} +'
+```
+
 - **정본·검증 범위:** 간접 SSH `.zip` 번들은 `ooMia/ops-infra` `tools/gcp-zip-transfer/`에 있고 정적·mock 테스트만 통과했다. 실제 GCP 추출·`terraform plan`은 로컬 실기 대기다(확인 안 함).
 
 <a id="preflight-questions"></a>
@@ -577,7 +586,7 @@ docker run --rm --network none \
 ```
 
 <a id="nushell-traps"></a>
-## 5. 원칙 3 — Nushell 0.118 + Windows Native 실측 함정 6선 (2026-12-26 검증됨)
+## 5. 원칙 3 — Nushell 0.118 + Windows Native 실측 함정 6선 + 보강 (2026-12-26~27 검증됨)
 
 > 실측 환경: **Nushell 0.118.0 · Windows Native**. 아래 코드의 `<plugin>`, `<dir>`, `EXAMPLE_KEY`, `ENV_VAR`는 플레이스홀더다.
 
@@ -591,6 +600,8 @@ docker run --rm --network none \
 | 4 | 문자열 경로가 `ls`에서 glob으로 확장되지 않음 | `ls (($dir \| path join "*.ext") \| into glob)` |
 | 5 | `try { ... } catch { false }`가 원인을 삼킴 | `catch {\|e\| $e.msg }` + 비밀값이 에러 메시지에 없게 설계 |
 | 6 | `where { not $it.ok }` → `nu::shell::variable_not_found` | `where { not $in.ok }` 또는 `where ok == false` |
+| 7 | `du` 결과에 `files`·`directories` 컬럼을 가정 → `column_not_found` | 0.118.0 `du` 컬럼은 `path`·`apparent`·`physical` 3개뿐 — `nu -c`로 먼저 확인([§5.7](#nushell-trap-7)) |
+| 8 | PowerShell 인라인 `^pwsh -Command "..."`로 템플릿 치환 → `nu::parser::error` | `open --raw` + `str replace -a` + 슬래시 경로 + `save -f`, 읽기 전용 대조는 `^robocopy ... /L`([§5.8](#windows-native-fs-snippets)) |
 
 <a id="nushell-trap-1"></a>
 ### 5.1 `plugin add ./target/release/<plugin>.exe` → `broken_pipe`
@@ -705,6 +716,44 @@ $checks | where ok == false | length
 
 - **확인**: 성공 기준 — 에러 없이 실패 건수 숫자가 출력된다(`총 34개 / 성공 34개 / 실패 0개` 형식).
 - **참고**: `where`에 식을 바로 넘기는 형태(`where ($it | ...)`)나 다른 Nushell 버전에서 `$it`가 되는지는 확인하지 않았다. 이 환경 기준으로는 `$in`/열 이름 비교만 쓴다.
+
+<a id="nushell-trap-7"></a>
+### 5.7 `du` 컬럼은 `path`·`apparent`·`physical` 3개뿐 + 스니펫 사전 검증 (`--ide-check` / `-c`)
+
+- **증상 (2026-12-27 실측):** `du '<dir>' | first | select apparent files directories` → `Error: nu::shell::column_not_found` / `× Cannot find column 'files'`.
+- **원인:** Nushell **0.118.0**의 `du`는 `path`·`apparent`·`physical` 3열만 돌려준다(Windows Native 2026-12-27, Linux x64 0.118.0에서도 같은 3열). 파일 수·디렉터리 수 컬럼은 없다.
+- **해결:** 있는 컬럼만 골라 쓴다. `apparent`는 논리 크기, `physical`은 디스크 할당 크기다. 표시 문자열(`99.4 MB`)은 반올림될 수 있으니 바이트 비교는 `into int`로 한다.
+
+```nu
+# 실행 환경: Windows Native Nushell 0.118.0 · cwd 무관
+# du 0.118.0의 컬럼은 path · apparent · physical 3개뿐이다
+du '<dir>' | first | select apparent physical
+du '<dir>' | first | get apparent | into int
+```
+
+- **사전 검증 규칙:** Nushell 스니펫을 안내하기 전에 로컬 `nu`로 먼저 거른다. `nu --no-config-file --ide-check 0 <file.nu>`는 **파서 오류**를, `nu -c '<한 줄>'`은 **실행 오류**(없는 컬럼·타입 불일치 등)를 잡는다. 실측(Linux x64 0.118.0): `--ide-check 0`은 `du ... | select apparent files` 같은 없는 컬럼을 잡지 못하고(힌트만 출력, 종료 코드 0), `nu -c`는 `column_not_found`로 멈춘다. PowerShell 보간·작은따옴표가 섞인 스니펫도 이 단계에서 걸러진다.
+
+<a id="windows-native-fs-snippets"></a>
+### 5.8 Windows Native 파일·문자열 스니펫 — `open --raw` + `str replace -a` · `robocopy /L`
+
+2026-12-27 Windows Native Nushell 0.118.0에서 실제로 실행해 확인한 패턴이다.
+
+- **템플릿 치환:** PowerShell 인라인(`^pwsh -NoProfile -Command "..."`)으로 템플릿을 치환하자 Nushell 파서가 `nu::parser::error × Invalid literal`로 거부했다. `open --raw`로 템플릿을 읽고 `str replace -a`로 모든 플레이스홀더를 바꿔 `save -f`로 저장하면 성공한다. 경로는 슬래시(`<host-drive>:/...`)를 쓴다.
+
+```nu
+# 실행 환경: Windows Native Nushell 0.118.0 · cwd: 설정 폴더
+# 비밀값은 .env에서 읽어 변수에만 두고 화면에 출력하지 않는다
+let val = (open --raw .env | lines | where { $in =~ '^EXAMPLE_SECRET=' } | first | str replace -r '^EXAMPLE_SECRET=' '' | str trim)
+open --raw '<template-file>' | str replace -a '__EXAMPLE_SECRET__' $val | save -f '<out-file>'
+```
+
+- **읽기 전용 파일·바이트 대조:** `robocopy /L`은 복사하지 않고 차이만 비교한다(`Copied 0`, 파일 변경 0). Windows 11에서 두 폴더를 비교한 실측 요약은 `Dirs 41 · Files 713 · Bytes 94.59 m`가 모두 `Skipped`로 집계되고 `Copied 0 · Mismatch 0 · FAILED 0 · Extras 0`이었다. 성공 기준은 요약 표의 `Copied`·`Mismatch`·`FAILED`·`Extras`가 모두 `0`이고 `Total`의 `Dirs`·`Files`·`Bytes`가 양쪽 같은 것이다.
+
+```nu
+# 실행 환경: Windows Native Nushell 0.118.0 · 사전 조건: 두 폴더가 로컬 NTFS에 존재
+# /L은 읽기 전용 비교 — 복사·변경 0
+^robocopy '<src-dir>' '<dst-dir>' /E /L /NP /NFL /NDL
+```
 
 <a id="public-private-boundary"></a>
 ## 6. 공개/비공개 경계
@@ -965,6 +1014,7 @@ try { ("roundtrip-check" | ops-secret encrypt --context EXAMPLE_KEY | ops-secret
 ## 9. 한계·확인 안 함
 
 - 실측 함정 6선은 **Nushell 0.118.0 · Windows Native** 한 환경에서 2026-12-26에 확인한 것이다. 다른 Nushell 버전·OS에서는 문법·동작이 다를 수 있다. 특히 `where { ... }` 클로저의 `$it`는 이 환경에서 `variable_not_found`였고, 다른 버전·문맥에서의 지원 여부는 확인하지 않았다([§5.6](#nushell-trap-6)).
+- §5.7~5.8 보강은 2026-12-27 Windows Native Nushell 0.118.0 실측이다. `du`의 3열 컬럼과 `--ide-check`/`-c` 사전 검증 동작은 Linux x64 0.118.0에서도 확인했고, `robocopy /L`·`open --raw` 치환은 Windows Native에서만 확인했다.
 - `<plugin>`은 예시 이름이고, `ops-secret`은 비공개 `ooMia/ops-infra`의 `nu_plugin_ops_secret` 실제 명령 접두다. 암호문 형식·실제 경로의 정본도 `ooMia/ops-infra`에 둔다.
 - `sbx` 실측은 `v0.57.0` · Windows 11 호스트 · `shell` 킷 한 환경의 결과다. 버전에 따라 CLI 옵션·정책 이름·기본 이미지가 바뀔 수 있으니 `sbx --version`과 공식 문서를 다시 확인한다.
 - VM 안 Tailscale 설치 명령(`apt-get update`/`install` + `tailscale tailscale-archive-keyring`)은 2026-12-27 VM 셸에서 실제 성공한 명령을 옮긴 것이다. 사전에 필요했던 `/etc/apt/sources.list.d/tailscale.list`를 만든 경로는 확인 안 했다. `sbx-ts-install`을 비롯한 `sandbox-ctl.nu` 함수는 문서 예제로만 작성했고 Windows `nu`에서 실행하지 않았다.

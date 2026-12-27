@@ -2,14 +2,16 @@
 
 한국어 TTS·VC 학습 데이터를 모을 때 사람이 반복해서 하는 실수를 줄이도록 만든 **브라우저 단일 파일 녹음 도구**와 **같은 기준의 Python 검증 스크립트**다. 외부 CDN·빌드·백엔드 서버·npm 설치가 **0개**이며, `recorder/index.html` 파일 하나를 Windows/macOS 브라우저로 열면 바로 동작한다. 녹음·분석·저장은 모두 브라우저 안에서 처리하고 서버로 보내지 않는다.
 
-> 기준일: 2026-12-22(KST). 스크립트는 Python 3 표준 라이브러리만 쓴다. 실제 개인 음성은 저장소에 넣지 않는다(`.gitignore`의 `*.wav`, `data/`).
+> 기준일: 2026-12-22(KST) · **2026-12-28(KST) 품질 게이트 11항목 동기화**. 스크립트는 Python 3 표준 라이브러리만 쓴다. 실제 개인 음성은 저장소에 넣지 않는다(`.gitignore`의 `*.wav`, `data/`).
+>
+> 11항목 게이트·실제 마이크 설정 표시·본인 기준(baseline)은 비공개 [`ooMia/korean-tts-kit`](https://github.com/ooMia/korean-tts-kit) `recorder/` 구현을 이 플레이북 경로에 맞춰 동기화한 것이다 — [PR #10](https://github.com/ooMia/korean-tts-kit/pull/10)(`7ea0dc4`, 5 → 11항목·`ref_<sha12>.wav` 캐시 버스팅) · [PR #12](https://github.com/ooMia/korean-tts-kit/pull/12)(`f8ac377`, P0 `base_muffled` 분기가 3.4kHz 고역 비율 임계값 `BAND_FAIL_DB` 재사용).
 
 ## 0. 구성 파일
 
 | 파일 | 역할 |
 | --- | --- |
 | [`recorder/index.html`](recorder/index.html) | 단일 HTML/CSS/Vanilla JS 녹음 UI. 방 체크·대본/자동 파일명·녹음/게이트·합성 비교 청취·take 기록/매니페스트. 순수 함수는 `/* CORE_START */` … `/* CORE_END */` 구획에 있다. |
-| [`scripts/quality_gate_cli.py`](scripts/quality_gate_cli.py) | 녹음 `.wav` 파일/폴더를 브라우저와 **같은 5항목 최악 불량 게이트**로 일괄 재검증하고 JSON/마크다운 리포트를 출력한다. |
+| [`scripts/quality_gate_cli.py`](scripts/quality_gate_cli.py) | 녹음 `.wav` 파일/폴더를 브라우저와 **같은 11항목 최악 불량 게이트**로 일괄 재검증하고 JSON/마크다운 리포트를 출력한다. |
 | [`scripts/generate_bad_examples.py`](scripts/generate_bad_examples.py) | 합성 비교 샘플 WAV 4종(`ok_reference.wav`, `bad_clipping.wav`, `bad_too_quiet.wav`, `bad_noisy.wav`)과 합성 메타 JSON을 생성한다. |
 | [`scripts/test_recorder.py`](scripts/test_recorder.py) | `unittest` 테스트. 합성 WAV 생성·게이트 판정·CLI 리포트/종료 코드·HTML 정적 검사·Node.js(있으면) CORE 단위 검증. |
 | [`.gitignore`](.gitignore) | `__pycache__/`, `*.pyc`, `*.wav`, `data/` |
@@ -75,13 +77,13 @@ take 기록과 매니페스트는 **페이지 메모리에만** 있다. 새로�
 | `duration_sec`, `sample_rate`, `channels` | 실제 녹음 길이(초), 샘플레이트(보통 48000), 1(모노) |
 | `license` | 대본에 적힌 라이선스. 대본에 없으면 화면에서 고른 값 |
 | `status`, `accepted` | `accepted`/`rejected`와 불리언 |
-| `quality_gate` | 게이트 5항목 결과 전체(판정·수치·사유·임계값 JSON) |
+| `quality_gate` | 게이트 11항목 결과 전체(판정·수치·사유·임계값 JSON) |
 
 ### 2.3 녹음 직후 "최악의 경우" 자동 품질 게이트 (Hard-Fail Gate)
 
 브라우저 `MediaRecorder`의 Opus/WebM 압축을 피하고, Web Audio API로 받은 Float32 PCM을 **직접 비압축 Mono 16-bit PCM WAV**로 인코딩한다. 우선 **인라인 Blob `AudioWorkletNode`**를 쓰고, `file://`(opaque origin)처럼 Blob URL 모듈 로딩이 막히는 환경에서는 같은 인라인 소스를 data URL로 한 번 더 시도하며, `AudioWorklet`을 쓸 수 없는 브라우저에서는 **`ScriptProcessorNode`**로 자동 대체한다. 마이크는 `echoCancellation: false`, `noiseSuppression: false`, `autoGainControl: false`로 요청해 실제 레벨을 보존한다.
 
-녹음을 중지하면 즉시 5항목을 검사해 `통과` / `경고` / `불량 - 재녹음 권장` 배지, 실패·경고 사유, 항목별 측정값을 보여 주고, `<audio controls>`로 바로 들어보기, **원클릭 WAV 저장**, **다음 문장**, **재녹음(take+1)** 버튼을 제공한다.
+녹음을 중지하면 즉시 11항목을 검사해 `통과` / `경고` / `불량 - 재녹음 권장` 배지, 실패·경고 사유, 항목별 측정값을 보여 주고, `<audio controls>`로 바로 들어보기, **원클릭 WAV 저장**, **다음 문장**, **재녹음(take+1)** 버튼을 제공한다. 녹음 전에는 `track.getSettings()`로 **실제 적용된 마이크 설정**(장치명·샘플레이트·`echoCancellation`·`noiseSuppression`·`autoGainControl`)을 보여 주고, 보정이 하나라도 ON이면 경고 배너를 띄운다.
 
 | 항목 | 통과 | 경고 | 불량 | 비고 |
 | --- | --- | --- | --- | --- |
@@ -90,8 +92,14 @@ take 기록과 매니페스트는 **페이지 메모리에만** 있다. 새로�
 | 길이 | 3.0–10.0초 | — | 3.0초 미만 또는 10.0초 초과 | 기본 범위 |
 | 앞뒤 과도한 침묵 | 앞·뒤 모두 ≤ 800ms | 800ms 초과 | 1500ms 초과 | 활성 임계값 = `min(-30, max(-50, noise_floor+10))` dBFS |
 | 추정 SNR | ≥ 25 dB | 15 ≤ SNR < 25 | < 15 dB | 방 체크 noise floor 사용, 없으면 20ms 프레임 하위 10%로 파일 추정 |
+| 최대 음량(Peak) | ≤ -3.0 dBFS | -3.0 초과 | -1.0 dBFS 초과 | 목표 -12 ~ -6 dBFS |
+| 선명도 | 본인 기준 대비 -4 dB 이내 | -4 dB 초과 낮음 | -6 dB 초과 낮음 (기준 표본 10개부터) | 활성 프레임 2~5kHz − 100~500Hz (dB) |
+| 말소리 음량 일관성 | 본인 기준 대비 ±4 dB 이내 | ±4 dB 초과 | ±6 dB 초과 (기준 표본 10개부터) | 활성 구간 평균 RMS. 기준 없으면 권장 -27~-17 dBFS 안내만 |
+| 녹음 대역폭 | 3.4kHz 이상 고역 비율 ≥ -35 dB | < -35 dB | < -42 dB | 3.4kHz 저역통과 컷(먹먹함) 감지 |
+| DC 오프셋 | 평균 샘플 ±0.01 이내 | ±0.01 초과 | — | 보조 검사 |
+| 과도한 내부 침묵 | 활성 구간 사이 빈 구간 ≤ 800ms | 800ms 초과 | — | 보조 검사 |
 
-SNR의 활성 구간은 배경 잡음보다 6 dB 이상 큰 20ms 프레임으로 본다. 디지털 무음은 -120 dBFS로 표시한다. 같은 로직의 순수 함수(`buildStandardFilename`, `parsePromptsText`, `analyzePcmSamples`, `encodeMono16Wav`, `buildManifestRow`, `measureLevel`, `evaluateRoomCheck`)는 `index.html` 안 `/* CORE_START */` … `/* CORE_END */`에 있으며 테스트 스크립트가 추출해 검증한다.
+SNR의 활성 구간은 배경 잡음보다 6 dB 이상 큰 20ms 프레임으로 본다. 선명도·대역폭은 활성 프레임(4항 Blackman-Harris 창, 최대 32개)의 FFT 대역 에너지 비로 잰다. 본인 기준(baseline)은 통과한 학습 녹음(불량이 아닌 것)의 중앙값이며 `{"samples", "clarity_db", "active_rms_dbfs"}` JSON으로 주고받는다. 디지털 무음은 -120 dBFS로 표시한다. 같은 로직의 순수 함수(`buildStandardFilename`, `parsePromptsText`, `analyzePcmSamples`, `encodeMono16Wav`, `buildManifestRow`, `measureLevel`, `evaluateRoomCheck`, `evaluateMicSettings`)는 `index.html` 안 `/* CORE_START */` … `/* CORE_END */`에 있으며 테스트 스크립트가 추출해 검증한다.
 
 ### 2.4 나쁜 사례 비교 청취 패널
 
@@ -112,8 +120,9 @@ python3 scripts/quality_gate_cli.py data/recordings \
   --noise-floor-dbfs -62.0 --format json --json-out data/reports/gate.json --md-out data/reports/gate.md
 ```
 
-- 옵션: `--noise-floor-dbfs`(없으면 파일별 추정), `--min-sec`/`--max-sec`(기본 3.0/10.0), `--format md|json`, `--json-out`, `--md-out`.
-- 5항목과 임계값은 `recorder/index.html`의 CORE와 같다. **단일 HTML 요구사항 때문에 공유 모듈로 묶지 않았으므로, 한쪽 임계값을 바꾸면 다른 쪽도 함께 바꿔야 한다.**
+- 옵션: `--noise-floor-dbfs`(없으면 파일별 추정), `--min-sec`/`--max-sec`(기본 3.0/10.0), `--baseline FILE`(본인 기준 JSON), `--baseline-out FILE`(이번에 검사한 불량 아닌 파일로 기준을 계산해 저장), `--format md|json`, `--json-out`, `--md-out`.
+- 11항목과 임계값은 `recorder/index.html`의 CORE와 같다. **단일 HTML 요구사항 때문에 공유 모듈로 묶지 않았으므로, 한쪽 임계값을 바꾸면 다른 쪽도 함께 바꿔야 한다.**
+- 대역폭·선명도 임계값은 합성 신호로 맞춘 초안이다(3.4kHz 저역통과 컷 -78 dB → 불량, 정상 합성 -26 dB → 통과). 실제 녹음으로 다시 맞춘다.
 - 16-bit PCM WAV를 읽는다. 채널이 2개 이상이면 모노로 평균 다운믹스하되, 한 채널만 클리핑돼도 불량으로 잡는다. 16-bit가 아니거나 헤더가 깨진 파일은 사용법·입출력 오류(종료 코드 2)다.
 - 종료 코드: `0` 모두 통과/경고, `1` 불량 1개 이상, `2` 사용법·입출력 오류.
 
@@ -124,7 +133,7 @@ python3 scripts/generate_bad_examples.py --out-dir data/bad_examples
 # 기존 파일을 덮어쓰려면 --overwrite
 ```
 
-48kHz·Mono·16-bit·5초 WAV 4개와 `bad_examples_meta.json`을 만든다. 모두 코드로 합성한 참고 신호이며(실제 사람 목소리 아님, 학습 데이터 사용 금지) 메타 JSON의 각 파일 항목에 `synthetic: true`, `not_for_training: true`가 들어간다.
+48kHz·Mono·16-bit·5초 WAV 4개와 `bad_examples_meta.json`을 만든다. 모두 코드로 합성한 참고 신호이며(실제 사람 목소리 아님, 학습 데이터 사용 금지) 메타 JSON의 각 파일 항목에 `synthetic: true`, `not_for_training: true`가 들어간다. v2에서 합성 신호는 배음 40개를 가진 넓은 대역의 파형으로 바뀌어 3.4kHz 저역통과 컷·고역 감쇠·저역 강조·피크 초과를 재현한다.
 
 ### 3.3 `test_recorder.py` — 자동 검증
 
@@ -134,8 +143,9 @@ python3 -m py_compile scripts/*.py
 ```
 
 - 합성 WAV 4종 생성 → `ok_reference` 정상 통과, `bad_clipping` 클리핑 검출, `bad_too_quiet` 저볼륨 검출, `bad_noisy` SNR 부족 검출, 1.5초/11초 길이 이탈 검출, 2초 앞 침묵 검출, `--noise-floor-dbfs` 반영, CLI JSON/마크다운/종료 코드 검증.
+- v2 검증: 정상 합성음은 11항목 모두 통과(오탐 0), 저역 강조·고역 감쇠는 선명도로, 3.4kHz 저역통과(−78 dB)는 대역폭으로, −0.8 dBFS 피크는 클리핑 0인데 최대 음량 불량으로 검출, 본인 기준 유무에 따른 선명도·말소리 음량 일관성 경고/불량, DC 오프셋·과도한 내부 침묵은 보조 경고, CLI `--baseline`/`--baseline-out` 동작.
 - `recorder/index.html` 정적 검사: `CORE_START`/`CORE_END` 구획, 필수 함수 선언, CORE의 DOM 비의존, 외부 `http(s)` 자산·`<script src>`·`new MediaRecorder` 없음, 4개 기능 섹션 존재.
-- **Node.js가 있으면** `CORE` 구획을 꺼내 `node --check`로 구문을 검사하고, `buildStandardFilename`·`nextTakeNumber`·`parsePromptsText`·`analyzePcmSamples`·`encodeMono16Wav`·`buildManifestRow`·`measureLevel`·`evaluateRoomCheck` 단위 검증을 한다. Node가 없으면 이 두 검사만 건너뛰고 나머지는 그대로 통과한다. JS가 인코딩한 WAV를 Python `wave` 모듈로 다시 열어 헤더·샘플 값까지 확인한다.
+- **Node.js가 있으면** `CORE` 구획을 꺼내 `node --check`로 구문을 검사하고, `buildStandardFilename`·`nextTakeNumber`·`parsePromptsText`·`analyzePcmSamples`·`encodeMono16Wav`·`buildManifestRow`·`measureLevel`·`evaluateRoomCheck` 단위 검증과 브라우저(JS CORE)↔CLI 판정 일치 검증을 한다. Node가 없으면 이 검사들만 건너뛰고 나머지는 그대로 통과한다. JS가 인코딩한 WAV를 Python `wave` 모듈로 다시 열어 헤더·샘플 값까지 확인한다.
 
 ## 4. `tts-vc-pipeline` 연계
 
@@ -161,9 +171,11 @@ python3 -m py_compile scripts/*.py
 | 3–10초 길이 이탈 | 방 울림(reverb)·메아리, 마이크 특유의 음색 왜곡 |
 | 앞뒤 과도한 침묵(800/1500ms) | 파열음(pop)·숨소리·입 소리·키보드 클릭처럼 순간적인 잡음 |
 | 방 체크 noise floor 대비 추정 SNR(25/15 dB) | 배경 소음의 종류(저주파 웅웅거림, 냉장고 소리, 알림음)와 거슬림 정도 |
+| 최대 음량(≤ -3/-1 dBFS)·DC 오프셋(±0.01)·내부 침묵(> 800ms) | — (기술적 보조 지표) |
+| 선명도·말소리 음량 일관성(본인 기준 ±4/±6 dB)·대역폭(3.4kHz+ 고역 비율 -35/-42 dB) | 녹음별 음색 차이의 원인 판단(마이크 거리·방·설정)과 최종 채택 |
 | — | 화자가 맞는지, 녹음 동의·라이선스가 실제로 유효한지 |
 
-추정 SNR은 주파수 가중 없는 단일 스칼라 근사값이고, 게이트는 사람의 청취를 대체하지 못한다. 합성 비교 샘플 4종도 실제 사람 목소리가 아닌 참고 신호다. 최종 채택 전에는 반드시 **사람이 직접 들어보고**(필요하면 `tts-vc-pipeline`의 `eval_tts.py`/별도 ASR로 전사 일치도 확인) 판단한다.
+추정 SNR은 주파수 가중 없는 단일 스칼라 근사값이고, 게이트는 사람의 청취를 대체하지 못한다. 선명도·대역폭 임계값은 합성 신호로 맞춘 초안이라 실제 녹음에서 오탐·미탐을 다시 맞춘다. 합성 비교 샘플 4종도 실제 사람 목소리가 아닌 참고 신호다. 최종 채택 전에는 반드시 **사람이 직접 들어보고**(필요하면 `tts-vc-pipeline`의 `eval_tts.py`/별도 ASR로 전사 일치도 확인) 판단한다.
 
 ## 6. 확인 안 함
 
@@ -173,5 +185,8 @@ python3 -m py_compile scripts/*.py
 - `AudioWorklet` 우선 경로(HTTP는 Blob URL 1회, `file://`는 Blob 실패 후 data URL 재시도)와 `ScriptProcessorNode` 대체 경로 모두 headless Chromium에서 동작을 확인했지만, 다른 브라우저·실제 오디오 하드웨어의 동작·지연은 측정하지 않았다. 이 환경의 `file://` headless Chromium은 Blob URL `addModule`이 `AbortError`로 실패해 data URL 재시도를 거쳤다.
 - 합성 비교 샘플 4종을 **사람 귀로 청취 평가**하지 않았다. 합성 신호이므로 음질 비교의 기준으로만 쓰고, 실제 사람 목소리의 좋고 나쁨을 대표하지 않는다.
 - `quality_gate_cli.py`는 합성한 48kHz·16-bit WAV(모노, 한 채널만 클리핑된 스테레오)로만 테스트했다. 8/24/32-bit WAV, 손상된 WAV, 실제 스테레오 녹음은 테스트하지 않았다.
+- **11항목 임계값은 합성 신호 기준 초안이다.** 선명도·대역폭·말소리 음량 일관성 기준을 실제 녹음으로 재조정하지 않았다.
+- 11항목 게이트·`track.getSettings()` 마이크 설정 표시의 브라우저(JS CORE)↔CLI 일치 검증은 비공개 `ooMia/korean-tts-kit` PR #10에서 Node v22로 8종 × 16조합 + 기준 5조합을 확인했다. 이 플레이북 동기화 뒤 이 환경에는 Node.js가 없어 Python 테스트 29개 중 26개 통과·3개(Node 필요: CORE 구문·CORE 단위·브라우저↔CLI 일치) 건너뜀으로 확인했다.
+- 통합 스튜디오가 `/api/prompts/train` 응답의 `baseline`을 넘기거나 `recording-row` 스키마로 매니페스트 행을 검증하는 부분은 `korean-tts-kit` 본체 전용이라 이 공개 플레이북에는 포함하지 않았다.
 - JS CORE와 Python CLI의 임계값은 같은 값을 손으로 맞춰 두었다. 자동 테스트가 양쪽의 시나리오 판정을 각각 검증하지만, 한쪽 임계값만 바꾸면 어긋날 수 있다.
 - `tts-vc-pipeline` 연계는 합성 신호로 만든 take로 Linux에서만 확인했다. 실제 녹음과 Windows 경로에서는 확인하지 않았다.

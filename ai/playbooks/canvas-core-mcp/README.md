@@ -33,7 +33,18 @@
 - **공유 자산 Copy-on-Write:** 수동 레이어·목업이 참조 중인 이미지 스냅샷은 덮어쓰지 않고 자동 포크(Copy-on-Write)해 보존한다.
 - **무거운 편집기는 지연 로딩:** 공식 편집기(`@excalidraw/excalidraw` 기반 `BoardEditor` 약 1,082 kB)와 로컬 WOFF2 폰트 234개(약 13.11 MB)는 **보드 탭에 진입할 때만** 로드한다(`React.lazy`). 초기 번들 증가는 +6.65 kB(+2.62 kB gzip).
 - **안전성·비용:** 슬라이드 100쪽 상한, 긴 `frameId`는 SHA 해시로 매핑, 미지원 요소·회전 Frame은 거부, 외부 요청 0건, 추가 비용 `$0`.
-- **상태:** PR #8·#9는 머지됐고, `Frame` 투영 구현(`feat/excalidraw-board-to-slides`) PR은 2026-12-27 기준 아직 생성 전이다(확인 안 함).
+- **상태(2026-12-28 기준):** PR #8·#9에 이어 PR #10([`0b4ee29`](https://github.com/ooMia/canvas-core-mcp/commit/0b4ee29da3dee13a81a1586ed56bdf4a307e438e), 2026-12-27 05:03 KST)이 `Frame` 투영과 오프라인 Studio 편집기를 머지했다. Git 아카이브 `archive/`는 PR #29·#30으로 들어왔다([아래 절](#curated-archive)).
+
+<a id="curated-archive"></a>
+## 큐레이션 아카이브 `archive/` — 검증 자산의 SQLite↔Git 승격 (2026-12-28 머지)
+
+`canvas.sqlite`와 `output/runs/`의 초안·실행 기록은 로컬에 두고, 작업자가 검토해 고른 자산만 `archive/`로 승격해 PR 병합으로 다른 체크아웃과 공유한다. Git LFS·유료 서비스 없이 `$0`이다.
+
+- **PR #29**([`24d1c2c`](https://github.com/ooMia/canvas-core-mcp/commit/24d1c2c382dd0d8e85c5021485f92c4e00d7eea4), 24파일 `+2,589/−3`): 3계층 `archive/{components,compositions,works}/` + 내용 주소 `blobs/<sha256[0:2]>/`, SQLite 없이 동작하는 `archive:promote`·`verify`·`list`·`export` CLI. 초기 3항목(`deck-tokens@1.0.0`·`blueprint-case@1.0.0`·`w11-v3@1.0.0`, 10파일 55,030 B).
+- **PR #30**([`e9df388`](https://github.com/ooMia/canvas-core-mcp/commit/e9df388a7680756f50f1bc115321151d9db75bed), 57파일 `+3,292`): Swiss Archival 컴포넌트 12종 + 조합 4종을 `@1.0.0`으로 승격 → [`archive/index.json`](https://github.com/ooMia/canvas-core-mcp/blob/e9df388a7680756f50f1bc115321151d9db75bed/archive/index.json) **19항목**, `npm run archive:verify` 결과 `PASS 19 items, 39 blobs, 132720 bytes`.
+- **불변식:** `src/render/document.ts`는 PR #29·#30에서도 변경 0건이다 — blob 해시가 `dd56106058cc2cb44345d7952bfb1db433b9f28b`(`a3922e50ece3bd1dd8d6ebc804b207ff3b056061` → `e9df388a7680756f50f1bc115321151d9db75bed`)으로 동일하다.
+- **`archive:promote` 주의:** 기본값은 `--dry-run`이고 `--write`에서만 파일을 쓴다. 같은 `id@version`은 변경 불가, 같은 바이트는 SHA-256으로 한 번만 저장하며 `index.json`은 마지막에 원자적으로 교체한다. 파일당 5 MiB 경고·25 MiB 거부, `archive/` 합계 250 MiB 경고. 무거운 음원·영상은 `blobs/` 대신 `externalRef`(HTTPS URL·SHA-256·라이선스·`aiGenerated`)로만 기록한다.
+- **`archive:verify`:** 실제 파일에서 인덱스를 재구성해 스키마·해시·용량·위생(`hygieneChecked`여도 토큰·개인 경로·사설 IP 재검사)·계층 의존성을 검증하고, 고아 파일·끊긴 참조·변조를 실패시킨다. 상세 절차는 [`docs/curated-archive.md`](https://github.com/ooMia/canvas-core-mcp/blob/e9df388a7680756f50f1bc115321151d9db75bed/docs/curated-archive.md)에 있다.
 
 ## 한눈에 보기 — 에이전틱 파이프라인
 
