@@ -150,7 +150,7 @@ grep -nE '<(td|th|button|time)[^>]*>[^<]*<(svg|use|img)[^>]*data-motif' "$ARTICL
 5. **인터랙티브 UI를 기본으로** — 정적인 plain HTML이 아니라 **인터랙티브한 현대적 UI**를 기본 목표로 만든다(정적 plain HTML은 명시 요청 시에만). Light/Dark 토글(버튼·키보드), 필터/탭/아코디언/타임라인 축 토글(`aria-selected`·`aria-expanded`·`aria-pressed` 갱신), 상태 전환의 `transition`(hover·focus-visible·active), `prefers-reduced-motion`에서는 전환·애니메이션 0. 임베드되는 경우 `ResizeObserver`→높이 `postMessage`(상한·하한 클램프), 테마 `postMessage` 수신(origin 엄격 검증), `sandbox="allow-scripts"`(`allow-same-origin` 제외) 안에서 동작하게 한다. 외부 요청(글꼴 CDN 포함) 0건, CSP는 인라인 스크립트 해시를 고정한다.
 6. **심볼 예산** — §2.4. 히어로 배경 1곳·에디토리얼 대표 카드 1곳·아주 작은 브랜드 마크 외 정보 영역에 장식 모티프 0건, `data-motif`로 검사 가능.
 7. **AI 표식** — 14–16px 원형 SVG `AI` 배지, 18px 원형 `i` 배지(근거 팝오버). 평문 `(AI)`·사각 `AI` 금지.
-8. **근거 자리** — 모든 수치·문장에 출처(PR #, 커밋 SHA, 실측값과 환경, 공개 URL)를 단다.
+8. **근거 자리** — 모든 수치·문장은 실제 근거(PR #, 커밋 SHA, 실측값과 환경, 공개 URL)에서 가져오고 그 위치를 README나 PR 본문에 적는다. 화면에 무엇을 보일지는 [OWNER_PROFILE §5.5](../../OWNER_PROFILE.md#55-근거기여도공개-표기-원칙)를 따른다.
 9. **Attribution** — 사람(팔레트·편집 기준·수록 글·측정 조건 결정)과 구현 에이전트(출처 대조·도판·동작·승격 도구 구현·검증)의 범위를 나눠 README와 `archive/` 메타데이터에 적는다.
 
 ## 4. 이미지에서 온 오타·가짜 수치 차단

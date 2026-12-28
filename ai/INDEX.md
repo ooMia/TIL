@@ -65,7 +65,7 @@
 | 도식·화이트보드 도구를 구분하고 읽기 전용 운영 도식 두기 | [역할 경계 — excalidraw-mcp](playbooks/canvas-core-mcp/README.md#역할-경계--excalidraw-mcp와-겹치지-않게) · [Read-Only 운영·Admin 도식](playbooks/canvas-core-mcp/README.md#read-only-운영admin-도식) |
 | 검증한 canvas 자산을 Git 아카이브로 승격·검증하기 | [큐레이션 아카이브 `archive/`](playbooks/canvas-core-mcp/README.md#curated-archive) |
 | 포트폴리오 화면이 합격인지 판정하기 | [Acceptance Criteria](playbooks/canvas-core-mcp/skills/portfolio-design/references/acceptance-criteria.md) |
-| 포트폴리오·글의 근거·기여도·공개 표기 원칙 | [근거·기여도·공개 표기 원칙](OWNER_PROFILE.md#55-근거기여도공개-표기-원칙) |
+| 공개할 글·포트폴리오에 무엇을 싣고 뺄지 정하기 | [근거·기여도·공개 표기 원칙](OWNER_PROFILE.md#55-근거기여도공개-표기-원칙) |
 | 모두의 AI 서비스 스킬·클라이언트 초안 보기 | [fde-clients](fde-clients/README.md) |
 
 ## 저장소와 에이전트 운영
