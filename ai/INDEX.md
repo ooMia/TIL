@@ -60,6 +60,8 @@
 | 파일 churn 기준선(Hot·Cold 후보) 뽑기 | [churn-baseline](analytics/churn-baseline/README.md) |
 | 이슈·PR 댓글 중계(검토 전 초안) | [event-relay](automation/event-relay/README.md) |
 | 도식·화이트보드 도구를 구분하고 읽기 전용 운영 도식 두기 | [역할 경계 — excalidraw-mcp](playbooks/canvas-core-mcp/README.md#역할-경계--excalidraw-mcp와-겹치지-않게) · [Read-Only 운영·Admin 도식](playbooks/canvas-core-mcp/README.md#read-only-운영admin-도식) |
+| 검증한 canvas 자산을 Git 아카이브로 승격·검증하기 | [큐레이션 아카이브 `archive/`](playbooks/canvas-core-mcp/README.md#curated-archive) |
+| 포트폴리오·글의 근거·기여도·공개 표기 원칙 | [근거·기여도·공개 표기 원칙](OWNER_PROFILE.md#55-근거기여도공개-표기-원칙) |
 | 모두의 AI 서비스 스킬·클라이언트 초안 보기 | [fde-clients](fde-clients/README.md) |
 
 ## 저장소와 에이전트 운영
@@ -86,4 +88,5 @@
 | 샌드박스 밖 로컬 환경을 한 번에 질문하고 최소 권한으로 검증하기 | [Information-First 체크리스트](playbooks/local-sandbox-validation/README.md#information-first) · [로컬 한정 샌드박스 접속](playbooks/local-sandbox-validation/README.md#sandbox-access) · [sbx microVM + Tailscale SSH](playbooks/local-sandbox-validation/README.md#sbx-microvm) · [Tailscale Auth Key 생명주기(Nushell)](playbooks/local-sandbox-validation/README.md#tailscale-authkey) · [Nushell 0.118 함정 6선](playbooks/local-sandbox-validation/README.md#nushell-traps) |
 | `sbx` 호스트 영구 캐시(`:ro` 참조 · `rw` 아카이브 · `-e` 5개) 나누기 | [호스트 영구 캐시 분리](playbooks/local-sandbox-validation/README.md#host-cache) |
 | 샌드박스 밖으로 데이터 번들 이관하고 named volume 백업하기 | [간접 SSH 번들·named volume `:ro` 백업](playbooks/local-sandbox-validation/README.md#indirect-ssh-backup) |
+| Nushell 스니펫을 Windows 실행 전에 검증하고 파일 동기화 확인하기 | [du 3열·사전 검증](playbooks/local-sandbox-validation/README.md#nushell-trap-7) · [open --raw·robocopy /L](playbooks/local-sandbox-validation/README.md#windows-native-fs-snippets) |
 | 자유 캔버스 도식을 규격 슬라이드로 투영하기 | [Excalidraw 통합 경계](playbooks/canvas-core-mcp/README.md#excalidraw-board-to-slides) |

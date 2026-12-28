@@ -19,6 +19,8 @@
 | `til-stats` | [`analytics/til-stats`](analytics/til-stats/README.md) | PR 협업 지표 수집기 |
 | `event-relay` | [`automation/event-relay`](automation/event-relay/README.md) | 이슈·PR 댓글 중계(검토 전 초안) 배치 가드레일 |
 | Paired Script (`setup` ↔ `verify`) | [`paired-script-env-alias`](playbooks/paired-script-env-alias/README.md) | 요청 스크립트(`setup`)와 읽기 전용 확인 스크립트(`verify`)를 한 쌍으로 실행해 `PASS`/`WARN`/`FAIL`과 종료 코드로 전제를 판정하는 패턴 |
+| 기여도 분리(Attribution) · Surface-First Evidence | [`OWNER_PROFILE.md` §5.5](OWNER_PROFILE.md#55-근거기여도공개-표기-원칙) | 주장마다 근거와 작업자·에이전트 기여를 분리하고, 표면에 검증 대상·코드/PR 링크·시각화 데이터를 둔다 |
+| 공개 미디어 경로 규약 · AI/i 배지 | [`OWNER_PROFILE.md` §5.5](OWNER_PROFILE.md#55-근거기여도공개-표기-원칙) · [`ooMia/media`](https://github.com/ooMia/media) | `audio/<platform>/<author>/<license-id>/` 경로에 출처를 드러내고 원형 SVG `AI`·`i` 배지로 표시 |
 | FDE | [`fde-clients`](fde-clients/README.md) | Forward Deployed Engineer — 고객 문제를 함께 푸는 역할. TIL에서는 클라이언트 시뮬레이션 |
 | **MODUAI (모두의 AI 3종)** | [`fde-clients/README.md`](fde-clients/README.md) | 에이닷올(`adot`)·이음큐브(`eeumcube`)·톡톡박사(`ttokttok`) 3종 웹 AI 서비스의 묶음 이름 |
 | **모두의AI실험실** | [`mcp-web-stack` 정체성과 책임 경계](playbooks/mcp-web-stack/README.md#정체성과-책임-경계) | 1차 원격 VM(Rocky Linux 8.10). 환경변수 접두사 `MODUAI_*`의 기원으로, 위 **MODUAI(모두의 AI 3종)**와 이름만 겹친 다른 맥락이다 |

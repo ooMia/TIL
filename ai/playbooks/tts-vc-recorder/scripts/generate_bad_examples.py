@@ -31,6 +31,16 @@ from pathlib import Path
 SAMPLE_RATE = 48000
 DEFAULT_DURATION = 5.0
 TARGET_ACTIVE_RMS_DBFS = -18.0
+# Issue #8 v2: 먹먹함(3.4kHz 저역통과)과 선명도 저하를 재현할 수 있도록
+# 사람 목소리처럼 넓은 대역(132Hz 기본음 + 40개 배음, 1/h^1.2 기울기)의 합성음을 쓴다.
+HARMONIC_COUNT = 40
+HARMONIC_TILT = 1.2
+NOMINAL_F0_HZ = 132.0
+LOW_BOOST_CUTOFF_HZ = 500.0   # 근접 효과 모사: 이 이하 배음만 키운다
+HIGH_CUT_FROM_HZ = 2000.0     # 고음 감쇠 모사: 이 이상 배음만 줄인다
+LOWPASS_CUTOFF_HZ = 3400.0    # 3.4kHz 저역통과 컷 모사: 이 이상 배음은 아예 없다
+_TABLE_SIZE = 4096
+_TWO_PI = 2.0 * math.pi
 
 EXAMPLES = (
     {
@@ -105,11 +115,46 @@ def write_mono16_wav(path: Path, samples: list[float], sample_rate: int = SAMPLE
         wav.writeframes(pcm.tobytes())
 
 
-def synth_voice(
+def harmonic_weights(
     sample_rate: int = SAMPLE_RATE,
-    duration: float = DEFAULT_DURATION,
-    seed: int = 7,
+    *,
+    harmonics: int = HARMONIC_COUNT,
+    tilt: float = HARMONIC_TILT,
+    low_boost_db: float = 0.0,
+    high_cut_db: float = 0.0,
+    lowpass_hz: float | None = None,
 ) -> list[float]:
+    """합성음 배음별 진폭 가중치. 결함 모사(저음 부스트·고음 감쇠·3.4kHz 컷)는 배음 가중치만 바꾼다."""
+    max_h = min(harmonics, int(sample_rate * 0.45 / NOMINAL_F0_HZ))
+    max_f0 = NOMINAL_F0_HZ + 13.0  # 억양·비브라토를 더한 최대 순간 기본주파수
+    weights: list[float] = []
+    for h in range(1, max_h + 1):
+        freq = h * NOMINAL_F0_HZ
+        if lowpass_hz is not None and h * max_f0 >= lowpass_hz:
+            break
+        w = h ** (-tilt)
+        if low_boost_db and freq <= LOW_BOOST_CUTOFF_HZ:
+            w *= 10.0 ** (low_boost_db / 20.0)
+        if high_cut_db and freq >= HIGH_CUT_FROM_HZ:
+            w *= 10.0 ** (high_cut_db / 20.0)
+        weights.append(w)
+    return weights
+
+
+def _voice_table(weights: list[float]) -> list[float]:
+    """한 주기(2π) 파형 표. 매 샘플 배음 합을 다시 계산하지 않아 합성음 생성이 빠르다."""
+    table = [0.0] * (_TABLE_SIZE + 1)
+    for i in range(_TABLE_SIZE):
+        ph = _TWO_PI * i / _TABLE_SIZE
+        v = 0.0
+        for h, w in enumerate(weights, 1):
+            v += w * math.sin(h * ph)
+        table[i] = v
+    table[_TABLE_SIZE] = table[0]
+    return table
+
+
+def _synth_voice_with_weights(sample_rate: int, duration: float, weights: list[float]) -> list[float]:
     """사람 목소리를 흉내 낸 합성 기준 신호(활성 구간 RMS 약 -18 dBFS)를 만든다.
 
     실제 사람 목소리가 아니다. 0.3초 앞뒤 여백과 0.45초 발성 + 0.10초 간격의
@@ -117,13 +162,16 @@ def synth_voice(
     """
     n = int(round(sample_rate * duration))
     out = [0.0] * n
+    if not weights:
+        return out
+    table = _voice_table(weights)
     lead = 0.30
     tail = 0.30
     syll = 0.45
     gap = 0.10
     cycle = syll + gap
-    weights = (1.0, 0.55, 0.35, 0.22, 0.14, 0.09, 0.06)
     phase = 0.0
+    scale = _TABLE_SIZE / _TWO_PI
     for i in range(n):
         t = i / sample_rate
         if t < lead or t > duration - tail:
@@ -136,10 +184,11 @@ def synth_voice(
         u = pos / syll
         env = math.sin(math.pi * u) ** 0.6 if 0.0 < u < 1.0 else 0.0
         f0 = 132.0 + 10.0 * math.sin(2.0 * math.pi * 0.8 * t + syl_idx) + 3.0 * math.sin(2.0 * math.pi * 5.0 * t)
-        phase += 2.0 * math.pi * f0 / sample_rate
-        v = 0.0
-        for h, w in enumerate(weights, 1):
-            v += w * math.sin(h * phase)
+        phase += _TWO_PI * f0 / sample_rate
+        turns = (phase / _TWO_PI) % 1.0
+        idx = int(turns * _TABLE_SIZE)
+        frac = turns * _TABLE_SIZE - idx
+        v = table[idx] + (table[idx + 1] - table[idx]) * frac
         out[i] = v * env
 
     sum_sq = 0.0
@@ -154,6 +203,40 @@ def synth_voice(
     target = 10.0 ** (TARGET_ACTIVE_RMS_DBFS / 20.0)
     gain = target / active_rms if active_rms > 0 else 1.0
     return [v * gain for v in out]
+
+
+def synth_voice(
+    sample_rate: int = SAMPLE_RATE,
+    duration: float = DEFAULT_DURATION,
+    seed: int = 7,
+) -> list[float]:
+    """정상 기준 합성음(넓은 대역 목소리 모사, 활성 구간 RMS 약 -18 dBFS)."""
+    return _synth_voice_with_weights(sample_rate, duration, harmonic_weights(sample_rate))
+
+
+def synth_low_boost(sample_rate: int = SAMPLE_RATE, duration: float = DEFAULT_DURATION, boost_db: float = 8.0) -> list[float]:
+    """저음 부스트(마이크 근접 효과 모사): 500Hz 이하 배음만 +boost_db. 선명도가 내려간다."""
+    return _synth_voice_with_weights(sample_rate, duration, harmonic_weights(sample_rate, low_boost_db=boost_db))
+
+
+def synth_high_cut(sample_rate: int = SAMPLE_RATE, duration: float = DEFAULT_DURATION, cut_db: float = -8.0) -> list[float]:
+    """고음 감쇠 모사: 2kHz 이상 배음만 cut_db 감쇠. 선명도가 내려간다."""
+    return _synth_voice_with_weights(sample_rate, duration, harmonic_weights(sample_rate, high_cut_db=cut_db))
+
+
+def synth_lowpass_34k(sample_rate: int = SAMPLE_RATE, duration: float = DEFAULT_DURATION) -> list[float]:
+    """3.4kHz 저역통과 컷 모사: 3.4kHz 이상 배음이 없는 먹먹한 신호. 선명도는 크게 안 떨어지고 대역폭 검사가 잡는다."""
+    return _synth_voice_with_weights(sample_rate, duration, harmonic_weights(sample_rate, lowpass_hz=LOWPASS_CUTOFF_HZ))
+
+
+def synth_with_peak(sample_rate: int = SAMPLE_RATE, duration: float = DEFAULT_DURATION, peak_dbfs: float = -0.8) -> list[float]:
+    """정상 합성음을 최대 음량이 peak_dbfs 가 되게 키운다(예: -0.8 dBFS → 최대 음량 불량, 클리핑은 아님)."""
+    voice = synth_voice(sample_rate, duration)
+    peak = max((abs(v) for v in voice), default=0.0)
+    if peak <= 0.0:
+        return voice
+    gain = 10.0 ** (peak_dbfs / 20.0) / peak
+    return [v * gain for v in voice]
 
 
 def add_white_noise(samples: list[float], noise_rms_dbfs: float, seed: int = 99) -> list[float]:
@@ -225,7 +308,7 @@ def make_examples(out_dir: Path, overwrite: bool = False) -> dict:
     meta = {
         "synthetic": True,
         "notice": SYNTHETIC_NOTICE,
-        "generator": "ai/playbooks/tts-vc-recorder/scripts/generate_bad_examples.py",
+        "generator": "scripts/generate_bad_examples.py",
         "generated_at": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "format": {"container": "WAV", "encoding": "PCM", "channels": 1, "bits_per_sample": 16, "sample_rate": SAMPLE_RATE},
         "files": files_meta,
@@ -240,7 +323,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--out-dir",
         default=str(Path(__file__).resolve().parent.parent / "data" / "bad_examples"),
-        help="출력 폴더 (기본: ai/playbooks/tts-vc-recorder/data/bad_examples)",
+        help="출력 폴더 (기본: recorder/data/bad_examples)",
     )
     parser.add_argument("--overwrite", action="store_true", help="기존 파일을 덮어쓴다")
     args = parser.parse_args(argv)
