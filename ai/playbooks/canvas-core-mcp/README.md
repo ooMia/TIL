@@ -164,6 +164,7 @@ mcp-web-stack          fde-experience-sync          canvas-core-mcp (/canvas/mcp
 | [`skills/portfolio-design/references/source-map.md`](skills/portfolio-design/references/source-map.md) | 기준 문서·디자인 자산·외부 참조·도구 선택 |
 | [`skills/portfolio-design/references/visual-composition.md`](skills/portfolio-design/references/visual-composition.md) | 콘텐츠와 독서 순서, 의미와 시각 표현의 정합성, 타이포·색·공간, 연속 열람 |
 | [`skills/portfolio-design/references/design-review.md`](skills/portfolio-design/references/design-review.md) | Guided Design Review, 실험·외부 사례 연구, 제작·출력 검증 |
+| [`skills/portfolio-design/references/acceptance-criteria.md`](skills/portfolio-design/references/acceptance-criteria.md) | 내보내기 전 합격 판정 기준과 통과 조건, 엇갈리는 조언의 전제 비교 |
 | [`skills/portfolio-design/agents/openai.yaml`](skills/portfolio-design/agents/openai.yaml) | 스킬 표시 메타데이터 |
 | [`.gitignore`](.gitignore) | 로컬 실행 산출물(`data/`, `output/`, `node_modules/`, `.env`) 제외 |
 
