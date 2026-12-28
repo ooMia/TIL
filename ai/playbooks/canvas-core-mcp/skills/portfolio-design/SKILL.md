@@ -26,7 +26,7 @@ description: 실제 엔지니어링 경험과 근거를 바탕으로 기술 포�
 | 외부 사례 연구 | 원본·시각 자료 확인 → 출처별 관찰·인사이트·적용 가설 기록 |
 | 출력 검증 | 실제 산출물의 렌더링·텍스트·링크·품질 보고서 검사 → 확인 결과와 한계 |
 
-디자인 판단에는 [Visual Composition](references/visual-composition.md), 비교 질문·피드백·실험·검증에는 [Design Review](references/design-review.md)를 읽는다. 필요한 참조만 추가로 확인한다.
+디자인 판단에는 [Visual Composition](references/visual-composition.md), 비교 질문·피드백·실험·검증에는 [Design Review](references/design-review.md)를 읽는다. 내보내기 전의 합격 판정은 [Acceptance Criteria](references/acceptance-criteria.md)로 한다. 필요한 참조만 추가로 확인한다.
 
 ## 3. 콘텐츠에서 표현으로
 
