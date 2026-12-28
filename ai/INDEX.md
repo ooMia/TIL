@@ -30,6 +30,9 @@
 | GCP Compute Advisor에 설계·최적화 맡기기 | [GCP Compute Advisor 위임 경계](playbooks/gcp-finops/README.md#gcp-compute-advisor-위임-경계) |
 | 서비스 배치(GCP 상시 vs 로컬 PC)와 저장소 책임 경계 | [정체성과 책임 경계](playbooks/mcp-web-stack/README.md#정체성과-책임-경계) |
 | Windows Docker 설정 점검·패치 | [§4 패치 스크립트](playbooks/docker-windows-config/README.md#4-패치-스크립트-사용법-scriptsapply_docker_configpy) · [§5 vhdx 이동](playbooks/docker-windows-config/README.md#5-기존-vhdx-안전-이동-절차) |
+| Security Plane(OpenBao + Pocket ID + Caddy) 클린 설치·Cloudflare Tunnel·OIDC 연동 | [security-plane 플레이북](playbooks/security-plane/README.md) · [4-6 Tunnel·Origin Server Name](playbooks/security-plane/README.md#step-tunnel) |
+| 로컬 DPAPI `.osec` → OpenBao KV v2 일괄 이관(평문 노출 0) | [4-9 `.osec` 이관](playbooks/security-plane/README.md#step-migrate) · [이관 스크립트](playbooks/security-plane/scripts/migrate-osec-to-openbao.nu) |
+| OpenBao·Pocket ID 운영 함정 5선(`cap_drop`·SNI·OIDC 키·Nu glob) | [함정 5선 요약](playbooks/security-plane/README.md#traps) |
 
 ## 웹 공개와 배포
 
