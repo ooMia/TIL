@@ -15,6 +15,7 @@ description: Use when diagnosing or designing a UI/UX flow before writing code �
 - [ ] 진단을 추상적 원칙이 아니라 **구체적 사용 사례 2개 이상**으로 했다(§2-2).
 - [ ] 대안을 2개 이상 비교하고, 고른 안과 버린 안의 이유·위험을 적었다(§2-3, §5).
 - [ ] 결정마다 **공식 출처의 원칙 번호/이름**을 달았고, 출처에 없는 합성은 `합성:`으로 표시했다(§3, [출처 기록](references/official-sources.md)).
+- [ ] HIG에서 가져온 원칙은 Apple 종속 API·재질·OS 용어를 필터/치환했다(`[KEEP]`/`[FILTERED]`, [HIG fetch 프로토콜](references/hig-fetch-protocol.md)).
 - [ ] 설정을 **빈도 · 파급력 · 위험도**로 분류해 배치와 안전장치를 정했다(§4).
 - [ ] 에이전트·UI **검증 체크리스트**(§6)를 통과했거나, 실행하지 못한 항목과 이유를 적었다.
 - [ ] 프로젝트 고유 경로·비밀값·내부 용어를 예시에 넣지 않았다(일반화 예시만 사용).
@@ -103,6 +104,11 @@ Jakob Nielsen, 1994-04-24 게시, **2024-01-30 최종 검토**. 10개는 "넓은
 | **패턴(patterns)** | 서로 관련된 것을 드러내 관계 짓기 | 관련 상품, 같은 유형 묶음 |
 
 세 축은 "모든 내비게이션을 두 모드로 쪼개는 대신 **하나의 흐름 위에 계층적으로 노출**한다"는 판단(합성)의 근거로 쓴다. 같은 세션은 "탭은 내비게이션용이지 행동용이 아니다"라고 못 박는다.
+
+**HIG 실시간 fetch · Apple 종속 필터 (핵심):** HIG 원문은 정적 미러 없이 [hig-fetch-protocol.md](references/hig-fetch-protocol.md)의 실측 엔드포인트로 읽는다(인덱스 JSON → `.md`/`.json` 선택 → 링크 재작성).
+
+- **KEEP(보편 원칙 — 웹/크로스플랫폼 그대로):** 시각 위계·정렬·그룹화·점진적 공개, 색 의미 일관성·색 단독 의존 금지, 다크/라이트 대비(WCAG AA 4.5:1·3:1), 아이콘·타이포 일관성(Thin/Light 지양), 모션 절제·취소 가능성, 접근성.
+- **FILTER OUT(Apple 종속):** `SwiftUI`·`UIKit`·`AppKit`·`NSColor`·`UIColor`·`DisclosureGroup`·`doc://…` 같은 API, `Liquid Glass`·`Vibrancy`·`SF Symbols`, `visionOS`·`tvOS`·`watchOS`·`Dynamic Island`·`iPhone Duo`, `Platform considerations` 절. 제외하거나 웹 대응물로 치환하고 결과에 `[FILTERED: <원어> → <치환|제외>]` 를 표시한다.
 
 ### 3.3 3기둥 · Material Design 3 Navigation rail — 반응형 내비게이션
 

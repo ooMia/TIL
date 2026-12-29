@@ -7,6 +7,8 @@
 
 원문은 개정될 수 있다. 결정에 쓰기 전에 아래 URL을 다시 열어 최신 내용을 확인한다. 인용은 원문의 짧은 구절만 옮겼고, 의역한 요지는 "요지"로 표시했다.
 
+- **실시간 fetch 엔드포인트 실측표(2026-12-30)와 Apple 종속 KEEP/FILTER OUT 치환 규칙:** [hig-fetch-protocol.md](hig-fetch-protocol.md)
+
 ---
 
 ## 1. NN/g — 10 Usability Heuristics for User Interface Design
