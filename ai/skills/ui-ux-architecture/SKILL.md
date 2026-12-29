@@ -1,6 +1,7 @@
 ---
 name: ui-ux-architecture
-description: Use when diagnosing or designing a UI/UX flow before writing code — reconstructing the current flow with facts separated from assumptions, structuring settings by frequency, blast radius, and risk, replacing flat tab sprawl with a persistent navigation hierarchy, and grounding decisions in three verified official sources: NN/g 10 Usability Heuristics (evaluation), Apple HIG Layout & Disclosure controls (visual hierarchy and disclosure depth), and Material Design 3 Navigation rail (responsive navigation). Domain-agnostic Layer 1; verified excerpts, URLs, dates, and caveats live in references/official-sources.md.
+description: >-
+  Use when diagnosing or designing a UI/UX flow before writing code — reconstructing the current flow with facts separated from assumptions, structuring settings by frequency, blast radius, and risk, replacing flat tab sprawl with a persistent navigation hierarchy, and grounding decisions in three verified official sources: NN/g 10 Usability Heuristics (evaluation), Apple HIG Layout & Disclosure controls (visual hierarchy and disclosure depth), and Material Design 3 Navigation rail (responsive navigation). Domain-agnostic Layer 1; verified excerpts, URLs, dates, and caveats live in references/official-sources.md.
 ---
 
 # UI/UX 아키텍처 — 3기둥: 평가 기준 · 레이아웃 공개 깊이 · 반응형 내비게이션
