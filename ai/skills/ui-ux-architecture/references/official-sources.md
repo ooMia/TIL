@@ -51,7 +51,7 @@
 ## 2. Apple HIG — Layout
 
 - **URL(열람 원문):** https://developer.apple.com/design/human-interface-guidelines/layout.md
-- **HTML 페이지:** https://developer.apple.com/design/human-interface-guidelines/layout (2026-12-30 확인 시 일반 HTML 페이지 수집이 HTTP 500 오류, 공식 `.md` 원문으로 확인)
+- **HTML 페이지:** https://developer.apple.com/design/human-interface-guidelines/layout (수집 도구 시점 HTTP 500, curl 실측 시 JS 셸 HTML 200 18,161 B — 본문은 공식 `.md` 원문으로 확인)
 - **날짜:** 페이지에 별도 게시·개정 날짜 표기 없음(문서 하단 `Copyright © 2026 Apple Inc.`). 확인 시점 기준 최신 문서다.
 
 **Visual hierarchy — 5개 원칙(공식 발췌/요지):**
@@ -60,7 +60,7 @@
 2. **정렬·들여쓰기:** "Align elements to make them easier to scan, and use indentation to convey hierarchy." 정렬된 항목은 관련 있다고, 들여쓴 항목은 종속이라 인식한다.
 3. **그룹화:** "Group related items to clearly express related information or functions." 여백(negative space), 컨테이너 모양, 구분선으로 관련·무관을 나눈다.
 4. **점진적 공개:** "Use progressive disclosure to make layouts cleaner and easier to interact with." 내용·선택지가 너무 많으면 빨리 찾기 어려우므로 공개 삼각형, 메뉴, 중첩 뷰로 처음 보이는 분량을 줄인다.
-5. **컨트롤과 콘텐츠 구분:** "Differentiate controls from content." 컨트롤과 콘텐츠가 구분되어 보이게 한다(Liquid Glass/스크롤 엣지 효과 등).
+5. **컨트롤과 콘텐츠 구분:** "Differentiate controls from content." 컨트롤과 콘텐츠가 구분되어 보이게 한다(Liquid Glass [FILTERED: Liquid Glass → 반투명·배경 대비 레이어]/스크롤 엣지 효과 등).
 
 **Adaptability 발췌(공식):**
 
@@ -81,7 +81,7 @@
 - "Use a disclosure control to hide details until they're relevant. Place controls that people are most likely to use at the top of the disclosure hierarchy so they're always visible, with more advanced functionality hidden by default."
 - 공개 삼각형: "Provide a descriptive label when using a disclosure triangle. Make sure your labels indicate what is disclosed or hidden, like 'Advanced Options.'"
 - 공개 버튼: "Place a disclosure button near the content that it shows and hides." / "**Use no more than one disclosure button in a single view.** Multiple disclosure buttons add complexity and can be confusing."
-- 플랫폼: 공개 버튼은 AppKit 기준(`pushDisclosure`), iOS·iPadOS·visionOS는 SwiftUI `DisclosureGroup`, "Not supported in tvOS or watchOS."
+- 플랫폼: 공개 버튼은 AppKit 기준(`pushDisclosure`), iOS·iPadOS·visionOS는 SwiftUI `DisclosureGroup`, "Not supported in tvOS or watchOS." (웹 적용 시 `<details>/<summary>` · `aria-expanded`로 치환)
 
 **주의점:** "한 뷰에 공개 버튼 최대 1개"는 Disclosure buttons 절의 공식 규칙이다. 공개 삼각형(트리·목록용)과 공개 버튼(특정 컨트롤용)은 역할이 다르다. 스킬 §4·§6의 "한 뷰 공개 버튼 최대 1개"는 이 규칙을 따른 것이다.
 

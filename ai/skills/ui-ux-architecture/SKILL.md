@@ -7,7 +7,7 @@ description: Use when diagnosing or designing a UI/UX flow before writing code �
 
 **코드로 옮기기 전에 흐름·정보 구조(IA)·내비게이션 계층을 먼저 고친다.** 이 스킬은 도메인에 무관한 계층 1 기준이며, 세 공식 문서를 기둥으로 삼는다: **NN/g 10 Usability Heuristics**(무엇이 잘못됐는지 판정하는 평가 기준), **Apple HIG Layout · Disclosure controls**(무엇을 먼저 보이고 무엇을 접을지 정하는 레이아웃·공개 깊이), **Material Design 3 Navigation rail**(화면 간 같은 정보 구조를 유지하는 반응형 내비게이션). 원문 인용·URL·확인 날짜·주의점과 "공식 사실 vs 합성" 구분은 [공식 출처 검증 기록](references/official-sources.md)에 둔다.
 
-**경계:** 시각 테마(팔레트·질감·컴포넌트 합성)는 [테마 합성 스킬](../theme-concept-synthesis/SKILL.md), 화면 합격 판정의 시각 구성은 [acceptance-criteria](../../playbooks/canvas-core-mcp/skills/portfolio-design/references/acceptance-criteria.md)가 정한다. 이 스킬은 흐름·IA·내비게이션·설정 분류를 다룬다.
+**경계:** 시각 테마(팔레트·질감·컴포넌트 합성)는 [테마 합성 스킬](../theme-concept-synthesis/SKILL.md), 화면 합격 판정의 시각 구성은 [acceptance-criteria](../../playbooks/canvas-core-mcp/skills/portfolio-design/references/acceptance-criteria.md)(저장소 내 선택 참조)가 정한다. 이 스킬은 흐름·IA·내비게이션·설정 분류를 다룬다.
 
 ## 0. 최소 체크리스트 (착수 전에 복사해 둔다)
 
@@ -93,7 +93,7 @@ Jakob Nielsen, 1994-04-24 게시, **2024-01-30 최종 검토**. 10개는 "넓은
 - **공개 버튼(disclosure button)은 한 뷰에 최대 1개.** 여러 개면 복잡하고 혼란스럽다.
 - **라벨은 열릴 내용을 말한다.** 예: "고급 옵션". 화살표만 두지 않는다.
 - 공개 버튼은 자기가 여닫는 내용 **가까이** 둔다. (공개 삼각형은 뷰/목록 전체, 공개 버튼은 특정 컨트롤 옆.)
-- 플랫폼 주의: 공개 버튼은 AppKit 기준이며 iOS·iPadOS·visionOS에서는 `DisclosureGroup`, tvOS·watchOS는 미지원.
+- 플랫폼 주의: 공개 버튼은 AppKit 기준이며 iOS·iPadOS·visionOS에서는 `DisclosureGroup`, tvOS·watchOS는 미지원. (Apple 원문 기준; 비-Apple 프로젝트는 `<details>/<summary>` · `aria-expanded`로 치환 [FILTERED])
 
 **WWDC25 세션 359 "Design foundations from idea to interface" — 내용 그룹핑 3축:**
 
@@ -147,7 +147,7 @@ Jakob Nielsen, 1994-04-24 게시, **2024-01-30 최종 검토**. 10개는 "넓은
 | --- | --- |
 | 빈도 높음 + 파급력 낮음 + 되돌리기 쉬움 | **기본 노출** — 작업 화면 안 인라인 조작(토글·정렬·테마 등) |
 | 빈도 중간 + 파급력 낮음~중간 | **점진적 공개 뒤** — 같은 화면의 `고급 옵션` 공개 버튼 1개 뒤(Apple HIG Disclosure) |
-| 빈도 낮음 또는 파급력 높음(전역·런타임) | **별도 설정 화면/섹션** — 묶음별로 그룹화(3축: 진행/시간/유형 등) |
+| 빈도 낮음 또는 파급력 높음(전역·런타임) | **별도 설정 화면/섹션** — 묶음별로 그룹화(3축: 진행/시간/패턴) |
 | 위험도 높음(비가역·재시작 필요·데이터 변환) | **확인 단계 + 되돌리기 경로** — 변경 전 diff, 확인, 백업/스냅샷 안내 |
 
 - 한 화면의 공개 버튼은 **최대 1개**(Apple HIG Disclosure buttons 원문). 섹션이 많아지면 공개 버튼을 늘리지 말고 화면을 나눈다.
@@ -181,7 +181,7 @@ Jakob Nielsen, 1994-04-24 게시, **2024-01-30 최종 검토**. 10개는 "넓은
 - [ ] **비활성 vs 숨김:** 선행 조건 미충족 컨트롤은 숨기지 않고 비활성화 + 이유를 옆에 보인다(NN/g #5, #6).
 - [ ] **주 CTA 중복 0:** 한 화면의 primary CTA는 하나이며 같은 목적의 버튼을 둘 이상 두지 않는다(NN/g #4, #8).
 - [ ] 사용자 문구에 내부 코드명·용어가 없고, 오류는 평문으로 원인 + 즉시 해결 행동을 말한다(NN/g #2, #9).
-- [ ] 한 뷰에 disclosure button **최대 1개**, 라벨은 열릴 내용을 말하고 내용 가까이 있다(Apple HIG).
+- [ ] 한 뷰에 disclosure button **최대 1개**(목록·트리용 공개 삼각형 제외), 라벨은 열릴 내용을 말하고 내용 가까이 있다(Apple HIG).
 - [ ] `prefers-reduced-motion: reduce`에서 전환·애니메이션 0, 상태·초점 표시는 유지.
 - [ ] 키보드만으로 내비·탭·공개 조작이 되고 `aria-selected`·`aria-expanded`·`focus-visible`가 실제로 갱신된다.
 - [ ] 설정 기본값 diff·초기화·재시작 필요 배지가 실제로 계산되고, 비가역 변경에는 확인 단계가 있다.
@@ -208,7 +208,7 @@ Jakob Nielsen, 1994-04-24 게시, **2024-01-30 최종 검토**. 10개는 "넓은
 2. 사용 사례로 진단 — 초보자 첫 사용·반복 사용자 재방문 2개 이상; 각 마찰을 NN/g 6개 축(#1·#2·#4·#5·#6·#9)에 매핑.
 3. 대안 비교 — 내비게이션 후보(수평 탭/스텝퍼/레일 접힘↔펼침/드로어/커맨드 팔레트)와 설정 배치(기본 노출/점진적 공개/별도 화면/위험 확인)를 표로 비교하고 권장안과 이유를 적는다.
 4. 결정 근거 — 각 결정에 NN/g 번호, HIG Layout·Disclosure 문장, WWDC25 359 그룹핑 3축(시간/진행/패턴), M3 Navigation rail(3–7개·위치 고정·collapsed↔expanded)을 달고, 합성은 `합성:`으로 표시한다.
-5. 검증 — 1440px/390px 넘침 0, 상태 배지 단일 출처, 비활성 vs 숨김, 주 CTA 중복 0, 공개 버튼 1개, prefers-reduced-motion, 키보드 접근성을 실측으로 확인한다.
+5. 검증 — 1440px/390px 넘침 0, 상태 배지 단일 출처, 비활성 vs 숨김, 주 CTA 중복 0, 공개 버튼 1개(목록·트리용 공개 삼각형 제외), prefers-reduced-motion, 키보드 접근성을 실측으로 확인한다.
 
 금지: 출처 확인 없는 인용·수치, 내부 경로·비밀값·내부 용어, 실행하지 않은 검증의 "통과" 표기.
 ```

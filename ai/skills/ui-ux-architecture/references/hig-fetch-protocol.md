@@ -54,14 +54,14 @@
 
 | 원문 형태 | 재작성 결과 | 확인 |
 | --- | --- | --- |
-| `doc://com.apple.HIG/design/Human-Interface-Guidelines/<slug>` (대소문자 혼용) | `https://developer.apple.com/design/human-interface-guidelines/<lowercase slug>` | `.md`에서 같은 슬러그 200 |
+| `doc://com.apple.HIG/design/Human-Interface-Guidelines/<slug>` (대소문자 혼용) | **사람용 인용 URL:** `https://developer.apple.com/design/human-interface-guidelines/<lowercase slug>` (확장자 없음). **에이전트 재귀 fetch용:** 같은 경로에 `.md`를 붙이거나(`…/<slug>.md`) `https://developer.apple.com/tutorials/data/design/human-interface-guidelines/<slug>.json`을 쓴다 — 확장자 없는 URL은 200이지만 약 18KB JS 셸 HTML이라 본문이 없다 | `.md`·`.json` 모두 200 (예 `layout.md` 27,431 B) |
 | `doc://com.apple.documentation/documentation/<Path>` | `https://developer.apple.com/documentation/<Path>` (경로 대소문자 유지) | 예: `…/documentation/SwiftUI/Text.md` 200 |
 | `doc://com.apple.documentation/videos/play/wwdc2017/823` | `https://developer.apple.com/videos/play/wwdc2017/823/` | 형태 규칙(영상은 이 작업에서 상태 미확인) |
 | 사이트 상대 `/design/Human-Interface-Guidelines/<slug>` | `https://developer.apple.com` + 경로 | 대소문자 두 형태 모두 `.md` 200 |
 | 사이트 상대 `/documentation/<Framework>/<Path>` | `https://developer.apple.com/documentation/<Framework>/<Path>` | `SwiftUI/Text.md` 200 |
 | JSON `references[*].url` (사이트 상대) | `https://developer.apple.com` + `url` | `type:"topic"` 예 `/design/human-interface-guidelines/buttons#visionOS` |
 | JSON `references[type="link"].url` | 이미 절대 URL(그대로 사용) | 예 `https://developer.apple.com/design/resources/` |
-| 조각 `#…` | JSON `heading.anchor` 값을 그대로 `#` 뒤에 | 예 `…/layout#Platform-considerations` (200) |
+| 조각 `#…` | JSON `heading.anchor` 값을 그대로 `#` 뒤에 | 예 `…/layout#Visual-hierarchy` (KEEP 절 앵커; `Platform-considerations`처럼 건너뛰는 절은 앵커 예시로 쓰지 않는다) |
 | 이미지 `images/…` | **재작성 규칙 미확정**(§1 이미지 항목: 상대 경로 404) | 원문 페이지 또는 200 확인된 절대 URL만 |
 
 ---
@@ -78,7 +78,7 @@ HIG에서 읽은 내용을 **웹·크로스플랫폼 프로젝트**에 적용할
 | 정렬·그룹화 | 같은 절 — 정렬로 훑기 쉽게, 들여쓰기로 종속 관계, 여백·컨테이너·구분선으로 관련/무관 나누기 |
 | 점진적 공개 | Layout · Disclosure controls — 지금 관련 있는 것만 먼저, 라벨 있는 공개 컨트롤(한 뷰 최대 1개) 뒤에 고급 기능 |
 | 색 의미 일관성 · 색 단독 의존 금지 | Color — 색의 의미를 일관되게 사용. Accessibility — "Convey information with more than color alone"(모양·아이콘 병용) |
-| 다크/라이트 대비 비율 | Accessibility가 인용한 **WCAG Level AA** 표: 17pt 이하 4.5:1, 18pt 또는 Bold 3:1, 라이트·다크 모두 확인. **7:1은 HIG 표에 없는 WCAG AAA 기준**(웹 기준으로 출처를 따로 표기) |
+| 다크/라이트 대비 비율 | Accessibility가 인용한 **WCAG Level AA** 표: 17pt 이하 4.5:1, 18pt 또는 Bold 3:1, 라이트·다크 모두 확인. **7:1은 HIG 표에 없는 WCAG AAA 기준**(웹 기준으로 출처를 따로 표기). (웹 CSS px 기준: 18pt = 24px, Bold 14pt ≈ 18.67px) |
 | 아이콘 크기·선 두께·무게 일관성 | Layout · Icons — 한 세트 안에서 크기·무게·모양을 일관되게 |
 | 타이포 가독성 · Thin/Light 지양 | Typography — 읽기 쉬운 크기, "In general, avoid light font weights"(Ultralight·Thin·Light 지양) |
 | 모션 절제 · 취소 가능성 | Motion — "Make motion optional"(모션만으로 중요 정보를 전달하지 않기), "Let people cancel motion" |
@@ -123,17 +123,21 @@ HIG에서 읽은 내용을 **웹·크로스플랫폼 프로젝트**에 적용할
 ## 5. 재검증 명령
 
 ```sh
+# 기대한 HTTP 200 + Content-Type(JSON/Markdown)이 아니면(HTML 셸 폴백·404·오류) 즉시 비정상 종료한다(fail-closed).
+check() { # check <URL> <기대 Content-Type 접두어>
+  res="$(curl -fsSL -o /dev/null -w '%{http_code} %{content_type}' "$1")" || { printf 'FAIL curl %s\n' "$1" >&2; exit 1; }
+  code="${res%% *}"; ctype="${res#* }"
+  case "$code $ctype" in
+    "200 $2"*) printf 'OK   %s %s\n' "$code" "$ctype" ;;
+    *) printf 'FAIL %s %s (기대 200 %s*) %s\n' "$code" "$ctype" "$2" "$1" >&2; exit 1 ;;
+  esac
+}
 # 인덱스 JSON / HIG 문서 JSON / HIG 문서 Markdown / API 문서 Markdown / API 문서 JSON
-curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' \
-  https://developer.apple.com/tutorials/data/design/human-interface-guidelines.json
-curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' \
-  https://developer.apple.com/tutorials/data/design/human-interface-guidelines/layout.json
-curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' \
-  https://developer.apple.com/design/human-interface-guidelines/layout.md
-curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' \
-  https://developer.apple.com/documentation/swiftui/view.md
-curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' \
-  https://developer.apple.com/tutorials/data/documentation/swiftui/view.json
+check https://developer.apple.com/tutorials/data/design/human-interface-guidelines.json application/json
+check https://developer.apple.com/tutorials/data/design/human-interface-guidelines/layout.json application/json
+check https://developer.apple.com/design/human-interface-guidelines/layout.md text/markdown
+check https://developer.apple.com/documentation/swiftui/view.md text/markdown
+check https://developer.apple.com/tutorials/data/documentation/swiftui/view.json application/json
 ```
 
 JSON 구조를 확인할 때:
