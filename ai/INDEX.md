@@ -68,6 +68,8 @@
 | 검증한 canvas 자산을 Git 아카이브로 승격·검증하기 | [큐레이션 아카이브 `archive/`](playbooks/canvas-core-mcp/README.md#curated-archive) |
 | 포트폴리오 화면이 합격인지 판정하기 | [Acceptance Criteria](playbooks/canvas-core-mcp/skills/portfolio-design/references/acceptance-criteria.md) |
 | 공개할 글·포트폴리오에 무엇을 싣고 뺄지 정하기 | [근거·기여도·공개 표기 원칙](OWNER_PROFILE.md#55-근거기여도공개-표기-원칙) |
+| 겪은 일을 경험 Draft로 남기기 | [Draft 시작 양식](playbooks/fde-experience-sync/templates/experience-draft-template.md#44-시작-양식) · [guided-draft](playbooks/fde-experience-sync/skills/guided-draft/SKILL.md) |
+| Draft를 재사용할 수 있는 Structured 경험 문서로 정리하기 | [Structured 양식](playbooks/fde-experience-sync/templates/experience-structured-template.md#8-structured-experience-capture-form) · [완료 기준](playbooks/fde-experience-sync/templates/experience-structured-template.md#10-validation-criteria--structured-완료-기준) · [structured-experience](playbooks/fde-experience-sync/skills/structured-experience/SKILL.md) |
 | 모두의 AI 서비스 스킬·클라이언트 초안 보기 | [fde-clients](fde-clients/README.md) |
 
 ## 저장소와 에이전트 운영

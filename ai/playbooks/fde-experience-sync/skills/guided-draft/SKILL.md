@@ -10,7 +10,7 @@ description: 사용자의 자유 서술과 기존 근거에서 당시의 경험�
 ## 준비
 
 - [공통 대화·근거 규칙](../shared/guided-conversation.md)을 읽는다.
-- 템플릿은 프로젝트가 정한 경로에서 읽는다. 기본은 동기화된 템플릿 디렉터리(`--templates-dir`, 기본 `templates/`)의 `experience-draft-template.md`이고, 템플릿 체크아웃(`--templates-checkout`)이 있으면 그 `discussions/experience-draft-template.md`를 직접 읽어도 된다. 실제 사용한 템플릿 경로와 판본(커밋 SHA·판본 번호)을 기록한다. §2를 대화에, §3을 탐색에, §4를 산출물에 적용한다.
+- 템플릿은 프로젝트가 정한 경로에서 읽는다. 기본은 동기화된 템플릿 디렉터리(`--templates-dir`, 기본 `templates/`)의 `experience-draft-template.md`이고, 템플릿 체크아웃(`--templates-checkout`)이 있으면 그 `discussions/experience-draft-template.md`를 직접 읽어도 된다. 프로젝트에 둘 다 없으면 [이 플레이북의 원본](../../templates/experience-draft-template.md)을 읽는다. 실제 사용한 템플릿 경로와 판본(커밋 SHA·판본 번호)을 기록한다. §2를 대화에, §3을 탐색에, §4를 산출물에 적용한다.
 - 프로젝트 규칙 문서(저장소 루트의 `AGENTS.md` 등)가 있으면 그 판본·적용 기준을 따른다. 새 작업을 제안하거나 수행하는 대신 기존 경험과 자료에서 공백을 해소한다.
 
 ## 진행
