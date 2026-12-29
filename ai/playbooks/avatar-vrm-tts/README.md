@@ -82,7 +82,7 @@ blender -b input.blend -P tools/blender/build.py -- output.vrm
 
 - 스크립트는 **`bpy.data` 직접 조작 위주**로 쓴다. `bpy.ops.*`는 헤드리스에서 활성 오브젝트·뷰포트 컨텍스트 오류를 자주 일으킨다([함정 2](#traps)).
 - 빌드 스크립트는 `tools/blender/`에 격리하고 런타임(`src/`)·프런트엔드 번들에서 import하지 않는다([라이선스 경계](#stack)).
-- **에셋 SBOM 빌드 게이트(설계 기준, 미실측)**: `tools/blender/build.py`가 `output.vrm`을 내보낼 때 `assets/licenses.manifest.json`의 `commercial_use != "allow"` 파츠가 하나라도 있으면 빌드를 실패시키고, `vrm_meta_fields`를 VRM 1.0 `VRMC_vrm.meta`에 주입한다([에셋 SBOM](#license-sbom)).
+- **에셋 SBOM 빌드 게이트(설계 기준, 미실측)**: `tools/blender/build.py`가 `output.vrm`을 내보낼 때 `assets/licenses.manifest.json`의 `commercial_use != "allow"` 파츠가 하나라도 있거나 크레딧 필드가 [크레딧 분기](control-core.md#cc-by)를 어기면 빌드를 실패시키고, `vrm_meta_fields`를 VRM 1.0 `VRMC_vrm.meta`에 주입한다([에셋 SBOM](#license-sbom)).
 - 색상·의상·텍스처 파라미터는 코드(JSON/TS 상수)로 두고, 결과 `.vrm`·텍스처 PNG를 빌드 산출물로 커밋한다.
 - 사람이 손으로 하는 일은 VRoid 베이스 1회 추출과 최초 리깅뿐이다.
 
@@ -128,8 +128,11 @@ blender -b input.blend -P tools/blender/build.py -- output.vrm
   "modification": "allow",
   "redistribution": "disallow",
   "credit_required": false,
+  "license_evidence_ref": "<PRIVATE_TERMS_CHECK_ID>",
   "vrm_meta_fields": {
+    "name": "<MODEL_NAME>",
     "authors": ["<OWNER>"],
+    "licenseUrl": "https://vrm.dev/licenses/1.0/",
     "commercialUsage": "corporation",
     "allowRedistribution": false,
     "modification": "allowModification"
@@ -138,6 +141,7 @@ blender -b input.blend -P tools/blender/build.py -- output.vrm
     {
       "name": "<PART_NAME>",
       "source_url": "<STORE_URL>",
+      "credit_required": false,
       "license_evidence_ref": "<PRIVATE_RECEIPT_ID>",
       "commercial_use": "allow",
       "r18_or_violent_use": "disallow"
@@ -147,9 +151,10 @@ blender -b input.blend -P tools/blender/build.py -- output.vrm
 ```
 
 - **매니페스트 필드와 VRM 1.0 메타는 다른 스펙이다.** 매니페스트의 `commercial_use`는 빌드 게이트용 2값(`allow`/`disallow`), `modification`·`redistribution`도 `allow`/`disallow`다. 반면 VRM 1.0 `VRMC_vrm.meta.commercialUsage`는 3값 enum `personalNonProfit`(기본값) / `personalProfit` / `corporation`이고 법인 사용자는 `corporation`이어야 한다. `meta.modification`도 `prohibited`(기본값) / `allowModification` / `allowModificationRedistribution` 3값이며, `allowRedistribution` 기본값은 `false`, `creditNotation`은 `required`(기본값) / `unnecessary`, `licenseUrl`은 `https://vrm.dev/licenses/1.0/` 필수다(VRM 1.0 스펙 `VRMC_vrm-1.0/meta.md` 확인, 2026-12-29).
+- **크레딧 분기**: 에셋 본체와 `third_party_parts[]` 항목마다 `credit_required`를 불리언으로 적는다. `false`면 약관을 확인한 기록을 가리키는 `license_evidence_ref`가, `true`면 `credit` 객체가 필수이고, 값이 없으면 빌드를 실패시킨다. 위 JSON의 `false`는 예시값이며 약관에서 표기가 필요 없다고 확인하기 전에는 쓰지 않는다. `credit` 서식과 앱용 크레딧 산출물은 [Control Core 7절](control-core.md#cc-by)이 기준이다(설계 기준, 미실측).
 - **매핑**: 상업 서비스 빌드는 `commercial_use: "allow"` → `vrm_meta_fields.commercialUsage: "corporation"`으로 기록한다. `r18_or_violent_use`는 VRM meta의 `allowExcessivelySexualUsage`·`allowExcessivelyViolentUsage`(둘 다 기본값 `false`)에 대응한다.
-- **Phase 1 빌드 게이트**: `tools/blender/build.py`가 `output.vrm`을 내보낼 때 매니페스트의 `vrm_meta_fields`를 `VRMC_vrm.meta`에 자동 주입하고, `commercial_use != "allow"`인 파츠가 하나라도 있으면 빌드를 실패시킨다. **설계 기준(미실측)** — 실제 Blender/VRM 익스포트에서 주입·검증을 실행하기 전까지는 가설이다.
-- **영수증·원본 증빙 분리**: 결제 계정·실명 영수증은 공개·공유 저장소에 올리지 않고 `license_evidence_ref`에 `<PRIVATE_RECEIPT_ID>` 참조 키만 커밋한다(비밀값 0건 규칙과 같은 이유).
+- **Phase 1 빌드 게이트**: `tools/blender/build.py`가 `output.vrm`을 내보낼 때 매니페스트의 `vrm_meta_fields`를 `VRMC_vrm.meta`에 자동 주입하고, `commercial_use != "allow"`인 파츠가 하나라도 있거나 크레딧 분기를 어긴 항목이 있으면 빌드를 실패시킨다. **설계 기준(미실측)** — 실제 Blender/VRM 익스포트에서 주입·검증을 실행하기 전까지는 가설이다.
+- **영수증·원본 증빙 분리**: 결제 계정·실명 영수증은 공개·공유 저장소에 올리지 않고 `license_evidence_ref`에 `<PRIVATE_RECEIPT_ID>` 참조 키만 커밋한다(비밀값 0건 규칙과 같은 이유). 영수증이 없는 에셋 본체는 제작 도구 약관을 확인한 기록을 `<PRIVATE_TERMS_CHECK_ID>`로 가리킨다.
 - **Phase 2 도구 약관 체크리스트(미실측)**: 상업 프로젝트를 열기 전에 ① Unity(매출 규모별 플랜 조건) ② UniVRM ③ HANA Tool v5(유료 애드온의 상업 프로젝트 결과물 포함 조건) 약관을 확인해 같은 매니페스트에 기록한다.
 
 <a id="traps"></a>
@@ -198,7 +203,7 @@ blender -b input.blend -P tools/blender/build.py -- output.vrm
 - Three.js + three-vrm 3.7.0에서 5모음 립싱크 관통(WebAudio `AnalyserNode` 매핑 품질, 문장 종료 시 표정 복귀).
 - WebGPU `MToonNodeMaterial` + Three.js r174 이상 렌더링.
 - Unity + UniVRM + HANA Tool v5 ARKit 52 주입, Audio-to-Blendshape ONNX.
-- Phase 1 `tools/blender/build.py`의 VRM 1.0 `VRMC_vrm.meta` 자동 주입과 `commercial_use != "allow"` 빌드 실패 게이트, `tools/blender/` 디렉터리 분리 CI 검사.
+- Phase 1 `tools/blender/build.py`의 VRM 1.0 `VRMC_vrm.meta` 자동 주입과 `commercial_use != "allow"`·크레딧 분기 빌드 실패 게이트, `tools/blender/` 디렉터리 분리 CI 검사.
 - 상업 배포의 서버 측 BFF/게이트웨이 중계와 `X-TTS-Engine`·레퍼런스 보이스 허용 목록.
 - Unity(매출 규모별 플랜)·HANA Tool v5(유료 애드온의 상업 결과물 포함 조건) 상업 약관.
 - 로컬 RTX 40 Laptop 8GB에서의 VRAM 실사용량.

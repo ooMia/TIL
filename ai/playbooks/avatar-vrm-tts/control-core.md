@@ -222,7 +222,7 @@ export function stepControlCore(
 <a id="cc-by"></a>
 ## 7. CC BY 4.0 상업 표기 템플릿 확장 — `assets/licenses.manifest.json`
 
-PR #65의 에셋 라이선스 SBOM 절(`README.md`의 `#license-sbom`)은 `assets/licenses.manifest.json`에 `credit_required` 불리언만 둔다. 이 절은 `credit_required` 값에 따른 필수 필드, 빌드 게이트, 앱에 싣는 크레딧 산출물을 제안한다(설계 기준, 미실측).
+매니페스트 전체 예시는 로드맵의 [에셋 라이선스 SBOM 절](README.md#license-sbom)에 있다. 이 절은 `assets/licenses.manifest.json`의 `credit_required` 값에 따른 필수 필드, 빌드 게이트, 앱에 싣는 크레딧 산출물을 제안한다(설계 기준, 미실측).
 
 | `credit_required` | 해당하는 에셋 | 필수 필드 | 공개 크레딧 산출물 |
 | --- | --- | --- | --- |
@@ -254,6 +254,8 @@ PR #65의 에셋 라이선스 SBOM 절(`README.md`의 `#license-sbom`)은 `asset
 
 ```json
 {
+  "name": "<PART_NAME>",
+  "commercial_use": "allow",
   "credit_required": true,
   "credit": {
     "title": "<WORK_TITLE>",
@@ -278,7 +280,7 @@ PR #65의 에셋 라이선스 SBOM 절(`README.md`의 `#license-sbom`)은 `asset
 | `public/licenses/credits.json` | 항목별 `credit` 객체 배열(매니페스트 순서). 앱 크레딧 화면의 입력 |
 
 - **산출물 규칙**: 두 파일은 손으로 고치지 않고 매니페스트에서 다시 만든다. `true` 항목이 0개여도 빈 `NOTICE.txt`와 `[]`를 만들어 "표기할 것 없음"과 "생성 누락"을 구분한다. `false` 항목과 `license_evidence_ref`는 두 파일에 넣지 않는다.
-- 이 확장은 PR #65의 기존 필드 뜻을 바꾸지 않는다. `credit` 객체를 더하고, `credit_required`를 `third_party_parts[]` 항목에도, `license_evidence_ref`를 에셋 본체에도 두게 한다. PR #65의 예시 매니페스트에는 이 두 자리가 비어 있으므로, 머지 후 `#license-sbom` 절과 상호 링크할 때 예시도 함께 맞춘다.
+- 이 확장은 PR #65의 기존 필드 뜻을 바꾸지 않는다. `credit` 객체를 더하고, `credit_required`를 `third_party_parts[]` 항목에도, `license_evidence_ref`를 에셋 본체에도 두게 한다. 로드맵의 [예시 매니페스트](README.md#license-sbom)는 이 계약에 맞춰져 있다.
 
 <a id="finops"></a>
 ## 8. FinOps — Control Core 상시 $0
@@ -332,4 +334,4 @@ PR #65의 에셋 라이선스 SBOM 절(`README.md`의 `#license-sbom`)은 `asset
 - `@pixiv/three-vrm` 정규화 리그 소스: <https://github.com/pixiv/three-vrm/blob/d381848d37a6342b9e4b0c1dc94a91e0d0b95648/packages/three-vrm-core/src/humanoid/VRMHumanoidRig.ts>
 - three.js `Quaternion.setFromEuler` 소스: <https://github.com/mrdoob/three.js/blob/3f969f49cfb83811f7530f49bc1f72510d34b616/src/math/Quaternion.js>
 - CC BY 4.0 전문(SPDX 사본): <https://github.com/spdx/license-list-data/blob/67703f3a37fea2bb626dd88c4ac8adb7f8113209/text/CC-BY-4.0.txt>
-- 같은 플레이북 로드맵: `ai/playbooks/avatar-vrm-tts/README.md` (PR #65, 머지 후 상호 링크) · 작업 항목: GitHub Projects #15 `AVT-01`(비공개)
+- 같은 플레이북 로드맵: [`README.md`](README.md) · 작업 항목: GitHub Projects #15 `AVT-01`(비공개)
