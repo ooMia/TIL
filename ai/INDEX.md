@@ -54,6 +54,7 @@
 
 | 하고 싶은 일 | 바로 가기 |
 | --- | --- |
+| GitHub Projects v2 항목과 필드를 Nushell로 관리하기 | [ghp 사용법](playbooks/github-projects/README.md) |
 | 검증 증빙·안전 코드 실행 | [verifiable-evidence 빠른 시작](playbooks/verifiable-evidence/README.md#빠른-시작) |
 | 공통 검사 실행 | [AGENTS.md 명령](../AGENTS.md#명령) |
 | 리뷰 스킬 고르기·리뷰 재현 | [skills](skills/README.md) · [replay_verifier.py](skills/replay_verifier.py) |
