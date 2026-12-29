@@ -5,7 +5,7 @@ description: Use when writing or editing a human-readable technical article or P
 
 # 기술 글 작성 2계층 — 계층 1: 플랫폼 독립 일반 글쓰기
 
-**좋은 글을 쓰는 일과 발행 사이트가 제공하는 기능으로 읽기 쉽게 만드는 일은 별개의 영역이다**(2026-12-29 사용자 지시). 이 스킬은 둘을 섞지 않고 두 계층으로 나눈다.
+**좋은 글을 쓰는 일과 발행 사이트가 제공하는 기능으로 읽기 쉽게 만드는 일은 별개의 영역이다**(2026-12-29 사용자 지시). 독자용 글은 아래 두 계층으로 나누고, 작성 전 글 카드와 PR 전 검증은 [계층 3 — 에이전트 작업 계약](references/agent-brief-and-checks.md)에 따로 둔다.
 
 - **계층 1 — 일반 좋은 글쓰기(이 문서):** 발행 플랫폼과 무관한 산문의 구조·추상화 수준·기여 경계·근거 배치. 논증 구조(대상 확정·주장·이유·근거·반론·조직·표현)는 [논증적 글쓰기 참고](references/argumentative-writing.md)에 요약했다.
 - **계층 2 — `oomia.github.io` 렌더링 프로파일([references/oomia-github-io.md](references/oomia-github-io.md)):** 지금 사이트가 **실제로** 지원하는 표기와 막히는 것. 사이트가 바뀌면 그 문서를 다시 검증한다.
