@@ -12,7 +12,7 @@
 | --- | --- |
 | [`agent-bus`](agent-bus/README.md) | 에이전트 소통 허브(REST+SSE+SQLite WAL, JSON Schema, CLI·대시보드) |
 | [`agent-collab-poc`](agent-collab-poc/README.md) | Pickle × Claude Duet 로컬-원격 협업 PoC(Draft PR 왕복 1사이클) |
-| [`avatar-vrm-tts`](avatar-vrm-tts/README.md) | 가상 아바타(VRM) 코드 중심 빌드 파이프라인·TTS 5모음 립싱크 로드맵 |
+| [`avatar-vrm-tts`](avatar-vrm-tts/README.md) | 가상 아바타(VRM) 코드 중심 빌드 파이프라인·에셋 라이선스 SBOM·TTS 5모음 립싱크 로드맵 |
 | [`canvas-core-mcp`](canvas-core-mcp/README.md) | canvas-core-mcp 추출·원격 MCP 전환 |
 | [`docker-windows-config`](docker-windows-config/README.md) | Windows Docker Desktop 설정(`settings-store.json` + `.wslconfig`) 점검·백업·패치·복구 |
 | [`fde-experience-sync`](fde-experience-sync/README.md) | FDE 경험 동기화·멱등 게시 |
