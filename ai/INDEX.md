@@ -60,6 +60,7 @@
 | GitHub Projects v2 항목과 필드를 Nushell로 관리하기 | [ghp 사용법](playbooks/github-projects/README.md) |
 | 검증 증빙·안전 코드 실행 | [verifiable-evidence 빠른 시작](playbooks/verifiable-evidence/README.md#빠른-시작) |
 | 공통 검사 실행 | [AGENTS.md 명령](../AGENTS.md#명령) |
+| md frontmatter 문법 검사하기 | [check-frontmatter.py](scripts/check-frontmatter.py) |
 | 리뷰 스킬 고르기·리뷰 재현 | [skills](skills/README.md) · [replay_verifier.py](skills/replay_verifier.py) |
 | 해시 고정 스냅샷 에세이 쓰기 | [snapshot-essay-writer](skills/snapshot-essay-writer/SKILL.md) |
 | 기술 글을 사람이 읽기 좋게 쓰고 oomia.github.io 표기와 기여 근거를 확인하기 | [technical-writing](skills/technical-writing/SKILL.md) · [oomia.github.io 렌더링 프로파일](skills/technical-writing/references/oomia-github-io.md) · [논증적 글쓰기 참고](skills/technical-writing/references/argumentative-writing.md) · [계층 3 글 카드와 검사](skills/technical-writing/references/agent-brief-and-checks.md) |
