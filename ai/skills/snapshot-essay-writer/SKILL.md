@@ -10,7 +10,7 @@ description: Use when writing an engineering essay about one or more repositorie
 - **근거 기록:** 검토자가 같은 커밋에서 같은 사실을 다시 확인하는 자료다. 해시·명령·환경·미검증 항목·기여 조사표를 모두 담아 글을 올리는 PR 본문에 둔다(부록 A-1).
 - **글:** 맥락을 모르는 독자가 읽는 결과물이다. 무엇을 싣고 뺄지는 [OWNER_PROFILE §5.5](../../OWNER_PROFILE.md#55-근거기여도공개-표기-원칙)의 컨설턴트 모드를 따른다(부록 A-2).
 
-이 스킬은 글의 형식(발행 저장소의 frontmatter·분류·린트)이 아니라 **근거·재현·귀속·위생**을 맡는다. 발행 저장소의 글 규칙이 이 스킬보다 우선한다. 검증 등급과 영수증 표기는 [검증·증빙 표준](../../playbooks/verifiable-evidence/README.md)을 따른다.
+이 스킬은 글의 형식(발행 저장소의 frontmatter·분류·린트)이 아니라 **근거·재현·귀속·위생**을 맡는다. 발행 저장소의 글 규칙이 이 스킬보다 우선한다. 독자용 산문 구조와 발행 사이트가 지원하는 표기(각주·접기·콜아웃 등)는 [기술 글 작성 스킬(계층 1·2)](../technical-writing/SKILL.md)을 따른다. 검증 등급과 영수증 표기는 [검증·증빙 표준](../../playbooks/verifiable-evidence/README.md)을 따른다.
 
 ## 0. 최소 체크리스트 (착수 전에 복사해 둔다)
 

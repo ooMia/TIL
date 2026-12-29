@@ -58,6 +58,7 @@
 | 공통 검사 실행 | [AGENTS.md 명령](../AGENTS.md#명령) |
 | 리뷰 스킬 고르기·리뷰 재현 | [skills](skills/README.md) · [replay_verifier.py](skills/replay_verifier.py) |
 | 해시 고정 스냅샷 에세이 쓰기 | [snapshot-essay-writer](skills/snapshot-essay-writer/SKILL.md) |
+| 기술 글을 사람이 읽기 좋게 쓰고 oomia.github.io 표기를 확인하기 | [technical-writing](skills/technical-writing/SKILL.md) · [oomia.github.io 렌더링 프로파일](skills/technical-writing/references/oomia-github-io.md) · [논증적 글쓰기 참고](skills/technical-writing/references/argumentative-writing.md) |
 | 컨셉 이미지·와이어프레임으로 테마 만들기 | [theme-concept-synthesis](skills/theme-concept-synthesis/SKILL.md) |
 | PR 협업 지표 뽑기 | [til-stats](analytics/til-stats/README.md) |
 | 파일 churn 기준선(Hot·Cold 후보) 뽑기 | [churn-baseline](analytics/churn-baseline/README.md) |
