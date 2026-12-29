@@ -36,7 +36,7 @@ Draft는 당시의 나와 경험, Structured는 경험·기능별 판단과 수�
 | 관련 기술 자료 (문항별) | 코드·ADR·Issue·PR·테스트·공식 문서 등 직접 근거 |
 | 기존 Q&A (재개·복습 시) | 이미 다룬 내용, 독립 답변, 남은 학습 지점 |
 
-템플릿은 동기화된 템플릿 디렉터리(`--templates-dir`, 기본 `templates/`)의 `experience-draft-template.md` §2를 우선 읽고, 필요 시 같은 곳의 `experience-structured-template.md`도 확인한다. 템플릿 체크아웃(`--templates-checkout`)의 `discussions/`를 직접 읽어도 된다. 체크아웃과 사본이 모두 없으면 `import_experiences.py templates`로 동기화할 수 있음을 안내하고, 사용한 템플릿 판본(커밋 SHA·판본 번호)을 기록한다. 표준 문서는 프로젝트에 있는 경우에만 적용하며(예: 키워드 사용 표준, FDE 포트폴리오 표준), 없으면 그 사실을 기록한다. Guided Q&A에서는 현재 로컬 키워드 표준을 기본 참고로 사용하고 실제 판본과 적용 범위를 기록한다. FDE 표준이나 Structured 템플릿이 다른 키워드 판본을 참조한다는 이유만으로 그 판본의 확보를 시작 조건으로 만들지 않는다. 특정 판본의 규범 적합성·호환성 검토를 수행할 때만 프로젝트 규칙 문서의 지정 판본 처리 원칙을 적용한다. 표준의 분류나 근거 규범을 별도로 재정의하지 않으며, 판본 호환성 검토를 수행하지 않았다면 완료로 보고하지 않는다.
+템플릿은 동기화된 템플릿 디렉터리(`--templates-dir`, 기본 `templates/`)의 `experience-draft-template.md` §2를 우선 읽고, 필요 시 같은 곳의 `experience-structured-template.md`도 확인한다. 템플릿 체크아웃(`--templates-checkout`)의 `discussions/`를 직접 읽어도 된다. 체크아웃과 사본이 모두 없으면 이 플레이북의 원본([Draft](../../templates/experience-draft-template.md) · [Structured](../../templates/experience-structured-template.md))을 읽고, 사용한 템플릿 판본(커밋 SHA·판본 번호)을 기록한다. 표준 문서는 프로젝트에 있는 경우에만 적용하며(예: 키워드 사용 표준, FDE 포트폴리오 표준), 없으면 그 사실을 기록한다. Guided Q&A에서는 현재 로컬 키워드 표준을 기본 참고로 사용하고 실제 판본과 적용 범위를 기록한다. FDE 표준이나 Structured 템플릿이 다른 키워드 판본을 참조한다는 이유만으로 그 판본의 확보를 시작 조건으로 만들지 않는다. 특정 판본의 규범 적합성·호환성 검토를 수행할 때만 프로젝트 규칙 문서의 지정 판본 처리 원칙을 적용한다. 표준의 분류나 근거 규범을 별도로 재정의하지 않으며, 판본 호환성 검토를 수행하지 않았다면 완료로 보고하지 않는다.
 
 ### 2.2. 자료 부족과 갱신
 

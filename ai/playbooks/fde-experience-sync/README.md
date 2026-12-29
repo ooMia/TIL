@@ -3,6 +3,8 @@
 에이전트가 웹·대화 작업물을 경험·Q&A 문서로 엮어 GitHub Discussions와 로컬 사본에 연결하는 부담을 **스크립트와 컴퓨팅 자원으로 넘기는** 모듈형 플레이북입니다. 사람이 검토한 게시 계획을 낙관적 해시 충돌 검사, 숨은 식별 표식 기반 멱등 댓글 게시, 응답 유실 대비 `pending` 상태 파일로 안전하게 실행하고, 로컬 수정을 보존한 채 전체 `INDEX.md`를 만듭니다.
 
 > 원본: `ooMia/FDE-ready`의 문서 동기화·색인·멱등 게시 스크립트와 스킬 4편을 `ooMia/TIL`의 독립 경로로 환류한 것입니다. 개인 학습 로그·초안·리뷰 파일 일체, 로컬 설정(`config.toml`, `pyproject.toml`, `uv.lock`), 개인 경로·MCP 서버 전용 설정은 가져오지 않았습니다.
+>
+> `templates/`의 양식 2편은 [`ooMia/ooMia`의 `discussions/`](https://github.com/ooMia/ooMia/tree/8b4bf7ec47f0967ad319f8dfdc5be00e56fbf015/discussions)에서 옮겨 왔고, 이제 이 폴더가 원본입니다. 이미 게시한 글이 가리키는 옛 커밋 링크는 그대로 둡니다.
 
 ## 한눈에 보기
 
@@ -47,6 +49,8 @@ GitHub Discussions ──(읽기 전용)──► import_experiences.py / index_
 | [`scripts/tests/test_import_experiences.py`](scripts/tests/test_import_experiences.py) | 동기화·템플릿·frontmatter·CLI 계약 단위 테스트 |
 | [`scripts/tests/test_index_discussions.py`](scripts/tests/test_index_discussions.py) | 색인 렌더링·페이지 누락·충돌·심볼릭 링크 테스트 |
 | [`scripts/tests/test_publish_discussion.py`](scripts/tests/test_publish_discussion.py) | `gh` 경계만 가짜로 둔 게시 순서·응답 유실·재실행 멱등 테스트 |
+| [`templates/experience-draft-template.md`](templates/experience-draft-template.md) | 경험을 원천 Draft로 남길 때의 대화 원칙·탐색 관점·시작 양식 |
+| [`templates/experience-structured-template.md`](templates/experience-structured-template.md) | Draft를 재사용 가능한 Structured 문서로 바꾸는 구조·근거 표기·완료 기준 |
 | [`skills/guided-draft/SKILL.md`](skills/guided-draft/SKILL.md) | 자유 서술·기존 근거에서 당시 경험을 발굴해 원천 Draft 작성 |
 | [`skills/guided-qa/SKILL.md`](skills/guided-qa/SKILL.md) | 프로젝트 기술 이해 확인·면접 방어·복습용 Guided Q&A |
 | [`skills/guided-qa/recording.md`](skills/guided-qa/recording.md) | Q&A 로그·문항 기록·재개·공개본 승인·게시·색인 확인 |
@@ -121,6 +125,8 @@ python3 ai/playbooks/fde-experience-sync/scripts/index_discussions.py \
 `INDEX.md`는 `<out-dir>/INDEX.md`, 각 본문은 `<out-dir>/<번호>.md`입니다. 이전 동기화 후 로컬 본문이 바뀌었다면 덮어쓰지 않고 `conflict`로 보고합니다(종료 코드 1). 원격에서 사라진 문서도 자동 삭제하지 않습니다. API 오류·페이지 누락은 빈 목록이 아니라 오류(종료 코드 2)로 처리합니다.
 
 ### 2) 템플릿 사본 동기화
+
+이 저장소의 양식을 쓸 때는 [`templates/`](templates/)를 바로 읽으면 되고 동기화하지 않아도 됩니다. 아래 명령은 `discussions/` 폴더에 `*-template.md`를 둔 **다른 저장소**에서 사본을 가져올 때 씁니다. `ooMia/TIL`에는 그 폴더가 없으므로 `--templates-repo`로 지정할 수 없습니다.
 
 ```bash
 # 미리보기
