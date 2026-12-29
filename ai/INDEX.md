@@ -51,6 +51,7 @@
 | GPU·가중치 없이 TTS 독립 UI 띄우고 새 벤더 붙이기 | [독립 UI·멀티 벤더 어댑터](playbooks/tts-edge-rollout/README.md#standalone-backend) |
 | TTS 오디오와 연동하는 가상 아바타(VRM) MVP 로드맵(Phase 0→2) | [avatar-vrm-tts](playbooks/avatar-vrm-tts/README.md) |
 | 아바타 스택·라이선스 경계·에셋 SBOM·TTS HTTP 경계·함정 6선(VRoid 투명 메쉬·`bpy.data`·ARKit 52·WebGPU·VRAM·라이선스 혼재) | [스택](playbooks/avatar-vrm-tts/README.md#stack) · [에셋 SBOM](playbooks/avatar-vrm-tts/README.md#license-sbom) · [TTS 경계](playbooks/avatar-vrm-tts/README.md#tts-boundary) · [함정 6선](playbooks/avatar-vrm-tts/README.md#traps) · [FinOps](playbooks/avatar-vrm-tts/README.md#finops) |
+| 아바타 머리·목·상체 움직임과 표정을 입력 소스와 무관한 제어 프레임으로 구현하고, TTS를 붙이기 전에 Mock 신호로 검증하기 · 에셋 크레딧 표기 자동 생성 | [제어 프레임](playbooks/avatar-vrm-tts/control-core.md#frame) · [스프링-댐퍼](playbooks/avatar-vrm-tts/control-core.md#spring-damper) · [회전 규약](playbooks/avatar-vrm-tts/control-core.md#rotation-order) · [Mock 게이트 T1–T6](playbooks/avatar-vrm-tts/control-core.md#mock-gate) · [크레딧 분기·산출물](playbooks/avatar-vrm-tts/control-core.md#cc-by) |
 
 ## 검증과 협업 도구
 
