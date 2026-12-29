@@ -6,12 +6,16 @@ updated: "2026-12-30"
 
 # CLI_GUIDE — 명령 안내 규칙
 
-> **역할:** 사용자에게 명령·스크립트를 안내할 때의 형식과 검증 기준이다. 단순 질의·개념 설명과 `C-02` 머지 명령은 제외한다.
+> **역할:** 사용자에게 명령·스크립트를 안내할 때의 형식과 검증 기준이다. 단순 질의·개념 설명과 `C-02` 머지 명령은 제외한다. 셸 선택·Nushell 사전 검증·실기 검증 구분은 [local-sandbox-validation](../playbooks/local-sandbox-validation/README.md) 플레이북으로 위임한다.
 > **버전:** `v2.2` (2026-12-30). 변경 이력은 [CHANGELOG.md](CHANGELOG.md).
 
-## G-01 셸 선택
+## G-01 · G-04 · G-05 — 위임
 
-- Windows에서 저장소 작업은 WSL, 호스트 작업은 Windows Native Nushell을 기본으로 한다. Linux 클라우드에서는 현지 셸과 저장소가 지정한 도구를 사용한다. WSL은 실행 환경이므로 실제 셸도 적는다. 도구가 PowerShell이나 bash를 요구하면 그 셸을 쓰고 이유를 적는다.
+세 규칙의 세부 절차는 [local-sandbox-validation](../playbooks/local-sandbox-validation/README.md) 플레이북이 정본이다. 규칙 ID는 참조 호환을 위해 자리만 남긴다.
+
+- `G-01` 셸 선택 → [§2 Information-First — OS·셸 팩트](../playbooks/local-sandbox-validation/README.md#information-first) · [§3 샌드박스 접근 경계](../playbooks/local-sandbox-validation/README.md#sandbox-access)
+- `G-04` Nushell 사전 검증(`--ide-check`·`nu -c`) → [§5.7 스니펫 사전 검증](../playbooks/local-sandbox-validation/README.md#nushell-trap-7)
+- `G-05` 실기 검증 구분(OS·런타임 의존 항목의 "실기 검증 필요" 표기와 확인 범위) → [§9 한계·확인 안 함](../playbooks/local-sandbox-validation/README.md#limits)
 
 ## G-02 안내 형식
 
@@ -25,14 +29,3 @@ updated: "2026-12-30"
 ## G-03 처음 쓰는 명령
 
 - 사용 이력이 없거나 알 수 없는 명령이면 단계마다 역할과 성공 확인 기준을 덧붙인다.
-
-## G-04 Nushell 사전 검증
-
-- 현재 환경에서 `nu`의 위치와 버전을 확인한다. 환경별 경로·버전 메모는 비공개 환경 문서(`<PRIVATE_ENV_NOTES>`)에 둔다(`C-07`). 기준은 `0.118.x`이며 아래 예시는 `0.118.0`에서 확인했다. 실행 파일이 없거나 버전이 다르면 실제 확인 범위를 적는다.
-  1. Nu 스니펫을 임시 파일에 저장하고 해당 디렉터리에서 `nu --no-config-file --ide-check 100 <file.nu>`를 실행한다. 종료 코드가 `0`이어도 오류가 있을 수 있으므로 JSON lines 출력에서 `type == "diagnostic"` 항목이 `0`건일 때만 구문 통과로 판정한다(`hint`는 타입 힌트로 구분). 정적 검사만으로 실제 명령의 성공을 판단하지 않는다.
-  2. `nu --no-config-file -c`는 명령을 실제로 실행한다. 읽기 전용 명령이거나 임시 디렉터리의 더미 데이터만 건드릴 때만 쓴다.
-  3. 실제 시스템을 바꾸는 명령은 안내를 위해 실행하지 않는다. 오프라인 대역으로 검사했다면 그 결과와 "실제 환경 실행 검증 안 함"을 함께 적는다.
-
-## G-05 실기 검증 구분
-
-- DPAPI·`robocopy`·NTFS·Docker Desktop 마운트처럼 Windows 환경에 따라 달라지는 항목은 `"실기 검증 필요"`로 따로 적는다.

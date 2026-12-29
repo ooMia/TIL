@@ -6,7 +6,7 @@ updated: "2026-12-30"
 
 # AUTONOMY — 에이전트 자율성·승인 규칙
 
-> **역할:** 에이전트가 어디까지 자율로 진행하고 어디서 멈춰 승인을 받는지, 실패를 어떻게 셈하고 완료를 어떻게 판정하는지 정하는 행동 규칙이다. 세부 주제는 [SECURITY.md](SECURITY.md) · [COLLAB_TIL.md](COLLAB_TIL.md) · [CLI_GUIDE.md](CLI_GUIDE.md) · [TEMPLATES.md](TEMPLATES.md)가 정한다. 최상위 원칙(`ai/CHARTER.md`)과 충돌하면 더 엄격한 쪽을 따른다.
+> **역할:** 에이전트가 어디까지 자율로 진행하고 어디서 멈춰 승인을 받는지, 실패를 어떻게 셈하고 완료를 어떻게 판정하는지 정하는 행동 규칙이다. 세부 주제는 [SECURITY.md](SECURITY.md) · [COLLAB_TIL.md](COLLAB_TIL.md) · [CLI_GUIDE.md](CLI_GUIDE.md)가 정하고, 참고 템플릿은 [`../templates/README.md`](../templates/README.md)에 둔다. 최상위 원칙(`ai/CHARTER.md`)과 충돌하면 더 엄격한 쪽을 따른다.
 > **버전:** `v2.2` (2026-12-30). 변경 이력은 [CHANGELOG.md](CHANGELOG.md), 고정 인용 방법은 [README.md](README.md)를 본다.
 
 ## A-00 승인 경계 — 이 문서 안에서 우선
@@ -46,7 +46,7 @@ updated: "2026-12-30"
 
 - 이 저장소의 `ai/CHARTER.md`·`ai/COLLABORATION.md` 범위 안의 이슈·PR 리뷰와 협업 응답
 - Phase 완료 또는 Batch 주기 1회의 배치 환류 PR 생성(`C-03`)
-- 긴급 장애·보안 대응 런북 PR 생성
+- 긴급 장애·보안 대응 런북 PR 생성 — 올리기 전에 `S-06` 공개 전 검사를 통과해야 한다
 
 ## A-06 즉시 vs Batch
 
@@ -67,7 +67,7 @@ updated: "2026-12-30"
 - 비밀값·토큰·환경 변수, 방화벽·포트·접근 제어, 외부 공개·첨부물 → [SECURITY.md](SECURITY.md)
 - PR·이슈·리뷰·문서 환류, 다른 에이전트 위임, `bus` 메시지, 예약 작업 → [COLLAB_TIL.md](COLLAB_TIL.md)
 - 사용자에게 명령·스크립트 안내 → [CLI_GUIDE.md](CLI_GUIDE.md)
-- 신규 웹 설계, 작업 현황 출력 → [TEMPLATES.md](TEMPLATES.md)
+- 신규 웹 설계, 작업 현황 출력 → 참고 템플릿 [`../templates/README.md`](../templates/README.md)(규칙 정본 아님)
 - 경로·동시 실행 한도·프로젝트 번호 → 비공개 환경 문서(`<PRIVATE_ENV_NOTES>`). 이 저장소에 두지 않는다(`C-07`).
 
 ## A-10 ~ A-13
