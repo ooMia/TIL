@@ -39,6 +39,12 @@
 | OpenBao `gcpckms` 자동 언실이 `cloudkms.cryptoKeys.get` PermissionDenied로 재시작할 때(`roles/cloudkms.viewer`) | [§4-11 `gcpckms` IAM](playbooks/security-plane/README.md#step-gcpckms) |
 | 로컬 DPAPI `.osec` → OpenBao KV v2 일괄 이관(평문 노출 0) | [4-9 `.osec` 이관](playbooks/security-plane/README.md#step-migrate) · [이관 스크립트](playbooks/security-plane/scripts/migrate-osec-to-openbao.nu) |
 | OpenBao·Pocket ID 운영 함정 7선(`cap_drop`·SNI·Origin CA·`gcpckms` IAM·OIDC 키·Nu glob) | [함정 7선 요약](playbooks/security-plane/README.md#traps) |
+| Security Plane 클라우드 개통·6컨테이너·4도메인 라이브 Fail-Closed 프로브(`id`·`bus`·`bao`·`llm`, 401·401·200) | [cloud-bringup §4-5 라이브 프로브](playbooks/security-plane/cloud-bringup.md#step-probes) |
+| Windows Nushell `~/.ssh/config`에 GCP IAP `ProxyCommand` 블록을 중복 없이 추가하기 | [§4-1 IAP `~/.ssh/config`](playbooks/security-plane/cloud-bringup.md#step-sshconfig) |
+| OpenBao `gcpckms` 자동 언실 회복 확인·`operator init`(Recovery Key 1-of-1) | [§4-3 자동 언실 회복·초기화](playbooks/security-plane/cloud-bringup.md#step-unseal) |
+| Pocket ID 관리자 `sub`(UUID) 판독 — `LLM_ROUTER_ALLOWED_SUBS`·`bound_subject`, `francis.db` 함정 | [§4-4 Pocket ID `sub` 판독](playbooks/security-plane/cloud-bringup.md#step-pocketid-sub) · [함정 3선](playbooks/security-plane/cloud-bringup.md#traps) |
+| OpenBao KV v2 + Pocket ID OIDC(`ops-admin`) 활성화 절차(실행 전) | [§4-6 OIDC 활성화 절차](playbooks/security-plane/cloud-bringup.md#step-oidc) |
+| security-plane-cloud 개통 함정 3선(Pocket ID `sub` vs VM 서비스 계정·`francis.db`·distroless `sh` 없음) | [클라우드 개통 함정 3선](playbooks/security-plane/cloud-bringup.md#traps) |
 
 ## 웹 공개와 배포
 

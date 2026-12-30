@@ -1,6 +1,6 @@
 # Security Plane 클린 설치·OIDC·시크릿 이관 플레이북 (security-plane)
 
-빈 상태에서 **`OpenBao v2.7.4`(시크릿 SSOT) + `Pocket ID v3.5.0`(Passkey → OIDC IdP) + `Caddy v2.11.9`(TLS 종단) + `cloudflared 2026.12.2`(선택 Cloudflare Tunnel)** 스택을 띄우고, **사람 Passkey 신원·OpenBao OIDC 연동**과 **로컬 DPAPI `.osec` 비밀값 → `OpenBao` KV v2 일괄 이관(평문 노출 0)**까지 실제로 끝까지 성공·검증한 명령과 함정만 모은 모듈형 플레이북이다. 2026-12-30 클라우드 전환에서 실측한 **Cloudflare Origin CA 신뢰 경계(`noTLSVerify` vs `originServerName` + `caPool`)**와 **OpenBao `gcpckms` 외부 플러그인 IAM 권한(`cloudkms.cryptoKeys.get`)** 함정을 [§4-10](#step-origin-ca)·[§4-11](#step-gcpckms)에 보강했다. 셸은 **Windows Native Nushell 0.118.0** 한 줄 명령을 기본으로 하고, 모든 Nu 블록은 같은 버전의 `nu --ide-check 0`을 통과해야 한다.
+빈 상태에서 **`OpenBao v2.7.4`(시크릿 SSOT) + `Pocket ID v3.5.0`(Passkey → OIDC IdP) + `Caddy v2.11.9`(TLS 종단) + `cloudflared 2026.12.2`(선택 Cloudflare Tunnel)** 스택을 띄우고, **사람 Passkey 신원·OpenBao OIDC 연동**과 **로컬 DPAPI `.osec` 비밀값 → `OpenBao` KV v2 일괄 이관(평문 노출 0)**까지 실제로 끝까지 성공·검증한 명령과 함정만 모은 모듈형 플레이북이다. 2026-12-30 클라우드 전환에서 실측한 **Cloudflare Origin CA 신뢰 경계(`noTLSVerify` vs `originServerName` + `caPool`)**와 **OpenBao `gcpckms` 외부 플러그인 IAM 권한(`cloudkms.cryptoKeys.get`)** 함정을 [§4-10](#step-origin-ca)·[§4-11](#step-gcpckms)에 보강했다. 클라우드(`deploy/cloud-security-plane/`) 개통·6컨테이너/4도메인 Fail-Closed 검증·Pocket ID `sub` 판독·실행 전 OIDC 절차는 형제 문서 [cloud-bringup.md](cloud-bringup.md)에 이어서 정리했다. 셸은 **Windows Native Nushell 0.118.0** 한 줄 명령을 기본으로 하고, 모든 Nu 블록은 같은 버전의 `nu --ide-check 0`을 통과해야 한다.
 
 > **개인정보·실값 없음.** 실제 호스트명·터널 ID·OIDC Client ID/Secret·클러스터 ID·계정 ID·프로젝트 ID·KMS 키 이름·서비스 계정·토큰·루트 키·`.osec` 키 이름 목록·개인 경로는 공개 저장소에 쓰지 않는다. 이 문서의 값은 전부 플레이스홀더다: `<BAO_HOST>`(예 `bao.example.com`), `<ID_HOST>`(예 `id.example.com`), `<ZONE>`(예 `example.com`), `<data-root>`, `<repo>`, `<user-home>`, `<compose-dir>`, `<TUNNEL_ID>`, `<OIDC_CLIENT_ID>`, `<OIDC_CLIENT_SECRET>`, `<CLUSTER_ID>`, `<GCP_PROJECT_ID>`, `<KMS_LOCATION>`, `<KEY_RING>`, `<CRYPTO_KEY>`, `<VM_SERVICE_ACCOUNT>`, `<ORIGIN_CA_ROOT>`.
 
@@ -22,6 +22,7 @@
 | 4-9 `.osec` → OpenBao 이관 | **함정 #5** `ops-secret` 서브커맨드·glob·평문 비노출 | [§4-9](#step-migrate) |
 | 4-10 Cloudflare Origin CA·TLS 검증 강화 | **함정 #6** `noTLSVerify` vs `originServerName`+`caPool` 신뢰 경계 | [§4-10](#step-origin-ca) |
 | 4-11 OpenBao `gcpckms` 자동 언실 IAM | **함정 #7** `cloudkms.cryptoKeys.get` → `roles/cloudkms.viewer` | [§4-11](#step-gcpckms) |
+| 클라우드 개통·검증(형제 문서) | 6컨테이너·4도메인 Fail-Closed 프로브·Pocket ID `sub` 판독·IAP `~/.ssh/config`·실행 전 OIDC 절차 | [cloud-bringup.md](cloud-bringup.md) |
 | 함정 7선 요약 | 증상 → 원인 → 해결 → 확인 | [§5](#traps) |
 | 공개/비공개 경계 | 공개 저장소에 남기지 않는 값 | [§6](#public-private-boundary) |
 | 검증 결과·범위 | 실측 vs 미검증(정직 분리) | [§7](#evidence) |
@@ -87,7 +88,7 @@ Named Volume 6개: security-plane_{caddy_data,caddy_config,openbao_data,openbao_
 - **기반 PR #27**([PR](https://github.com/ooMia/ops-infra/pull/27), `357571a`): `deploy/security-plane/` 최초 추가 — 공식 이미지 3종(`openbao/openbao:2.7.4`, `ghcr.io/pocket-id/pocket-id:v3.5.0`, `caddy:2.11.9-alpine`) 분리, 공개 포트 0개, `edge` internal/vault 분리, 선언형 `audit "file" "file"`, **`oidc_client_id` 함정 가드**(`scripts/verify-oidc-config.py`), `scripts/setup.nu ↔ verify.nu` 쌍. 공식 실바이너리 3종을 직접 실행해 검증(오프라인 테스트 42/42).
 - **기반 PR #28**([PR](https://github.com/ooMia/ops-infra/pull/28), `9571dbe`): **OS 공통 Named Volume 6개** 기본화(호스트 bind는 TLS 디렉터리 1곳만) + **`cloudflare/cloudflared:2026.12.2` `profiles: ["tunnel"]`** 추가(기본 `up -d`는 3컨테이너, `--profile tunnel`일 때 4컨테이너). 메모리 예산 기본 384m / tunnel 포함 448m(`e2-micro` 1GB 예산). 오프라인 테스트 43/43.
 - **실행 당시 메모(정직 기록):** 최초 기동(4-1~4-5)은 PR #28 머지 전이라 같은 Named Volume 6개를 임시 override 파일로 얹어 실행했고, 4-6 터널 기동 때 `git pull`로 머지된 공통 `compose.yaml`을 받아 `--profile tunnel up -d cloudflared`가 성공했다. 지금 재현할 때는 **임시 override 없이 저장소의 `compose.yaml` 하나로 같은 구성**을 만든다. 컨테이너 uid 실측(`openbao 100:1000`, `pocket-id 65532:65532`, `caddy` root)은 PR #27·#28의 이미지 메타 실측값이다.
-- **클라우드 실측(2026-12-30):** 같은 스택을 GCP VM의 `deploy/cloud-security-plane/`으로 옮기며 `gcpckms` 자동 언실·Cloudflare Origin CA·별도 Named Tunnel을 붙였다. 이 과정의 TLS 신뢰 경계는 [§4-10](#step-origin-ca), KMS IAM 함정은 [§4-11](#step-gcpckms)에 보강했다.
+- **클라우드 실측(2026-12-30):** 같은 스택을 GCP VM의 `deploy/cloud-security-plane/`으로 옮기며 `gcpckms` 자동 언실·Cloudflare Origin CA·별도 Named Tunnel을 붙였다. 이 과정의 TLS 신뢰 경계는 [§4-10](#step-origin-ca), KMS IAM 함정은 [§4-11](#step-gcpckms)에 보강했다. 실제 개통·검증(6컨테이너·4도메인·Fail-Closed 프로브·Pocket ID `sub` 판독·실행 전 OIDC 절차)은 [cloud-bringup.md](cloud-bringup.md)에 정리했다.
 
 <a id="variables"></a>
 ## 3. 플레이스홀더·사전 조건·실행 환경
@@ -546,7 +547,7 @@ docker compose --env-file <compose-dir>/.env -f <compose-dir>/compose.yaml logs 
 | OpenBao OIDC | `Success! Uploaded policy: ops-readonly` · `Success! Data written to: auth/oidc/config` · `... role/admin` · read-back `oidc_client_id` 일치·비어 있지 않음 · `oidc_discovery_url https://<ID_HOST>` · `default_role admin` · **`status valid`** |
 | `.osec` 이관 | `osec_count=34` → `migrated=34/34` · 34행 모두 `ok: true` · `len` 30~313 · 비밀값 출력 **0건** |
 | Cloudflare Origin CA·라우트(2026-12-30, 클라우드) | Origin CA `*.<ZONE>` 인증서 발급 → Caddy TLS 4쌍 설치 · Named Tunnel 생성·토큰 비노출 주입 · `cloudflared` QUIC 연결 정상 · 공개 호스트 라우트에 `https://caddy:443` + `originServerName` + `noTLSVerify ON` 적용 |
-| OpenBao `gcpckms` IAM(2026-12-30, 클라우드) | `openbao` 재시작 로그에서 `Error configuring seal "gcpckms" ... Permission 'cloudkms.cryptoKeys.get' denied` 실측 → 같은 키에 `roles/cloudkms.viewer` 부여 명령 준비(부여 후 `healthy` 전환은 이 기록에서 확인 안 함) |
+| OpenBao `gcpckms` IAM(2026-12-30, 클라우드) | `openbao` 재시작 로그에서 `Error configuring seal "gcpckms" ... Permission 'cloudkms.cryptoKeys.get' denied` 실측 → 같은 키에 `roles/cloudkms.viewer` 부여 명령 준비 — **부여 후 회복·초기화·`healthy` 전환은 [cloud-bringup.md §4-3](cloud-bringup.md#step-unseal)에서 실측 재확인** |
 
 ### 미검증·확인 범위 밖 (정직 분리)
 
@@ -555,7 +556,7 @@ docker compose --env-file <compose-dir>/.env -f <compose-dir>/compose.yaml logs 
 - Pocket ID `allowed groups/users`가 UI에서 실제로 어떻게 저장됐는지는 API로 대조하지 않았다(클라이언트 생성·로그인 준비까지만 확인).
 - 이 문서의 Nu 블록은 `nu --ide-check 0` 문법 검증만 했고, 4-9 이관 스크립트는 34개로 실제 `nu` 실행에 성공한 원형과 같은 식·순서를 옮긴 것이다.
 - **4-10 ② `noTLSVerify: false` + `originServerName` + `caPool` 경로는 공식 문서 기반 권장 강화 경로**이며, 2026-12-30 클라우드 구축에서는 ① `noTLSVerify ON + originServerName`을 적용했다. ②의 실기 재현과 `x509` 해소 확인은 이 기록 범위 밖이다.
-- **`roles/cloudkms.viewer` 부여 후 OpenBao의 자동 회복**(`Seal Type gcpckms`·`Sealed false`·`healthy`)은 이 기록 시점에 확인하지 않았다. 증상(로그)·원인·해결책만 실측과 공식 문서로 정리했다.
+- **`roles/cloudkms.viewer` 부여 후 OpenBao의 자동 회복**은 이 기록(PR #73) 시점에는 확인하지 못했고, 같은 날 뒤이어 [cloud-bringup.md §4-3](cloud-bringup.md#step-unseal)에서 실측으로 확인했다(`Seal Type gcpckms`·`Sealed false`·`healthy`, 공개 `/v1/sys/health` 501→200).
 
 <a id="sources"></a>
 ## 8. 공식 근거
@@ -573,5 +574,5 @@ docker compose --env-file <compose-dir>/.env -f <compose-dir>/compose.yaml logs 
 
 - 이 플레이북은 **이미 성공한 클린 설치·연동·이관 명령만** 담는다. 다음은 별도 운영 과제(배치 백로그)로 미뤄 두었다 — 한 줄만 적는다:
   - `.env`·`openbao-init.json`의 **오프라인 백업 후 로컬 임시 파일 삭제** 절차, `GEMINI_API_KEY` 재발급 가이드, `e2-micro` 24/7 이관·오프라인 `.osec` 폴백 범위 같은 **로컬 추가 설정 가이드**.
-- 자동 언실(KMS)의 전체 프로비저닝(Terraform 키 링·키 생성)·Raft 다중 노드·`verify-oidc-config.py` 실행·백업/복구 리허설은 다루지 않는다(정본: `ooMia/ops-infra` `deploy/security-plane/README.md`·`deploy/cloud-security-plane/`). IAM 함정은 [§4-11](#step-gcpckms), Origin CA 검증 강화는 [§4-10](#step-origin-ca)에 정리했다.
+- 자동 언실(KMS)의 전체 프로비저닝(Terraform 키 링·키 생성)·Raft 다중 노드·`verify-oidc-config.py` 실행·백업/복구 리허설은 다루지 않는다(정본: `ooMia/ops-infra` `deploy/security-plane/README.md`·`deploy/cloud-security-plane/`). IAM 함정은 [§4-11](#step-gcpckms), Origin CA 검증 강화는 [§4-10](#step-origin-ca)에 정리했다. 클라우드 개통·6컨테이너/4도메인 검증·Pocket ID `sub` 판독·실행 전 OIDC 절차는 [cloud-bringup.md](cloud-bringup.md)에 이어서 정리했다.
 - 기존 운영 중인 서비스·터널·`local-mcp` 구성은 건드리지 않는다. 새 네트워크 서브넷(`172.30.251.0/24`·`172.30.252.0/24`)은 기존 `172.30.250.0/24`와 겹치지 않는다.
