@@ -281,7 +281,7 @@ gh api repos/<REPO> --jq '.delete_branch_on_merge'
 <a id="traps"></a>
 ## 5. 함정 2선 요약 (#11~#12)
 
-[cloud-bringup.md §5](cloud-bringup.md#traps)의 함정 #8~#10에 이어지는 번호다(#1~#7은 본편 [`README.md` §5](README.md#traps)).
+[cloud-bringup.md §5](cloud-bringup.md#traps)의 함정 #8부터 #10까지에 이어지는 번호다. 앞의 함정 #1부터 #7까지는 본편 [`README.md` §5](README.md#traps)에 있다.
 
 | # | 증상(실측) | 원인 | 해결 | 확인 |
 | --- | --- | --- | --- | --- |
@@ -343,6 +343,6 @@ gh api repos/<REPO> --jq '.delete_branch_on_merge'
 <a id="limits"></a>
 ## 9. 한계·범위 밖
 
-- 본편 [`README.md`](README.md)의 로컬 클린 설치(§4-1~§4-9)·Origin CA(§4-10)·`gcpckms` IAM(§4-11)과 [cloud-bringup.md](cloud-bringup.md)의 클라우드 개통(§4-1~§4-5)·함정 #8~#10은 반복하지 않는다.
+- 본편 [`README.md`](README.md)의 로컬 클린 설치(§4-1부터 §4-9까지)·Origin CA(§4-10)·`gcpckms` IAM(§4-11)과 [cloud-bringup.md](cloud-bringup.md)의 클라우드 개통(§4-1부터 §4-5까지)·함정 #8부터 #10까지는 반복하지 않는다.
 - 이 문서는 **2026-12-30 후속 개통 2건(OIDC 활성화·활성 레포 7개 일괄 설정)과 Day-2 재검증**만 담는다. §4-1·§4-2의 소유자 실행분은 read-back/verify 출력을 에이전트가 수집하지 않았으므로, 실행 상태를 바꾸지 않는 확인 체크리스트(§4-1)와 읽기 전용 `verify`(§4-2)로 닫는다.
 - `.osec` 34개 ↔ OpenBao KV 대조·이관, VM 중복 클론 정리, VM 재부팅 후 자동 언실 재검증, 백업/복구 리허설은 다루지 않는다(정본: 비공개 `ooMia/ops-infra` `deploy/cloud-security-plane/README.md`·`scripts/github/README.md`).
