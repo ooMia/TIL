@@ -50,6 +50,10 @@
 | Windows Nushell 터미널에 여러 줄 `with-env { ... }` 블록을 붙여넣다 깨졌을 때(한 줄 명령) | [§4-2 apply](playbooks/security-plane/day2-verification.md#step-repo-settings) · [함정 #12](playbooks/security-plane/day2-verification.md#traps) |
 | Security Plane 클라우드 Day-2 공개 재검증(4호스트·Fail-Closed·무토큰 `/v1/events`·`/v1/stream` 401) | [§4-3 Day-2 프로브](playbooks/security-plane/day2-verification.md#step-day2-probes) |
 | agent-bus 소비자 토큰 최소 권한(`GET /v1/events`·`/v1/stream` = `read`, `events:read` 스코프 없음) | [§4-4 소비자 `read` 스코프](playbooks/security-plane/day2-verification.md#step-consumer-scope) |
+| agent-bus에 읽기 전용 소비자 토큰(`["read"]`)을 추가하고 `.env`를 원자적으로 교체·단일 컨테이너 재생성하기 | [§4-1 최소 권한 토큰 분리](playbooks/security-plane/webhook-e2e-and-token-split.md#step-token-split) |
+| GitHub 댓글 → Webhook → agent-bus SQLite 도착 지연 실측·`GET /v1/events?since_id=` 대조 | [§4-2 Webhook E2E 측정](playbooks/security-plane/webhook-e2e-and-token-split.md#step-webhook-e2e) |
+| 샌드박스 미니앱 백엔드가 시크릿 미주입으로 `unconfigured`일 때·`github.issue_comment` allowlist 누락 | [§4-3 소비자 경계·함정 #13·#14](playbooks/security-plane/webhook-e2e-and-token-split.md#step-consumer-boundary) |
+| 하네스·스로틀이 다른 라이브 웹 FCP/LCP를 직접 비교하지 않는 정직성 규칙 | [§4-4 성능 측정 정직성](playbooks/security-plane/webhook-e2e-and-token-split.md#step-web-perf-honesty) |
 
 ## 웹 공개와 배포
 
