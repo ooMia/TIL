@@ -26,6 +26,10 @@
 | one-gateway 장애 복구·Tier 정책 | [RUNBOOK](playbooks/one-gateway-recovery/RUNBOOK.md) · [Tier 0 / Tier 1 정책](playbooks/one-gateway-recovery/README.md#tier-0--tier-1-2계층-정책) |
 | VM 디스크 온라인 확장(재부팅 없음) | [RUNBOOK §6](playbooks/one-gateway-recovery/RUNBOOK.md#6-디스크-온라인-확장-재부팅-없음) · [grow-root-disk.sh](playbooks/one-gateway-recovery/scripts/grow-root-disk.sh) |
 | SSH를 IAP 전용으로 좁히기 | [RUNBOOK §7](playbooks/one-gateway-recovery/RUNBOOK.md#7-ssh-를-iap-로-좁히기-잠기지-않는-순서) |
+| Windows+Nushell에서 GCP VM에 IAP SSH 접속하기(tty/plink 우회·경로 이스케이프·호스트 키·고아 SID ACL) | [gcp-iap-ssh-windows-nushell](playbooks/gcp-iap-ssh-windows-nushell/README.md) · [함정 5선](playbooks/gcp-iap-ssh-windows-nushell/README.md#traps) |
+| IAP SSH 접속 직후 Debian Bookworm Docker(+gh) 설치 | [4-6 단일 설치 블록](playbooks/gcp-iap-ssh-windows-nushell/README.md#step-docker) |
+| 비특권 에이전트 샌드박스에서 공개 22 포트 없이 VM에 무키 SSH로 명령 실행하기(Tailscale userspace + 태그 ACL) | [tailscale-userspace-keyless-ssh](playbooks/tailscale-userspace-keyless-ssh/README.md) · [함정 3선](playbooks/tailscale-userspace-keyless-ssh/README.md#traps) |
+| Tailscale ACL 태그 최소 권한 예시(`tagOwners`·`grants`·`ssh`·`tests`)와 SOCKS5 무키 SSH(`paramiko` `auth_none`) | [§4-3 태그 ACL](playbooks/tailscale-userspace-keyless-ssh/README.md#step-acl) · [§4-6 무키 SSH](playbooks/tailscale-userspace-keyless-ssh/README.md#step-ssh) |
 | GCP FinOps 점검(예산·숨은 과금) | [gcp-finops](playbooks/gcp-finops/README.md) · [단위 모듈](playbooks/gcp-finops/README.md#단위-모듈) |
 | GCP Compute Advisor에 설계·최적화 맡기기 | [GCP Compute Advisor 위임 경계](playbooks/gcp-finops/README.md#gcp-compute-advisor-위임-경계) |
 | 서비스 배치(GCP 상시 vs 로컬 PC)와 저장소 책임 경계 | [정체성과 책임 경계](playbooks/mcp-web-stack/README.md#정체성과-책임-경계) |

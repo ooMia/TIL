@@ -17,6 +17,7 @@
 | [`docker-windows-config`](docker-windows-config/README.md) | Windows Docker Desktop 설정(`settings-store.json` + `.wslconfig`) 점검·백업·패치·복구 |
 | [`fde-experience-sync`](fde-experience-sync/README.md) | FDE 경험 동기화·멱등 게시 |
 | [`gcp-finops`](gcp-finops/README.md) | GCP FinOps 점검(예산·알림, VM 숨은 과금) |
+| [`gcp-iap-ssh-windows-nushell`](gcp-iap-ssh-windows-nushell/README.md) | Windows+Nushell 0.118 GCP IAP SSH 2-터미널 접속·함정 5선(경로 이스케이프·호스트 키 충돌·고아 SID ACL·Debian Bookworm Docker) |
 | [`gemini-free-router`](gemini-free-router/README.md) | Gemini 무료 티어 라우터(Docker · Cloudflare AI Gateway 하이브리드) |
 | [`github-projects`](github-projects/README.md) | Nushell과 gh로 Projects v2 필드 준비·Issue 추가·Draft 갱신·삭제 미리보기 |
 | [`local-sandbox-validation`](local-sandbox-validation/README.md) | 샌드박스 밖 환경(Windows Native·DPAPI)의 Information-First 질문·sbx microVM+Tailscale SSH 최소 권한 검증·Tailscale OAuth Auth Key 생명주기(Nushell)·Nushell 0.118 실측 함정 |
@@ -27,6 +28,7 @@
 | [`paired-script-env-alias`](paired-script-env-alias/README.md) | Paired Script(`setup` ↔ `verify`)·크로스 셸 환경변수 Alias(`pwsh`·`bash`·`zsh`) |
 | [`rebuild-rehearsal`](rebuild-rehearsal/README.md) | 0→1 재건 리허설(사본 기반 드라이런·체크리스트·결정론 매니페스트) |
 | [`security-plane`](security-plane/README.md) | OpenBao + Pocket ID + Caddy 보안 평면 클린 설치·Cloudflare Tunnel·OIDC 연동·`.osec` 일괄 이관(Nushell 0.118 실측 명령·함정 5선) |
+| [`tailscale-userspace-keyless-ssh`](tailscale-userspace-keyless-ssh/README.md) | 비특권 에이전트 샌드박스에서 Tailscale userspace + SOCKS5 · 태그 기반 최소 권한 ACL · 무키(Identity) Tailscale SSH(`paramiko` over SOCKS5) · 함정 3선 |
 | [`tts-edge-rollout`](tts-edge-rollout/README.md) | TTS 엣지 배포 3단계 사다리(Named Tunnel → Workers Free → GCP Caddy DNS-only) |
 | [`tts-vc-pipeline`](tts-vc-pipeline/README.md) | 내 목소리 TTS 데이터 준비와 평가 |
 | [`tts-vc-recorder`](tts-vc-recorder/README.md) | TTS·VC 로컬 녹음 UI/UX PoC |
