@@ -87,6 +87,7 @@
 | 기술 글을 사람이 읽기 좋게 쓰고 oomia.github.io 표기와 기여 근거를 확인하기 | [technical-writing](skills/technical-writing/SKILL.md) · [oomia.github.io 렌더링 프로파일](skills/technical-writing/references/oomia-github-io.md) · [논증적 글쓰기 참고](skills/technical-writing/references/argumentative-writing.md) · [계층 3 글 카드와 검사](skills/technical-writing/references/agent-brief-and-checks.md) |
 | 컨셉 이미지·와이어프레임으로 테마 만들기 | [theme-concept-synthesis](skills/theme-concept-synthesis/SKILL.md) |
 | 코드 작성 전 UI/UX 흐름·설정·내비게이션 구조 진단·설계 | [ui-ux-architecture](skills/ui-ux-architecture/SKILL.md) · [공식 출처 기록](skills/ui-ux-architecture/references/official-sources.md) |
+| 가설을 검증하거나 선택지 A/B를 비교하는 조사 프롬프트 만들기 | [search-verification](skills/search-verification/SKILL.md) · [작업 예시](skills/search-verification/references/worked-examples.md) |
 | PR 협업 지표 뽑기 | [til-stats](analytics/til-stats/README.md) |
 | 파일 churn 기준선(Hot·Cold 후보) 뽑기 | [churn-baseline](analytics/churn-baseline/README.md) |
 | 이슈·PR 댓글 중계(검토 전 초안) | [event-relay](automation/event-relay/README.md) |
