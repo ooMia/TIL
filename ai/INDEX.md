@@ -43,8 +43,13 @@
 | Windows Nushell `~/.ssh/config`에 GCP IAP `ProxyCommand` 블록을 중복 없이 추가하기 | [§4-1 IAP `~/.ssh/config`](playbooks/security-plane/cloud-bringup.md#step-sshconfig) |
 | OpenBao `gcpckms` 자동 언실 회복 확인·`operator init`(Recovery Key 1-of-1) | [§4-3 자동 언실 회복·초기화](playbooks/security-plane/cloud-bringup.md#step-unseal) |
 | Pocket ID 관리자 `sub`(UUID) 판독 — `LLM_ROUTER_ALLOWED_SUBS`·`bound_subject`, `francis.db` 함정 | [§4-4 Pocket ID `sub` 판독](playbooks/security-plane/cloud-bringup.md#step-pocketid-sub) · [함정 3선](playbooks/security-plane/cloud-bringup.md#traps) |
-| OpenBao KV v2 + Pocket ID OIDC(`ops-admin`) 활성화 절차(실행 전) | [§4-6 OIDC 활성화 절차](playbooks/security-plane/cloud-bringup.md#step-oidc) |
+| OpenBao KV v2 + Pocket ID OIDC(`ops-admin`) 활성화 절차·실행 상태 | [§4-6 OIDC 활성화 절차](playbooks/security-plane/cloud-bringup.md#step-oidc) · [실행 상태·확인 체크리스트](playbooks/security-plane/day2-verification.md#step-oidc-status) |
 | security-plane-cloud 개통 함정 3선(Pocket ID `sub` vs VM 서비스 계정·`francis.db`·distroless `sh` 없음) | [클라우드 개통 함정 3선](playbooks/security-plane/cloud-bringup.md#traps) |
+| 활성 레포 7개에 `delete_branch_on_merge=true`·GitHub Webhook을 멱등하게 일괄 설정하고 검증하기(dry-run→apply→verify) | [§4-2 활성 레포 일괄 설정](playbooks/security-plane/day2-verification.md#step-repo-settings) |
+| GitHub App 통합 토큰으로 `/repos/{repo}/hooks`가 403일 때(소유자 `gh` 세션 필요) | [함정 #11](playbooks/security-plane/day2-verification.md#traps) |
+| Windows Nushell 터미널에 여러 줄 `with-env { ... }` 블록을 붙여넣다 깨졌을 때(한 줄 명령) | [§4-2 apply](playbooks/security-plane/day2-verification.md#step-repo-settings) · [함정 #12](playbooks/security-plane/day2-verification.md#traps) |
+| Security Plane 클라우드 Day-2 공개 재검증(4호스트·Fail-Closed·무토큰 `/v1/events`·`/v1/stream` 401) | [§4-3 Day-2 프로브](playbooks/security-plane/day2-verification.md#step-day2-probes) |
+| agent-bus 소비자 토큰 최소 권한(`GET /v1/events`·`/v1/stream` = `read`, `events:read` 스코프 없음) | [§4-4 소비자 `read` 스코프](playbooks/security-plane/day2-verification.md#step-consumer-scope) |
 
 ## 웹 공개와 배포
 

@@ -22,7 +22,8 @@
 | 4-9 `.osec` → OpenBao 이관 | **함정 #5** `ops-secret` 서브커맨드·glob·평문 비노출 | [§4-9](#step-migrate) |
 | 4-10 Cloudflare Origin CA·TLS 검증 강화 | **함정 #6** `noTLSVerify` vs `originServerName`+`caPool` 신뢰 경계 | [§4-10](#step-origin-ca) |
 | 4-11 OpenBao `gcpckms` 자동 언실 IAM | **함정 #7** `cloudkms.cryptoKeys.get` → `roles/cloudkms.viewer` | [§4-11](#step-gcpckms) |
-| 클라우드 개통·검증(형제 문서) | 6컨테이너·4도메인 Fail-Closed 프로브·Pocket ID `sub` 판독·IAP `~/.ssh/config`·실행 전 OIDC 절차 | [cloud-bringup.md](cloud-bringup.md) |
+| 클라우드 개통·검증(형제 문서) | 6컨테이너·4도메인 Fail-Closed 프로브·Pocket ID `sub` 판독·IAP `~/.ssh/config`·OIDC 절차 | [cloud-bringup.md](cloud-bringup.md) |
+| 후속 개통·Day-2 검증(형제 문서) | OpenBao OIDC 실행 상태·활성 레포 7개 Webhook/`delete_branch_on_merge` 일괄 설정·Day-2 프로브·소비자 `read` 스코프·함정 #11~#12 | [day2-verification.md](day2-verification.md) |
 | 함정 7선 요약 | 증상 → 원인 → 해결 → 확인 | [§5](#traps) |
 | 공개/비공개 경계 | 공개 저장소에 남기지 않는 값 | [§6](#public-private-boundary) |
 | 검증 결과·범위 | 실측 vs 미검증(정직 분리) | [§7](#evidence) |
@@ -88,7 +89,7 @@ Named Volume 6개: security-plane_{caddy_data,caddy_config,openbao_data,openbao_
 - **기반 PR #27**([PR](https://github.com/ooMia/ops-infra/pull/27), `357571a`): `deploy/security-plane/` 최초 추가 — 공식 이미지 3종(`openbao/openbao:2.7.4`, `ghcr.io/pocket-id/pocket-id:v3.5.0`, `caddy:2.11.9-alpine`) 분리, 공개 포트 0개, `edge` internal/vault 분리, 선언형 `audit "file" "file"`, **`oidc_client_id` 함정 가드**(`scripts/verify-oidc-config.py`), `scripts/setup.nu ↔ verify.nu` 쌍. 공식 실바이너리 3종을 직접 실행해 검증(오프라인 테스트 42/42).
 - **기반 PR #28**([PR](https://github.com/ooMia/ops-infra/pull/28), `9571dbe`): **OS 공통 Named Volume 6개** 기본화(호스트 bind는 TLS 디렉터리 1곳만) + **`cloudflare/cloudflared:2026.12.2` `profiles: ["tunnel"]`** 추가(기본 `up -d`는 3컨테이너, `--profile tunnel`일 때 4컨테이너). 메모리 예산 기본 384m / tunnel 포함 448m(`e2-micro` 1GB 예산). 오프라인 테스트 43/43.
 - **실행 당시 메모(정직 기록):** 최초 기동(4-1~4-5)은 PR #28 머지 전이라 같은 Named Volume 6개를 임시 override 파일로 얹어 실행했고, 4-6 터널 기동 때 `git pull`로 머지된 공통 `compose.yaml`을 받아 `--profile tunnel up -d cloudflared`가 성공했다. 지금 재현할 때는 **임시 override 없이 저장소의 `compose.yaml` 하나로 같은 구성**을 만든다. 컨테이너 uid 실측(`openbao 100:1000`, `pocket-id 65532:65532`, `caddy` root)은 PR #27·#28의 이미지 메타 실측값이다.
-- **클라우드 실측(2026-12-30):** 같은 스택을 GCP VM의 `deploy/cloud-security-plane/`으로 옮기며 `gcpckms` 자동 언실·Cloudflare Origin CA·별도 Named Tunnel을 붙였다. 이 과정의 TLS 신뢰 경계는 [§4-10](#step-origin-ca), KMS IAM 함정은 [§4-11](#step-gcpckms)에 보강했다. 실제 개통·검증(6컨테이너·4도메인·Fail-Closed 프로브·Pocket ID `sub` 판독·실행 전 OIDC 절차)은 [cloud-bringup.md](cloud-bringup.md)에 정리했다.
+- **클라우드 실측(2026-12-30):** 같은 스택을 GCP VM의 `deploy/cloud-security-plane/`으로 옮기며 `gcpckms` 자동 언실·Cloudflare Origin CA·별도 Named Tunnel을 붙였다. 이 과정의 TLS 신뢰 경계는 [§4-10](#step-origin-ca), KMS IAM 함정은 [§4-11](#step-gcpckms)에 보강했다. 실제 개통·검증(6컨테이너·4도메인·Fail-Closed 프로브·Pocket ID `sub` 판독·실행 전 OIDC 절차)은 [cloud-bringup.md](cloud-bringup.md)에, 개통 직후의 후속 개통(OpenBao OIDC 실행·활성 레포 7개 Webhook 일괄 설정)과 Day-2 재검증은 [day2-verification.md](day2-verification.md)에 정리했다.
 
 <a id="variables"></a>
 ## 3. 플레이스홀더·사전 조건·실행 환경
@@ -574,5 +575,5 @@ docker compose --env-file <compose-dir>/.env -f <compose-dir>/compose.yaml logs 
 
 - 이 플레이북은 **이미 성공한 클린 설치·연동·이관 명령만** 담는다. 다음은 별도 운영 과제(배치 백로그)로 미뤄 두었다 — 한 줄만 적는다:
   - `.env`·`openbao-init.json`의 **오프라인 백업 후 로컬 임시 파일 삭제** 절차, `GEMINI_API_KEY` 재발급 가이드, `e2-micro` 24/7 이관·오프라인 `.osec` 폴백 범위 같은 **로컬 추가 설정 가이드**.
-- 자동 언실(KMS)의 전체 프로비저닝(Terraform 키 링·키 생성)·Raft 다중 노드·`verify-oidc-config.py` 실행·백업/복구 리허설은 다루지 않는다(정본: `ooMia/ops-infra` `deploy/security-plane/README.md`·`deploy/cloud-security-plane/`). IAM 함정은 [§4-11](#step-gcpckms), Origin CA 검증 강화는 [§4-10](#step-origin-ca)에 정리했다. 클라우드 개통·6컨테이너/4도메인 검증·Pocket ID `sub` 판독·실행 전 OIDC 절차는 [cloud-bringup.md](cloud-bringup.md)에 이어서 정리했다.
+- 자동 언실(KMS)의 전체 프로비저닝(Terraform 키 링·키 생성)·Raft 다중 노드·`verify-oidc-config.py` 실행·백업/복구 리허설은 다루지 않는다(정본: `ooMia/ops-infra` `deploy/security-plane/README.md`·`deploy/cloud-security-plane/`). IAM 함정은 [§4-11](#step-gcpckms), Origin CA 검증 강화는 [§4-10](#step-origin-ca)에 정리했다. 클라우드 개통·6컨테이너/4도메인 검증·Pocket ID `sub` 판독·실행 전 OIDC 절차는 [cloud-bringup.md](cloud-bringup.md)에, 후속 개통·Day-2 검증은 [day2-verification.md](day2-verification.md)에 이어서 정리했다.
 - 기존 운영 중인 서비스·터널·`local-mcp` 구성은 건드리지 않는다. 새 네트워크 서브넷(`172.30.251.0/24`·`172.30.252.0/24`)은 기존 `172.30.250.0/24`와 겹치지 않는다.

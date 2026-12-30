@@ -1,8 +1,8 @@
 # Security Plane 클라우드 개통·검증 플레이북 (security-plane-cloud)
 
-2026-12-30(KST) `ooMia/ops-infra` `deploy/cloud-security-plane/`(GCP `e2-small` 단일 노드)에서 **6개 컨테이너(`agent-bus` · `caddy` · `cloudflared` · `llm-router` · `openbao` · `pocket-id`)** 와 **4개 공개 도메인(`id` · `bus` · `bao` · `llm`)** 을 실제로 개통하고, **Fail-Closed 보안 프로브 3종**과 **OpenBao `gcpckms` 자동 언실**을 라이브로 검증한 기록이다. 본편 [`README.md`](README.md)의 로컬 클린 설치(§4-1~§4-9)와 Cloudflare Origin CA·`gcpckms` IAM(§4-10·§4-11)을 잇는 형제 모듈로, 클라우드 개통에서 **실측한 절차(4-1~4-5) + 함정 3선(#8~#10) + 검증 증거**와 **아직 실행 전인 절차 1개(4-6)** 만 모았다.
+2026-12-30(KST) `ooMia/ops-infra` `deploy/cloud-security-plane/`(GCP `e2-small` 단일 노드)에서 **6개 컨테이너(`agent-bus` · `caddy` · `cloudflared` · `llm-router` · `openbao` · `pocket-id`)** 와 **4개 공개 도메인(`id` · `bus` · `bao` · `llm`)** 을 실제로 개통하고, **Fail-Closed 보안 프로브 3종**과 **OpenBao `gcpckms` 자동 언실**을 라이브로 검증한 기록이다. 본편 [`README.md`](README.md)의 로컬 클린 설치(§4-1~§4-9)와 Cloudflare Origin CA·`gcpckms` IAM(§4-10·§4-11)을 잇는 형제 모듈로, 클라우드 개통에서 **실측한 절차(4-1~4-5) + 함정 3선(#8~#10) + 검증 증거**와 **절차 1개(4-6, 같은 날 소유자 실행 완료 보고)** 를 모았다. 개통 직후의 후속 개통(OpenBao OIDC 실행 상태·활성 레포 7개 Webhook 일괄 설정)과 Day-2 재검증은 [day2-verification.md](day2-verification.md)에 이어서 정리했다.
 
-> **상태 구분.** 4-1~4-5는 **실측 통과(2026-12-30)** 다. 4-6(OpenBao KV v2 + Pocket ID OIDC `ops-admin` 활성화)은 **절차 제공 완료 · 실기 실행·브라우저 OIDC 로그인 검증: 확인 안 함(실행 대기)** 이다. 두 상태를 [§7](#evidence)에 표로 다시 분리했다.
+> **상태 구분.** 4-1~4-5는 **실측 통과(2026-12-30)** 다. 4-6(OpenBao KV v2 + Pocket ID OIDC `ops-admin` 활성화)은 이 문서 작성 시점에 **절차 제공 완료 · 확인 안 함(실행 대기)** 이었고, 같은 날 14:28 KST 소유자가 VM 터미널에서 실행해 완료를 보고했다 — 에이전트는 read-back 출력·브라우저 OIDC 로그인 왕복을 수집·확인하지 않았다. 실행 상태와 확인 체크리스트는 [day2-verification.md §4-1](day2-verification.md#step-oidc-status)에 있다. 두 상태를 [§7](#evidence)에 표로 다시 분리했다.
 
 > **개인정보·실값 없음.** 실제 도메인·프로젝트 ID·존·VM 이름·SSH 사용자·터널 ID·OIDC Client ID/Secret·Pocket ID 관리자 `sub`(UUID)·서비스 계정·Tailscale IP·호스트 키 지문·토큰·복구 키는 공개 저장소에 쓰지 않는다. 이 문서의 값은 전부 플레이스홀더다: `<DOMAIN>`(예 `example.com`), `<ID_HOST>` · `<BUS_HOST>` · `<BAO_HOST>` · `<LLM_HOST>`(예 `id.example.com`), `<GCP_PROJECT_ID>`, `<ZONE>`, `<VM_NAME>`, `<SSH_ALIAS>`, `<SSH_USER>`, `<POCKET_ID_ADMIN_SUB>`, `<CLIENT_ID>`, `<CF_TUNNEL_ID>`, `<TAILNET_IP>`.
 
@@ -18,7 +18,8 @@
 | 4-3 OpenBao `gcpckms` 자동 언실 회복 + `operator init` | IAM 해소 후 `gcpckms` · Recovery Key 1-of-1 | [§4-3](#step-unseal) |
 | 4-4 Pocket ID 관리자 `sub` 판독 | **함정 #8·#9·#10** `sub` vs 서비스 계정 · `francis.db` · distroless `sh` 없음 | [§4-4](#step-pocketid-sub) |
 | 4-5 라이브 개통·Fail-Closed 프로브 | 6/6 컨테이너 · 4도메인 상태 · 401·401·200 | [§4-5](#step-probes) |
-| 4-6 OpenBao KV v2 + Pocket ID OIDC(`ops-admin`) | **실행 전(미실측)** `read -rs`·정책 stdin·`bound_subject` | [§4-6](#step-oidc) |
+| 4-6 OpenBao KV v2 + Pocket ID OIDC(`ops-admin`) | 절차(소유자 실행 완료 보고) `read -rs`·정책 stdin·`bound_subject` | [§4-6](#step-oidc) |
+| 후속 개통·Day-2 검증(형제 문서) | OpenBao OIDC 실행 상태·활성 레포 7개 Webhook/`delete_branch_on_merge`·Day-2 프로브·소비자 `read` 스코프·함정 #11~#12 | [day2-verification.md](day2-verification.md) |
 | 함정 3선 요약 | 증상 → 원인 → 해결 → 확인 | [§5](#traps) |
 | 공개/비공개 경계 | 공개 저장소에 남기지 않는 값 | [§6](#public-private-boundary) |
 | 검증 결과·범위 | 실측 통과 vs 확인 안 함(실행 전) | [§7](#evidence) |
@@ -41,7 +42,7 @@
 - Cloudflare Tunnel 경로가 4개(`id`·`bus`·`bao`·`llm`)로 늘었는데 `502`가 나거나 SNI 설정을 확인할 때 — [§4-2](#step-tunnel)
 - OpenBao가 `gcpckms`로 재시작하지 않거나, `roles/cloudkms.viewer` 부여 뒤 회복·초기화를 확인할 때 — [§4-3](#step-unseal)
 - `LLM_ROUTER_ALLOWED_SUBS`·`bound_subject`에 무엇을 넣어야 하는지 헷갈릴 때 — [§4-4](#step-pocketid-sub)
-- OpenBao KV v2·Pocket ID OIDC(`ops-admin`)를 켜기 전에 절차와 함정을 확인할 때 — [§4-6](#step-oidc) (실행 전)
+- OpenBao KV v2·Pocket ID OIDC(`ops-admin`)를 켜기 전에 절차와 함정을 확인할 때 — [§4-6](#step-oidc)
 
 ### 적용하지 않을 때
 
@@ -334,9 +335,9 @@ docker compose ps
 성공 기준: **6/6** — `agent-bus` · `caddy` · `cloudflared` · `llm-router` · `openbao` · `pocket-id`가 모두 `Up`(가능한 서비스는 `healthy`)다. `bus-mcp`는 `profiles: ["mcp"]`라 여기서 빠져 있는 것이 정상이다.
 
 <a id="step-oidc"></a>
-## 4-6. OpenBao KV v2 + Pocket ID OIDC(`ops-admin`) 활성화 — **실행 전(미실측)**
+## 4-6. OpenBao KV v2 + Pocket ID OIDC(`ops-admin`) 활성화 — **절차(2026-12-30 소유자 실행 완료 보고)**
 
-> **상태: 절차 제공 완료 · 실기 실행과 브라우저 OIDC 로그인 검증은 확인 안 함(실행 대기).** 아래 블록은 2026-12-30 클라우드 개통 시점에 안내한 순서를 플레이스홀더로 정리한 것이며, 본편 §4-8에서 실측한 함정(`oidc_client_id`·정책 stdin)을 그대로 따른다.
+> **상태(2026-12-30 갱신): 소유자가 VM 터미널에서 이 절차를 실행해 완료를 보고했다(14:28 KST).** 에이전트는 read-back 출력·브라우저 OIDC 로그인 왕복·Initial Root Token `bao token revoke`를 직접 수집·확인하지 않았다 — 실행 상태 표와 확인 체크리스트는 [day2-verification.md §4-1](day2-verification.md#step-oidc-status)에 있다. 아래 블록은 2026-12-30 클라우드 개통 시점에 안내한 순서를 플레이스홀더로 정리한 것이며, 본편 §4-8에서 실측한 함정(`oidc_client_id`·정책 stdin)을 그대로 따른다.
 
 - **실행 환경:** VM SSH (Debian 12, bash) — **사람이 자기 터미널에서 직접 실행** (Initial Root Token·Client Secret을 에이전트·채팅·로그에 남기지 않는다) · **`cwd`:** `~/ops-infra/deploy/cloud-security-plane`
 - **사전 조건:** `openbao` `Initialized: true` · `Sealed: false`(§4-3), 브라우저 `https://<ID_HOST>/setup`에서 관리자 Passkey 등록 완료, Pocket ID에 **Confidential** OIDC Client 생성 완료(OpenBao용 callback `https://<BAO_HOST>/ui/vault/auth/oidc/oidc/callback`과 `http://localhost:8250/oidc/callback`), `.env`에 `SECURITY_PLANE_BAO_OIDC_CLIENT_ID`·`SECURITY_PLANE_BAO_OIDC_CLIENT_SECRET`·`LLM_ROUTER_ALLOWED_SUBS` 입력 완료(§4-4), 관리자 `sub`(UUID) 판독 완료
@@ -387,7 +388,9 @@ docker compose exec -T -e BAO_TOKEN="$BAO_TOKEN" openbao bao read auth/oidc/conf
 unset BAO_TOKEN OIDC_ID OIDC_SECRET
 ```
 
-성공 기준(실행 후 확인할 것 — 아래 항목은 **아직 확인 안 함**):
+- 환경변수 이름: OpenBao CLI는 `BAO_*` 접두를 우선하고 없으면 `VAULT_*`를 읽는다(공식 문서). 위 블록의 `-e BAO_TOKEN="$BAO_TOKEN"`과 같은 자리의 `-e VAULT_TOKEN="$BAO_TOKEN"`은 둘 다 동작한다(실제 실행은 뒤쪽 이름을 썼다).
+
+성공 기준(실행 후 확인할 것 — 소유자 실행 완료 보고, 에이전트 출력 미수집 → [day2-verification.md §4-1](day2-verification.md#step-oidc-status) 체크리스트로 닫는다):
 
 - 2)~4)의 `bao secrets enable`·`bao auth enable`·`bao write`가 각각 `Success!`(또는 이미 있으면 `already in use`)
 - 4-b) read-back에 **`oidc_client_id`가 방금 준 값과 같고 비어 있지 않음** · `oidc_discovery_url https://<ID_HOST>` · `default_role ops-admin` · **`status valid`**
@@ -403,6 +406,8 @@ unset BAO_TOKEN OIDC_ID OIDC_SECRET
 | 8 ([§4-4](#step-pocketid-sub)) | `LLM_ROUTER_ALLOWED_SUBS`·`bound_subject`에 VM 서비스 계정 이메일을 넣어 JWT 허용·OIDC 바인딩이 성립하지 않음 | 두 값은 Pocket ID 사용자 UUID(JWT `sub`)를 요구한다. GCP 서비스 계정은 GCP API용 신원 | Pocket ID `users.id`(관리자, `is_admin`) UUID를 읽어 `.env`와 `bound_subject`에 넣는다 | helper 조회에서 UUID 확인 · 로그인 후 200 |
 | 9 ([§4-4](#step-pocketid-sub)) | `sqlite3.OperationalError: no such table: users` | `/app/data`에 `francis.db`·`pocket-id.db` 두 `.db`가 있어 첫 `.db` 선택이 `francis.db`를 집음 | `file:/data/pocket-id.db?mode=ro`, `uri=True`로 명시 | `SELECT id, username, is_admin FROM users`가 행을 반환 |
 | 10 ([§4-4](#step-pocketid-sub)) | `docker compose exec pocket-id sh` 불가 | Pocket ID v3.5.0 이미지는 distroless라 `$PATH`에 `sh`가 없음 | `--rm -v security-plane_pocketid_data:/data:ro python:3.12-slim python3 -c ...` helper로 읽기 전용 조회 | helper가 관리자 UUID 출력 |
+
+> 후속 함정 #11(GitHub App 통합 토큰 `/repos/<REPO>/hooks` 403)·#12(Windows 터미널 여러 줄 `with-env` 깨짐)는 [day2-verification.md §5](day2-verification.md#traps)에 있다.
 
 <a id="public-private-boundary"></a>
 ## 6. 공개/비공개 경계
@@ -440,12 +445,12 @@ unset BAO_TOKEN OIDC_ID OIDC_SECRET
 
 ### 확인 안 함 · 실행 전 (정직 분리)
 
-- **§4-6 OpenBao KV v2 + Pocket ID OIDC(`ops-admin`) 활성화**: 절차 제공 완료 · **실기 실행과 브라우저 OIDC 로그인 왕복 검증은 확인 안 함(실행 대기)**.
+- **§4-6 OpenBao KV v2 + Pocket ID OIDC(`ops-admin`) 활성화**: 이 문서 작성 시점에는 실행 전 절차였다. 같은 날 14:28 KST 소유자가 VM 터미널에서 실행해 완료를 보고했고, **에이전트는 read-back 출력·브라우저 OIDC 로그인 왕복을 수집·확인하지 않았다** — [day2-verification.md §4-1](day2-verification.md#step-oidc-status)에 실행 상태와 확인 체크리스트를 적었다.
 - `noTLSVerify: ON`은 클라우드 개통에 적용한 ① 구성이다. 검증까지 켜는 ② `noTLSVerify: false + originServerName + caPool`은 본편 [§4-10](README.md#step-origin-ca)의 공식 문서 기반 경로이며 실기 재현은 확인 안 했다.
 - `bus-mcp`(`profiles: ["mcp"]`)는 6컨테이너 기동에 포함하지 않았다.
 - VM 재부팅 후 `gcpckms` 자동 언실 재검증, Recovery Key 1-of-1의 오프라인 2곳 보관 리허설, Initial Root Token `bao token revoke`는 이 기록 범위 밖이다.
-- GitHub Webhook 일괄 등록·`delete_branch_on_merge` 설정·기존 DPAPI `.osec` 이관은 다음 단계다([§9](#limits)).
-- 이 문서의 Nushell 블록 2개는 Nushell 0.118.0 `nu --no-config-file --ide-check` 진단에서 Error 0건이고, `~/.ssh/config` append 블록은 임시 홈에서 두 번 실행해 1회 append·2회째 `already present`를 확인했다. bash 블록 10개는 `bash -n` 구문 검사를 통과했다. 4-1~4-5는 실측 실행과 같고, 4-6은 실행 전 절차다.
+- GitHub Webhook 일괄 등록·`delete_branch_on_merge` 설정은 [day2-verification.md §4-2](day2-verification.md#step-repo-settings)에서 이어서 다룬다. 기존 DPAPI `.osec` 이관은 다음 단계다([§9](#limits)).
+- 이 문서의 Nushell 블록 2개는 Nushell 0.118.0 `nu --no-config-file --ide-check` 진단에서 Error 0건이고, `~/.ssh/config` append 블록은 임시 홈에서 두 번 실행해 1회 append·2회째 `already present`를 확인했다. bash 블록 10개는 `bash -n` 구문 검사를 통과했다. 4-1~4-5는 실측 실행과 같고, 4-6은 소유자가 실행 완료를 보고한 절차다.
 
 <a id="sources"></a>
 ## 8. 공식 근거
@@ -461,5 +466,5 @@ unset BAO_TOKEN OIDC_ID OIDC_SECRET
 ## 9. 한계·범위 밖
 
 - 본편 [`README.md`](README.md)의 로컬 클린 설치(§4-1~§4-9)·Origin CA 검증 트레이드오프(§4-10)·`gcpckms` IAM(§4-11)은 반복하지 않는다.
-- 이 문서는 **2026-12-30 클라우드 개통·검증**과 **실행 전 절차 1개(§4-6)** 만 담는다. GitHub Webhook 일괄 등록·레포 설정(`setup-repo-settings.nu ↔ verify-repo-settings.nu`), 기존 DPAPI `.osec` 34개 확인·이관, VM 중복 클론 정리는 후속 단계로 남긴다.
+- 이 문서는 **2026-12-30 클라우드 개통·검증**과 **§4-6 절차**만 담는다. GitHub Webhook 일괄 등록·레포 설정(`setup-repo-settings.nu ↔ verify-repo-settings.nu`)·소비자 토큰 최소 권한·Day-2 재검증은 형제 문서 [day2-verification.md](day2-verification.md)에 이어서 정리했다. 기존 DPAPI `.osec` 34개 확인·이관, VM 중복 클론 정리는 후속 단계로 남긴다.
 - Terraform 프로비저닝(`infra/cloud-security-plane/terraform/`)·Cloud KMS 키 회전·Raft 다중 노드·백업/복구 리허설은 다루지 않는다(정본: 비공개 `ooMia/ops-infra` `deploy/cloud-security-plane/README.md`·`infra/cloud-security-plane/terraform/README.md`).
