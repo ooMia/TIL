@@ -81,7 +81,7 @@
 ```
 
 - **userspace networking:** `tailscaled`가 커널 tun 없이 **SOCKS5 또는 HTTP 프록시**로 동작한다. `--socks5-server`는 Tailscale v1.8 이상에서 쓸 수 있고, 공식 문서는 ephemeral 노드 + Auth Key와 함께 쓰기를 권장한다.
-- **임시 노드:** Auth Key에 태그가 붙으면 그 키로 등록된 장치는 키의 태그 신원을 가진다. 키를 Ephemeral로 만들면 노드가 오프라인이 될 때 tailnet에서 정리된다.
+- **임시 노드:** Auth Key에 태그가 붙으면 그 키로 등록된 장치는 키의 태그 신원을 가진다. 키를 Ephemeral로 만들면 노드가 비활성 상태로 잠시 지나면 tailnet에서 자동 제거된다(FinOps: 플랜별 월 한도 내 무료, 4시간 이상 유지되면 일반 태그 장치로 계산).
 - **Tailscale SSH:** WireGuard 노드 키로 인증·암호화하고, SSH 인증 단계는 `none` 인증 타입으로 처리한다. tailnet에서 들어오는 트래픽의 `22`번만 점유하므로 VM의 공개 방화벽이 22를 닫고 있어도 동작한다. 이 플레이북은 IPv4 Tailscale 주소(`<TAILNET_VM_IP>`)로 직접 붙고, `--accept-dns=false`라 MagicDNS 이름은 쓰지 않는다.
 
 <a id="variables"></a>
@@ -493,5 +493,5 @@ PY
 - **MagicDNS 이름으로의 접속**은 다루지 않는다(`--accept-dns=false` → `<TAILNET_VM_IP>` 사용).
 - **Tailscale SSH `check` 모드, 세션 녹화, Funnel, 서브넷 라우터, exit node**는 다루지 않는다.
 - **ACL·기기 태그 편집**은 관리자 콘솔의 수동 작업이다. 이 플레이북은 정책 예시와 확인 절차만 다룬다.
-- **노드 정리:** Auth Key를 Ephemeral로 만들면 노드가 오프라인이 될 때 tailnet에서 정리된다(공식 Ephemeral nodes 문서). 재사용 키를 썼다면 Admin → Machines에서 노드를 지우거나 키를 폐기한다.
+- **노드 정리:** Auth Key를 Ephemeral로 만들면 비활성 상태로 잠시 지나면 tailnet에서 자동 제거되고, `tailscale logout`이면 즉시 제거된다(공식 Ephemeral nodes 문서). 재사용 키를 썼다면 Admin → Machines에서 노드를 지우거나 키를 폐기한다.
 - **`trap` 한계:** 명령이 SIGKILL로 죽으면 `trap`이 실행되지 않는다. `<TS_DIR>`에 상태·소켓·로그를 모아 두고 `pkill -f "$TS_DIR/tailscaled"`로 정리한다.
