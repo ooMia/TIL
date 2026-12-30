@@ -17,6 +17,7 @@
 | [`docker-windows-config`](docker-windows-config/README.md) | Windows Docker Desktop 설정(`settings-store.json` + `.wslconfig`) 점검·백업·패치·복구 |
 | [`fde-experience-sync`](fde-experience-sync/README.md) | FDE 경험 동기화·멱등 게시 |
 | [`gcp-finops`](gcp-finops/README.md) | GCP FinOps 점검(예산·알림, VM 숨은 과금) |
+| [`gcp-iap-ssh-windows-nushell`](gcp-iap-ssh-windows-nushell/README.md) | Windows+Nushell 0.118 GCP IAP SSH 2-터미널 접속·함정 5선(경로 이스케이프·호스트 키 충돌·고아 SID ACL·Debian Bookworm Docker) |
 | [`gemini-free-router`](gemini-free-router/README.md) | Gemini 무료 티어 라우터(Docker · Cloudflare AI Gateway 하이브리드) |
 | [`github-projects`](github-projects/README.md) | Nushell과 gh로 Projects v2 필드 준비·Issue 추가·Draft 갱신·삭제 미리보기 |
 | [`local-sandbox-validation`](local-sandbox-validation/README.md) | 샌드박스 밖 환경(Windows Native·DPAPI)의 Information-First 질문·sbx microVM+Tailscale SSH 최소 권한 검증·Tailscale OAuth Auth Key 생명주기(Nushell)·Nushell 0.118 실측 함정 |
