@@ -363,6 +363,7 @@ git --version && gh --version && docker --version && docker compose version
 ## 9. 한계·범위 밖
 
 - **`~/.ssh/config` 한 줄 접속**은 [one-gateway-recovery RUNBOOK §0](../one-gateway-recovery/RUNBOOK.md#0-공통-접속)이 다룬다. 이 플레이북은 2-터미널 절차만 다룬다.
+- **AI 에이전트·자동화용 무키 접속**은 [tailscale-userspace-keyless-ssh](../tailscale-userspace-keyless-ssh/README.md)를 쓴다(Tailscale userspace + 태그 ACL + `paramiko` over SOCKS5, 공개 22 포트 0개 유지).
 - **OS Login 전용 환경의 역할·키 배포**, IAP Desktop, PuTTY 자체 설정은 다루지 않는다.
 - **함정 #4·#5의 최종 성공 출력**은 이 기록에서 확인되지 않았다(§7). 같은 환경에서 다시 실행하면 마지막 `icacls $key` 출력과 `docker compose version` 출력으로 확정한다.
 - IAP 터널은 **1시간 비활성 시 끊길 수 있다**. 끊기면 창 2의 SSH가 종료되므로 창 1을 다시 열고 창 2 명령을 재실행한다.

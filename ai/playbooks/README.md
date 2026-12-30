@@ -28,6 +28,7 @@
 | [`paired-script-env-alias`](paired-script-env-alias/README.md) | Paired Script(`setup` ↔ `verify`)·크로스 셸 환경변수 Alias(`pwsh`·`bash`·`zsh`) |
 | [`rebuild-rehearsal`](rebuild-rehearsal/README.md) | 0→1 재건 리허설(사본 기반 드라이런·체크리스트·결정론 매니페스트) |
 | [`security-plane`](security-plane/README.md) | OpenBao + Pocket ID + Caddy 보안 평면 클린 설치·Cloudflare Tunnel·OIDC 연동·`.osec` 일괄 이관(Nushell 0.118 실측 명령·함정 5선) |
+| [`tailscale-userspace-keyless-ssh`](tailscale-userspace-keyless-ssh/README.md) | 비특권 에이전트 샌드박스에서 Tailscale userspace + SOCKS5 · 태그 기반 최소 권한 ACL · 무키(Identity) Tailscale SSH(`paramiko` over SOCKS5) · 함정 3선 |
 | [`tts-edge-rollout`](tts-edge-rollout/README.md) | TTS 엣지 배포 3단계 사다리(Named Tunnel → Workers Free → GCP Caddy DNS-only) |
 | [`tts-vc-pipeline`](tts-vc-pipeline/README.md) | 내 목소리 TTS 데이터 준비와 평가 |
 | [`tts-vc-recorder`](tts-vc-recorder/README.md) | TTS·VC 로컬 녹음 UI/UX PoC |
