@@ -27,7 +27,7 @@
 | [`openrouter-reviewer`](openrouter-reviewer/README.md) | OpenRouter 무료 라우터 Webhook 리뷰어 |
 | [`paired-script-env-alias`](paired-script-env-alias/README.md) | Paired Script(`setup` ↔ `verify`)·크로스 셸 환경변수 Alias(`pwsh`·`bash`·`zsh`) |
 | [`rebuild-rehearsal`](rebuild-rehearsal/README.md) | 0→1 재건 리허설(사본 기반 드라이런·체크리스트·결정론 매니페스트) |
-| [`security-plane`](security-plane/README.md) | OpenBao + Pocket ID + Caddy 보안 평면 클린 설치·Cloudflare Tunnel·Origin CA TLS 검증·OIDC 연동·`.osec` 일괄 이관·`gcpckms` IAM(Nushell 0.118 실측 명령·함정 7선) · [클라우드 개통·검증(6컨테이너·4도메인 Fail-Closed·Pocket ID `sub` 판독·함정 3선)](security-plane/cloud-bringup.md) · [후속 개통·Day-2 검증(활성 레포 7개 Webhook·`delete_branch_on_merge`·OIDC 실행 상태·함정 2선)](security-plane/day2-verification.md) |
+| [`security-plane`](security-plane/README.md) | OpenBao + Pocket ID + Caddy 보안 평면 클린 설치·Cloudflare Tunnel·Origin CA TLS 검증·OIDC 연동·`.osec` 일괄 이관·`gcpckms` IAM(Nushell 0.118 실측 명령·함정 7선) · [클라우드 개통·검증(6컨테이너·4도메인 Fail-Closed·Pocket ID `sub` 판독·함정 3선)](security-plane/cloud-bringup.md) · [후속 개통·Day-2 검증(활성 레포 7개 Webhook·`delete_branch_on_merge`·OIDC 실행 상태·함정 2선)](security-plane/day2-verification.md) · [Webhook E2E·토큰 분리(최소 권한 `read` 토큰·댓글→Webhook 종단 지연·소비자 경계 함정 #13~#15)](security-plane/webhook-e2e-and-token-split.md) |
 | [`tailscale-userspace-keyless-ssh`](tailscale-userspace-keyless-ssh/README.md) | 비특권 에이전트 샌드박스에서 Tailscale userspace + SOCKS5 · 태그 기반 최소 권한 ACL · 무키(Identity) Tailscale SSH(`paramiko` over SOCKS5) · 함정 3선 |
 | [`tts-edge-rollout`](tts-edge-rollout/README.md) | TTS 엣지 배포 3단계 사다리(Named Tunnel → Workers Free → GCP Caddy DNS-only) |
 | [`tts-vc-pipeline`](tts-vc-pipeline/README.md) | 내 목소리 TTS 데이터 준비와 평가 |
