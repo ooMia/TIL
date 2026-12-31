@@ -1,0 +1,31 @@
+id: work-os
+title: ooMia Work OS — 프로젝트 SSoT
+aliases:
+- 'Project #15'
+- Work OS
+- 2계층 작업 ID
+- ghp
+type: software
+fields:
+- agents
+- github
+- workflow
+period:
+  start: 2026-12
+  end: 2026-12
+summary: '개발 작업의 SSoT를 GitHub 비공개 Project #15로 정하고 2계층 작업 ID와 조회 도구를 운영했다.'
+related:
+- github-projects-helper
+- pickle-dev-os
+- til-rules
+records:
+- title: 'Project #15 보드'
+  kind: note
+  url: https://github.com/users/ooMia/projects/15
+  private: true
+  checked: null
+- title: GitHub Projects v2 Nushell 헬퍼
+  kind: document
+  url: ai/playbooks/github-projects/README.md
+  private: false
+  checked: '2026-12-31'

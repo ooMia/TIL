@@ -1,0 +1,40 @@
+id: security-plane-cloud
+title: 보안 평면 클라우드 개통
+aliases:
+- security-plane-cloud
+- 클라우드 보안 평면
+- OpenBao 자동 언실
+type: software
+fields:
+- security
+- infra
+- cloud
+period:
+  start: 2026-12
+  end: 2026-12
+summary: GCP VM 한 대에 OpenBao·Pocket ID·Caddy·cloudflared·llm-router·agent-bus를 올려 공개 HTTPS 4개 도메인으로 개통했다.
+related:
+- secret-migration
+- ops-infra
+- bus-connection
+records:
+- title: 클라우드 개통 플레이북
+  kind: document
+  url: ai/playbooks/security-plane/cloud-bringup.md
+  private: false
+  checked: '2026-12-31'
+- title: Day-2 검증 플레이북
+  kind: document
+  url: ai/playbooks/security-plane/day2-verification.md
+  private: false
+  checked: '2026-12-31'
+- title: Webhook E2E와 토큰 분리 플레이북
+  kind: document
+  url: ai/playbooks/security-plane/webhook-e2e-and-token-split.md
+  private: false
+  checked: '2026-12-31'
+- title: ops-infra 저장소
+  kind: code
+  url: https://github.com/ooMia/ops-infra
+  private: true
+  checked: '2026-12-31'

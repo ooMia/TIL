@@ -1,0 +1,63 @@
+id: snapshot-essays
+title: 스냅샷 에세이
+aliases:
+- snapshot essay
+- 해시 고정 스냅샷 에세이
+type: problem-solving
+fields:
+- publishing
+- writing
+- essays
+period:
+  start: 2026-12
+  end: 2026-12
+summary: 저장소 HEAD 해시에 고정한 스냅샷 기준으로 작업 회고 에세이 8편을 썼다.
+related:
+- publishing-platform
+- technical-writing-contract
+records:
+- title: H1 Pong 환경 다시 만들기
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/pure-java-rl-sandbox/
+  private: false
+  checked: '2026-12-31'
+- title: H2 OpenWrt 홈 네트워크
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/openwrt-home-network-docs/
+  private: false
+  checked: '2026-12-31'
+- title: H3 STT 실험에서 korean-tts-kit
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/stt-lab-to-korean-tts-kit/
+  private: false
+  checked: '2026-12-31'
+- title: H4 Codex 기록 검색
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/codex-history-sql-mcp/
+  private: false
+  checked: '2026-12-31'
+- title: H5 로컬 MCP 계보
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/local-mcp-lineage-lodev-to-utility/
+  private: false
+  checked: '2026-12-31'
+- title: H6 MCP 웹 스택과 1-Gateway
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/mcp-web-stack-and-one-gateway/
+  private: false
+  checked: '2026-12-31'
+- title: H7 발행 플랫폼과 무료 라우터
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/publishing-platform-gemini-router/
+  private: false
+  checked: '2026-12-31'
+- title: H8 캔버스 보드에서 슬라이드까지
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/canvas-core-mcp-board-to-slides/
+  private: false
+  checked: '2026-12-31'
+- title: 스냅샷 에세이 작성 스킬
+  kind: document
+  url: ai/skills/snapshot-essay-writer/SKILL.md
+  private: false
+  checked: '2026-12-31'
