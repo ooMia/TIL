@@ -1,0 +1,14 @@
+id: isbn-9788970509471-solutions
+title: Java Programming 교재 연습문제 풀이 (ISBN 9788970509471)
+aliases: [ISBN-9788970509471-solutions]
+type: problem-solving
+fields: [java, study, textbook]
+period: { end: 2023-03 }
+summary: Java Programming(ISBN 9788970509471) 교재 연습문제 풀이를 모은 비공개 아카이브 저장소다.
+related: [java-book-solutions]
+records:
+  - title: GitHub 비공개 아카이브 저장소 ooMia/ISBN-9788970509471-solutions
+    kind: code
+    url: https://github.com/ooMia/ISBN-9788970509471-solutions
+    private: true
+    checked: 2026-12-31
