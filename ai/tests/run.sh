@@ -537,6 +537,21 @@ expect "비공개 캐시: 잘못된 JSON" 3 "$py" -B "$works" sync-visibility "$
 printf '%s\n' '[{"name":"a"}]' >"$tmp/bad-gh.json"
 expect "비공개 캐시: 필드 없음" 3 "$py" -B "$works" sync-visibility "$qdir" --from "$tmp/bad-gh.json"
 
+# 작업이 삭제된 뒤에도 이전 색인이 남은 경우와 비공개 연결을 검사한다.
+q_reset
+expect "삭제 전 색인" 0 "$py" -B "$works" build "$qdir"
+mv "$qdir/gamma-work.yaml" "$qroot/removed.yaml"
+expect "삭제 후 질의" 0 "$py" -B "$works" query "$qdir" --format json
+lacks "삭제한 작업 제외" 'gamma-work' out
+printf '\nrelated: [beta-work]\n' >>"$qdir/alpha-work.yaml"
+sed 's/private: false/private: true/' "$qdir/beta-work.yaml" >"$qroot/private.yaml"
+mv "$qroot/private.yaml" "$qdir/beta-work.yaml"
+expect "비공개 연결 색인" 0 "$py" -B "$works" build "$qdir"
+expect "공개 연결 질의" 0 "$py" -B "$works" query "$qdir" --public --format json
+lacks "비공개 작업 ID 제외" 'beta-work' out
+expect "공개 목록 연결" 0 "$py" -B "$works" build "$qdir" --public-only
+file_lacks "비공개 관련 작업 제외" "$qroot/RECORDS.public.md" "beta-work"
+
 # 이 저장소의 실제 파일: 메인 뷰는 슬림하고 분야별 파일이 있다.
 expect "실제 기록: RECORDS.md" 0 test -f "$root/RECORDS.md"
 grep -qF '(records/' "$root/RECORDS.md" && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: 실제 RECORDS.md 에 분야별 파일 링크가 없다\n'; }

@@ -618,7 +618,9 @@ def load_index(folder):
         if not isinstance(item["records"], list) or not isinstance(item["fields"], list) or not item["fields"]:
             return None
         works[item["id"]] = item
-    return works
+    # 삭제되거나 이름이 바뀐 파일은 수정 시각만으로 감지할 수 없다.
+    names = {f[:-5] for f in os.listdir(folder) if f.endswith(".yaml") and not f.startswith(".")}
+    return works if names == set(works) else None
 
 
 def index_fresh(folder):
@@ -707,7 +709,7 @@ def render_public(works, patterns, local, base=""):
     for label in sorted(groups):
         out += ["", f"## {cell(label)}", "", "| 작업 | 다른 이름 | 요약 | 공개 기록 |", "| --- | --- | --- | --- |"]
         for name in groups[label]:
-            out.append(row(name, works[name], selected[name], base, works, patterns))
+            out.append(row(name, works[name], selected[name], base, selected, patterns))
     return "\n".join(out) + "\n"
 
 
@@ -746,6 +748,12 @@ def select_entries(works, args, patterns, local):
             kept.append(record)
         if kept:
             entries.append({"id": name, "work": {k: v for k, v in work.items() if k != "records"}, "records": kept})
+    if args.public:
+        visible = set(public_records(works, patterns, local))
+        for entry in entries:
+            work = entry["work"]
+            if work.get("related"):
+                work["related"] = [other for other in work["related"] if other in visible]
     return entries
 
 
