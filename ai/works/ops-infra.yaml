@@ -1,0 +1,53 @@
+id: "ops-infra"
+title: "운영 인프라 자동화"
+aliases: ["ops-infra"]
+type: "software"
+fields: ["devops", "iac"]
+summary: "서비스 배포 구성과 인프라 검증 도구를 관리했다."
+related: []
+records:
+  - title: "운영 인프라 자동화 저장소"
+    kind: "code"
+    url: "https://github.com/ooMia/ops-infra"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra 안내서"
+    kind: "document"
+    url: "https://github.com/ooMia/ops-infra/blob/8117391856be36a60ebf219bcb478e091be3209d/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra 문서 모음"
+    kind: "document"
+    url: "https://github.com/ooMia/ops-infra/tree/8117391856be36a60ebf219bcb478e091be3209d/docs"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra PR #35 · feat(github): 활성 7개 레포 설정 Paired Script — delete_branch_on_merge·agent-bus Webhook 멱등 동기화"
+    kind: "document"
+    url: "https://github.com/ooMia/ops-infra/pull/35"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra PR #26 · 📊 docs(evidence): 2026-12-27 비식별 실측 스냅샷 — 검증 근거·담당 구분·한계 명시"
+    kind: "document"
+    url: "https://github.com/ooMia/ops-infra/pull/26"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra PR #24 · 📝 docs(readme): tools/ 도구 인덱스 정리 — secret-sync·gateway-cutover 추가 (4종 요약)"
+    kind: "document"
+    url: "https://github.com/ooMia/ops-infra/pull/24"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra 이슈 #14 · [Wave 1 마감 + 점검] PR #13 ↔ Issue #11 Development 연결·종료, Issue #9 v2.0 정정·진행률 갱신 및 Wave 2 착수 조건"
+    kind: "decision"
+    url: "https://github.com/ooMia/ops-infra/issues/14"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra 이슈 #9 · 📐 [설계 결정] ops-infra 전체 청사진 · 리스크 TOP 5 · D1~D6 3안 트레이드오프 (Wave 1~6)"
+    kind: "decision"
+    url: "https://github.com/ooMia/ops-infra/issues/9"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra PR #1 · docs: 3기둥 IaC·Zero-SSH·Runtime Abstraction 설계 정본 (ARCHITECTURE.md + service.yaml v1 계약)"
+    kind: "document"
+    url: "https://github.com/ooMia/ops-infra/pull/1"
+    private: true
+    checked: "2026-12-31"

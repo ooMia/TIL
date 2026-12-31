@@ -1,0 +1,19 @@
+id: "websocket-server-retro"
+title: "[스타트업 연계] 웹소켓 통신 서버 프로젝트 간단 회고"
+aliases: []
+type: "problem-solving"
+fields: ["technical-writing"]
+summary: "[스타트업 연계] 웹소켓 통신 서버 프로젝트 간단 회고에 관한 글을 작성했다."
+related: ["sinor-si-project"]
+period: {start: "2024-01", end: "2024-01"}
+records:
+  - title: "[스타트업 연계] 웹소켓 통신 서버 프로젝트 간단 회고"
+    kind: "article"
+    url: "https://spems.tistory.com/entry/%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85-%EC%97%B0%EA%B3%84-%EC%9B%B9%EC%86%8C%EC%BC%93-%ED%86%B5%EC%8B%A0-%EC%84%9C%EB%B2%84-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%84%EB%8B%A8-%ED%9A%8C%EA%B3%A0"
+    private: false
+    checked: "2026-12-31"
+  - title: "웹소켓 통신 서버 코드"
+    kind: "code"
+    url: "https://github.com/ooMia/sinor-si-project/tree/8eaa24bb667f76447f417ad1497ad524b38e9900/websocket"
+    private: true
+    checked: "2026-12-31"

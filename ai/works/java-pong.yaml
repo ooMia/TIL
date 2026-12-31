@@ -1,0 +1,69 @@
+id: java-pong
+title: "강화학습을 붙일 Pong 환경"
+aliases:
+  - "java-rl-sandbox"
+  - "퐁"
+  - "강화학습"
+type: software
+fields:
+  - "java"
+period:
+  start: "2025-11"
+  end: "2025-11"
+summary: "강화학습을 붙이기 전에, 물리와 충돌, 점수 규칙을 게임에서 떼어 낸 Pong을 순수 Java로 만들었다."
+records:
+  - title: "Pong 저장소"
+    kind: code
+    url: "https://github.com/ooMia/java-rl-sandbox"
+    private: false
+    checked: "2026-12-31"
+  - title: "Pong 환경을 다시 만든 과정"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/pure-java-rl-sandbox/"
+    private: false
+    checked: "2026-12-31"
+  - title: "순수 Java 학습 실험 구상"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa32818fa935e3ff737d36c8"
+    private: true
+    checked: null
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/java-rl-sandbox/entry.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "java-rl-sandbox 안내서"
+    kind: "document"
+    url: "https://github.com/ooMia/java-rl-sandbox/blob/c51b5c58c0dbbce4b1eb7fb57f135b2b06ddd764/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-rl-sandbox 문서 모음"
+    kind: "document"
+    url: "https://github.com/ooMia/java-rl-sandbox/tree/c51b5c58c0dbbce4b1eb7fb57f135b2b06ddd764/docs"
+    private: false
+    checked: "2026-12-31"
+  - title: "Pong 환경을 다시 만든 과정 원고"
+    kind: "article"
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/pure-java-rl-sandbox.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #64 · content: add H1 snapshot essay — pure-java-rl-sandbox Pong 물리 엔진 스냅샷"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/64"
+    private: true
+    checked: "2026-12-31"
+  - title: "java-rl-sandbox PR #3 · refactor/codebase"
+    kind: "document"
+    url: "https://github.com/ooMia/java-rl-sandbox/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-rl-sandbox PR #2 · Feature/simple-pong"
+    kind: "document"
+    url: "https://github.com/ooMia/java-rl-sandbox/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-rl-sandbox PR #1 · feature/simple-ai-versus-pong"
+    kind: "document"
+    url: "https://github.com/ooMia/java-rl-sandbox/pull/1"
+    private: false
+    checked: "2026-12-31"

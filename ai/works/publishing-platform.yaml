@@ -1,0 +1,1615 @@
+id: publishing-platform
+title: "글쓰기와 발행을 나눈 블로그"
+aliases:
+  - "Publishing Platform"
+  - "oomia.github.io"
+  - "블로그 플랫폼"
+  - "Engine"
+  - "Knowledge"
+type: software
+fields:
+  - "publishing"
+period:
+  start: "2026-10"
+  end: "2026-10"
+summary: "글을 쓰는 사람은 내용에 집중하고, 빠진 제목과 태그, 외부 링크 설명은 시스템이 채우는 블로그를 만들었다."
+related:
+  - link-summary-router
+  - report-publishing
+  - dependency-audit
+records:
+  - title: "사이트 저장소"
+    kind: code
+    url: "https://github.com/ooMia/oomia.github.io"
+    private: false
+    checked: "2026-12-31"
+  - title: "글 원고 저장소"
+    kind: code
+    url: "https://github.com/ooMia/oomia.github.io.docs"
+    private: true
+    checked: "2026-12-31"
+  - title: "변환 엔진 저장소"
+    kind: code
+    url: "https://github.com/ooMia/oomia.github.io.engine"
+    private: true
+    checked: null
+  - title: "공통 정책 저장소"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.knowledge"
+    private: false
+    checked: "2026-12-31"
+  - title: "플랫폼을 만든 이유와 구조"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/publishing-platform-1/"
+    private: false
+    checked: "2026-12-31"
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/publishing-platform/entry.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io 안내서"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/blob/abec3aa2e7efe9ab7988720c3698d42e7bfbef98/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 문서 모음"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/tree/abec3aa2e7efe9ab7988720c3698d42e7bfbef98/docs"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 안내서"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 문서 모음"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/tree/c128f9ebb30cdd145c6033d1268999fa83f07359/docs"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 안내서"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/blob/dc1ba9352a19476f5348aa1894826cbbd6225d5e/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 문서 모음"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/tree/dc1ba9352a19476f5348aa1894826cbbd6225d5e/docs"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 안내서"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/blob/d2a0461982ed61181775f8b89f330b94fdbef072/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 문서 모음"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/tree/d2a0461982ed61181775f8b89f330b94fdbef072/docs"
+    private: false
+    checked: "2026-12-31"
+  - title: "공개 글 목록"
+    kind: "article"
+    url: "https://oomia.github.io/"
+    private: false
+    checked: "2026-12-31"
+  - title: "Framework-agnostic Publishing Platform — Structured"
+    kind: "note"
+    url: "https://github.com/ooMia/ooMia/discussions/7"
+    private: false
+    checked: "2026-12-31"
+  - title: "Framework-agnostic Publishing Platform — Draft"
+    kind: "note"
+    url: "https://github.com/ooMia/ooMia/discussions/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "플랫폼을 만든 이유와 구조 원고"
+    kind: "article"
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/publishing-platform-1.mdx"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #118 · style: 모바일 태그 접기와 작은 글자, 코드 색 대비 개선"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/118"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #117 · fix: 글 목록과 조작의 이름을 하나로 통일"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/117"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #116 · feat: 모든 폭에서 같은 목적지 세 개 유지"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/116"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #115 · fix: 건너뛰기 링크, 404, 빈 검색의 복구 경로 추가"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/115"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #114 · fix: 인라인 링크 요약 패널까지 포인터 이동 유지"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/114"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #113 · fix: 본문의 콜론 뒤 글자가 사라지지 않게 처리"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/113"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #111 · perf: Site CI에서 Playwright 브라우저와 시스템 패키지 캐시"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/111"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #110 · docs: 홈 Hero 상호작용 위치 비교와 시제품"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/110"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #109 · perf: Site CI Turborepo Remote Caching 검토 (.turbo/cache 우선)"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/109"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #108 · perf: Site CI에서 Turbo 빌드 캐시 효과 측정"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/108"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #105 · fix: Dependabot Wave 2 — 남은 moderate/low 31건 전부 해소"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/105"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #104 · fix: Dependabot Wave 1(critical·high) 의존성 취약점 안전 패치"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/104"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #102 · feat: add AGENT to the closed article tag taxonomy (Refs ooMia/oomia.github.io.docs#55)"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/102"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #101 · perf: 글 화면 첫 표시 개선과 남은 환경 변수 경계 정리"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/101"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #100 · feat: accept Docs attestation v1 and v2 with coded refusals"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/100"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #99 · fix: keep noindex pages out of the sitemap and verify discovery outputs"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/99"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #97 · refactor: 홈 탐색 정리·태그 통폐합·활동 위젯 교체 (Refs #95)"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/97"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #96 · feat: add seasonal themes, article taxonomy, filters and search"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/96"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #95 · 리팩토링 제안"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/95"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #94 · feat: provide social cover fallbacks, llms.txt and RSS"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/94"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #93 · feat: prepare published development content and type environment inputs"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/93"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #92 · feat: publish an RSS feed from canonical articles"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/92"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #91 · feat: publish canonical llms.txt discovery"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/91"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #90 · fix: verify robots delivery and sitemap base paths"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/90"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #89 · feat: fit native code blocks to content and improve syntax themes"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/89"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #88 · docs: explain creation and validation of derived translations"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/88"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #87 · feat: prepare local development from the published Docs snapshot"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/87"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #86 · refactor: centralize typed Site environment boundaries"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/86"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #85 · perf: adopt Astro font practices for first-paint loading"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/85"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #84 · feat: provide article-cover fallback for social images"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/84"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #83 · fix: retain selected theme across immediate navigation"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/83"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #82 · fix: restore deliberate Gravatar card geometry"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/82"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #81 · fix: preserve theme and Gravatar geometry, streamline font loading"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/81"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #80 · feat: separate Site CI and automate production publishing"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/80"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #79 · feat: separate development CI and automate production publishing"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/79"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #78 · feat: render native diagrams and simplify article presentation"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/78"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #77 · feat: integrate editorial Home/Article design and validated KO/EN routes"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/77"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #76 · feat: integrate accepted editorial blog design into Astro/Fumadocs Site"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/76"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #75 · investigate: Home Hero 고유 상호작용 탐색"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/75"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #72 · feat: resolve latest prepared Docs snapshot for production"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/72"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #71 · feat: resolve latest Docs snapshot for production delivery"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/71"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #70 · ci: validate Site against current Docs main"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/70"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #69 · content: advance Docs revision"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/69"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #68 · feat: publish Docs-derived article social preview"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/68"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #67 · fix: preserve public Site URL through root build"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/67"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #66 · feat: publish article social metadata and derived previews"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/66"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #65 · feat: emit article social metadata and generated OG previews"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/65"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #63 · hotfix: advance Docs content revision"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/63"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #58 · ci: exclude formatting from promotion validation"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/58"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #57 · fix: centralize Site Project admission"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/57"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #56 · investigate: validate direct Gravatar profile-card embedding"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/56"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #55 · feat: establish personal homepage and article discovery"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/55"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #52 · feat: make Pages deployment an explicit release"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/52"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #48 · chore: remove Site #46 start harness"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/48"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #47 · chore: start linked development for Site #46"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/47"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #45 · feat: align article metadata and publication visibility"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/45"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #44 · maintenance: align issue admission and work start"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/44"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #43 · investigate: verify Docs-only Git history fetch"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/43"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #42 · investigate: verify Docs submodule history for article metadata"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/42"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #41 · fix: preserve root-relative article links on Pages"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/41"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #40 · fix: preserve root-relative article links on Pages"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/40"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #39 · feat: adopt Fumadocs presentation for canonical articles"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/39"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #38 · docs: define Site presentation foundation"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/38"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #37 · feat: establish personal homepage and article discovery"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/37"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #36 · feat: align article metadata and publication visibility"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/36"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #35 · feat: adopt Fumadocs UI as Site presentation foundation"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/35"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #34 · maintenance: align issue activation with admission/work-start split"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/34"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #33 · feat: add experimental Turbo Generator for consistent UI component scaffolding"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/33"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #32 · fix: decouple issue activation from Development branch creation"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/32"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #31 · feat: make GitHub Pages deployment an explicit manual release"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/31"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #30 · investigate: define Fumadocs presentation and CSS ownership"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/30"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #29 · feat: render metadata-backed standalone links"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/29"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #28 · fix: keep canonical Docs formatting owned by Docs"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/28"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #27 · fix: keep canonical Docs formatting owned by Docs"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/27"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #26 · test: verify authored Docs component consumption"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/26"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #24 · chore: promote C1-W3 Site baseline to main"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/24"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #23 · fix: sync Astro types before promotion validation"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/23"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #22 · test: validate develop to main promotion gate"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/22"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #21 · draft: refactor: adopt trunk-based development workflow"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/21"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #20 · fix: validate Site promotion before release"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/20"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #19 · fix: validate Site promotion before release"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/19"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #18 · chore: align Project sync with lean field schema"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/18"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #17 · chore: align Project sync with lean field schema"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/17"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #16 · chore: remove stale Site template residue"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/16"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #15 · fix: gate Pages deployment to main"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/15"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #14 · fix: gate GitHub Pages deployment to release branch"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/14"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #13 · feat: consume canonical Docs article corpus explicitly"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/13"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #12 · feat: align Site article consumption with canonical Docs layout"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/12"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #11 · docs: own content consumption contract"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/11"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #10 · docs: own content consumption contract"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/10"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #9 · draft: superseded: establish public content-component package in site"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/9"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #8 · test: verify site issue activation automation"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io/issues/8"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #7 · ci: promote issue activation automation to main"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/7"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #6 · ci: promote issue activation automation"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #5 · ci: automate project and development setup for active issues"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #4 · Github Actions Deployment"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #3 · Feat/shadcn"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #2 · basic features"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #1 · Basic mdx integrations"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #76 · content: 글 12편을 결론부터 읽히게 다듬고 지시와 권고를 구분하기"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/76"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #73 · content: 새로 공개한 글 2편을 독자 중심으로 고치기"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/73"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #72 · content: 작업 기록 글 10편을 독자 중심으로 고치기"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/72"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #60 · chore: mirror AGENT taxonomy tag from Site #102 (Refs #55)"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/60"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #59 · chore: remove Quartz test fixture and differentiate Parameterized Test articles (Refs #56, #57)"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/59"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #58 · feat: add article authoring pre-commit hook (staged rules check + safe --fix)"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/58"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #56 · [결정] content/temp/test1.mdx 및 테스트용 에셋 정리(삭제)"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/56"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #55 · [결정] TIL 기반 신규 글 시리즈를 위한 닫힌 taxonomy 확장"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/55"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #54 · [질문] 노트식 글 내용 보충 — intellij-spring-container · share-mobile · Map · TDD-dev-flow"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/54"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #53 · [결정] 공개 글의 비공개 저장소(engine·docs) 링크 12개 + knowledge·slashpage 404 처리 방침"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/53"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #52 · [결정] Publishing Platform 1.0 글의 현행 사실 반영 + Draft PR #34 처리 방향"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/52"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #51 · content: fix broken links and typos, tighten note-style articles (Wave 1)"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/51"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #50 · docs: enrich·article-previews 수동 디스패치 입력값과 실패 신호를 문서화"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/50"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #49 · feat: Docs attestation v2 기록과 준비 캐시 v2 — 계약 v2 P8"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/49"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #48 · [리뷰·마무리] Draft PR #34 점검(taxonomy 충돌 해소·Ready 판정) 및 Docs 계약 v2 P8 — attestation v2 기록 + 준비 캐시 완화"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/48"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #46 · fix: article-previews workflow가 설정 오류로 거부되는 문제 수정"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/46"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #45 · refactor: drop self-hosted runner assumptions from Docs orchestration (#44)"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/45"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #44 · ci: Docs workflow의 self-hosted runner 의존성 제거 (게시 중단 복구 포함)"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/44"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #42 · content: migrate articles to the closed category and tag taxonomy"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/42"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #41 · docs: draft VS Code JUnit test discovery write-up"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/41"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #40 · fix: ground article descriptions in their source content"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/40"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #39 · fix: improve incomplete article descriptions from source content"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/39"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #38 · feat: publish prepared Docs automatically and separate development CI"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/38"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #37 · feat: automate Docs-to-Site publishing after convergence"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/37"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #34 · docs: restructure Publishing Platform article as project case study (Refs #52, #53)"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/34"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #33 · docs: add canonical policy and repository entry points"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/33"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #32 · docs: add canonical policy and repository entry points"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/32"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #31 · feat: converge Site-consumed Docs state after main push"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/31"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #30 · feat: converge Site-consumed derived state after Docs main push"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/30"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #29 · fix: use file URLs for Windows ESM imports"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/29"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #23 · feat: persist and orchestrate derived article social previews"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/23"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #20 · feat: persist and orchestrate derived article social previews"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/20"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #11 · ci: bound canonical format runtime"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/11"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #10 · ci: normalize canonical Markdown after main updates"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/10"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #9 · ci: normalize canonical Markdown after main updates"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/9"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #8 · test: verify canonical authoring and supported-component consumption end to end"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/8"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #7 · chore: remove obsolete docs placeholder"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/7"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #132 · docs: 로컬 Ollama 예시와 self-hosted 설명 현행화"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/132"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #129 · fix: renew reusable Engine artifacts before expiration"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/129"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #128 · fix: renew canonical Engine artifact before expiry"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/128"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #125 · feat: recover webhook work at first idle and iteration boundaries"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/125"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #124 · feat: unify GitHub admission and targeted reconciliation"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/124"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #123 · feat: reconcile at startup idle and iteration boundaries"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/123"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #122 · feat: unify GitHub admission, metadata, and targeted reconciliation"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/122"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #112 · feat: capture revision-verified deployed article previews"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/112"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #111 · feat: refine article description synopsis semantics"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/111"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #110 · feat: refine article description as a search and social synopsis"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/110"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #109 · test: validate Playwright runtime packaging for #106"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/109"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #106 · feat: capture deployed article pages as social preview assets"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/106"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #101 · fix: make Project lifecycle reconciliation terminal-first"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/101"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #100 · feat: remove forced local approval for scoped reversible Project intents (#72)"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/100"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #99 · feat: add bounded reconciliation ChangeSets (#93)"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/99"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #98 · feat: add semantic Issue admission and reconciliation (#96)"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/98"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #97 · fix: restore fixed semantic Project reads (#95)"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/97"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #96 · feat: add semantic Project admission and issue reconciliation primitives"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/96"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #95 · fix: restore reliable semantic Project reads across runtime owner resolution"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/95"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #94 · investigate: define local-origin remote MCP architecture for GitHub bookkeeping"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/94"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #93 · feat: add bounded reconciliation ChangeSets for GitHub bookkeeping"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/93"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #92 · feat: expose semantic Project field mutations"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/92"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #91 · ci: keep formatting non-blocking"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/91"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #90 · fix: centralize Engine Project admission"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/90"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #89 · draft: feat: expose semantic Development relation bookkeeping"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/89"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #88 · feat: expose semantic Project field mutations"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/88"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #87 · chore: promote GitHub automation bookkeeping updates to main"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/87"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #86 · chore: make ./dev the canonical GitHub automation runtime entrypoint"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/86"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #85 · chore: make ./dev the canonical GitHub automation runtime entrypoint"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/85"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #84 · feat: expose typed Project bookkeeping reads"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/84"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #83 · feat: support scoped native issue relationships"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/83"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #82 · feat: support scoped native issue relationships in GitHub bookkeeping executor"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/82"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #81 · fix: make Project bookkeeping reads completeness-aware"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/81"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #80 · feat: expose typed Agent-facing GitHub bookkeeping tools"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/80"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #75 · fix: centralize Engine Project admission and work start"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/75"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #74 · draft: align PR-link FSM priority with Iteration-gated In progress"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/74"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #73 · feat: add purpose-built Site deployment dispatch capability"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/73"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #72 · feat: introduce scoped auto-approval for low-risk GitHub bookkeeping writes"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/72"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #71 · fix: make Project bookkeeping reads completeness-aware before reconciliation"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/71"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #70 · fix: make Project lifecycle reconciliation terminal-first and Iteration-gated"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/70"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #69 · chore: promote C1-W3 Engine baseline to main"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/69"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #68 · style: absorb promotion formatting into develop"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/68"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #67 · draft: refactor: adopt trunk-based development workflow"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/67"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #66 · chore: promote C1-W3 engine baseline to main"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/66"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #65 · investigate recurring GitHub GraphQL transport failures"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/65"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #63 · test: add reproducible dev runtime E2E verification"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/63"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #62 · test: add reproducible dev runtime E2E verification"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/62"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #61 · fix: align Project FSM execution with canonical transitions"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/61"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #60 · fix: align Project FSM execution with canonical transitions"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/60"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #59 · chore: validate GitHub automation runtime in read-only mode"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/59"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #58 · refactor: simplify GitHub automation runtime"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/58"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #57 · chore: migrate GitHub automation runtime into Engine"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/57"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #56 · chore: migrate GitHub automation runtime into Engine"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/56"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #55 · chore: align Project sync with lean field schema"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/55"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #54 · chore: align Project sync with lean field schema"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/54"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #53 · experiment: benchmark pnpm setup with hosted Node"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/53"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #52 · experiment: benchmark Windows bootstrap strategies"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/52"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #51 · ci: use pnpm setup for develop gate"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/51"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #50 · experiment: benchmark pnpm setup without store cache"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/50"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #49 · experiment: benchmark pnpm setup on Windows"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/49"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #48 · ci: use project-local vp for develop gate"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/48"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #47 · experiment: compare Windows CI bootstrap strategies"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/47"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #46 · experiment: benchmark cached global Vite+ on Windows"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/46"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #45 · experiment: benchmark project-local vp on Windows"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/45"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #44 · ci: split develop and main verification"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/44"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #41 · ci: promote Issue activation automation"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/41"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #40 · ci: restore Issue activation automation"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/40"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #39 · chore: promote pre-MCP cleanup"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/39"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #38 · chore: clean stale state before MCP integration"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/38"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #37 · chore: promote verified Engine develop to main"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/37"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #36 · docs: refresh verified Engine runtime state"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/36"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #34 · fix: verify portable Engine artifact before publishing"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/34"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #32 · ci: resolve Vite+ version from project metadata"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/32"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #29 · chore: sync issue 23 branch with develop"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/29"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #28 · docs: align agent branch guidance with shared workflow"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/28"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #27 · docs: own in-place document modification contract"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/27"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #26 · docs: own in-place document modification contract"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/26"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #25 · docs: superseded: align agent branch guidance with shared workflow"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/25"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #22 · fix: complete filesystem bootstrap contracts and cross-platform checks"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/22"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #21 · feat: bootstrap filesystem-first Engine runtime"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/21"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #20 · chore: promote duplicate-run fix"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/20"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #19 · fix: avoid duplicate issue activation runs"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/19"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #18 · chore: promote issue orchestration automation"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/18"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #17 · ci: automate project and development setup for active issues"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/17"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #15 · experiment: add agent-assisted article summary suggestions"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/15"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #14 · draft: superseded: decouple publishability from editor round-trip"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/14"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #13 · feat: decouple canonical source from visual editor constraints"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/13"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #12 · chore: promote reconciled develop to main"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/12"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #11 · chore: reconcile refactor changes onto develop"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/11"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #10 · chore: superseded: reconcile legacy refactor branch"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/10"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #9 · feat: trigger verified publishing from explicit publish request"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/9"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #8 · feat: trigger verified publishing from an explicit publish request"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/8"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #7 · test: add publishing workflow evidence collector"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/7"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #6 · chore: verify publishing evidence chain from canonical content to site build"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/6"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #3 · chore: CI"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/3"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #73 · investigate: define per-module measurement baselines and reproducible evidence"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/73"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #72 · docs: define GitHub lifecycle and TBD completion boundaries"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/72"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #71 · feat: define policy-driven GitHub lifecycle and reconciliation boundaries"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/71"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #70 · docs: connect policy discovery, interpretation, and change ownership"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/70"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #69 · docs: connect policy discovery, interpretation, and change ownership"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/69"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #68 · feat: define Docs authoring convergence and immutable production snapshot"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/68"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #67 · feat: converge Docs authoring state and deploy latest immutable Docs snapshot"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/67"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #66 · maint: validate renewed document corpus and routing graph"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/66"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #65 · docs: retire project rhythm and open-question ledgers"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/65"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #64 · feat: keep Issue completion local across relationships"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/64"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #63 · feat: keep Issue completion local across relationships"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/63"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #62 · fix: remove stale develop as the default Development base"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/62"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #61 · maint: validate renewed document corpus and routing graph"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/61"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #60 · investigate: define roadmap, release definition, and evidence lifecycle"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/60"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #59 · feat: move project rhythm and unresolved interests to Project #11"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/59"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #58 · docs: distinguish current architecture policy from migration record"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/58"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #57 · feat: separate repository policy from engineering guidance"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/57"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #56 · docs: align planning semantics with document authority model"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/56"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #55 · feat: establish document authority and structure conventions"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/55"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #54 · feat: establish document authority and structure conventions"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/54"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #53 · docs: refine Iteration as execution ledger"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/53"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #52 · ci: materialize context bundle with verified commits"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/52"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #51 · investigate: standardize Knowledge document semantics and ownership boundaries"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/51"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #50 · docs: define Knowledge default branch policy"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/50"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #49 · ci: materialize generated context bundle on PR branches"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/49"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #48 · feat: complete architecture transition"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/48"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #47 · feat: complete architecture transition and retire active migration gating"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/47"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #46 · docs: remove duplicate resume instruction"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/46"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #45 · docs: define non-blocking CI formatting policy"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/45"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #44 · fix: centralize Project admission completeness"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/44"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #43 · draft: investigate: define cross-repository GitHub Actions execution policy"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/43"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #39 · feat: simplify repository issue lifecycle"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/39"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #38 · docs: promote reconciled Knowledge state to main"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/38"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #37 · docs: reconcile feature change routing and release evidence"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/37"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #36 · feat: adopt trunk-based development as the project default"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/36"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #35 · discuss trunk-based development adoption"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/35"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #34 · docs: promote normalized Knowledge via temporary branch"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/34"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #32 · docs: promote normalized Knowledge state"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/32"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #31 · fix: align activation automation with Development lifecycle semantics"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/31"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #30 · feat: align Knowledge policy ownership"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/30"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #29 · Align Knowledge policy ownership and retire stale guidance"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/29"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #28 · Audit Knowledge policy duplication, contradictions, and stale guidance"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/28"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #27 · refactor: connect Knowledge document graph"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/27"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #26 · Refactor Knowledge document graph and retire stale guidance"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/26"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #25 · docs: add feature change protocol"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/25"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #24 · docs: advance handoff to webhook canary"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/24"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #23 · chore: normalize project operations baseline"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/23"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #22 · chore: normalize project operations baseline"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/22"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #21 · chore: align Project sync with lean field schema"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/21"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #20 · chore: align Project sync with lean field schema"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/20"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #19 · docs: promote reconciled Knowledge state"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/19"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #18 · docs: reconcile project state before MCP integration"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/18"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #17 · docs: define Project status lifecycle"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/17"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #16 · docs: promote finalized pre-Site state to main"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/16"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #15 · docs: finalize pre-Site cleanup state"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/15"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #14 · docs: promote current coordination state to main"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/14"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #13 · docs: reconcile pre-Site project state"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/13"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #12 · define trusted self-hosted inference consumer topology"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/12"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #11 · docs: separate shared coordination from implementation contracts"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/11"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #10 · docs: establish shared repository scheme and context ownership"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/10"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #9 · draft: superseded: define repository issue bootstrap boundary"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/9"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #8 · docs: superseded: clarify development base and scaffold policy"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/8"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #7 · docs: keep knowledge focused on current state"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/7"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #6 · docs: simplify metadata policy and knowledge workflow"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #5 · refactor: separate durable knowledge from session handoff"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #4 · fix: avoid duplicate issue activation runs"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #3 · feat: automate project orchestration for active issues"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #2 · feat: automate project orchestration for repository issues"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #1 · draft: superseded: establish shared content component contract"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "Site 캐시 실험·요약 사이드바 작업"
+    kind: "note"
+    url: "https://chatgpt.com/c/6b33cb39-c820-83ec-b48c-ea65708ce0ac"
+    private: true
+    checked: null

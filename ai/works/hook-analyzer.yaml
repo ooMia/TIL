@@ -1,0 +1,231 @@
+id: hook-analyzer
+title: "Uniswap v4 훅 분석 도구"
+aliases:
+  - "Uniswap 훅 분석"
+  - "유니스왑 훅"
+  - "v4 hook"
+  - "gamza-static"
+  - "gamza-core"
+  - "훅 정적 분석"
+type: software
+fields:
+  - "web3"
+  - "security"
+period:
+  start: "2024-10"
+  end: "2025-10"
+summary: "체인에 올라간 훅 컨트랙트의 소스를 내려받아 규칙으로 위험 유형을 찾고 결과를 파일로 남긴다."
+related:
+  - hook-permission-detector
+  - upside-academy
+records:
+  - title: "분석 도구 저장소"
+    kind: code
+    url: "https://github.com/ooMia/gamza-static"
+    private: false
+    checked: "2026-12-31"
+  - title: "훅 템플릿 저장소"
+    kind: code
+    url: "https://github.com/ooMia/v4-template"
+    private: false
+    checked: "2026-12-31"
+  - title: "Uniswap v4 백서 번역 원고"
+    kind: document
+    url: "https://gist.github.com/ooMia/baebfa0e6b1109c478cc96d89f551022"
+    private: false
+    checked: null
+  - title: "Flash Accounting"
+    kind: article
+    url: "https://velog.io/@oomia/Flash-Accounting"
+    private: false
+    checked: null
+  - title: "JIT Rebalancing"
+    kind: article
+    url: "https://velog.io/@oomia/JIT-Rebalancing"
+    private: false
+    checked: null
+  - title: "보안 감사 엔진 설계"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281a0ba76e1e1f7344309"
+    private: true
+    checked: null
+  - title: "훅 사례 조사"
+    kind: note
+    url: "https://app.notion.com/p/44338a0baa328192ab1af905bb296559"
+    private: true
+    checked: null
+  - title: "풀별 상태 독립성 검수 기준"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281bd8f0cd8e9fe127914"
+    private: true
+    checked: null
+  - title: "훅 비교와 가격 변화 원자료"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281dea28fff3a09f890e9"
+    private: true
+    checked: null
+  - title: "체인 비교표와 훅 위험 검토"
+    kind: note
+    url: "https://app.notion.com/p/44338a0baa3281739039db94d0d6b606"
+    private: true
+    checked: null
+  - title: "v4 기술 원고"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32812aae2af85291494da8"
+    private: true
+    checked: null
+  - title: "백서 번역 판단"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281bea4e5eb5fbb03b3f1"
+    private: true
+    checked: null
+  - title: "gamza-static 안내서"
+    kind: "document"
+    url: "https://github.com/ooMia/gamza-static/blob/1a557c68155998a4e5c26662d490024dcca0667c/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "v4-template 안내서"
+    kind: "document"
+    url: "https://github.com/ooMia/v4-template/blob/f518e3a77f7c9c3f0632063cd4ef931e0e16a5b5/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "Tick (v3)"
+    kind: "article"
+    url: "https://velog.io/@oomia/Tick"
+    private: false
+    checked: null
+  - title: "Singleton Design"
+    kind: "article"
+    url: "https://velog.io/@oomia/Singleton-Design"
+    private: false
+    checked: null
+  - title: "Concentrated Liquidity (v3)"
+    kind: "article"
+    url: "https://velog.io/@oomia/Concentrated-Liquidity"
+    private: false
+    checked: null
+  - title: "Intro"
+    kind: "article"
+    url: "https://velog.io/@oomia/Intro"
+    private: false
+    checked: null
+  - title: "v4-template PR #1 · Develop"
+    kind: "document"
+    url: "https://github.com/ooMia/v4-template/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-front PR #9 · v0.0.3"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-front/pull/9"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-front PR #8 · Feature/dynamic result"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-front/pull/8"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-front PR #7 · Temporary Deploy"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-front/pull/7"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-front PR #6 · feature/update-poolkey"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-front/pull/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-front PR #5 · ✨ Feat : Dynamic Components"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-front/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-front PR #4 · 🛠️ Chore : init"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-front/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-front PR #3 · set-up"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-front/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #14 · Customizable threat detector"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/14"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #13 · Feature/threat detection"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/13"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-front PR #2 · ✨ Feat : HookDeltaDiff / TokenPriceDiff"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-front/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #12 · Feature/result aggregator l2"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/12"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #11 · feature/L1-builder"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/11"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #10 · Aggregate results"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/10"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #9 · v1.7.0 message schema changed"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/9"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #8 · v1.6.0"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/8"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-front PR #1 · Feature/analysis-result"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-front/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #7 · Integration"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/7"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #6 · Detach Library Path Dependency"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #5 · v1.5.0"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #4 · Feature/compile remote sources"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #3 · v1.4.0"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #2 · Feature/info variable"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "gamza-static PR #1 · Ci actions"
+    kind: "document"
+    url: "https://github.com/Gamzanet/gamza-static/pull/1"
+    private: false
+    checked: "2026-12-31"

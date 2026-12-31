@@ -1,0 +1,23 @@
+id: "tts-comparison"
+title: "음성 합성 성능 비교"
+aliases: []
+type: "problem-solving"
+fields: ["voice", "performance"]
+summary: "학습 시점과 작업자 수, 추론 백엔드를 바꿔 비교하는 실험을 준비했다."
+related: ["korean-tts"]
+records:
+  - title: "학습 에포크 비교"
+    kind: "code"
+    url: "https://github.com/ooMia/korean-tts-kit/blob/eab97f980007b406664802bbda1409e1465b50d5/scripts/compare_epochs.py"
+    private: false
+    checked: "2026-12-31"
+  - title: "작업자 수 비교"
+    kind: "code"
+    url: "https://github.com/ooMia/korean-tts-kit/blob/eab97f980007b406664802bbda1409e1465b50d5/scripts/compare_workers.py"
+    private: false
+    checked: "2026-12-31"
+  - title: "백엔드 벤치마크"
+    kind: "code"
+    url: "https://github.com/ooMia/korean-tts-kit/blob/eab97f980007b406664802bbda1409e1465b50d5/scripts/benchmark_backends.py"
+    private: false
+    checked: "2026-12-31"

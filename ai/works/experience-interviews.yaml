@@ -1,0 +1,73 @@
+id: experience-interviews
+title: "경험 인터뷰와 초안"
+aliases:
+  - "경험 초안"
+  - "FDE-ready"
+  - "질문과 답변"
+  - "Structured 경험"
+type: problem-solving
+fields:
+  - "publishing"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "겪은 일을 질문과 답변으로 끌어내 초안으로 남기는 과정과 그 결과다."
+related:
+  - local-mcp
+  - home-network
+records:
+  - title: "경험 초안 폴더"
+    kind: note
+    url: "https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/experience/drafts"
+    private: true
+    checked: "2026-12-31"
+  - title: "질문과 답변 폴더"
+    kind: note
+    url: "https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/experience/qna"
+    private: true
+    checked: "2026-12-31"
+  - title: "경험 양식과 절차"
+    kind: document
+    url: "ai/playbooks/fde-experience-sync/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "경험 인터뷰와 기여 확인 방식"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281538756fbc355ca5c32"
+    private: true
+    checked: null
+  - title: "FDE 지원 준비 저장소"
+    kind: "document"
+    url: "https://github.com/ooMia/FDE-ready"
+    private: true
+    checked: "2026-12-31"
+  - title: "FDE-ready 안내서"
+    kind: "document"
+    url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "FDE-ready 문서 모음"
+    kind: "document"
+    url: "https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/docs"
+    private: true
+    checked: "2026-12-31"
+  - title: "기술 문답 공개 과정"
+    kind: "document"
+    url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/docs/discussion-workflow.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "TIL PR #63 · docs(ai/playbooks): 프로필 저장소의 경험 양식 2편을 fde-experience-sync로 이관"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/pull/63"
+    private: false
+    checked: "2026-12-31"
+  - title: "FDE-ready PR #4 · refactor: 경험 데이터를 Pkl에서 YAML로 전환"
+    kind: "document"
+    url: "https://github.com/ooMia/FDE-ready/pull/4"
+    private: true
+    checked: "2026-12-31"
+  - title: "FDE 준비 및 적합성 검토 대화"
+    kind: "note"
+    url: "https://chatgpt.com/c/6b35302a-8778-83ec-ae2d-bfcc9d107087"
+    private: true
+    checked: null

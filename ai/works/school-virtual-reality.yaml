@@ -1,0 +1,28 @@
+id: "school-virtual-reality"
+title: "가상현실 과목"
+aliases: ["Virtual_Reality"]
+type: "problem-solving"
+fields: ["coursework"]
+summary: "가상현실 과목 관련 자료와 실습을 기록했다."
+related: []
+records:
+  - title: "과목 자료 폴더"
+    kind: "document"
+    url: "https://github.com/ooMia/2022-2/tree/main/Virtual_Reality"
+    private: true
+    checked: "2026-12-31"
+  - title: "가상현실 수업 노트"
+    kind: "note"
+    url: "https://github.com/ooMia/2022-2/blob/42c089104f17e910a2fde53dd4ec2bc48a267763/Virtual_Reality/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "과목별 자료 저장소"
+    kind: "document"
+    url: "https://github.com/ooMia/2022-2"
+    private: true
+    checked: "2026-12-31"
+  - title: "두 번째 주차 실습 PR #1"
+    kind: "document"
+    url: "https://github.com/ooMia/2022-2/pull/1"
+    private: true
+    checked: "2026-12-31"

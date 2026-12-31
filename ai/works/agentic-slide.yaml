@@ -1,0 +1,13 @@
+id: "agentic-slide"
+title: "Agentic Slide"
+aliases: []
+type: "software"
+fields: ["web", "visualization"]
+summary: "포트폴리오 발표 자료를 편집하고 검토하는 도구를 만들었다."
+related: ["agentic-canvas", "report-publishing"]
+records:
+  - title: "슬라이드 편집기"
+    kind: "code"
+    url: "https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/apps/agentic-slide"
+    private: true
+    checked: "2026-12-31"

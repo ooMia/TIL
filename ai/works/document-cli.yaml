@@ -1,0 +1,43 @@
+id: "document-cli"
+title: "문서 변환 CLI"
+aliases: []
+type: "software"
+fields: ["web", "automation"]
+summary: "문서 변환 명령줄의 인자 해석과 도움말을 Commander로 옮겼다."
+related: ["publishing-platform"]
+records:
+  - title: "oomia.github.io.engine PR #121 · refactor: adopt Commander for document CLI (#120)"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/121"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #120 · refactor: delegate document CLI parsing and Help to Commander"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/120"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #119 · docs: route Engine agents to canonical policy and current CLI sources"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/119"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #118 · docs: route Engine agents to canonical policy and current CLI sources"
+    kind: "decision"
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/118"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #35 · chore: declare intentional CLI dependency bundling"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/35"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #33 · fix: publish complete Engine CLI runtime"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/33"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #31 · ci: publish verified Engine CLI artifact"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/31"
+    private: true
+    checked: "2026-12-31"

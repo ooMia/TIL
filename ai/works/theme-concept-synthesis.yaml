@@ -1,0 +1,23 @@
+id: "theme-concept-synthesis"
+title: "테마와 화면 구성 결합"
+aliases: ["theme-concept-synthesis"]
+type: "problem-solving"
+fields: ["agents"]
+summary: "콘셉트 이미지와 와이어프레임을 바탕으로 화면 테마를 설계하는 절차를 정리했다."
+related: ["ui-ux-standard"]
+records:
+  - title: "실행 절차와 적용 기준"
+    kind: "document"
+    url: "ai/skills/theme-concept-synthesis/SKILL.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #56 · docs(ai/skills): 테마 합성 스킬 v2 — 기본 1사이클·다중 variation·심볼 남용 가드·인터랙티브 UI·Gemini 테스트"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/pull/56"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #55 · docs(ai/skills): 컨셉 이미지·와이어프레임 합성 테마 제작 스킬 추가"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/pull/55"
+    private: false
+    checked: "2026-12-31"

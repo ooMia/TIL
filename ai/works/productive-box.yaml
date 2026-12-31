@@ -1,0 +1,23 @@
+id: "productive-box"
+title: "productive-box"
+aliases: []
+type: "software"
+fields: ["developer-tools"]
+summary: "이전 저장소 목록에 기록된 프로젝트이며 현재 원본을 열 수 없다."
+related: []
+records:
+  - title: "기존 저장소 주소"
+    kind: "code"
+    url: "https://github.com/ooMia/productive-box"
+    private: true
+    checked: null
+  - title: "ooMia PR #2 · Productive box"
+    kind: "document"
+    url: "https://github.com/ooMia/ooMia/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "ooMia PR #1 · Create productive-box.yml"
+    kind: "document"
+    url: "https://github.com/ooMia/ooMia/pull/1"
+    private: false
+    checked: "2026-12-31"

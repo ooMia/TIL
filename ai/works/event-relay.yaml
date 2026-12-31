@@ -1,0 +1,23 @@
+id: "event-relay"
+title: "이슈와 PR 댓글 전달 자동화"
+aliases: ["event-relay"]
+type: "software"
+fields: ["agents"]
+summary: "관련 댓글을 묶어 요약하고 에이전트에 전달하는 도구를 만들었다."
+related: ["bus-connection"]
+records:
+  - title: "실행 절차와 적용 기준"
+    kind: "document"
+    url: "ai/automation/event-relay/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #37 · 🛡️ T3(#30) 배치 가드레일 엔진·정책 변경 기록"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/pull/37"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL 이슈 #30 · [메타 계획/T3] 저빈도 배치 가드레일 설계 (event-relay 정책 변경 기록 포함)"
+    kind: "decision"
+    url: "https://github.com/ooMia/TIL/issues/30"
+    private: false
+    checked: "2026-12-31"

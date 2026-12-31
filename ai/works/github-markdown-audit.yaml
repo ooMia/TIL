@@ -1,0 +1,23 @@
+id: "github-markdown-audit"
+title: "GitHub Markdown 취소선 점검"
+aliases: ["물결표 취소선 검사", "GitHub strikethrough"]
+type: "problem-solving"
+fields: ["github", "documentation"]
+summary: "저장소의 Issue와 PR 본문 및 댓글에서 실제 Markdown 취소선으로 해석된 범위 표기를 조사했다."
+related: ["til-rules"]
+records:
+  - title: "취소선 조사 요청"
+    kind: "note"
+    url: "https://chatgpt.com/dots?id=de9f60b64d9e8ff9fc240155842a8c46e3a9f32fecfb46a0f04d95547b8b9d82~6b321bad374c819f86fbc426f9a40e61&message_id=Sentinel_933f133394b48191a8adedc7e2fe0f7e"
+    private: true
+    checked: null
+  - title: "정기 검사 범위 확대"
+    kind: "note"
+    url: "https://chatgpt.com/dots?id=de9f60b64d9e8ff9fc240155842a8c46e3a9f32fecfb46a0f04d95547b8b9d82~6b321bad374c819f86fbc426f9a40e61&message_id=Sentinel_94c1aba8ab3c8191afe1c604482cc5af"
+    private: true
+    checked: null
+  - title: "대화 기록 위치를 정리한 조사 PR"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/pull/80"
+    private: false
+    checked: "2026-12-31"

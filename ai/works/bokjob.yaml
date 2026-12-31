@@ -1,0 +1,104 @@
+id: bokjob
+title: "BokJob 팀 프로젝트"
+aliases:
+  - "Flask와 Spring 카운터"
+type: software
+fields:
+  - "web"
+summary: "데이터와 Flask, Spring을 함께 쓴 팀 프로젝트의 회고다."
+records:
+  - title: "팀 프로젝트 회고"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281edbc36c5bd7060cd4e"
+    private: true
+    checked: null
+  - title: "project-please-back PR #45 · create nginx"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/45"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #44 · Update docker-compose.yml"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/44"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #43 · 🤖 Refactor : delete unused imports"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/43"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #42 · Dev flask"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/42"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #41 · Dev flask"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/41"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #37 · Delete .idea/workspace.xml"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/37"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #36 · Delete .idea folder"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/36"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #34 · update settings for docker compose"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/34"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #33 · update settings for docker compose"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/33"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #31 · fix: update CI/CD settings"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/31"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #30 · Dev flask"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/30"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #29 · Dev flask"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/29"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #28 · feat: CI/CD - create python-app.yml"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/28"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #27 · Feat/flask/open ai (#26)"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/27"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #26 · Feat/flask/open ai"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/26"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #23 · ✨ Feat : Recommendation"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/23"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #10 · 🐛 Fix : Update data.sql"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/10"
+    private: false
+    checked: "2026-12-31"
+  - title: "project-please-back PR #1 · ✨ Feat: git Convention Tool: Commitizen"
+    kind: "document"
+    url: "https://github.com/KDT-BokJob/project-please-back/pull/1"
+    private: false
+    checked: "2026-12-31"

@@ -1,0 +1,23 @@
+id: "school-design-patterns"
+title: "디자인 패턴 과목"
+aliases: ["Design_Patterns"]
+type: "problem-solving"
+fields: ["coursework"]
+summary: "디자인 패턴 과목 관련 자료와 실습을 기록했다."
+related: []
+records:
+  - title: "과목 자료 폴더"
+    kind: "document"
+    url: "https://github.com/ooMia/2022-2/tree/main/Design_Patterns"
+    private: true
+    checked: "2026-12-31"
+  - title: "두 번째 주차 실습 PR #1"
+    kind: "document"
+    url: "https://github.com/ooMia/2022-2/pull/1"
+    private: true
+    checked: "2026-12-31"
+  - title: "패턴별 실습 코드"
+    kind: "code"
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Design_Patterns/src"
+    private: true
+    checked: "2026-12-31"

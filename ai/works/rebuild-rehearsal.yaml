@@ -1,0 +1,23 @@
+id: "rebuild-rehearsal"
+title: "실행 환경 재구축 리허설"
+aliases: ["rebuild-rehearsal"]
+type: "problem-solving"
+fields: ["infra"]
+summary: "문서와 코드에서 실행 환경을 다시 구축하는 과정을 점검했다."
+related: []
+records:
+  - title: "구성 및 실행 가이드"
+    kind: "document"
+    url: "ai/playbooks/rebuild-rehearsal/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #39 · ai/playbooks: 0→1 재건 리허설 단일 진입점과 체크리스트·테스트 추가 (T5 #32)"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/pull/39"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL 이슈 #32 · [메타 계획/T5] 단일 소스 재건 리허설 설계 (0→1 Python 단일 진입점)"
+    kind: "decision"
+    url: "https://github.com/ooMia/TIL/issues/32"
+    private: false
+    checked: "2026-12-31"

@@ -1,0 +1,147 @@
+id: avatar-kit
+title: "아바타를 움직이는 계산 부품"
+aliases:
+  - "VRM"
+  - "립싱크"
+  - "가상 아바타"
+  - "Control Core"
+type: software
+fields:
+  - "voice"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "입력된 자세를 용수철처럼 부드럽게 따라가게 하고, 모델 파일의 라이선스를 검사해 고지를 만든다."
+related:
+  - korean-tts
+records:
+  - title: "avatar-kit 저장소"
+    kind: code
+    url: "https://github.com/ooMia/avatar-kit"
+    private: false
+    checked: "2026-12-31"
+  - title: "아바타 제작 절차"
+    kind: document
+    url: "ai/playbooks/avatar-vrm-tts/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit 안내서"
+    kind: "document"
+    url: "https://github.com/ooMia/avatar-kit/blob/ae1d71fb81ec42e756a203c3b3254f690e925211/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #78 · docs(ai/playbooks): 아바타 에셋 매니페스트 예시를 avatar-kit 검사기 형식에 맞춤"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/pull/78"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #68 · docs(ai): INDEX 음성 절에 아바타 Control Core 색인 행 추가"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/pull/68"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #67 · docs(ai/playbooks): avatar-vrm-tts 예시 매니페스트를 크레딧 분기 계약에 맞춤"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/pull/67"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #66 · docs(ai/playbooks): avatar-vrm-tts Control Core 계약 — AvatarControlFrame·CPU 스프링-댐퍼·Mock 게이트"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/pull/66"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #65 · docs(ai/playbooks): avatar-vrm-tts — VRM 코드 중심 파이프라인·TTS 립싱크 로드맵"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/pull/65"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit PR #17 · S3-2: VRM 모델을 화면에 그리고 5모음과 머리 움직임을 연결"
+    kind: "document"
+    url: "https://github.com/ooMia/avatar-kit/pull/17"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit 이슈 #16 · 보강(나중에): 목·가슴 한계와 긴 공백 제한을 핵심 계약 목록에 추가"
+    kind: "decision"
+    url: "https://github.com/ooMia/avatar-kit/issues/16"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit PR #15 · S2 보강: 라이선스를 모르는 에셋이 앱에 들어가지 못하게 함"
+    kind: "document"
+    url: "https://github.com/ooMia/avatar-kit/pull/15"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit PR #14 · S3-1: 라이선스 검사를 통과해야 앱이 빌드되게 함"
+    kind: "document"
+    url: "https://github.com/ooMia/avatar-kit/pull/14"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit PR #13 · S3-1: 라이선스 검사를 통과해야 앱이 빌드되게 함"
+    kind: "document"
+    url: "https://github.com/ooMia/avatar-kit/pull/13"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit PR #12 · S2: 에셋 라이선스를 검사하고 고지 파일을 만듦"
+    kind: "document"
+    url: "https://github.com/ooMia/avatar-kit/pull/12"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit PR #11 · PR마다 핵심 계약과 새 테스트의 Red를 확인하는 CI 검사 추가"
+    kind: "document"
+    url: "https://github.com/ooMia/avatar-kit/pull/11"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit PR #10 · PR마다 테스트가 고장을 잡는지 확인하는 CI 검사 추가"
+    kind: "document"
+    url: "https://github.com/ooMia/avatar-kit/pull/10"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit 이슈 #9 · PR 검증 정책: 세 조사의 공통점, 의견 충돌, 선택할 것"
+    kind: "decision"
+    url: "https://github.com/ooMia/avatar-kit/issues/9"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit PR #8 · PR 검증 정책과 템플릿 추가"
+    kind: "document"
+    url: "https://github.com/ooMia/avatar-kit/pull/8"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit PR #7 · S1: AvatarControlFrame과 고정 스텝 CPU 제어 코어"
+    kind: "document"
+    url: "https://github.com/ooMia/avatar-kit/pull/7"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit 이슈 #6 · S5 · Blender 헤드리스 CLI와 GPL 경계"
+    kind: "decision"
+    url: "https://github.com/ooMia/avatar-kit/issues/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit 이슈 #5 · S4 · korean-tts-kit BFF/CORS와 발화 취소"
+    kind: "decision"
+    url: "https://github.com/ooMia/avatar-kit/issues/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit 이슈 #4 · S3 · VRM 뷰어와 5모음 립싱크"
+    kind: "decision"
+    url: "https://github.com/ooMia/avatar-kit/issues/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit 이슈 #3 · S2 · 에셋 SBOM 검증과 NOTICE 생성"
+    kind: "decision"
+    url: "https://github.com/ooMia/avatar-kit/issues/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit 이슈 #2 · S1 · AvatarControlFrame과 CPU 스프링-댐퍼"
+    kind: "decision"
+    url: "https://github.com/ooMia/avatar-kit/issues/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "avatar-kit 이슈 #1 · AVT-01: VRM 가상 아바타 ↔ korean-tts-kit 연동 MVP"
+    kind: "decision"
+    url: "https://github.com/ooMia/avatar-kit/issues/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "MVP 분해·PR 검증·라이선스 검토"
+    kind: "note"
+    url: "https://chatgpt.com/c/6b348cc0-5280-83ec-bb22-b0742e3820b9"
+    private: true
+    checked: null

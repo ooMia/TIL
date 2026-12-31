@@ -1,0 +1,48 @@
+id: "pr-verification-policy"
+title: "PR 검증 정책과 변이 테스트"
+aliases: ["Red–Green", "mutation testing", "contracts"]
+type: "problem-solving"
+fields: ["testing", "ci"]
+summary: "PR 검증에서 핵심 계약의 실패 증거와 경고용 변이 테스트의 정책을 비교하고 검토했다."
+related: ["avatar-kit"]
+records:
+  - title: "PR 검증 정책 및 구현 검토 대화"
+    kind: "note"
+    url: "https://chatgpt.com/c/6b348cc0-5280-83ec-bb22-b0742e3820b9"
+    private: true
+    checked: null
+  - title: "PR 검증 정책 결정"
+    kind: "decision"
+    url: "https://github.com/ooMia/avatar-kit/issues/9"
+    private: false
+    checked: "2026-12-31"
+  - title: "CI 구현"
+    kind: "code"
+    url: "https://github.com/ooMia/avatar-kit/pull/10"
+    private: false
+    checked: "2026-12-31"
+  - title: "openrouter-reviewer 플레이북"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/tree/main/ai/playbooks/openrouter-reviewer"
+    private: false
+    checked: "2026-12-31"
+  - title: "evidence-led-review-handoff 스킬"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/tree/main/ai/skills/evidence-led-review-handoff"
+    private: false
+    checked: "2026-12-31"
+  - title: "review-feedback-calibration 스킬"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/tree/main/ai/skills/review-feedback-calibration"
+    private: false
+    checked: "2026-12-31"
+  - title: "PR 검증 정책과 템플릿 추가"
+    kind: "decision"
+    url: "https://github.com/ooMia/avatar-kit/pull/8"
+    private: false
+    checked: "2026-12-31"
+  - title: "리뷰 피드백 검토 기준"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/blob/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/skills/review-feedback-calibration/SKILL.md"
+    private: false
+    checked: "2026-12-31"

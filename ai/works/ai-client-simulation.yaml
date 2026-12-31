@@ -1,0 +1,36 @@
+id: ai-client-simulation
+title: "모두의 AI 의뢰인 시뮬레이션"
+aliases:
+  - "fde-clients"
+  - "에이닷올"
+  - "이음큐브"
+  - "톡톡박사"
+  - "MODUAI"
+type: problem-solving
+fields:
+  - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "AI 서비스 세 가지를 도움이 필요한 의뢰인으로 삼아 문제와 초안, 반응을 시험하는 기록이다."
+records:
+  - title: "서비스와 의뢰인 초안"
+    kind: document
+    url: "ai/fde-clients/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "의뢰인 사례"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/tree/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/fde-clients/clients"
+    private: false
+    checked: "2026-12-31"
+  - title: "서비스별 시나리오"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/tree/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/fde-clients/services"
+    private: false
+    checked: "2026-12-31"
+  - title: "시뮬레이션 예시 데이터"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/tree/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/fde-clients/fixtures"
+    private: false
+    checked: "2026-12-31"

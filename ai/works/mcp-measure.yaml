@@ -1,0 +1,38 @@
+id: "mcp-measure"
+title: "MCP 성능 측정"
+aliases: []
+type: "problem-solving"
+fields: ["mcp", "performance"]
+summary: "도구 동시 실행과 서버 기동 비용을 실험하고 측정 결과를 기록했다."
+related: ["local-mcp", "hmr"]
+records:
+  - title: "utility-mcp 이슈 #12 · [A05-REUSE] ASV 증거 검증 리팩토링 — 기존 라이브러리 재사용 및 선택적 패키지 PoC"
+    kind: "decision"
+    url: "https://github.com/ooMia/utility-mcp/issues/12"
+    private: false
+    checked: "2026-12-31"
+  - title: "utility-mcp 이슈 #6 · [LAB-P03.3] 서버 재시작 이후 ASV JSONL opt-in 실행 및 증거 보존 검증"
+    kind: "decision"
+    url: "https://github.com/ooMia/utility-mcp/issues/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "utility-mcp PR #5 · lab: RF-01-CONC-P01 tool-aware concurrency experiment"
+    kind: "document"
+    url: "https://github.com/ooMia/utility-mcp/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "utility-mcp PR #4 · feat: add fixed measurement ASV smoke job"
+    kind: "document"
+    url: "https://github.com/ooMia/utility-mcp/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "utility-mcp PR #3 · docs: add measurement comparison guide"
+    kind: "document"
+    url: "https://github.com/ooMia/utility-mcp/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "utility-mcp PR #2 · feat: consolidate measurement middleware, ASV tooling, and structural verification"
+    kind: "document"
+    url: "https://github.com/ooMia/utility-mcp/pull/2"
+    private: false
+    checked: "2026-12-31"

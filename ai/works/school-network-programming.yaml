@@ -1,0 +1,28 @@
+id: "school-network-programming"
+title: "네트워크 프로그래밍 과목"
+aliases: ["Network_Programming"]
+type: "problem-solving"
+fields: ["coursework"]
+summary: "네트워크 프로그래밍 과목 관련 자료와 실습을 기록했다."
+related: []
+records:
+  - title: "과목 자료 폴더"
+    kind: "document"
+    url: "https://github.com/ooMia/2022-2/tree/main/Network_Programming"
+    private: true
+    checked: "2026-12-31"
+  - title: "두 번째 주차 실습 PR #2"
+    kind: "document"
+    url: "https://github.com/ooMia/2022-2/pull/2"
+    private: true
+    checked: "2026-12-31"
+  - title: "Java 네트워크 실습"
+    kind: "code"
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Network_Programming/NetP07-java"
+    private: true
+    checked: "2026-12-31"
+  - title: "Windows 네트워크 실습"
+    kind: "code"
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Network_Programming/NetP06-Win"
+    private: true
+    checked: "2026-12-31"

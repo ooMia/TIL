@@ -1,0 +1,40 @@
+id: experience-timeline
+title: "경험 타임라인"
+aliases:
+  - "타임라인 페이지"
+type: software
+fields:
+  - "publishing"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "지난 경험과 PDF를 세로로 넘겨 보며 관리하는 화면이다."
+related:
+  - report-publishing
+  - upside-academy
+records:
+  - title: "타임라인 화면 PR"
+    kind: code
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/45"
+    private: true
+    checked: "2026-12-31"
+  - title: "타임라인 기록과 PDF PR"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/85"
+    private: true
+    checked: "2026-12-31"
+  - title: "사이트 연결 PR"
+    kind: code
+    url: "https://github.com/ooMia/oomia.github.io/pull/119"
+    private: false
+    checked: null
+  - title: "경험과 PDF 추가 안내"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/docs/timeline-guide.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "경험별 데이터 형식"
+    kind: "document"
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/docs/schemas/timeline-entry.schema.json"
+    private: true
+    checked: "2026-12-31"

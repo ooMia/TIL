@@ -1,0 +1,36 @@
+id: wearos-navigation
+title: "시각장애인용 손목시계 길 안내"
+aliases:
+  - "WearOS 내비게이션"
+  - "캡스톤디자인"
+  - "졸업 작품"
+type: software
+fields:
+  - "mobile"
+summary: "스마트워치로 길을 안내하는 대학 캡스톤디자인 팀 프로젝트다."
+records:
+  - title: "안내와 팀 저장소 주소"
+    kind: code
+    url: "https://github.com/ooMia/WearOS-Navi"
+    private: false
+    checked: "2026-12-31"
+  - title: "WearOS-Navi 안내서"
+    kind: "document"
+    url: "https://github.com/ooMia/WearOS-Navi/blob/01cbded6c4e0ced6e665502ef3aa5afd49739fa6/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "캡스톤 최종 결과물과 보고서"
+    kind: "document"
+    url: "https://github.com/ooMia/school-projects/tree/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%BA%A1%EC%8A%A4%ED%86%A4%EB%94%94%EC%9E%90%EC%9D%B8"
+    private: true
+    checked: "2026-12-31"
+  - title: "워치 앱 팀 저장소"
+    kind: "code"
+    url: "https://github.com/zbti84/wearosnavi"
+    private: true
+    checked: null
+  - title: "MQTT 팀 저장소"
+    kind: "code"
+    url: "https://github.com/zbti84/mqtt"
+    private: true
+    checked: null

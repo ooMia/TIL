@@ -1,0 +1,18 @@
+id: "ops-plugin"
+title: "운영용 Nushell 플러그인"
+aliases: []
+type: "software"
+fields: ["rust", "nushell"]
+summary: "여러 운영체제에서 비밀값을 관리하는 Nushell 플러그인을 개발했다."
+related: ["ops-infra", "secret-migration"]
+records:
+  - title: "nu_plugin_ops_secret 코드"
+    kind: "code"
+    url: "https://github.com/ooMia/ops-infra/tree/8117391856be36a60ebf219bcb478e091be3209d/plugins/nu_plugin_ops_secret"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra PR #18 · 🔐 feat(nu-plugin): nu_plugin_ops_secret — 3-OS Rust 시크릿 플러그인(DPAPI · Keychain · Secret Service + AES-GCM)"
+    kind: "document"
+    url: "https://github.com/ooMia/ops-infra/pull/18"
+    private: true
+    checked: "2026-12-31"

@@ -1,0 +1,19 @@
+id: "javascript-counter"
+title: "[JavaScript] simple Counter"
+aliases: []
+type: "problem-solving"
+fields: ["technical-writing"]
+summary: "[JavaScript] simple Counter에 관한 글을 작성했다."
+related: []
+period: {start: "2023-07", end: "2023-07"}
+records:
+  - title: "[JavaScript] simple Counter"
+    kind: "article"
+    url: "https://spems.tistory.com/entry/JavaScript-simpleCounter"
+    private: false
+    checked: "2026-12-31"
+  - title: "카운터 HTML 예제"
+    kind: "code"
+    url: "https://github.com/ooMia/prac/blob/709e9bb75cd610c53f4f9dacf9cd22d401006389/jsPrac/counter.html"
+    private: true
+    checked: "2026-12-31"

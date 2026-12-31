@@ -1,0 +1,33 @@
+id: "paired-script-env-alias"
+title: "셸별 스크립트와 환경 변수 별칭 관리"
+aliases: ["paired-script-env-alias"]
+type: "problem-solving"
+fields: ["infra"]
+summary: "셸이 달라도 같은 환경 변수 별칭을 쓰기 위한 스크립트 작성 규칙을 정리했다."
+related: []
+records:
+  - title: "구성 및 실행 가이드"
+    kind: "document"
+    url: "ai/playbooks/paired-script-env-alias/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #48 · docs(ai): Paired Script·크로스 셸 환경변수 Alias 플레이북 환류"
+    kind: "document"
+    url: "https://github.com/ooMia/TIL/pull/48"
+    private: false
+    checked: "2026-12-31"
+  - title: "ops-infra PR #16 · feat(env-alias): 환경변수 Alias 표준·크로스 셸 Paired Script(setup↔verify)·기존 스크립트 연동"
+    kind: "document"
+    url: "https://github.com/ooMia/ops-infra/pull/16"
+    private: true
+    checked: "2026-12-31"
+  - title: "PowerShell 별칭 설정"
+    kind: "code"
+    url: "https://github.com/ooMia/ops-infra/blob/8117391856be36a60ebf219bcb478e091be3209d/scripts/setup-aliases.ps1"
+    private: true
+    checked: "2026-12-31"
+  - title: "셸 별칭 설정"
+    kind: "code"
+    url: "https://github.com/ooMia/ops-infra/blob/8117391856be36a60ebf219bcb478e091be3209d/scripts/setup-aliases.sh"
+    private: true
+    checked: "2026-12-31"

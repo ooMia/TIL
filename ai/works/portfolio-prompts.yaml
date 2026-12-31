@@ -1,0 +1,48 @@
+id: "portfolio-prompts"
+title: "포트폴리오 제작 프롬프트"
+aliases: []
+type: "problem-solving"
+fields: ["ai", "design"]
+summary: "포트폴리오 원고부터 시각화 탐색까지 단계별 작업 요청을 문서로 보관했다."
+related: ["agentic-slide", "report-publishing"]
+records:
+  - title: "원본 요청과 후속 작업 기록"
+    kind: "document"
+    url: "https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/docs/portfolio-artifacts/prompts"
+    private: true
+    checked: "2026-12-31"
+  - title: "p00 original script"
+    kind: "note"
+    url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/docs/portfolio-artifacts/prompts/p00-original-script.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "p01 agentic slide extension"
+    kind: "note"
+    url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/docs/portfolio-artifacts/prompts/p01-agentic-slide-extension.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "p02 independent runtime"
+    kind: "note"
+    url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/docs/portfolio-artifacts/prompts/p02-independent-runtime.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "p03 handoff supplement"
+    kind: "note"
+    url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/docs/portfolio-artifacts/prompts/p03-handoff-supplement.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "p04 html first composition"
+    kind: "note"
+    url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/docs/portfolio-artifacts/prompts/p04-html-first-composition.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "p05 canvas v1 review"
+    kind: "note"
+    url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/docs/portfolio-artifacts/prompts/p05-canvas-v1-review.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "p06 visual exploration"
+    kind: "note"
+    url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/docs/portfolio-artifacts/prompts/p06-visual-exploration.md"
+    private: true
+    checked: "2026-12-31"

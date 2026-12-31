@@ -1,0 +1,81 @@
+id: react-study
+title: "장마다 화면으로 옮긴 React 공부"
+aliases:
+  - "fluent-react"
+  - "전문가를 위한 리액트"
+  - "Next.js 틀"
+type: problem-solving
+fields:
+  - "web"
+period:
+  start: "2025-02"
+  end: "2025-03"
+summary: "전문가를 위한 리액트를 읽으며 장마다 예제 화면과 테스트를 만들고 웹에 배포했다."
+related:
+  - book-reviews
+records:
+  - title: "React 공부 저장소"
+    kind: code
+    url: "https://github.com/ooMia/fluent-react"
+    private: false
+    checked: "2026-12-31"
+  - title: "Next.js 틀 저장소"
+    kind: code
+    url: "https://github.com/ooMia/next-template"
+    private: false
+    checked: "2026-12-31"
+  - title: "리액트 공부 계획"
+    kind: article
+    url: "https://velog.io/@oomia/%EC%A0%84%EB%AC%B8%EA%B0%80%EB%A5%BC-%EC%9C%84%ED%95%9C-%EB%A6%AC%EC%95%A1%ED%8A%B8-%EA%B3%84%ED%9A%8D"
+    private: false
+    checked: null
+  - title: "리액트 심화 학습과 서평"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281019edeef57443406e2"
+    private: true
+    checked: null
+  - title: "[서평] 전문가를 위한 리액트"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EC%84%9C%ED%8F%89-%EC%A0%84%EB%AC%B8%EA%B0%80%EB%A5%BC-%EC%9C%84%ED%95%9C-%EB%A6%AC%EC%95%A1%ED%8A%B8"
+    private: false
+    checked: null
+  - title: "fluent-react 안내서"
+    kind: "document"
+    url: "https://github.com/ooMia/fluent-react/blob/d58ddd0645c7daefc678e067bce82254c0f56a82/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "next-template 안내서"
+    kind: "document"
+    url: "https://github.com/ooMia/next-template/blob/59e4b2048f854408b61703ad54e4b8b263e42209/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "fluent-react PR #6 · ✨ Feat : chapter 5-1 React.memo"
+    kind: "document"
+    url: "https://github.com/ooMia/fluent-react/pull/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "fluent-react PR #5 · ✨ Feat : chapter 4"
+    kind: "document"
+    url: "https://github.com/ooMia/fluent-react/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "fluent-react PR #4 · ✨ Feat : chapter 3"
+    kind: "document"
+    url: "https://github.com/ooMia/fluent-react/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "fluent-react PR #3 · Base source"
+    kind: "document"
+    url: "https://github.com/ooMia/fluent-react/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "fluent-react PR #2 · Create nextjs.yml"
+    kind: "document"
+    url: "https://github.com/ooMia/fluent-react/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "fluent-react PR #1 · Feature/2 jsx"
+    kind: "document"
+    url: "https://github.com/ooMia/fluent-react/pull/1"
+    private: false
+    checked: "2026-12-31"
