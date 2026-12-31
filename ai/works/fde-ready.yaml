@@ -1,0 +1,13 @@
+id: fde-ready
+title: FDE-ready
+aliases: [FDE-ready]
+type: software
+fields: [career, automation, python, mcp]
+summary: WSL 환경에서 fde-sync CLI로 공용 템플릿과 GitHub Discussion(Experiences, QnA)을 로컬 동기화·색인하고 LOCAL-DEV-MCP-WSL과 연동하는 FDE 준비 저장소다.
+related: [fde-portfolio-standard, fde-profile-poc, canvas-core-mcp]
+records:
+  - title: GitHub 비공개 저장소 ooMia/FDE-ready
+    kind: code
+    url: https://github.com/ooMia/FDE-ready
+    private: true
+    checked: 2026-12-31
