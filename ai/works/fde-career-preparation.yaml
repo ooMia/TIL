@@ -1,0 +1,14 @@
+id: fde-career-preparation
+title: FDE Career Preparation 체크리스트
+aliases: [fde-career-preparation.md]
+type: problem-solving
+fields: [career, fde, documentation]
+period: { start: 2026-11, end: 2026-11 }
+summary: 신입 FDE 지원을 위한 내부 준비·진단 체크리스트(v0.2.0, 경험 발굴·책임 체인·증거 전환)를 정리한 비밀 Gist다.
+related: [fde-portfolio-standard, user-profiling-resume]
+records:
+  - title: Secret Gist: fde-career-preparation.md
+    kind: document
+    url: https://gist.github.com/ooMia/ae4db5581c7ee9fcbb85e615b6c7e485
+    private: true
+    checked: 2026-12-31
