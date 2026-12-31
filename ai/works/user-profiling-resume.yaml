@@ -1,0 +1,14 @@
+id: user-profiling-resume
+title: 사용자 프로파일링 JSON 통합 및 2026-11 이력서 초안
+aliases: [user_profile.json, 2026-11 이력서 초안]
+type: problem-solving
+fields: [career, documentation]
+period: { start: 2026-11, end: 2026-11 }
+summary: 이력서 초안, 연대기, 운영 사이트, 대화·메모리 기록을 중복 없이 user_profile.json으로 통합했다.
+related: [fde-portfolio-standard, fde-profile-poc, resume-writing-notes]
+records:
+  - title: 사용자 프로파일링 및 이력서 최적화 대화 기록 (Gemini)
+    kind: document
+    url: null
+    private: true
+    checked: 2026-12-31
