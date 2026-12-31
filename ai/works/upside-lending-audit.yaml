@@ -1,0 +1,14 @@
+id: upside-lending-audit
+title: Upside Lending 보안 감사 과제
+aliases: [Upside_Lending_Audit]
+type: problem-solving
+fields: [web3, security, audit, solidity]
+period: { start: 2024-09, end: 2024-09 }
+summary: 동료들이 작성한 Upside_Lending_solidity 컨트랙트들을 모아 심각도별(Critical~Informational) 공통·개별 취약점을 정리한 보안 감사 저장소다.
+related: [upside-academy, lending-contract]
+records:
+  - title: GitHub 비공개 아카이브 저장소 ooMia/Upside_Lending_Audit
+    kind: document
+    url: https://github.com/ooMia/Upside_Lending_Audit
+    private: true
+    checked: 2026-12-31
