@@ -13,7 +13,7 @@ context: [personal, solo]
 period:
   start: "2025-06"
   end: "2026-08"
-summary: "방송 사이트에서 시청자 목록을 모으고 채팅을 붙여넣고 영상을 다루는 브라우저 스크립트다."
+summary: "라이브 방송을 시청할 때 겪은 불편을 줄이기 위해 시청자 목록과 채팅, 영상 재생을 다루는 브라우저 스크립트를 사용하고 개선했다."
 records:
   - title: "시청자 목록 모으기"
     kind: code

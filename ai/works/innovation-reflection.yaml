@@ -9,7 +9,7 @@ context: [personal, solo]
 period:
   start: "2026-05"
   end: "2026-05"
-summary: "기술이 빠르게 바뀌는 시기에 필요한 태도에 관해 썼다."
+summary: "구독 비용과 플랫폼 의존을 돌아보고 오픈소스와 로컬 언어 모델을 직접 시험하는 이유를 썼다."
 related:
   - local-llm-calculator
   - study-notes

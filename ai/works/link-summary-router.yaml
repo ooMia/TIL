@@ -13,7 +13,7 @@ context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "글 속 외부 링크의 세 줄 요약을 한 서비스에 묶지 않고, 한도에 걸리면 다음 무료 모델로 넘어가게 했다."
+summary: "외부 요약 서비스의 이용 연장이 지연된 뒤 한 서비스에 의존하지 않도록 사용 한도에 따라 다른 모델로 전환하는 구조를 선택했다."
 related:
   - publishing-platform
   - snapshot-essays

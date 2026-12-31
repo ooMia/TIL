@@ -11,11 +11,11 @@ domain: [backend, mobile]
 tech: [java, spring, rabbitmq]
 problem: [connect]
 context: [bootcamp, team]
-role: "웹소켓 서버의 기획부터 배포까지"
+role: "웹소켓 서버 담당, 통신 구조 구상과 클라이언트 연동 지원"
 period:
   start: "2024-01"
   end: "2024-01"
-summary: "5인 팀에서 React Native 앱과 Spring 서버 사이에 RabbitMQ로 STOMP와 AMQP 메시지를 중개하는 웹소켓 서버의 기획부터 배포까지 맡았다."
+summary: "시놀 팀에서 React Native 앱과 Spring 서버 사이에 RabbitMQ로 메시지를 전달하며 통신 규격의 호환 문제를 다룬 과정을 정리했다."
 related:
   - sinor-si-project
   - asac-projects

@@ -10,11 +10,11 @@ domain: [backend]
 tech: [java, spring, redis, mysql, docker]
 problem: [automate]
 context: [bootcamp, team]
-role: "캐시 서버의 초기 구조와 보관 시간 버전 관리 설계"
+role: "캐시 무효화 방식 제안과 설계 검토, 최종 구현은 팀원 담당"
 period:
   start: "2024-01"
   end: "2024-01"
-summary: "Redis 캐시의 초기 구조와 보관 시간을 운영 중에 바꾸는 버전 관리 방식을 설계해 같은 요청의 응답 시간을 1,475ms에서 39ms로 줄였다."
+summary: "캐시 유효시간이 바뀌면 새 버전의 키로 조회하고 이전 데이터는 만료와 메모리 관리 정책에 맡기는 팀 설계를 회고했다."
 related:
   - sinor-si-project
   - asac-projects
@@ -52,5 +52,20 @@ records:
   - title: "작업 색인 보충 자료"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/caching-proxy-retro.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "캐시를 일괄 삭제하는 비용과 대안"
+    kind: decision
+    url: "https://softsquared.notion.site/42ee758c3d374513a26d3ee0d959e136"
+    private: false
+    checked: "2026-12-31"
+  - title: "캐시 API 2차 설계 손그림"
+    kind: decision
+    url: "https://softsquared.notion.site/9f856dff61ab4a1882187ca39e44f8fd"
+    private: false
+    checked: "2026-12-31"
+  - title: "Redis 메모리 상한과 퇴거 정책"
+    kind: code
+    url: "https://github.com/ooMia/sinor-si-project/blob/09940db01534bd420c46f97a1bb0094d260e89e3/redis.conf#L4-L5"
     private: true
     checked: "2026-12-31"

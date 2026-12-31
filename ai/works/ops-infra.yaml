@@ -8,7 +8,7 @@ context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "서비스 배포 구성과 인프라 검증 도구를 관리했다."
+summary: "운영체제마다 달라지는 명령 때문에 설정이 실패하자 오류 사례를 모아 실행 전에 잘못된 명령을 찾는 검사를 도입했다."
 related:
   - one-gateway
 records:

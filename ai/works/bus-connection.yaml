@@ -12,7 +12,7 @@ problem: [diagnose]
 context: [personal, solo]
 period:
   start: "2026-12"
-summary: "한 사람의 요청을 거절한 뒤 다른 사람의 요청까지 실패하던 원인을 찾아 서버와 프록시를 함께 고쳤다."
+summary: "한 요청을 거절한 뒤 다른 요청도 실패하던 문제와 서버·프록시의 수정 내역을 기록했다."
 related:
   - one-gateway
   - dependency-audit

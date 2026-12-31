@@ -11,7 +11,7 @@ context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "GCP VM 한 대에 OpenBao·Pocket ID·Caddy·cloudflared·llm-router·agent-bus를 올려 공개 HTTPS 4개 도메인으로 개통했다."
+summary: "개인 PC를 꺼도 백그라운드 작업을 이어갈 수 있도록 추가 서버 없이 보안과 도구 서비스를 클라우드 인스턴스 한 대에 배치했다."
 related:
   - secret-migration
   - ops-infra

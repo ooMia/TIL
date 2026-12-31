@@ -10,7 +10,7 @@ context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "지난 경험과 PDF를 세로로 넘겨 보며 관리하는 화면이다."
+summary: "경험과 PDF를 세로로 넘기는 화면을 스케치하고 생성형 AI를 활용해 시안을 발전시켰다."
 related:
   - report-publishing
   - upside-academy

@@ -9,12 +9,12 @@ domain: [mobile]
 tech: [android, java]
 problem: [connect]
 context: [class, team]
-role: "경로 이탈 경고와 안전 경로 탐색"
+role: "안전 경로 탐색 담당, 경로 이탈 경고는 아이디어와 요구사항 제안"
 award: "교내 캡스톤디자인 장려상"
 period:
   start: "2022-02"
   end: "2022-06"
-summary: "시각장애인에게 진동과 음성으로 길을 안내하는 스마트워치 앱에서 경로 이탈 경고와 안전 경로 탐색을 맡아 교내 캡스톤디자인 장려상을 받았다."
+summary: "시각장애인에게 진동과 음성으로 길을 안내하는 워치 앱에서 안전 경로를 탐색하고 경로 이탈 경고 기능을 제안했다."
 records:
   - title: "안내와 팀 저장소 주소"
     kind: code

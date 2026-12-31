@@ -11,7 +11,7 @@ context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "작업별로 코드와 글, 결정 기록을 찾는 색인과 형식 검사 도구를 정리했다."
+summary: "흩어진 코드와 글을 작업별로 찾기 위해 공개 여부와 확인 상태를 구분하는 색인 기준을 정했다."
 related:
   - til-rules
   - conversation-archive

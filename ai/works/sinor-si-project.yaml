@@ -6,13 +6,13 @@ aliases:
 form: service
 domain: [backend, web]
 tech: [spring, redis, rabbitmq, docker]
-problem: [connect]
+problem: [connect, organize]
 context: [bootcamp, team]
-role: "Redis 캐시 설계와 RabbitMQ 기반 웹소켓 통신 구현"
+role: "작업 공유 방식 주도, 캐시 구조 제안과 웹소켓 연동 지원"
 period:
   start: "2023-11"
   end: "2024-04"
-summary: "시놀 프로젝트에서 Redis 캐시를 설계하고 RabbitMQ 기반 웹소켓 통신을 구현했으며 팀 작업이 끝난 뒤에도 인증과 서비스 경계를 다듬었다."
+summary: "시놀 팀에서 시간 단위로 진행 상황을 공유하는 방식을 설계하고, 캐시를 일괄 삭제하는 부담을 줄일 방안을 제안해 팀의 최종 설계에 반영했다."
 related:
   - websocket-server-retro
   - caching-proxy-retro
@@ -52,4 +52,14 @@ records:
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/sinor-si-project.yaml"
     private: true
+    checked: "2026-12-31"
+  - title: "작업 세션과 회의 방식을 바꾼 과정"
+    kind: decision
+    url: "https://softsquared.notion.site/1a9c58afd13d41e19ca9902347757ab3"
+    private: false
+    checked: "2026-12-31"
+  - title: "기업 문의와 답변을 공유하는 팀 규칙"
+    kind: decision
+    url: "https://softsquared.notion.site/83f245d0d1f4420a91cd100ecce3a3a4"
+    private: false
     checked: "2026-12-31"

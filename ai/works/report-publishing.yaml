@@ -14,7 +14,7 @@ context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "공개한 연말 보고서의 틀린 그래프를 새 판으로 고치고, 새 판이 배포되지 않던 조건까지 바로잡았다."
+summary: "연말 보고서의 그래프 정정과 새 판이 배포되지 않던 조건을 수정한 이력을 정리했다."
 related:
   - publishing-platform
   - canvas-board

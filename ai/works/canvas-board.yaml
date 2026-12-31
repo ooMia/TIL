@@ -16,7 +16,7 @@ context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "자유롭게 그린 그림 하나를 고치면 슬라이드, PDF, 발표용 웹 문서가 같은 원본에서 나오게 했다."
+summary: "보드의 프레임을 슬라이드로 옮기고 같은 원본에서 PDF와 웹 발표 자료를 만들 수 있도록 작업 방식을 바꿨다."
 related:
   - report-publishing
   - snapshot-essays

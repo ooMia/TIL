@@ -8,7 +8,7 @@ context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "도구 목록을 실행 중에 교체할 때의 호출 비용과 제품 적용 조건을 조사했다."
+summary: "에이전트가 쓰는 도구를 개발하면서 실행 중 도구 목록을 교체할 때의 비용을 검토하고 기능과 인자별로 범위를 좁힌 후속 실험을 제안했다."
 related:
   - local-mcp
   - mcp-measure

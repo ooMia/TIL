@@ -8,7 +8,7 @@ context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "관련 댓글을 묶어 요약하고 에이전트에 전달하는 도구를 만들었다."
+summary: "이슈와 PR 댓글을 묶어 전달하는 방식을 시험했으나 반복 요청과 토큰 사용 부담을 고려해 실제 전송은 시작하지 않았다."
 related:
   - bus-connection
 records:

@@ -7,7 +7,7 @@ context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "Tailscale 사용자 공간 SSH 연결에 필요한 설정과 확인 절차를 문서화했다."
+summary: "접속 키가 화면에 노출되지 않도록 요구하고 Tailscale 사용자 공간에서 SSH로 연결하는 절차를 정리했다."
 related:
   - one-gateway
   - ops-infra

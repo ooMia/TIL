@@ -1,6 +1,6 @@
 # ai/records/by-problem — 문제별
 
-[← ai/RECORDS.md](../RECORDS.md) · 작업 227개, 나온 자리 281곳. 문제(`problem`)마다 묶었다. 값이 여럿인 작업은 그 값마다 나온다.
+[← ai/RECORDS.md](../RECORDS.md) · 작업 227개, 나온 자리 282곳. 문제(`problem`)마다 묶었다. 값이 여럿인 작업은 그 값마다 나온다.
 
 > 이 파일은 [`ai/works/`](../works/README.md)의 작업 파일에서 `python3 ai/scripts/works.py build` 가 만든다. 직접 고치지 않는다.
 
@@ -102,7 +102,7 @@
 - [매일 문서 정합성 환류](../works/til-docs-consistency.yaml): 도구, 기록과 문서, AI 에이전트, GitHub Actions, 2026-12
 - [GCP 압축 파일 전송 도구](../works/transfer.yaml): 도구, 서버와 네트워크, Nushell, Docker, Google Cloud, 2026-12
 
-## 흩어진 것 정리하기 (59)
+## 흩어진 것 정리하기 (60)
 
 - [개발 직무 지원 자료](../works/application-prep.yaml): 안내, 취업과 채용
 - [ASAC 웹 풀스택 과정 프로젝트](../works/asac-projects.yaml): 학습, 웹, 프로그래밍 기초, Next.js, Spring, 2023-07–2024-01
@@ -146,6 +146,7 @@
 - [이력서 시안](../works/resume-design.yaml): 글과 발행물, 취업과 채용, 화면 설계, 2026-12
 - [이력서 작성 요령](../works/resume-writing-notes.yaml): 안내, 취업과 채용, 2024-01
 - [학교 스케줄러](../works/school-scheduler.yaml): 서비스, 웹, 교육, React, JavaScript, 2022-08–2022-12
+- [Sinor SI 프로젝트](../works/sinor-si-project.yaml): 서비스, 백엔드, 웹, Spring, Redis, RabbitMQ, Docker, 2023-11–2024-04
 - [스냅샷 에세이](../works/snapshot-essays.yaml): 글과 발행물, 글 발행, 2026-12
 - [조각 코드 모음](../works/snippets.yaml): 도구, 개발 도구, Python, JavaScript, Rust
 - [단계로 나눈 Spring 예제](../works/spring-stages.yaml): 학습, 백엔드, Java, Spring, Gradle, Docker, 2025-11–2025-12
