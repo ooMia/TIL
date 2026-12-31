@@ -12,7 +12,7 @@ period:
   end: "2023-03"
 summary: "Java Programming 교재 2·3·4·7·9장의 연습문제를 문제별로 실행할 수 있는 프로젝트로 풀었다."
 records:
-  - title: "ISBN-9788970509471-solutions 저장소"
+  - title: "Java Programming 교재 연습문제 풀이 저장소"
     kind: code
     url: "https://github.com/ooMia/ISBN-9788970509471-solutions"
     private: true

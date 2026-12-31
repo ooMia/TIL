@@ -16,6 +16,9 @@ related:
   - local-mcp
   - home-network
   - report-publishing
+  - discussion-sync
+  - fde-portfolio-standard
+  - fde-profile-poc
 records:
   - title: "경험 초안 폴더"
     kind: note

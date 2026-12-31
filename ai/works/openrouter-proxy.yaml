@@ -1,0 +1,23 @@
+id: openrouter-proxy
+title: "OpenRouter 텍스트 프록시"
+aliases:
+  - "Temporary OpenRouter Free Model Proxy"
+  - "openrouter-proxy.py"
+type: software
+fields:
+  - "python"
+  - "llm"
+  - "infra"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "Cloudflare Tunnel을 통해 OpenRouter에 텍스트 요청을 전달하는 임시 Python 프록시를 만들었다."
+related:
+  - local-llm-calculator
+  - openrouter-reviewer
+records:
+  - title: "내 Gist 목록에서 openrouter-proxy.py 찾기"
+    kind: code
+    url: "https://gist.github.com/mine?direction=desc&sort=updated"
+    private: true
+    checked: null

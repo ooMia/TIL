@@ -14,7 +14,7 @@ related:
   - lending-contract
   - upside-academy
 records:
-  - title: "대출 컨트랙트 감사 저장소"
+  - title: "대출 컨트랙트 감사 · 심각도별 공통·개별 취약점"
     kind: code
     url: "https://github.com/ooMia/Upside_Lending_Audit"
     private: true

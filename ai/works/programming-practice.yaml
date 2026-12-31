@@ -4,6 +4,7 @@ aliases:
   - "prac"
   - "프로그래밍 연습 문제"
   - "언어별 연습 코드"
+  - "source set for practice"
 type: software
 fields:
   - "learning"
@@ -17,7 +18,7 @@ related:
   - gatsby
   - study-notes
 records:
-  - title: "prac 저장소"
+  - title: "prac · C·Java·JavaScript·Python·SQL·웹 실습 코드"
     kind: code
     url: "https://github.com/ooMia/prac"
     private: true

@@ -14,7 +14,7 @@ summary: "온라인 퀘스트를 따라 ERC-20 토큰과 묶음 호출을 구현
 related:
   - upside-academy
 records:
-  - title: "ng-questplay 저장소"
+  - title: "ng-questplay · Solidity와 Yul 퀘스트 풀이"
     kind: code
     url: "https://github.com/ooMia/ng-questplay"
     private: true

@@ -8,14 +8,17 @@ fields:
   - "learning"
 period:
   start: "2022-08"
-  end: "2022-10"
+  end: "2022-12"
 summary: "인공지능, 컴퓨터 비전, 네트워크, 웹, 가상현실 수업에서 푼 과제와 실습 코드를 모았다."
 related:
   - db-design-course
   - school-scheduler
   - java-tutoring
+  - school-computer-vision
+  - school-design-patterns
+  - school-teaching-assistant
 records:
-  - title: "2022-2 저장소"
+  - title: "2022년 2학기 · 전공 실습과 조교·튜터링 자료"
     kind: code
     url: "https://github.com/ooMia/2022-2"
     private: true

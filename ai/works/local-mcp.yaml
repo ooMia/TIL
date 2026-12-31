@@ -8,6 +8,7 @@ aliases:
   - "로컬 개발 도구"
   - "HMR 실험"
   - "대화창으로 개발하기"
+  - "LOCAL-DEV-MCP v2"
 type: software
 fields:
   - "agents"
@@ -22,6 +23,7 @@ related:
   - study-notes
   - mcp-measure
   - hmr
+  - discussion-sync
 records:
   - title: "Utility-MCP 저장소"
     kind: code
@@ -33,7 +35,7 @@ records:
     url: "https://github.com/ooMia/local-dev-mcp"
     private: true
     checked: "2026-12-31"
-  - title: "LoDev 저장소"
+  - title: "LoDev · Python 패키지 뼈대와 설계 기준"
     kind: code
     url: "https://github.com/ooMia/LoDev"
     private: true

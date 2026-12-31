@@ -32,6 +32,7 @@ related:
   - orakle-conference
   - udc-conference
   - node-guardians
+  - cast-tx-extractor
 records:
   - title: "과제 1 PDF. 블록체인과 DeFi 용어 정리"
     kind: document

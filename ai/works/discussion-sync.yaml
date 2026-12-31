@@ -1,12 +1,15 @@
 id: discussion-sync
 title: "경험 문답 동기화"
+aliases:
+  - "fde-sync"
 type: software
 fields:
   - "agents"
   - "python"
-summary: "경험을 불러오고 GitHub 토론을 색인하고 발행하는 스크립트를 작성했다."
+summary: "WSL에서 fde-sync로 공용 템플릿과 GitHub 토론의 경험 문답을 동기화하고 색인·발행하는 스크립트를 만들었다."
 related:
   - experience-interviews
+  - local-mcp
 records:
   - title: "경험 가져오기"
     kind: code

@@ -1,0 +1,23 @@
+id: fde-career-preparation
+title: "FDE 지원 준비 체크리스트"
+aliases:
+  - "FDE Career Preparation"
+  - "fde-career-preparation.md"
+type: problem-solving
+fields:
+  - "career"
+  - "documentation"
+period:
+  start: "2026-11"
+  end: "2026-11"
+summary: "신입 FDE 지원을 위해 경험을 발굴하고 맡은 책임과 이를 뒷받침하는 근거를 점검하는 체크리스트를 작성했다."
+related:
+  - fde-portfolio-standard
+  - user-profiling-resume
+  - fde-job-research
+records:
+  - title: "내 Gist 목록에서 fde-career-preparation.md 찾기"
+    kind: document
+    url: "https://gist.github.com/mine?direction=desc&sort=created"
+    private: true
+    checked: null

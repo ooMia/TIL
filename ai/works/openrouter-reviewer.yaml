@@ -9,6 +9,7 @@ period:
 summary: "GitHub 웹훅으로 실행하는 OpenRouter 리뷰어의 구성과 배포 방법을 정리했다."
 related:
   - pr-verification-policy
+  - openrouter-proxy
 records:
   - title: "구성 및 실행 가이드"
     kind: document

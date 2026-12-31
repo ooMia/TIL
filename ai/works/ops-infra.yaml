@@ -9,6 +9,8 @@ period:
   start: "2026-12"
   end: "2026-12"
 summary: "서비스 배포 구성과 인프라 검증 도구를 관리했다."
+related:
+  - one-gateway
 records:
   - title: "운영 인프라 자동화 저장소"
     kind: code

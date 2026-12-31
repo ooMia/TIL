@@ -1,0 +1,21 @@
+id: rust-double-linked-list
+title: "Rust 이중 연결 리스트"
+aliases:
+  - "DoubleLinkedListExample.rs"
+  - "연결 리스트"
+type: problem-solving
+fields:
+  - "rust"
+  - "data-structures"
+period:
+  start: "2024-11"
+  end: "2024-11"
+summary: "Rust에서 Rc와 RefCell을 조합해 이중 연결 리스트를 구현했다."
+related:
+  - snippets
+records:
+  - title: "DoubleLinkedListExample.rs 코드"
+    kind: code
+    url: "https://gist.github.com/ooMia/8d5674b7a576cced4a083ef1beb1552e"
+    private: false
+    checked: "2026-12-31"

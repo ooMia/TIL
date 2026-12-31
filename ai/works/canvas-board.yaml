@@ -6,9 +6,13 @@ aliases:
   - "canvas-core-mcp"
   - "Excalidraw"
   - "슬라이드"
+  - "Canvas Studio"
+  - "agentic-canvas core"
 type: software
 fields:
   - "publishing"
+  - "mcp"
+  - "web"
 period:
   start: "2026-12"
   end: "2026-12"
@@ -18,8 +22,10 @@ related:
   - snapshot-essays
   - device-mockup
   - canvas-archive
+  - agentic-canvas
+  - one-gateway
 records:
-  - title: "canvas-core-mcp 저장소"
+  - title: "canvas-core-mcp · 원격 MCP 서버와 React 기반 Canvas Studio"
     kind: code
     url: "https://github.com/ooMia/canvas-core-mcp"
     private: true

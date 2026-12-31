@@ -1,0 +1,21 @@
+id: aws-swap
+title: "AWS 인스턴스에 스왑 메모리 설정"
+aliases:
+  - "스왑 메모리"
+  - "swap-2G.sh"
+type: software
+fields:
+  - "infra"
+  - "shell"
+period:
+  start: "2024-06"
+  end: "2024-06"
+summary: "AWS 인스턴스에서 2GB 스왑 메모리를 설정하는 셸 스크립트를 작성했다."
+related:
+  - snippets
+records:
+  - title: "swap-2G.sh 코드"
+    kind: code
+    url: "https://gist.github.com/ooMia/9a0cfd5f7f9a618baa62542633d457b8"
+    private: false
+    checked: "2026-12-31"

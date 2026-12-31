@@ -20,6 +20,7 @@ summary: "데이터베이스 설계 수업에서 온라인 스포츠 의류 쇼�
 related:
   - school-scheduler
   - school-computer-vision
+  - university-fall-semester
 records:
   - title: "DB설계 - [Week1] 주제 및 ERD 조사"
     kind: article
