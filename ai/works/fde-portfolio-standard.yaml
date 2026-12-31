@@ -1,0 +1,14 @@
+id: fde-portfolio-standard
+title: FDE Portfolio Standard 스킬
+aliases: [fde-portfolio-standard, FDE 포트폴리오 평가·표현 표준]
+type: problem-solving
+fields: [ai, prompt-engineering, career]
+period: { start: 2026-11, end: 2026-11 }
+summary: FDE 직무 관점에서 엔지니어링 경험을 평가·구조화·표현하는 스킬 문서를 설계하고 1·2차 리뷰의 구조적 모순을 수정했다.
+related: [fde-interview-game, fde-profile-poc]
+records:
+  - title: FDE 포트폴리오 표준 평가 대화 기록 (Gemini)
+    kind: decision
+    url: null
+    private: true
+    checked: 2026-12-31
