@@ -16,6 +16,7 @@
 | [`canvas-core-mcp`](canvas-core-mcp/README.md) | canvas-core-mcp 추출·원격 MCP 전환 |
 | [`docker-windows-config`](docker-windows-config/README.md) | Windows Docker Desktop 설정(`settings-store.json` + `.wslconfig`) 점검·백업·패치·복구 |
 | [`fde-experience-sync`](fde-experience-sync/README.md) | FDE 경험 동기화·멱등 게시 |
+| [`free-vlm-gui-automation`](free-vlm-gui-automation/README.md) | 무료 VLM GUI 자동화 실측 벤치마크(5모델) — 창 크롭·`0..1000` 정규화·경계/diff 가드·`policy.json` v2 캐시·`core`/`llm_vendor`/`run` 분리 |
 | [`gcp-finops`](gcp-finops/README.md) | GCP FinOps 점검(예산·알림, VM 숨은 과금) |
 | [`gcp-iap-ssh-windows-nushell`](gcp-iap-ssh-windows-nushell/README.md) | Windows+Nushell 0.118 GCP IAP SSH 2-터미널 접속·함정 5선(경로 이스케이프·호스트 키 충돌·고아 SID ACL·Debian Bookworm Docker) |
 | [`gemini-free-router`](gemini-free-router/README.md) | Gemini 무료 티어 라우터(Docker · Cloudflare AI Gateway 하이브리드) |
