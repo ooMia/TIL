@@ -1,25 +1,30 @@
 id: school-web-framework
-title: 웹 프레임워크 과목
+title: "웹 프레임워크 과목"
 aliases:
-- Web_Framework_1
+  - "Web_Framework_1"
 type: problem-solving
 fields:
-- coursework
-summary: 웹 프레임워크 과목 관련 자료와 실습을 기록했다.
-related: []
+  - "learning"
+  - "coursework"
+summary: "웹 프레임워크 과목 관련 자료와 실습을 기록했다."
 records:
-- title: 과목 자료 폴더
-  kind: document
-  url: https://github.com/ooMia/2022-2/tree/main/Web_Framework_1
-  private: true
-  checked: '2026-12-31'
-- title: 학교 프로젝트 자료
-  kind: document
-  url: https://github.com/ooMia/school-projects/tree/main/%EC%9B%B9%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC1
-  private: true
-  checked: '2026-12-31'
-- title: 학교 프로젝트 자료
-  kind: document
-  url: https://github.com/ooMia/school-projects/tree/main/%EC%9B%B9%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC2
-  private: true
-  checked: '2026-12-31'
+  - title: "과목 자료 폴더"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Web_Framework_1"
+    private: true
+    checked: "2026-12-31"
+  - title: "학교 프로젝트 자료"
+    kind: document
+    url: "https://github.com/ooMia/school-projects/tree/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%9B%B9%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC1"
+    private: true
+    checked: "2026-12-31"
+  - title: "학교 프로젝트 자료"
+    kind: document
+    url: "https://github.com/ooMia/school-projects/tree/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%9B%B9%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC2"
+    private: true
+    checked: "2026-12-31"
+  - title: "school-projects 저장소"
+    kind: code
+    url: "https://github.com/ooMia/school-projects"
+    private: true
+    checked: null

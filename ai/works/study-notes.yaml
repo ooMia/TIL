@@ -9,76 +9,93 @@ aliases:
   - "IntelliJ"
 type: problem-solving
 fields:
-  - "학습"
+  - "learning"
 summary: "작업 하나로 묶지 않은 공부 글과 문제 해결 글을 블로그별로 모아 둔 곳이다."
+related:
+  - local-mcp
+  - spring-stages
+  - tistory-start
+  - programming-reflection
+  - opencv-visual-studio
+  - github-desktop-basics
+  - java-windowbuilder
+  - visual-studio-lnk-error
+  - hackathon-web-tips
+  - java-stream-to-list
+  - mysql-local-infile
+  - java-builder-person
+  - eclipse-download
+  - sdkman-jdk-version
+  - eclipse-sts-setup
+  - macos-internal-ip
+  - javascript-counter
+  - javascript-keyboard-events
+  - java-singleton
+  - windows-admin-account
+  - flex-grid-layout
+  - javascript-local-storage
+  - intersection-observer
+  - modulo-operation
+  - resume-writing-notes
+  - encapsulation-notes
 records:
-- title: Velog 글 전체
-  kind: article
-  url: https://velog.io/@oomia
-  private: false
-  checked: '2026-12-31'
-- title: 티스토리 글 전체
-  kind: article
-  url: https://spems.tistory.com/
-  private: false
-  checked: '2026-12-31'
-- title: IntelliJ로 바꾼 이유
-  kind: article
-  url: https://velog.io/@oomia/IntelliJ%EB%A1%9C%EC%9D%98-IDE-%EC%A0%84%ED%99%98-%EA%B2%B0%EC%A0%95
-  private: false
-  checked: '2026-12-31'
-- title: 테스트가 스스로 멈춘 경험
-  kind: article
-  url: https://velog.io/@oomia/out-of-memory
-  private: false
-  checked: '2026-12-31'
-- title: NestJS 엔티티 순환 참조
-  kind: article
-  url: https://velog.io/@oomia/TypeORM-relations-Cannot-access-Entity-before-initialization
-  private: false
-  checked: '2026-12-31'
-- title: MSSQL 유니코드 저장
-  kind: article
-  url: https://velog.io/@oomia/MSSQL-%EC%9C%A0%EB%8B%88%EC%BD%94%EB%93%9C-%EB%AC%B8%EC%9E%90%EC%97%B4%EC%9D%98-%EC%A0%80%EC%9E%A5
-  private: false
-  checked: '2026-12-31'
-- title: 컨테이너로 구성한 개발 환경에서의 문제 해결 팁
-  kind: article
-  url: https://oomia.github.io/articles/tech/troubleshoot/intellij-spring-container/
-  private: false
-  checked: '2026-12-31'
-- title: MCP 재등록 실패
-  kind: note
-  url: https://app.notion.com/p/41a38a0baa3281e19601d10c0c85966b
-  private: true
-  checked: null
-- title: 비공개 기록 위치 색인
-  kind: document
-  url: https://github.com/ooMia/oomia.github.io.docs/pull/86
-  private: true
-  checked: '2026-12-31'
-- title: IntelliJ 튜토리얼 (Windows)
-  kind: article
-  url: https://velog.io/@oomia/intellij-tutorials-windows
-  private: false
-  checked: '2026-12-31'
-- title: '[MSSQL] MacOS에서 기본 환경 셋업'
-  kind: article
-  url: https://velog.io/@oomia/MSSQL-MacOS%EC%97%90%EC%84%9C-%EA%B8%B0%EB%B3%B8-%ED%99%98%EA%B2%BD-%EC%85%8B%EC%97%85
-  private: false
-  checked: '2026-12-31'
-- title: Windows WSL2로 Homebrew 사용하기
-  kind: article
-  url: https://velog.io/@oomia/WWindows-WSL2%EB%A1%9C-Homebrew-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0
-  private: false
-  checked: '2026-12-31'
-- title: '[NestJs] Controller 변경 사항이 부분적으로 반영되지 않는 경우'
-  kind: article
-  url: https://velog.io/@oomia/Controller-%EB%B3%80%EA%B2%BD-%EC%82%AC%ED%95%AD%EC%9D%B4-%EB%B6%80%EB%B6%84%EC%A0%81%EC%9C%BC%EB%A1%9C-%EB%B0%98%EC%98%81%EB%90%98%EC%A7%80-%EC%95%8A%EB%8A%94-%EA%B2%BD%EC%9A%B0
-  private: false
-  checked: '2026-12-31'
-- title: tmp
-  kind: article
-  url: https://velog.io/@oomia/tmp
-  private: false
-  checked: '2026-12-31'
+  - title: "Velog 글 전체"
+    kind: article
+    url: "https://velog.io/@oomia"
+    private: false
+    checked: "2026-12-31"
+  - title: "티스토리 글 전체"
+    kind: article
+    url: "https://spems.tistory.com/"
+    private: false
+    checked: "2026-12-31"
+  - title: "IntelliJ로 바꾼 이유"
+    kind: article
+    url: "https://velog.io/@oomia/IntelliJ%EB%A1%9C%EC%9D%98-IDE-%EC%A0%84%ED%99%98-%EA%B2%B0%EC%A0%95"
+    private: false
+    checked: "2026-12-31"
+  - title: "테스트가 스스로 멈춘 경험"
+    kind: article
+    url: "https://velog.io/@oomia/out-of-memory"
+    private: false
+    checked: "2026-12-31"
+  - title: "NestJS 엔티티 순환 참조"
+    kind: article
+    url: "https://velog.io/@oomia/TypeORM-relations-Cannot-access-Entity-before-initialization"
+    private: false
+    checked: "2026-12-31"
+  - title: "MSSQL 유니코드 저장"
+    kind: article
+    url: "https://velog.io/@oomia/MSSQL-%EC%9C%A0%EB%8B%88%EC%BD%94%EB%93%9C-%EB%AC%B8%EC%9E%90%EC%97%B4%EC%9D%98-%EC%A0%80%EC%9E%A5"
+    private: false
+    checked: "2026-12-31"
+  - title: "IntelliJ 튜토리얼 (Windows)"
+    kind: article
+    url: "https://velog.io/@oomia/intellij-tutorials-windows"
+    private: false
+    checked: "2026-12-31"
+  - title: "[MSSQL] MacOS에서 기본 환경 셋업"
+    kind: article
+    url: "https://velog.io/@oomia/MSSQL-MacOS%EC%97%90%EC%84%9C-%EA%B8%B0%EB%B3%B8-%ED%99%98%EA%B2%BD-%EC%85%8B%EC%97%85"
+    private: false
+    checked: "2026-12-31"
+  - title: "Windows WSL2로 Homebrew 사용하기"
+    kind: article
+    url: "https://velog.io/@oomia/WWindows-WSL2%EB%A1%9C-Homebrew-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0"
+    private: false
+    checked: "2026-12-31"
+  - title: "[NestJs] Controller 변경 사항이 부분적으로 반영되지 않는 경우"
+    kind: article
+    url: "https://velog.io/@oomia/Controller-%EB%B3%80%EA%B2%BD-%EC%82%AC%ED%95%AD%EC%9D%B4-%EB%B6%80%EB%B6%84%EC%A0%81%EC%9C%BC%EB%A1%9C-%EB%B0%98%EC%98%81%EB%90%98%EC%A7%80-%EC%95%8A%EB%8A%94-%EA%B2%BD%EC%9A%B0"
+    private: false
+    checked: "2026-12-31"
+  - title: "tmp"
+    kind: article
+    url: "https://velog.io/@oomia/tmp"
+    private: false
+    checked: "2026-12-31"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L49"
+    private: true
+    checked: "2026-12-31"

@@ -4,7 +4,7 @@ aliases:
   - "astro-template"
 type: software
 fields:
-  - "웹"
+  - "web"
 period:
   start: "2025-06"
   end: "2025-06"

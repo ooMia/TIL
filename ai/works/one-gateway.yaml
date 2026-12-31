@@ -7,8 +7,8 @@ aliases:
   - "검색·크롤링 MCP"
 type: software
 fields:
-  - "인프라"
-  - "AI 에이전트"
+  - "infra"
+  - "agents"
 period:
   start: "2026-12"
   end: "2026-12"
@@ -17,94 +17,80 @@ related:
   - bus-connection
   - system-map
   - secret-migration
+  - snapshot-essays
 records:
-- title: mcp-web-stack 저장소
-  kind: code
-  url: https://github.com/ooMia/mcp-web-stack
-  private: true
-  checked: '2026-12-31'
-- title: 서버 배치 코드
-  kind: code
-  url: https://github.com/ooMia/ops-infra/tree/8117391856be36a60ebf219bcb478e091be3209d/deploy/one-gateway
-  private: true
-  checked: '2026-12-31'
-- title: 작은 서버 한 대에 모은 과정
-  kind: article
-  url: https://oomia.github.io/articles/tech/log/mcp-web-stack-and-one-gateway/
-  private: false
-  checked: '2026-12-31'
-- title: 입구 구조 결정
-  kind: decision
-  url: https://github.com/ooMia/ops-infra/blob/8117391856be36a60ebf219bcb478e091be3209d/docs/CENTRAL-GATEWAY-V3.md
-  private: true
-  checked: '2026-12-31'
-- title: 서버 복구 절차
-  kind: document
-  url: ai/playbooks/one-gateway-recovery/README.md
-  private: false
-  checked: '2026-12-31'
-- title: 배포 절차
-  kind: document
-  url: ai/playbooks/mcp-web-stack/README.md
-  private: false
-  checked: '2026-12-31'
-- title: 비용 점검 절차
-  kind: document
-  url: ai/playbooks/gcp-finops/README.md
-  private: false
-  checked: '2026-12-31'
-- title: 타임라인 기록
-  kind: document
-  url: https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/one-gateway/entry.yaml
-  private: true
-  checked: '2026-12-31'
-- title: MCP 웹 스택 클라우드 환경 준비
-  kind: note
-  url: https://chatgpt.com/c/6b33761e-fab8-83ec-8ab7-87f5894500b6
-  private: true
-  checked: '2026-12-31'
-- title: ops-infra 저장소
-  kind: code
-  url: https://github.com/ooMia/ops-infra
-  private: true
-  checked: '2026-12-31'
-- title: gcp-finops 플레이북
-  kind: document
-  url: https://github.com/ooMia/TIL/tree/main/ai/playbooks/gcp-finops
-  private: false
-  checked: '2026-12-31'
-- title: gcp-iap-ssh-windows-nushell 플레이북
-  kind: document
-  url: https://github.com/ooMia/TIL/tree/main/ai/playbooks/gcp-iap-ssh-windows-nushell
-  private: false
-  checked: '2026-12-31'
-- title: mcp-web-ui-and-cf-tunnel 플레이북
-  kind: document
-  url: https://github.com/ooMia/TIL/tree/main/ai/playbooks/mcp-web-ui-and-cf-tunnel
-  private: false
-  checked: '2026-12-31'
-- title: tailscale-userspace-keyless-ssh 플레이북
-  kind: document
-  url: https://github.com/ooMia/TIL/tree/main/ai/playbooks/tailscale-userspace-keyless-ssh
-  private: false
-  checked: '2026-12-31'
-- title: 비공개 기록 위치 색인
-  kind: document
-  url: https://github.com/ooMia/oomia.github.io.docs/pull/86
-  private: true
-  checked: '2026-12-31'
-- title: 게이트웨이 배치
-  kind: document
-  url: https://github.com/ooMia/ops-infra/tree/main/deploy/one-gateway
-  private: true
-  checked: '2026-12-31'
-- title: 게이트웨이 인프라
-  kind: document
-  url: https://github.com/ooMia/ops-infra/tree/main/infra/one-gateway-v3
-  private: true
-  checked: '2026-12-31'
-- title: 게이트웨이 설계
-  kind: document
-  url: https://github.com/ooMia/ops-infra/blob/main/docs/CENTRAL-GATEWAY-V3.md
-  private: true
-  checked: '2026-12-31'
+  - title: "mcp-web-stack 저장소"
+    kind: code
+    url: "https://github.com/ooMia/mcp-web-stack"
+    private: true
+    checked: "2026-12-31"
+  - title: "서버 배치 코드"
+    kind: code
+    url: "https://github.com/ooMia/ops-infra/tree/8117391856be36a60ebf219bcb478e091be3209d/deploy/one-gateway"
+    private: true
+    checked: "2026-12-31"
+  - title: "작은 서버 한 대에 모은 과정"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/mcp-web-stack-and-one-gateway/"
+    private: false
+    checked: "2026-12-31"
+  - title: "입구 구조 결정"
+    kind: decision
+    url: "https://github.com/ooMia/ops-infra/blob/8117391856be36a60ebf219bcb478e091be3209d/docs/CENTRAL-GATEWAY-V3.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "서버 복구 절차"
+    kind: document
+    url: "ai/playbooks/one-gateway-recovery/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "배포 절차"
+    kind: document
+    url: "ai/playbooks/mcp-web-stack/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "비용 점검 절차"
+    kind: document
+    url: "ai/playbooks/gcp-finops/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/one-gateway/entry.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "MCP 웹 스택 클라우드 환경 준비"
+    kind: note
+    url: "https://chatgpt.com/c/6b33761e-fab8-83ec-8ab7-87f5894500b6"
+    private: true
+    checked: "2026-12-31"
+  - title: "gcp-finops 플레이북"
+    kind: document
+    url: "ai/playbooks/gcp-finops"
+    private: false
+    checked: "2026-12-31"
+  - title: "gcp-iap-ssh-windows-nushell 플레이북"
+    kind: document
+    url: "ai/playbooks/gcp-iap-ssh-windows-nushell"
+    private: false
+    checked: "2026-12-31"
+  - title: "mcp-web-ui-and-cf-tunnel 플레이북"
+    kind: document
+    url: "ai/playbooks/mcp-web-ui-and-cf-tunnel"
+    private: false
+    checked: "2026-12-31"
+  - title: "tailscale-userspace-keyless-ssh 플레이북"
+    kind: document
+    url: "ai/playbooks/tailscale-userspace-keyless-ssh"
+    private: false
+    checked: "2026-12-31"
+  - title: "게이트웨이 인프라"
+    kind: document
+    url: "https://github.com/ooMia/ops-infra/tree/8117391856be36a60ebf219bcb478e091be3209d/infra/one-gateway-v3"
+    private: true
+    checked: "2026-12-31"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L34"
+    private: true
+    checked: "2026-12-31"

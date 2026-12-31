@@ -6,7 +6,7 @@ aliases:
   - "가위바위보 카지노"
 type: software
 fields:
-  - "Web3"
+  - "web3"
 period:
   start: "2024-09"
   end: "2024-09"

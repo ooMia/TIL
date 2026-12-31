@@ -1,16 +1,16 @@
 id: nushell-dotfiles
-title: Nushell 개발 환경 설정
+title: "Nushell 개발 환경 설정"
 aliases:
-- dotfiles
+  - "dotfiles"
 type: software
 fields:
-- developer-tools
-- nushell
-summary: Windows·WSL·macOS 개발 환경 설정을 모았다.
-related: []
+  - "infra"
+  - "developer-tools"
+  - "nushell"
+summary: "Windows·WSL·macOS 개발 환경 설정을 모았다."
 records:
-- title: dotfiles 저장소
-  kind: code
-  url: https://github.com/ooMia/dotfiles
-  private: true
-  checked: '2026-12-31'
+  - title: "dotfiles 저장소"
+    kind: code
+    url: "https://github.com/ooMia/dotfiles"
+    private: true
+    checked: "2026-12-31"

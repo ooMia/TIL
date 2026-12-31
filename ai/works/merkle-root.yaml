@@ -6,8 +6,8 @@ aliases:
   - "머클 트리"
 type: software
 fields:
-  - "Web3"
-  - "보안"
+  - "web3"
+  - "security"
 period:
   start: "2024-07"
   end: "2024-08"

@@ -1,17 +1,19 @@
 id: orakle-conference
-title: ORAKLE 2024 컨퍼런스 후기
-aliases: []
+title: "ORAKLE 2024 참가 후기"
+aliases:
+  - "ORAKLE 2024 컨퍼런스 후기"
 type: problem-solving
 fields:
-- technical-writing
-summary: ORAKLE 2024 컨퍼런스 후기에 관한 글을 작성했다.
-related: []
-records:
-- title: ORAKLE 2024 컨퍼런스 후기
-  kind: article
-  url: https://spems.tistory.com/entry/ORAKLE-2024-%EC%BB%A8%ED%8D%BC%EB%9F%B0%EC%8A%A4-%ED%9B%84%EA%B8%B0
-  private: false
-  checked: '2026-12-31'
+  - "web3"
 period:
-  start: 2024-08
-  end: 2024-08
+  start: "2024-08"
+  end: "2024-08"
+summary: "ORAKLE 2024 컨퍼런스에서 얻은 경험을 기록했다."
+related:
+  - upside-academy
+records:
+  - title: "ORAKLE 2024 컨퍼런스 후기"
+    kind: article
+    url: "https://spems.tistory.com/entry/ORAKLE-2024-%EC%BB%A8%ED%8D%BC%EB%9F%B0%EC%8A%A4-%ED%9B%84%EA%B8%B0"
+    private: false
+    checked: "2026-12-31"

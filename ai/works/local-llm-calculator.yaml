@@ -7,46 +7,42 @@ aliases:
   - "qwen"
 type: software
 fields:
-  - "AI 에이전트"
+  - "agents"
 period:
-  start: "2026-05"
+  start: "2026-04"
   end: "2026-06"
 summary: "내 기기에서 도는 작은 모델에게 사칙연산을 맡기고 정확도와 속도를 고친 실습이다."
 related:
   - book-reviews
+  - innovation-reflection
 records:
-- title: LLM으로 사칙연산 하기
-  kind: article
-  url: https://spems.tistory.com/entry/%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%EC%8B%9C%EB%8C%80%EC%9D%98-AI-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%84%A4%EA%B3%84-LLM%EC%9C%BC%EB%A1%9C-%EC%82%AC%EC%B9%99%EC%97%B0%EC%82%B0-%ED%95%98%EA%B8%B0
-  private: false
-  checked: '2026-12-31'
-- title: 계산 속도 개선
-  kind: article
-  url: https://spems.tistory.com/entry/%EA%B3%84%EC%82%B0-%EC%86%8D%EB%8F%84-%EA%B0%9C%EC%84%A0
-  private: false
-  checked: '2026-12-31'
-- title: 사칙연산 성능 개선하기
-  kind: article
-  url: https://spems.tistory.com/entry/%EC%9D%B4%EA%B2%83%EC%9D%B4-%EB%A9%80%ED%8B%B0-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EB%8B%A4-%EC%82%AC%EC%B9%99%EC%97%B0%EC%82%B0-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0%ED%95%98%EA%B8%B0
-  private: false
-  checked: '2026-12-31'
-- title: 미확인 작업 위치 목록
-  kind: note
-  url: https://github.com/ooMia/oomia.github.io.docs/pull/86
-  private: true
-  checked: '2026-12-31'
-- title: 계산 정확도 개선
-  kind: article
-  url: https://spems.tistory.com/entry/%EA%B3%84%EC%82%B0-%EC%A0%95%ED%99%95%EB%8F%84-%EA%B0%9C%EC%84%A0
-  private: false
-  checked: '2026-12-31'
-- title: 덧셈 계산기
-  kind: article
-  url: https://spems.tistory.com/entry/%EB%8D%A7%EC%85%88-%EA%B3%84%EC%82%B0%EA%B8%B0
-  private: false
-  checked: '2026-12-31'
-- title: 프로젝트 1차 방향성
-  kind: article
-  url: https://spems.tistory.com/entry/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%B0%A9%ED%96%A5%EC%84%B1
-  private: false
-  checked: '2026-12-31'
+  - title: "[에이전트 시대의 AI 시스템 설계] LLM으로 사칙연산 하기"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%EC%8B%9C%EB%8C%80%EC%9D%98-AI-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%84%A4%EA%B3%84-LLM%EC%9C%BC%EB%A1%9C-%EC%82%AC%EC%B9%99%EC%97%B0%EC%82%B0-%ED%95%98%EA%B8%B0"
+    private: false
+    checked: "2026-12-31"
+  - title: "계산 속도 개선"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EA%B3%84%EC%82%B0-%EC%86%8D%EB%8F%84-%EA%B0%9C%EC%84%A0"
+    private: false
+    checked: "2026-12-31"
+  - title: "[이것이 멀티 에이전트다] 사칙연산 성능 개선하기"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EC%9D%B4%EA%B2%83%EC%9D%B4-%EB%A9%80%ED%8B%B0-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EB%8B%A4-%EC%82%AC%EC%B9%99%EC%97%B0%EC%82%B0-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0%ED%95%98%EA%B8%B0"
+    private: false
+    checked: "2026-12-31"
+  - title: "프로젝트 1차 방향성"
+    kind: article
+    url: "https://spems.tistory.com/entry/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%B0%A9%ED%96%A5%EC%84%B1"
+    private: false
+    checked: "2026-12-31"
+  - title: "덧셈 계산기"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EB%8D%A7%EC%85%88-%EA%B3%84%EC%82%B0%EA%B8%B0"
+    private: false
+    checked: "2026-12-31"
+  - title: "계산 정확도 개선"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EA%B3%84%EC%82%B0-%EC%A0%95%ED%99%95%EB%8F%84-%EA%B0%9C%EC%84%A0"
+    private: false
+    checked: "2026-12-31"

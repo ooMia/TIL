@@ -5,7 +5,7 @@ aliases:
   - "Upside_Lending"
 type: software
 fields:
-  - "Web3"
+  - "web3"
 period:
   start: "2024-09"
   end: "2024-09"
@@ -13,13 +13,13 @@ summary: "교육 과제로 만든 예치와 대출 컨트랙트이고, 이자 �
 related:
   - upside-academy
 records:
-- title: 대출 컨트랙트 저장소
-  kind: code
-  url: https://github.com/ooMia/Upside_Lending_solidity
-  private: false
-  checked: '2026-12-31'
-- title: 대출 컨트랙트 감사 저장소
-  kind: code
-  url: https://github.com/ooMia/Upside_Lending_Audit
-  private: true
-  checked: '2026-12-31'
+  - title: "대출 컨트랙트 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Lending_solidity"
+    private: false
+    checked: "2026-12-31"
+  - title: "대출 컨트랙트 감사 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Lending_Audit"
+    private: true
+    checked: "2026-12-31"

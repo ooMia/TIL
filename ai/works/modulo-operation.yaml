@@ -1,17 +1,19 @@
 id: modulo-operation
-title: '[Khan Academy] Modulo Operation'
-aliases: []
+title: "나머지 연산 학습"
+aliases:
+  - "[Khan Academy] Modulo Operation"
 type: problem-solving
 fields:
-- technical-writing
-summary: '[Khan Academy] Modulo Operation에 관한 글을 작성했다.'
-related: []
-records:
-- title: '[Khan Academy] Modulo Operation'
-  kind: article
-  url: https://spems.tistory.com/entry/Khan-Academy-Modulo-Operation
-  private: false
-  checked: '2026-12-31'
+  - "learning"
 period:
-  start: 2023-07
-  end: 2023-07
+  start: "2023-07"
+  end: "2023-07"
+summary: "Khan Academy에서 공부한 나머지 연산을 정리했다."
+related:
+  - study-notes
+records:
+  - title: "[Khan Academy] Modulo Operation"
+    kind: article
+    url: "https://spems.tistory.com/entry/Khan-Academy-Modulo-Operation"
+    private: false
+    checked: "2026-12-31"

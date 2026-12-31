@@ -1,16 +1,15 @@
 id: game-engine-builder
-title: 게임 엔진 빌더
+title: "게임 엔진 빌더"
 aliases:
-- game.engine
+  - "game.engine"
 type: software
 fields:
-- web
-- build
-summary: 정적 빌더와 게임 엔진 구성을 작업했다.
-related: []
+  - "web"
+  - "build"
+summary: "정적 빌더와 게임 엔진 구성을 작업했다."
 records:
-- title: game.engine 저장소
-  kind: code
-  url: https://github.com/ooMia/game.engine
-  private: true
-  checked: '2026-12-31'
+  - title: "game.engine 저장소"
+    kind: code
+    url: "https://github.com/ooMia/game.engine"
+    private: true
+    checked: "2026-12-31"

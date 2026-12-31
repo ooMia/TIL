@@ -1,18 +1,17 @@
 id: sinor-si-project
-title: Sinor SI 프로젝트
-aliases:
-- sinor-si-project
+title: "Sinor SI 프로젝트"
 type: software
 fields:
-- backend
-- caching
-summary: 인증과 캐시 및 서비스 경계의 설계와 미완성 작업을 기록했다.
+  - "web"
+  - "backend"
+  - "caching"
+summary: "인증과 캐시 및 서비스 경계의 설계와 미완성 작업을 기록했다."
 related:
-- websocket-server-retro
-- caching-proxy-retro
+  - websocket-server-retro
+  - caching-proxy-retro
 records:
-- title: sinor-si-project 저장소
-  kind: code
-  url: https://github.com/ooMia/sinor-si-project
-  private: true
-  checked: '2026-12-31'
+  - title: "sinor-si-project 저장소"
+    kind: code
+    url: "https://github.com/ooMia/sinor-si-project"
+    private: true
+    checked: "2026-12-31"

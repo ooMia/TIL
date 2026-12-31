@@ -1,24 +1,25 @@
 id: portfolio-reference-research
-title: 개발자 포트폴리오 사례 조사
+title: "개발자 포트폴리오 사례 조사"
 aliases:
-- Canvas 컨셉 이미지
-- wireframe
-- 포트폴리오 best practice
+  - "Canvas 컨셉 이미지"
+  - "wireframe"
+  - "포트폴리오 best practice"
 type: problem-solving
 fields:
-- portfolio
-- design
-summary: Canvas와 개인 사이트의 포트폴리오 사례를 조사하고 시각 참고 중심에서 근거와 독자의 이해 중심으로 방향을 조정했다.
+  - "publishing"
+  - "portfolio"
+  - "design"
+summary: "Canvas와 개인 사이트의 포트폴리오 사례를 조사하고 시각 참고 중심에서 근거와 독자의 이해 중심으로 방향을 조정했다."
 related:
-- report-publishing
+  - report-publishing
 records:
-- title: 포트폴리오 정기 조사 요청
-  kind: note
-  url: https://chatgpt.com/dots?id=de9f60b64d9e8ff9fc240155842a8c46e3a9f32fecfb46a0f04d95547b8b9d82~6b321bad374c819f86fbc426f9a40e61&message_id=Sentinel_2eab5ef592f48191a135e296907bdccb
-  private: true
-  checked: '2026-12-31'
-- title: 조사 방향 및 포트폴리오 원칙 재정의
-  kind: note
-  url: https://chatgpt.com/dots?id=de9f60b64d9e8ff9fc240155842a8c46e3a9f32fecfb46a0f04d95547b8b9d82~6b321bad374c819f86fbc426f9a40e61&message_id=Sentinel_de37f0d8ead081919ac063f15205b16c
-  private: true
-  checked: '2026-12-31'
+  - title: "포트폴리오 정기 조사 요청"
+    kind: note
+    url: "https://chatgpt.com/dots?id=de9f60b64d9e8ff9fc240155842a8c46e3a9f32fecfb46a0f04d95547b8b9d82~6b321bad374c819f86fbc426f9a40e61&message_id=Sentinel_2eab5ef592f48191a135e296907bdccb"
+    private: true
+    checked: "2026-12-31"
+  - title: "조사 방향 및 포트폴리오 원칙 재정의"
+    kind: note
+    url: "https://chatgpt.com/dots?id=de9f60b64d9e8ff9fc240155842a8c46e3a9f32fecfb46a0f04d95547b8b9d82~6b321bad374c819f86fbc426f9a40e61&message_id=Sentinel_de37f0d8ead081919ac063f15205b16c"
+    private: true
+    checked: "2026-12-31"

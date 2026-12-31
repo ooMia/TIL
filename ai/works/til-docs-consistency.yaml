@@ -1,0 +1,29 @@
+id: til-docs-consistency
+title: "매일 문서 정합성 환류"
+aliases:
+  - "TIL 문서 정합성 환류"
+  - "문서 정합성 환류"
+type: problem-solving
+fields:
+  - "agents"
+  - "automation"
+  - "docs"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "매일 03:00 대화·메모리·저장소 결정을 점검해 TIL·docs·canvas 3개 저장소에 환류 PR을 만드는 정기 작업이다."
+related:
+  - til-rules
+  - publishing-platform
+  - canvas-board
+records:
+  - title: "문서 정합성 점검 PR #52"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/52"
+    private: false
+    checked: "2026-12-31"
+  - title: "문서 정합성 점검 PR #54"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/54"
+    private: false
+    checked: "2026-12-31"

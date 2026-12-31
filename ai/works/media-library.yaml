@@ -6,7 +6,7 @@ aliases:
   - "media"
 type: software
 fields:
-  - "글과 발행"
+  - "publishing"
 period:
   start: "2026-12"
 summary: "배경 음악의 플랫폼, 제작자, 라이선스, AI 생성 여부를 경로와 목록에 남기고 파일과 맞는지 검사한다."

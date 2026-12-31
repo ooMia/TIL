@@ -8,19 +8,19 @@ aliases:
   - "MODUAI"
 type: problem-solving
 fields:
-  - "AI 에이전트"
+  - "agents"
 period:
   start: "2026-12"
   end: "2026-12"
 summary: "AI 서비스 세 가지를 도움이 필요한 의뢰인으로 삼아 문제와 초안, 반응을 시험하는 기록이다."
 records:
-- title: 서비스와 의뢰인 초안
-  kind: document
-  url: ai/fde-clients/README.md
-  private: false
-  checked: '2026-12-31'
-- title: 가상 의뢰인 자료
-  kind: document
-  url: https://github.com/ooMia/TIL/tree/main/ai/fde-clients
-  private: false
-  checked: '2026-12-31'
+  - title: "서비스와 의뢰인 초안"
+    kind: document
+    url: "ai/fde-clients/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "가상 의뢰인 자료"
+    kind: document
+    url: "ai/fde-clients"
+    private: false
+    checked: "2026-12-31"

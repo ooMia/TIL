@@ -1,16 +1,15 @@
 id: java-book-solutions
-title: Java 책 연습문제 풀이
+title: "Java 책 연습문제 풀이"
 aliases:
-- ISBN-9788970509471-solutions
+  - "ISBN-9788970509471-solutions"
 type: problem-solving
 fields:
-- java
-- learning
-summary: Java 교재의 연습문제 풀이를 저장했다.
-related: []
+  - "java"
+  - "learning"
+summary: "Java 교재의 연습문제 풀이를 저장했다."
 records:
-- title: ISBN-9788970509471-solutions 저장소
-  kind: code
-  url: https://github.com/ooMia/ISBN-9788970509471-solutions
-  private: true
-  checked: '2026-12-31'
+  - title: "ISBN-9788970509471-solutions 저장소"
+    kind: code
+    url: "https://github.com/ooMia/ISBN-9788970509471-solutions"
+    private: true
+    checked: "2026-12-31"

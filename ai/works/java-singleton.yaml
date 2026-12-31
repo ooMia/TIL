@@ -1,17 +1,19 @@
 id: java-singleton
-title: '[Java] Singleton Pattern using synchronized'
-aliases: []
+title: "동기화를 적용한 싱글턴"
+aliases:
+  - "[Java] Singleton Pattern using synchronized"
 type: problem-solving
 fields:
-- technical-writing
-summary: '[Java] Singleton Pattern using synchronized에 관한 글을 작성했다.'
-related: []
-records:
-- title: '[Java] Singleton Pattern using synchronized'
-  kind: article
-  url: https://spems.tistory.com/entry/Java-Singleton-Pattern-using-synchronized
-  private: false
-  checked: '2026-12-31'
+  - "java"
 period:
-  start: 2023-07
-  end: 2023-07
+  start: "2023-07"
+  end: "2023-07"
+summary: "Java의 synchronized를 사용한 싱글턴 구현을 정리했다."
+related:
+  - study-notes
+records:
+  - title: "[Java] Singleton Pattern using synchronized"
+    kind: article
+    url: "https://spems.tistory.com/entry/Java-Singleton-Pattern-using-synchronized"
+    private: false
+    checked: "2026-12-31"

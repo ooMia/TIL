@@ -1,15 +1,15 @@
 id: school-web-programming
-title: 웹 프로그래밍 과목
+title: "웹 프로그래밍 과목"
 aliases:
-- Web_Programming
+  - "Web_Programming"
 type: problem-solving
 fields:
-- coursework
-summary: 웹 프로그래밍 과목 관련 자료와 실습을 기록했다.
-related: []
+  - "learning"
+  - "coursework"
+summary: "웹 프로그래밍 과목 관련 자료와 실습을 기록했다."
 records:
-- title: 과목 자료 폴더
-  kind: document
-  url: https://github.com/ooMia/2022-2/tree/main/Web_Programming
-  private: true
-  checked: '2026-12-31'
+  - title: "과목 자료 폴더"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Web_Programming"
+    private: true
+    checked: "2026-12-31"

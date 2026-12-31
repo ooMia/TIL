@@ -5,10 +5,16 @@ aliases:
   - "업사이드"
   - "Solidity 과제"
   - "Web3 과제"
+  - "upside-second-demo"
+  - "업사이드 2기 성과 공유회 후기"
+  - "upside-second-recruitment"
+  - "업사이드 아카데미 2기 모집"
+  - "upside-third-recruitment"
+  - "업사이드 아카데미 3기 모집"
 type: problem-solving
 fields:
-  - "Web3"
-  - "보안"
+  - "web3"
+  - "security"
 period:
   start: "2024-07"
   end: "2024-10"
@@ -22,84 +28,97 @@ related:
   - defi-incident-replay
   - blockchain-glossary
   - hook-analyzer
+  - experience-timeline
+  - orakle-conference
+  - udc-conference
 records:
-- title: 과제 1 PDF. 블록체인과 DeFi 용어 정리
-  kind: document
-  url: https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/assignment-1.pdf
-  private: true
-  checked: '2026-12-31'
-- title: 과제 2 PDF. 군과 정수론, RSA
-  kind: document
-  url: https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/assignment-2.pdf
-  private: true
-  checked: '2026-12-31'
-- title: 과제 3 PDF. 머클 트리와 온체인 조회, HD 지갑
-  kind: document
-  url: https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/assignment-3.pdf
-  private: true
-  checked: '2026-12-31'
-- title: 과제 4 PDF. Solidity 문제 풀이와 바이트코드 분석
-  kind: document
-  url: https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/assignment-4.pdf
-  private: true
-  checked: '2026-12-31'
-- title: 아직 받지 않은 PDF의 이름 목록
-  kind: document
-  url: https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/sources.yaml
-  private: true
-  checked: '2026-12-31'
-- title: 타임라인 기록
-  kind: document
-  url: https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/entry.yaml
-  private: true
-  checked: '2026-12-31'
-- title: 업사이드 아카데미 태그 글
-  kind: article
-  url: https://spems.tistory.com/tag/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C%20%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8
-  private: false
-  checked: '2026-12-31'
-- title: ng-questplay 저장소
-  kind: code
-  url: https://github.com/ooMia/ng-questplay
-  private: true
-  checked: '2026-12-31'
-- title: 교육 이력 사실관계
-  kind: note
-  url: https://app.notion.com/p/44238a0baa3281fd9981d3c1882ed14b
-  private: true
-  checked: null
-- title: 비공개 기록 위치 색인
-  kind: document
-  url: https://github.com/ooMia/oomia.github.io.docs/pull/86
-  private: true
-  checked: '2026-12-31'
-- title: 과제 PDF 및 미확보 목록을 포함한 PR
-  kind: document
-  url: https://github.com/ooMia/oomia.github.io.docs/pull/85
-  private: true
-  checked: '2026-12-31'
-- title: 업사이드 수료생 후기 및 지원 팁
-  kind: article
-  url: https://spems.tistory.com/entry/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%88%98%EB%A3%8C%EC%83%9D-%ED%9B%84%EA%B8%B0-%EB%B0%8F-%EC%A7%80%EC%9B%90-%ED%8C%81
-  private: false
-  checked: '2026-12-31'
-- title: 업사이드 1기 성과 공유회 후기
-  kind: article
-  url: https://spems.tistory.com/entry/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%84%B1%EA%B3%BC-%EA%B3%B5%EC%9C%A0%ED%9A%8C-%ED%9B%84%EA%B8%B0
-  private: false
-  checked: '2026-12-31'
-- title: 업사이드 아카데미 한 달 후기
-  kind: article
-  url: https://spems.tistory.com/entry/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-%ED%95%9C-%EB%8B%AC-%ED%9B%84%EA%B8%B0
-  private: false
-  checked: '2026-12-31'
-- title: 업사이드 아카데미 OT
-  kind: article
-  url: https://spems.tistory.com/entry/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-OT
-  private: false
-  checked: '2026-12-31'
-- title: 업사이드 아카데미 1기
-  kind: article
-  url: https://spems.tistory.com/entry/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-1%EA%B8%B0
-  private: false
-  checked: '2026-12-31'
+  - title: "과제 1 PDF. 블록체인과 DeFi 용어 정리"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/assignment-1.pdf"
+    private: true
+    checked: "2026-12-31"
+  - title: "과제 2 PDF. 군과 정수론, RSA"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/assignment-2.pdf"
+    private: true
+    checked: "2026-12-31"
+  - title: "과제 3 PDF. 머클 트리와 온체인 조회, HD 지갑"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/assignment-3.pdf"
+    private: true
+    checked: "2026-12-31"
+  - title: "과제 4 PDF. Solidity 문제 풀이와 바이트코드 분석"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/assignment-4.pdf"
+    private: true
+    checked: "2026-12-31"
+  - title: "아직 받지 않은 PDF의 이름 목록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/sources.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/entry.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "업사이드 아카데미 태그 글"
+    kind: article
+    url: "https://spems.tistory.com/tag/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C%20%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8"
+    private: false
+    checked: "2026-12-31"
+  - title: "ng-questplay 저장소"
+    kind: code
+    url: "https://github.com/ooMia/ng-questplay"
+    private: true
+    checked: "2026-12-31"
+  - title: "업사이드 아카데미 1기"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-1%EA%B8%B0"
+    private: false
+    checked: "2026-12-31"
+  - title: "업사이드 아카데미 OT"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-OT"
+    private: false
+    checked: "2026-12-31"
+  - title: "업사이드 아카데미 한 달 후기"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-%ED%95%9C-%EB%8B%AC-%ED%9B%84%EA%B8%B0"
+    private: false
+    checked: "2026-12-31"
+  - title: "업사이드 1기 성과 공유회 후기"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%84%B1%EA%B3%BC-%EA%B3%B5%EC%9C%A0%ED%9A%8C-%ED%9B%84%EA%B8%B0"
+    private: false
+    checked: "2026-12-31"
+  - title: "업사이드 아카데미 2기 모집"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-2%EA%B8%B0-%EB%AA%A8%EC%A7%91"
+    private: false
+    checked: "2026-12-31"
+  - title: "업사이드 아카데미 3기 모집"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-3%EA%B8%B0-%EB%AA%A8%EC%A7%91"
+    private: false
+    checked: "2026-12-31"
+  - title: "업사이드 수료생 후기 및 지원 팁"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C-%EC%88%98%EB%A3%8C%EC%83%9D-%ED%9B%84%EA%B8%B0-%EB%B0%8F-%EC%A7%80%EC%9B%90-%ED%8C%81"
+    private: false
+    checked: "2026-12-31"
+  - title: "업사이드 2기 성과 공유회 후기"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C-2%EA%B8%B0-%EC%84%B1%EA%B3%BC-%EA%B3%B5%EC%9C%A0%ED%9A%8C-%ED%9B%84%EA%B8%B0"
+    private: false
+    checked: "2026-12-31"
+  - title: "교육 이력 사실관계"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281fd9981d3c1882ed14b"
+    private: true
+    checked: null
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L44"
+    private: true
+    checked: "2026-12-31"

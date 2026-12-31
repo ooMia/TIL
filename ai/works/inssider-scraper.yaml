@@ -5,7 +5,7 @@ aliases:
   - "유튜브 수집"
 type: software
 fields:
-  - "웹"
+  - "web"
 period:
   start: "2025-04"
   end: "2025-05"

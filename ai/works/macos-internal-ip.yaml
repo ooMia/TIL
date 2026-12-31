@@ -1,17 +1,19 @@
 id: macos-internal-ip
-title: '[MacOS/zsh] get internal ip from console'
-aliases: []
+title: "macOS에서 내부 IP 확인하기"
+aliases:
+  - "[MacOS/zsh] get internal ip from console"
 type: problem-solving
 fields:
-- technical-writing
-summary: '[MacOS/zsh] get internal ip from console에 관한 글을 작성했다.'
-related: []
-records:
-- title: '[MacOS/zsh] get internal ip from console'
-  kind: article
-  url: https://spems.tistory.com/entry/get-internal-ip-from-console
-  private: false
-  checked: '2026-12-31'
+  - "infra"
 period:
-  start: 2023-06
-  end: 2023-06
+  start: "2023-06"
+  end: "2023-06"
+summary: "zsh 터미널에서 내부 IP 주소를 확인하는 방법을 정리했다."
+related:
+  - study-notes
+records:
+  - title: "[MacOS/zsh] get internal ip from console"
+    kind: article
+    url: "https://spems.tistory.com/entry/get-internal-ip-from-console"
+    private: false
+    checked: "2026-12-31"

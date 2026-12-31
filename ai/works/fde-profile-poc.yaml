@@ -1,17 +1,16 @@
 id: fde-profile-poc
-title: FDE 프로필 생성 PoC
-aliases:
-- fde-profile-poc
+title: "FDE 프로필 생성 PoC"
 type: software
 fields:
-- portfolio
-- web
-summary: 프로필, 산출물 생성 파이프라인과 어댑터 프로토타입을 작업했다.
+  - "publishing"
+  - "portfolio"
+  - "web"
+summary: "프로필, 산출물 생성 파이프라인과 어댑터 프로토타입을 작업했다."
 related:
-- experience-interviews
+  - experience-interviews
 records:
-- title: fde-profile-poc 저장소
-  kind: code
-  url: https://github.com/ooMia/fde-profile-poc
-  private: true
-  checked: '2026-12-31'
+  - title: "fde-profile-poc 저장소"
+    kind: code
+    url: "https://github.com/ooMia/fde-profile-poc"
+    private: true
+    checked: "2026-12-31"

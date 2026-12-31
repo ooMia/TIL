@@ -1,0 +1,23 @@
+id: check-cmd
+title: "실패 명령 패턴 정적 검사기"
+aliases:
+  - "check_cmd"
+  - "실패 명령 패턴 누적 로그"
+type: software
+fields:
+  - "agents"
+  - "devtools"
+  - "validation"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "반복되는 실패 명령 패턴을 보내기 전에 정적으로 검사하는 스크립트와 이슈를 만들었다."
+related:
+  - til-rules
+  - agent-environment
+records:
+  - title: "check_cmd v1 이슈"
+    kind: decision
+    url: "https://github.com/ooMia/TIL/issues/64"
+    private: false
+    checked: "2026-12-31"

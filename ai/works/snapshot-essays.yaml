@@ -1,0 +1,31 @@
+id: snapshot-essays
+title: "스냅샷 에세이"
+aliases:
+  - "snapshot essay"
+  - "해시 고정 스냅샷 에세이"
+type: problem-solving
+fields:
+  - "publishing"
+  - "writing"
+  - "essays"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "저장소 HEAD 해시에 고정한 스냅샷 기준으로 작업 회고 에세이 8편을 썼다."
+related:
+  - publishing-platform
+  - technical-writing-contract
+  - canvas-board
+  - codex-history
+  - home-network
+  - java-pong
+  - korean-tts
+  - link-summary-router
+  - local-mcp
+  - one-gateway
+records:
+  - title: "스냅샷 에세이 작성 스킬"
+    kind: document
+    url: "ai/skills/snapshot-essay-writer/SKILL.md"
+    private: false
+    checked: "2026-12-31"

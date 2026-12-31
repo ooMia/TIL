@@ -7,7 +7,7 @@ aliases:
   - "Control Core"
 type: software
 fields:
-  - "음성과 아바타"
+  - "voice"
 period:
   start: "2026-12"
   end: "2026-12"
@@ -15,38 +15,38 @@ summary: "입력된 자세를 용수철처럼 부드럽게 따라가게 하고, 
 related:
   - korean-tts
 records:
-- title: avatar-kit 저장소
-  kind: code
-  url: https://github.com/ooMia/avatar-kit
-  private: false
-  checked: '2026-12-31'
-- title: 아바타 제작 절차
-  kind: document
-  url: ai/playbooks/avatar-vrm-tts/README.md
-  private: false
-  checked: '2026-12-31'
-- title: MVP 분해·PR 검증·라이선스 검토
-  kind: note
-  url: https://chatgpt.com/c/6b348cc0-5280-83ec-bb22-b0742e3820b9
-  private: true
-  checked: '2026-12-31'
-- title: 'S2 보강: 라이선스를 모르는 에셋이 앱에 들어가지 못하게 함'
-  kind: decision
-  url: https://github.com/ooMia/avatar-kit/pull/15
-  private: false
-  checked: '2026-12-31'
-- title: 'S3-1: 라이선스 검사를 통과해야 앱이 빌드되게 함'
-  kind: decision
-  url: https://github.com/ooMia/avatar-kit/pull/14
-  private: false
-  checked: '2026-12-31'
-- title: 'S2: 에셋 라이선스를 검사하고 고지 파일을 만듦'
-  kind: decision
-  url: https://github.com/ooMia/avatar-kit/pull/12
-  private: false
-  checked: '2026-12-31'
-- title: 'S1: AvatarControlFrame과 고정 스텝 CPU 제어 코어'
-  kind: decision
-  url: https://github.com/ooMia/avatar-kit/pull/7
-  private: false
-  checked: '2026-12-31'
+  - title: "avatar-kit 저장소"
+    kind: code
+    url: "https://github.com/ooMia/avatar-kit"
+    private: false
+    checked: "2026-12-31"
+  - title: "아바타 제작 절차"
+    kind: document
+    url: "ai/playbooks/avatar-vrm-tts/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "MVP 분해·PR 검증·라이선스 검토"
+    kind: note
+    url: "https://chatgpt.com/c/6b348cc0-5280-83ec-bb22-b0742e3820b9"
+    private: true
+    checked: "2026-12-31"
+  - title: "S2 보강: 라이선스를 모르는 에셋이 앱에 들어가지 못하게 함"
+    kind: decision
+    url: "https://github.com/ooMia/avatar-kit/pull/15"
+    private: false
+    checked: "2026-12-31"
+  - title: "S3-1: 라이선스 검사를 통과해야 앱이 빌드되게 함"
+    kind: decision
+    url: "https://github.com/ooMia/avatar-kit/pull/14"
+    private: false
+    checked: "2026-12-31"
+  - title: "S2: 에셋 라이선스를 검사하고 고지 파일을 만듦"
+    kind: decision
+    url: "https://github.com/ooMia/avatar-kit/pull/12"
+    private: false
+    checked: "2026-12-31"
+  - title: "S1: AvatarControlFrame과 고정 스텝 CPU 제어 코어"
+    kind: decision
+    url: "https://github.com/ooMia/avatar-kit/pull/7"
+    private: false
+    checked: "2026-12-31"

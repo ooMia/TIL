@@ -1,17 +1,19 @@
 id: cloud-architecture-patterns
-title: '[클라우드 애플리케이션 아키텍처 패턴] 현대화된 소프트웨어'
-aliases: []
+title: "클라우드 애플리케이션 현대화"
+aliases:
+  - "[클라우드 애플리케이션 아키텍처 패턴] 현대화된 소프트웨어"
 type: problem-solving
 fields:
-- technical-writing
-summary: '[클라우드 애플리케이션 아키텍처 패턴] 현대화된 소프트웨어에 관한 글을 작성했다.'
-related: []
-records:
-- title: '[클라우드 애플리케이션 아키텍처 패턴] 현대화된 소프트웨어'
-  kind: article
-  url: https://spems.tistory.com/entry/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%ED%8C%A8%ED%84%B4-%ED%98%84%EB%8C%80%ED%99%94%EB%90%9C-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4
-  private: false
-  checked: '2026-12-31'
+  - "publishing"
 period:
-  start: 2026-04
-  end: 2026-04
+  start: "2026-04"
+  end: "2026-04"
+summary: "클라우드 아키텍처 패턴을 다룬 책을 읽고 소프트웨어 현대화의 의미를 정리했다."
+related:
+  - book-reviews
+records:
+  - title: "[클라우드 애플리케이션 아키텍처 패턴] 현대화된 소프트웨어"
+    kind: article
+    url: "https://spems.tistory.com/entry/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%ED%8C%A8%ED%84%B4-%ED%98%84%EB%8C%80%ED%99%94%EB%90%9C-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4"
+    private: false
+    checked: "2026-12-31"

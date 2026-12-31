@@ -1,17 +1,19 @@
 id: github-desktop-basics
-title: Github Desktop Commit & Fetch
-aliases: []
+title: "GitHub Desktop의 커밋과 가져오기"
+aliases:
+  - "Github Desktop Commit & Fetch"
 type: problem-solving
 fields:
-- technical-writing
-summary: Github Desktop Commit & Fetch에 관한 글을 작성했다.
-related: []
-records:
-- title: Github Desktop Commit & Fetch
-  kind: article
-  url: https://spems.tistory.com/entry/Github-Desktop-Commit-Fetch
-  private: false
-  checked: '2026-12-31'
+  - "infra"
 period:
-  start: 2022-10
-  end: 2022-10
+  start: "2022-10"
+  end: "2022-10"
+summary: "GitHub Desktop에서 커밋하고 원격 변경을 가져오는 방법을 기록했다."
+related:
+  - study-notes
+records:
+  - title: "Github Desktop Commit & Fetch"
+    kind: article
+    url: "https://spems.tistory.com/entry/Github-Desktop-Commit-Fetch"
+    private: false
+    checked: "2026-12-31"
