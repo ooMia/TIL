@@ -1,0 +1,13 @@
+id: canvas-core-mcp
+title: canvas-core-mcp
+aliases: [Canvas Studio, agentic-canvas core]
+type: software
+fields: [mcp, typescript, react, playwright, sqlite]
+summary: FDE-ready의 agentic-canvas 핵심 코어 5개를 추출·재설계해 원격 Streamable HTTP MCP 서버와 Canvas Studio 웹 UI(Vite+React+TS)로 구축했다.
+related: [fde-ready, mcp-web-stack]
+records:
+  - title: GitHub 비공개 저장소 ooMia/canvas-core-mcp
+    kind: code
+    url: https://github.com/ooMia/canvas-core-mcp
+    private: true
+    checked: 2026-12-31
