@@ -3,7 +3,7 @@
 > **역할:** 하고 싶은 일에서 출발해, 그 절차가 있는 절이나 파일로 바로 간다. 여러 폴더에 흩어진 절차를 빨리 찾기 위한 문서다.
 > **유지 규칙:** 위치만 적고 문서나 폴더의 역할은 설명하지 않는다. 절차를 더하거나 제목, 위치를 바꾸면 같은 PR에서 여기 링크도 고친다. 절차를 안내할 때는 이 색인의 링크를 함께 제시한다. 링크는 모두 이 파일 기준 상대 경로다.
 
-일할 때 지킬 규칙은 [`AGENTS.md`](../AGENTS.md#할-일마다-읽을-규칙)에서, 플레이북 전체 목록은 [`playbooks/README.md`](playbooks/README.md#목록)에서 찾는다.
+일할 때 지킬 규칙은 [`AGENTS.md`](../AGENTS.md#할-일마다-읽을-규칙)에서, 플레이북 전체 목록은 [`playbooks/README.md`](playbooks/README.md#목록)에서, 해 온 작업의 기록 위치는 [`RECORDS.md`](RECORDS.md)에서 찾는다.
 
 ## agent-bus
 
@@ -104,6 +104,7 @@
 | 하고 싶은 일 | 바로 가기 |
 | --- | --- |
 | 용어·이름이 낯설 때 맥락 진입점 찾기 | [GLOSSARY](GLOSSARY.md) |
+| 해 온 작업의 코드·글·결정·PDF·대화가 어디 있는지 찾거나, 새 기록의 위치 더하기 | [작업 기록 색인](RECORDS.md) · [형식 검사](scripts/check-records.py) |
 | 에이전트 공통 운영 규칙 보기 | [에이전트 규칙 정본](rules/README.md) |
 | 작업 현황 표·신규 웹 사이트 점검 양식 보기 | [참고 템플릿](templates/README.md) |
 | 다른 에이전트에 일을 맡기기 | [위임 7계명](CHARTER.md#6-오케스트레이터실행-에이전트-위임-7계명) · [직통 패턴](CHARTER.md#61-duet-전화-전달-게임-해소-planner--agent-bus--executor-직통-패턴) |
