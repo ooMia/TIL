@@ -1,0 +1,32 @@
+id: contract-gas
+title: "퀴즈 컨트랙트의 비용 줄이기"
+aliases:
+  - "QuizGame"
+  - "Lottery 과제"
+  - "ERC20 과제"
+  - "가스 비용"
+type: problem-solving
+fields:
+  - "Web3"
+period:
+  start: "2024-08"
+  end: "2024-08"
+summary: "교육 과제로 만든 퀴즈 게임 컨트랙트를 고쳐 쓰고, 같은 테스트로 배포와 실행 비용을 비교했다."
+related:
+  - upside-academy
+records:
+  - title: "QuizGame 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Practice_QuizGame"
+    private: false
+    checked: "2026-12-31"
+  - title: "ERC20 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Practice_ERC20"
+    private: false
+    checked: "2026-12-31"
+  - title: "Lottery 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Practice_Lottery"
+    private: false
+    checked: "2026-12-31"

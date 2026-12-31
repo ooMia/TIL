@@ -1,0 +1,47 @@
+id: blockchain-glossary
+title: "블록체인 용어 사이트"
+aliases:
+  - "Blog-chain"
+  - "블로그체인"
+  - "blogc"
+type: software
+fields:
+  - "Web3"
+  - "글과 발행"
+period:
+  start: "2024-07"
+  end: "2024-09"
+summary: "업사이드 아카데미 동기 네 명이 블록체인 용어를 정리하고, 용어 사이의 관계를 그래프로 보는 사이트를 만들었다."
+related:
+  - upside-academy
+records:
+- title: 첫 버전 저장소
+  kind: code
+  url: https://github.com/Blog-chain/v1
+  private: false
+  checked: '2026-12-31'
+- title: 둘째 버전 저장소
+  kind: code
+  url: https://github.com/Blog-chain/v2
+  private: false
+  checked: '2026-12-31'
+- title: 용어 사이트 저장소
+  kind: code
+  url: https://github.com/Blog-chain/blogc
+  private: false
+  checked: '2026-12-31'
+- title: 초기 개발 커밋
+  kind: code
+  url: https://github.com/Blog-chain/v1/commit/adfdbfacf4ab6b7ef1be068fc7a01493049d6084
+  private: false
+  checked: '2026-12-31'
+- title: 이미지 경로 수정 커밋
+  kind: code
+  url: https://github.com/Blog-chain/v2/commit/8adbb1f6e8350cdf4426cf86cc10473d344229bb
+  private: false
+  checked: '2026-12-31'
+- title: 테마 커밋
+  kind: code
+  url: https://github.com/Blog-chain/blogc/commit/068f1f21026b5e39c143a3cd92bf6823f56536e7
+  private: false
+  checked: '2026-12-31'

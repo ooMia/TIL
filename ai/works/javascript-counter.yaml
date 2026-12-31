@@ -1,0 +1,17 @@
+id: javascript-counter
+title: '[JavaScript] simple Counter'
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: '[JavaScript] simple Counter에 관한 글을 작성했다.'
+related: []
+records:
+- title: '[JavaScript] simple Counter'
+  kind: article
+  url: https://spems.tistory.com/entry/JavaScript-simpleCounter
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2023-07
+  end: 2023-07

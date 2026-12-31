@@ -1,0 +1,16 @@
+id: google-ai-search-mcp
+title: Google AI 검색 MCP
+aliases:
+- mcp-ai-search
+type: software
+fields:
+- mcp
+- search
+summary: Google AI Mode 결과와 인용 URL 추출 CLI 및 MCP를 작업했다.
+related: []
+records:
+- title: mcp-ai-search 저장소
+  kind: code
+  url: https://github.com/ooMia/mcp-ai-search
+  private: true
+  checked: '2026-12-31'

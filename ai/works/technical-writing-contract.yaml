@@ -1,0 +1,32 @@
+id: technical-writing-contract
+title: 기술 글 작성 및 검증 계약
+aliases:
+- technical-writing
+- 글 카드·근거 등급
+type: problem-solving
+fields:
+- writing
+- agents
+summary: 독자용 글의 원칙과 에이전트 검증 계약을 분리하는 기술 글 작성 기준을 정리했다.
+related: []
+records:
+- title: 기술 글 작성 스킬 계약 작업 대화
+  kind: note
+  url: https://chatgpt.com/c/6b330c85-4fe0-83ec-a11d-8e7544bd208c
+  private: true
+  checked: '2026-12-31'
+- title: snapshot-essay-writer 스킬
+  kind: document
+  url: https://github.com/ooMia/TIL/tree/main/ai/skills/snapshot-essay-writer
+  private: false
+  checked: '2026-12-31'
+- title: technical-writing 스킬
+  kind: document
+  url: https://github.com/ooMia/TIL/tree/main/ai/skills/technical-writing
+  private: false
+  checked: '2026-12-31'
+- title: 'docs(ai/skills): 기술 글 계층 3 — 글 카드·근거 4등급·PR 전 검사'
+  kind: decision
+  url: https://github.com/ooMia/TIL/pull/61
+  private: false
+  checked: '2026-12-31'

@@ -1,0 +1,15 @@
+id: school-virtual-reality
+title: 가상현실 과목
+aliases:
+- Virtual_Reality
+type: problem-solving
+fields:
+- coursework
+summary: 가상현실 과목 관련 자료와 실습을 기록했다.
+related: []
+records:
+- title: 과목 자료 폴더
+  kind: document
+  url: https://github.com/ooMia/2022-2/tree/main/Virtual_Reality
+  private: true
+  checked: '2026-12-31'

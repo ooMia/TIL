@@ -1,0 +1,17 @@
+id: javascript-local-storage
+title: '[JavaScript] LocalStorage Basic'
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: '[JavaScript] LocalStorage Basic에 관한 글을 작성했다.'
+related: []
+records:
+- title: '[JavaScript] LocalStorage Basic'
+  kind: article
+  url: https://spems.tistory.com/entry/JavaScript-LocalStorage
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2023-07
+  end: 2023-07

@@ -1,0 +1,15 @@
+id: school-teaching-assistant
+title: 수업 조교 기록
+aliases:
+- TA
+type: problem-solving
+fields:
+- coursework
+summary: 수업 조교 기록 관련 자료와 실습을 기록했다.
+related: []
+records:
+- title: 과목 자료 폴더
+  kind: document
+  url: https://github.com/ooMia/2022-2/tree/main/TA
+  private: true
+  checked: '2026-12-31'

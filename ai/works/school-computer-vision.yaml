@@ -1,0 +1,15 @@
+id: school-computer-vision
+title: 컴퓨터 비전 과목
+aliases:
+- Computer_Vision
+type: problem-solving
+fields:
+- coursework
+summary: 컴퓨터 비전 과목 관련 자료와 실습을 기록했다.
+related: []
+records:
+- title: 과목 자료 폴더
+  kind: document
+  url: https://github.com/ooMia/2022-2/tree/main/Computer_Vision
+  private: true
+  checked: '2026-12-31'

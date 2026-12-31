@@ -1,0 +1,17 @@
+id: github-desktop-basics
+title: Github Desktop Commit & Fetch
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: Github Desktop Commit & Fetch에 관한 글을 작성했다.
+related: []
+records:
+- title: Github Desktop Commit & Fetch
+  kind: article
+  url: https://spems.tistory.com/entry/Github-Desktop-Commit-Fetch
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2022-10
+  end: 2022-10

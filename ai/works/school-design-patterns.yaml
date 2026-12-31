@@ -1,0 +1,15 @@
+id: school-design-patterns
+title: 디자인 패턴 과목
+aliases:
+- Design_Patterns
+type: problem-solving
+fields:
+- coursework
+summary: 디자인 패턴 과목 관련 자료와 실습을 기록했다.
+related: []
+records:
+- title: 과목 자료 폴더
+  kind: document
+  url: https://github.com/ooMia/2022-2/tree/main/Design_Patterns
+  private: true
+  checked: '2026-12-31'

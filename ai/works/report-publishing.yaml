@@ -1,0 +1,110 @@
+id: report-publishing
+title: "틀린 보고서를 바로잡은 배포"
+aliases:
+  - "year-end-report"
+  - "연말 보고서"
+  - "포트폴리오"
+  - "크리스마스 에디션"
+  - "christmas-edition"
+type: problem-solving
+fields:
+  - "글과 발행"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "공개한 연말 보고서의 틀린 그래프를 새 판으로 고치고, 새 판이 배포되지 않던 조건까지 바로잡았다."
+related:
+  - publishing-platform
+  - canvas-board
+  - experience-timeline
+records:
+- title: 2026 연말 보고서
+  kind: document
+  url: https://oomia.github.io/reports/2026/
+  private: false
+  checked: '2026-12-31'
+- title: 공개 포트폴리오
+  kind: document
+  url: https://oomia.github.io/portfolio/
+  private: false
+  checked: '2026-12-31'
+- title: 틀린 그래프를 고치고 배포하기까지
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/verified-report-publishing/
+  private: false
+  checked: '2026-12-31'
+- title: 보고서와 포트폴리오 보관본
+  kind: document
+  url: https://github.com/ooMia/canvas-core-mcp/tree/0aef311ac374ab5319a5dd2acc902c6c2be10409/archive/works
+  private: true
+  checked: '2026-12-31'
+- title: 이전 포트폴리오 문서
+  kind: document
+  url: https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/docs
+  private: true
+  checked: '2026-12-31'
+- title: 보고서 정정 근거 카드
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/evidence-cards/verified-report-publishing.yaml
+  private: true
+  checked: '2026-12-31'
+- title: 웹 포트폴리오 첫 시안
+  kind: note
+  url: https://app.notion.com/p/43a38a0baa32810d80bade2b6938f7c6
+  private: true
+  checked: null
+- title: 프로젝트별 서사와 근거
+  kind: note
+  url: https://app.notion.com/p/41a38a0baa32819e8adad1f80cc7318b
+  private: true
+  checked: null
+- title: 타임라인 기록
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/year-end-report/entry.yaml
+  private: true
+  checked: '2026-12-31'
+- title: 보고서 발행 및 수치 정정 글 작업 대화
+  kind: note
+  url: https://chatgpt.com/c/6b329b88-6058-83ee-afc7-ae4539668130
+  private: true
+  checked: '2026-12-31'
+- title: canvas-core-mcp 저장소
+  kind: code
+  url: https://github.com/ooMia/canvas-core-mcp
+  private: true
+  checked: '2026-12-31'
+- title: oomia.github.io 저장소
+  kind: code
+  url: https://github.com/ooMia/oomia.github.io
+  private: false
+  checked: '2026-12-31'
+- title: FDE-ready 저장소
+  kind: code
+  url: https://github.com/ooMia/FDE-ready
+  private: true
+  checked: '2026-12-31'
+- title: 이력서 시안
+  kind: document
+  url: https://github.com/ooMia/canvas-core-mcp/pull/42
+  private: true
+  checked: '2026-12-31'
+- title: 비공개 기록 위치 색인
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/pull/86
+  private: true
+  checked: '2026-12-31'
+- title: 연말 보고서 보관본
+  kind: document
+  url: https://github.com/ooMia/canvas-core-mcp/tree/main/archive/works/christmas-edition@1.0.3
+  private: true
+  checked: '2026-12-31'
+- title: 포트폴리오 시안
+  kind: document
+  url: https://github.com/ooMia/canvas-core-mcp/tree/main/mockups/portfolio
+  private: true
+  checked: '2026-12-31'
+- title: 'content: 보고서 원본 대조와 수치 정정, 배포 조건 수정'
+  kind: decision
+  url: https://github.com/ooMia/oomia.github.io.docs/pull/71
+  private: true
+  checked: '2026-12-31'

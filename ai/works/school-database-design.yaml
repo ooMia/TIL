@@ -1,0 +1,31 @@
+id: school-database-design
+title: 데이터베이스 설계 과목
+aliases:
+- Database_Design
+- DB 설계 과제
+type: problem-solving
+fields:
+- coursework
+summary: 데이터베이스 설계 과목 관련 자료와 실습을 기록했다.
+related: []
+records:
+- title: 과목 자료 폴더
+  kind: document
+  url: https://github.com/ooMia/2022-2/tree/main/Database_Design
+  private: true
+  checked: '2026-12-31'
+- title: 학교 프로젝트 자료
+  kind: document
+  url: https://github.com/ooMia/school-projects/tree/main/DB%EC%84%A4%EA%B3%84
+  private: true
+  checked: '2026-12-31'
+- title: DB설계 - [Week2] 주제 선정 및 제안서 초안
+  kind: article
+  url: https://spems.tistory.com/entry/DB%EC%84%A4%EA%B3%84-Week2-%EC%A3%BC%EC%A0%9C-%EC%84%A0%EC%A0%95-12-%EB%B0%8F-%EC%A0%9C%EC%95%88%EC%84%9C-%EC%B4%88%EC%95%88
+  private: false
+  checked: '2026-12-31'
+- title: DB설계 - [Week1] 주제 및 ERD 조사
+  kind: article
+  url: https://spems.tistory.com/entry/DB%EC%84%A4%EA%B3%84-Week1-%EC%A3%BC%EC%A0%9C-%EB%B0%8F-ERD-%EC%A1%B0%EC%82%AC
+  private: false
+  checked: '2026-12-31'

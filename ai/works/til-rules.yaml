@@ -1,0 +1,72 @@
+id: til-rules
+title: "에이전트와 함께 쓰는 규칙 저장소"
+aliases:
+  - "TIL"
+  - "TIL v2"
+  - "협업 규칙"
+  - "저장소 개편"
+type: problem-solving
+fields:
+  - "AI 에이전트"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "사람과 여러 에이전트가 따르는 규칙, 절차, 도구를 공개 저장소 하나에 모으고 처음부터 다시 세우는 순서까지 적었다."
+related:
+  - agent-environment
+records:
+- title: 아키텍처 전환 기준 이슈
+  kind: decision
+  url: https://github.com/ooMia/TIL/issues/26
+  private: false
+  checked: '2026-12-31'
+- title: 저장소 정비 계획 이슈
+  kind: decision
+  url: https://github.com/ooMia/TIL/issues/44
+  private: false
+  checked: '2026-12-31'
+- title: 최상위 원칙
+  kind: decision
+  url: ai/CHARTER.md
+  private: false
+  checked: '2026-12-31'
+- title: 협업 규칙
+  kind: decision
+  url: ai/COLLABORATION.md
+  private: false
+  checked: '2026-12-31'
+- title: 파일 변경 빈도
+  kind: experiment
+  url: ai/analytics/churn-baseline/README.md
+  private: false
+  checked: '2026-12-31'
+- title: PR 협업 지표
+  kind: experiment
+  url: ai/analytics/til-stats/README.md
+  private: false
+  checked: '2026-12-31'
+- title: 운영 규칙 통합 검토·GitHub Projects 헬퍼·글 작성 계약
+  kind: note
+  url: https://chatgpt.com/c/6b330c85-4fe0-83ec-a11d-8e7544bd208c
+  private: true
+  checked: '2026-12-31'
+- title: 문서 정확성 및 글감 탐색 (중단)
+  kind: note
+  url: https://chatgpt.com/c/6b32f75b-31c0-83ee-abae-9d3075876139
+  private: true
+  checked: '2026-12-31'
+- title: TIL 저장소
+  kind: code
+  url: https://github.com/ooMia/TIL
+  private: false
+  checked: '2026-12-31'
+- title: verifiable-evidence 플레이북
+  kind: document
+  url: https://github.com/ooMia/TIL/tree/main/ai/playbooks/verifiable-evidence
+  private: false
+  checked: '2026-12-31'
+- title: search-verification 스킬
+  kind: document
+  url: https://github.com/ooMia/TIL/tree/main/ai/skills/search-verification
+  private: false
+  checked: '2026-12-31'

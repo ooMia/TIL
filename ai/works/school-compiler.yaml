@@ -1,0 +1,14 @@
+id: school-compiler
+title: 컴파일러 과목
+aliases: []
+type: problem-solving
+fields:
+- coursework
+summary: 컴파일러 과목 관련 프로젝트 자료를 기록했다.
+related: []
+records:
+- title: 프로젝트 자료
+  kind: document
+  url: https://github.com/ooMia/school-projects/tree/main/%EC%BB%B4%ED%8C%8C%EC%9D%BC%EB%9F%AC
+  private: true
+  checked: '2026-12-31'

@@ -1,0 +1,16 @@
+id: upside-linter
+title: 업사이드 Linter 과제
+aliases: []
+type: problem-solving
+fields:
+- web3
+- coursework
+summary: 과제 원본 이름이 PDF 목록에 남아 있으나 파일 자체는 확보되지 않았다.
+related:
+- upside-academy
+records:
+- title: 미확보 과제 원본 이름 목록
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/sources.yaml
+  private: true
+  checked: '2026-12-31'

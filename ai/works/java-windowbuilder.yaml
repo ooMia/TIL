@@ -1,0 +1,17 @@
+id: java-windowbuilder
+title: '[Java GUI Design- Eclipse] Using WindowBuilder Plug-in'
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: '[Java GUI Design- Eclipse] Using WindowBuilder Plug-in에 관한 글을 작성했다.'
+related: []
+records:
+- title: '[Java GUI Design- Eclipse] Using WindowBuilder Plug-in'
+  kind: article
+  url: https://spems.tistory.com/entry/Java-GUI-Design-Eclipse-Using-WindowBuilder-Plug-in
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2022-11
+  end: 2022-11

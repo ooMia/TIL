@@ -1,0 +1,15 @@
+id: school-computer-programming
+title: 컴퓨터 프로그래밍 과목
+aliases:
+- Computer_Programming
+type: problem-solving
+fields:
+- coursework
+summary: 컴퓨터 프로그래밍 과목 관련 자료와 실습을 기록했다.
+related: []
+records:
+- title: 과목 자료 폴더
+  kind: document
+  url: https://github.com/ooMia/2022-2/tree/main/Computer_Programming
+  private: true
+  checked: '2026-12-31'

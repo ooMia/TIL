@@ -1,0 +1,25 @@
+id: java-mistakes
+title: "실행해 보는 Java 실수 모음"
+aliases:
+  - "100 Java Mistakes"
+  - "Java 실수 100"
+type: software
+fields:
+  - "Java"
+period:
+  start: "2025-03"
+  end: "2025-03"
+summary: "책에 나온 Java 실수 예제를 실행하고 테스트할 수 있는 코드로 옮기고 웹 화면으로 배포했다."
+related:
+  - book-reviews
+records:
+- title: Java 실수 저장소
+  kind: code
+  url: https://github.com/ooMia/100_java_mistakes
+  private: false
+  checked: '2026-12-31'
+- title: '[서평] 자바 코드의 품질을 높이는 100가지 방법'
+  kind: article
+  url: https://spems.tistory.com/entry/%EC%84%9C%ED%8F%89-%EC%9E%90%EB%B0%94-%EC%BD%94%EB%93%9C%EC%9D%98-%ED%92%88%EC%A7%88%EC%9D%84-%EB%86%92%EC%9D%B4%EB%8A%94-100%EA%B0%80%EC%A7%80-%EB%B0%A9%EB%B2%95
+  private: false
+  checked: '2026-12-31'

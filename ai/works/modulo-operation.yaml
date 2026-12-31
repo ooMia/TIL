@@ -1,0 +1,17 @@
+id: modulo-operation
+title: '[Khan Academy] Modulo Operation'
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: '[Khan Academy] Modulo Operation에 관한 글을 작성했다.'
+related: []
+records:
+- title: '[Khan Academy] Modulo Operation'
+  kind: article
+  url: https://spems.tistory.com/entry/Khan-Academy-Modulo-Operation
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2023-07
+  end: 2023-07

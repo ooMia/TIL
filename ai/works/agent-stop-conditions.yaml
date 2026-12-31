@@ -1,0 +1,25 @@
+id: agent-stop-conditions
+title: "에이전트가 멈출 조건"
+aliases:
+  - "멈춤 조건"
+  - "다시 보내지 않기"
+type: problem-solving
+fields:
+  - "AI 에이전트"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "메시지가 전달됐는지 알 수 없을 때 곧바로 다시 보내지 않도록 규칙을 정하고, 실제로 보내지 않는 시험으로 확인했다."
+related:
+  - agent-environment
+records:
+- title: 에이전트가 멈춰야 하는 때
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/agent-stop-conditions/
+  private: false
+  checked: '2026-12-31'
+- title: 'content: Dependabot 정리와 요청 밀반입 방어, 에이전트 중단 조건 세 편'
+  kind: decision
+  url: https://github.com/ooMia/oomia.github.io.docs/pull/75
+  private: true
+  checked: '2026-12-31'

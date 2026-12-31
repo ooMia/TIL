@@ -1,0 +1,17 @@
+id: java-builder-person
+title: '[Java] OOP, Builder 패턴을 사용한 Person 클래스 정의'
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: '[Java] OOP, Builder 패턴을 사용한 Person 클래스 정의에 관한 글을 작성했다.'
+related: []
+records:
+- title: '[Java] OOP, Builder 패턴을 사용한 Person 클래스 정의'
+  kind: article
+  url: https://spems.tistory.com/entry/Java-OOP-Builder-%ED%8C%A8%ED%84%B4%EC%9D%84-%EC%82%AC%EC%9A%A9%ED%95%9C-Person-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%A0%95%EC%9D%98
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2023-06
+  end: 2023-06

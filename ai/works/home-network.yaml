@@ -1,0 +1,62 @@
+id: home-network
+title: "홈 네트워크의 정상 상태 기록"
+aliases:
+  - "home-network-baseline"
+  - "OpenWrt"
+  - "공유기"
+  - "테더링"
+  - "네트워크 복구"
+type: problem-solving
+fields:
+  - "인프라"
+period:
+  start: "2026-07"
+summary: "네 겹으로 겹친 홈 네트워크가 정상인 날의 상태를 남겨, 끊겼을 때 비교할 기준을 만들었다."
+related:
+  - wsl-terminal
+records:
+- title: 홈 네트워크 문서 저장소
+  kind: code
+  url: https://github.com/ooMia/home-network-docs
+  private: true
+  checked: '2026-12-31'
+- title: 정상 상태를 남긴 방법
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/openwrt-home-network-docs/
+  private: false
+  checked: '2026-12-31'
+- title: 테더링 없이 모바일 데이터 공유
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/share-mobile-date-without-tethering/
+  private: false
+  checked: '2026-12-31'
+- title: OpenWrt 설치 중 만난 VHDX 오류
+  kind: article
+  url: https://spems.tistory.com/entry/OpenWrt-x86%EC%9D%84-Hyper-V%EC%97%90-%EC%84%A4%EC%B9%98%ED%95%98%EB%A9%B0-%EB%A7%8C%EB%82%9C-VHDX-Sparse-%EC%98%A4%EB%A5%98
+  private: false
+  checked: '2026-12-31'
+- title: 가상 스위치와 랜카드 잇기
+  kind: article
+  url: https://spems.tistory.com/entry/OpenWrt-Hyper-V-%EA%B5%AC%EC%84%B1%EC%97%90%EC%84%9C-External-Switch%EC%99%80-%EB%AC%BC%EB%A6%AC-NIC-%EB%A7%A4%ED%95%91%ED%95%98%EA%B8%B0
+  private: false
+  checked: '2026-12-31'
+- title: 네트워크 복구 경험 초안
+  kind: note
+  url: https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/experience/drafts/E01-network-recovery-draft.md
+  private: true
+  checked: '2026-12-31'
+- title: 네트워크 복구 경험 인터뷰
+  kind: note
+  url: https://app.notion.com/p/43938a0baa3281a8a07bed1795f39ddd
+  private: true
+  checked: null
+- title: 타임라인 기록
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/home-network-baseline/entry.yaml
+  private: true
+  checked: '2026-12-31'
+- title: 비공개 기록 위치 색인
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/pull/86
+  private: true
+  checked: '2026-12-31'

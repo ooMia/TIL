@@ -1,0 +1,17 @@
+id: opencv-visual-studio
+title: Install OpenCV 4.6.0 & set properties on Visual Studio 2019 in Windows OS
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: Install OpenCV 4.6.0 & set properties on Visual Studio 2019 in Windows OS에 관한 글을 작성했다.
+related: []
+records:
+- title: Install OpenCV 4.6.0 & set properties on Visual Studio 2019 in Windows OS
+  kind: article
+  url: https://spems.tistory.com/entry/Install-OpenCV-460-set-properties-on-Visual-Studio-2019-in-Windows-OS
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2022-09
+  end: 2022-09

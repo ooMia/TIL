@@ -1,0 +1,17 @@
+id: asac-productivity-tools
+title: '[ASAC] 팀 프로젝트 대비 생산성 도구 정리'
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: '[ASAC] 팀 프로젝트 대비 생산성 도구 정리에 관한 글을 작성했다.'
+related: []
+records:
+- title: '[ASAC] 팀 프로젝트 대비 생산성 도구 정리'
+  kind: article
+  url: https://spems.tistory.com/entry/ASAC-%ED%8C%80-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8C%80%EB%B9%84-%EC%83%9D%EC%82%B0%EC%84%B1-%EB%8F%84%EA%B5%AC-%EC%A0%95%EB%A6%AC
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2023-07
+  end: 2023-07

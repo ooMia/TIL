@@ -1,0 +1,22 @@
+id: udc-conference
+title: UDC 2024 컨퍼런스
+aliases: []
+type: problem-solving
+fields:
+- web3
+summary: UDC 2024 참석 후기를 작성했다.
+related: []
+records:
+- title: UDC 2024 Conference 후기 (2)
+  kind: article
+  url: https://spems.tistory.com/entry/UDC-2024-Conference-%ED%9B%84%EA%B8%B0-2
+  private: false
+  checked: '2026-12-31'
+- title: UDC 2024 Conference 후기 (1)
+  kind: article
+  url: https://spems.tistory.com/entry/UDC-2024-Conference-%ED%9B%84%EA%B8%B0-1
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2024-11
+  end: 2025-01

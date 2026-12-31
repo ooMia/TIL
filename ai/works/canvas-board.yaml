@@ -1,0 +1,93 @@
+id: canvas-board
+title: "보드 하나로 만드는 발표 자료"
+aliases:
+  - "canvas-board-to-slides"
+  - "캔버스 MCP"
+  - "canvas-core-mcp"
+  - "Excalidraw"
+  - "슬라이드"
+type: software
+fields:
+  - "글과 발행"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "자유롭게 그린 그림 하나를 고치면 슬라이드, PDF, 발표용 웹 문서가 같은 원본에서 나오게 했다."
+related:
+  - report-publishing
+records:
+- title: canvas-core-mcp 저장소
+  kind: code
+  url: https://github.com/ooMia/canvas-core-mcp
+  private: true
+  checked: '2026-12-31'
+- title: 보드 하나에서 발표 자료까지
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/canvas-core-mcp-board-to-slides/
+  private: false
+  checked: '2026-12-31'
+- title: 캔버스 서버 설계 결정
+  kind: decision
+  url: https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/docs/ADR-canvas-core-mcp.md
+  private: true
+  checked: '2026-12-31'
+- title: 캔버스 절차
+  kind: document
+  url: ai/playbooks/canvas-core-mcp/README.md
+  private: false
+  checked: '2026-12-31'
+- title: 타임라인 기록
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/canvas-board-to-slides/entry.yaml
+  private: true
+  checked: '2026-12-31'
+- title: Canvas 클라우드 개발 환경 설정 기록
+  kind: note
+  url: https://chatgpt.com/c/6b32221a-abe8-83ec-92a9-79a62ec2d088
+  private: true
+  checked: '2026-12-31'
+- title: 3D 목업
+  kind: experiment
+  url: https://github.com/ooMia/canvas-core-mcp/pull/43
+  private: true
+  checked: '2026-12-31'
+- title: 3D 레이어 작업
+  kind: code
+  url: https://github.com/ooMia/canvas-core-mcp/pull/38
+  private: true
+  checked: '2026-12-31'
+- title: 3D 레이어 작업
+  kind: code
+  url: https://github.com/ooMia/canvas-core-mcp/pull/37
+  private: true
+  checked: '2026-12-31'
+- title: Swiss Archival 컴포넌트
+  kind: experiment
+  url: https://github.com/ooMia/canvas-core-mcp/pull/32
+  private: true
+  checked: '2026-12-31'
+- title: Pine Overprint
+  kind: experiment
+  url: https://github.com/ooMia/canvas-core-mcp/pull/31
+  private: true
+  checked: '2026-12-31'
+- title: 비공개 기록 위치 색인
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/pull/86
+  private: true
+  checked: '2026-12-31'
+- title: Canvas 설계 결정
+  kind: document
+  url: https://github.com/ooMia/canvas-core-mcp/blob/main/docs/ADR-canvas-core-mcp.md
+  private: true
+  checked: '2026-12-31'
+- title: 발표 자료 출판 문서
+  kind: document
+  url: https://github.com/ooMia/canvas-core-mcp/blob/main/docs/deck-publishing.md
+  private: true
+  checked: '2026-12-31'
+- title: Excalidraw 링크 문서
+  kind: document
+  url: https://github.com/ooMia/canvas-core-mcp/blob/main/docs/excalidraw-links.md
+  private: true
+  checked: '2026-12-31'

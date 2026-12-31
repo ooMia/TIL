@@ -1,0 +1,196 @@
+id: local-mcp
+title: "대화창에서 내 PC를 쓰는 도구"
+aliases:
+  - "로컬 MCP 도구"
+  - "LOCAL-DEV-MCP"
+  - "LoDev"
+  - "Utility-MCP"
+  - "로컬 개발 도구"
+  - "HMR 실험"
+  - "대화창으로 개발하기"
+type: software
+fields:
+  - "AI 에이전트"
+period:
+  start: "2026-10"
+  end: "2026-12"
+summary: "ChatGPT 대화창에서 개발을 이어 가려고 내 PC의 파일과 Git을 다루는 도구를 세 번에 걸쳐 만들었다."
+related:
+  - codex-history
+  - agent-environment
+records:
+- title: Utility-MCP 저장소
+  kind: code
+  url: https://github.com/ooMia/utility-mcp
+  private: false
+  checked: '2026-12-31'
+- title: LOCAL-DEV-MCP 저장소
+  kind: code
+  url: https://github.com/ooMia/local-dev-mcp
+  private: true
+  checked: '2026-12-31'
+- title: LoDev 저장소
+  kind: code
+  url: https://github.com/ooMia/LoDev
+  private: true
+  checked: '2026-12-31'
+- title: 1편. 첫 도구가 쓰이기까지
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/developing-from-chatgpt-chat/
+  private: false
+  checked: '2026-12-31'
+- title: 2편. 큰 설계 대신 작은 도구로
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/local-mcp-lineage-lodev-to-utility/
+  private: false
+  checked: '2026-12-31'
+- title: 3편. 접은 이유
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/chatgpt-policy-shift-and-local-mcp-retro/
+  private: false
+  checked: '2026-12-31'
+- title: LOCAL-DEV-MCP 설계 결정 모음
+  kind: decision
+  url: https://github.com/ooMia/local-dev-mcp/tree/c6df92b82b1ea589ca68ff0b50caaad72be70712/docs/adr
+  private: true
+  checked: '2026-12-31'
+- title: 모노레포 작업을 막은 불편 이슈
+  kind: decision
+  url: https://github.com/ooMia/local-dev-mcp/issues/8
+  private: true
+  checked: '2026-12-31'
+- title: LoDev 요구사항 이슈
+  kind: decision
+  url: https://github.com/ooMia/local-dev-mcp/issues/42
+  private: true
+  checked: '2026-12-31'
+- title: LoDev 설계 기준선
+  kind: decision
+  url: https://github.com/ooMia/LoDev/blob/98a3cd99eca70bd621b2376c288025993fe85281/docs/baselines/G2-r1.md
+  private: true
+  checked: '2026-12-31'
+- title: Utility-MCP 측정 방법
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/blob/901add84361c691e3a3e512202c49aa3e5c6f973/docs/reference/measurement.md
+  private: false
+  checked: '2026-12-31'
+- title: 동시 실행 근거 카드
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/evidence-cards/faster-on-average-not-enabled.yaml
+  private: true
+  checked: '2026-12-31'
+- title: 통합 테스트 근거 카드
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/evidence-cards/fewer-server-starts-before-more-workers.yaml
+  private: true
+  checked: '2026-12-31'
+- title: 도구 교체 근거 카드
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/evidence-cards/zero-failures-is-not-zero-risk.yaml
+  private: true
+  checked: '2026-12-31'
+- title: Utility-MCP 경험 초안
+  kind: note
+  url: https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/experience/drafts/utility-mcp-draft.md
+  private: true
+  checked: '2026-12-31'
+- title: Utility-MCP 근거 정리
+  kind: note
+  url: https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/experience/drafts/utility-mcp-evidence.md
+  private: true
+  checked: '2026-12-31'
+- title: LOCAL-DEV-MCP 경험 인터뷰
+  kind: note
+  url: https://app.notion.com/p/43938a0baa328105aa82f3892eb77573
+  private: true
+  checked: null
+- title: Utility-MCP 경험 인터뷰
+  kind: note
+  url: https://app.notion.com/p/43938a0baa32811a86c6c95c68203a1a
+  private: true
+  checked: null
+- title: 도구 서버 구조와 HMR 정리
+  kind: note
+  url: https://app.notion.com/p/43938a0baa328159a004e4cda4f9ee32
+  private: true
+  checked: null
+- title: MCP 재등록 실패 해결 기록
+  kind: note
+  url: https://app.notion.com/p/41a38a0baa3281e19601d10c0c85966b
+  private: true
+  checked: null
+- title: 타임라인 기록
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/local-mcp/entry.yaml
+  private: true
+  checked: '2026-12-31'
+- title: 도구 인식 동시성
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/issues/5
+  private: false
+  checked: '2026-12-31'
+- title: ASV JSONL 증거 보존
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/issues/6
+  private: false
+  checked: '2026-12-31'
+- title: ast-grep-py 설치 조사
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/issues/7
+  private: false
+  checked: '2026-12-31'
+- title: Hypothesis OBS 회귀 테스트
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/issues/9
+  private: false
+  checked: '2026-12-31'
+- title: wheel 패키징 사전 점검
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/issues/10
+  private: false
+  checked: '2026-12-31'
+- title: Graphify와 Trail 비교
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/issues/11
+  private: false
+  checked: '2026-12-31'
+- title: ASV 증거 검증 리팩터링
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/issues/12
+  private: false
+  checked: '2026-12-31'
+- title: 대용량 문서 및 터널 비용
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/issues/14
+  private: false
+  checked: '2026-12-31'
+- title: stdio HMR 측정
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/issues/17
+  private: false
+  checked: '2026-12-31'
+- title: 클러스터와 터널 과부하
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/issues/18
+  private: false
+  checked: '2026-12-31'
+- title: HMR 회귀 측정
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/issues/19
+  private: false
+  checked: '2026-12-31'
+- title: Compose 교체 및 복구
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/issues/20
+  private: false
+  checked: '2026-12-31'
+- title: SSH 서명 커밋 검사 불일치
+  kind: experiment
+  url: https://github.com/ooMia/utility-mcp/issues/24
+  private: false
+  checked: '2026-12-31'
+- title: 비공개 기록 위치 색인
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/pull/86
+  private: true
+  checked: '2026-12-31'

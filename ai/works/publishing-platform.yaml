@@ -1,0 +1,90 @@
+id: publishing-platform
+title: "글쓰기와 발행을 나눈 블로그"
+aliases:
+  - "Publishing Platform"
+  - "oomia.github.io"
+  - "블로그 플랫폼"
+  - "Engine"
+  - "Knowledge"
+type: software
+fields:
+  - "글과 발행"
+period:
+  start: "2026-10"
+  end: "2026-10"
+summary: "글을 쓰는 사람은 내용에 집중하고, 빠진 제목과 태그, 외부 링크 설명은 시스템이 채우는 블로그를 만들었다."
+related:
+  - link-summary-router
+  - report-publishing
+  - dependency-audit
+records:
+- title: 사이트 저장소
+  kind: code
+  url: https://github.com/ooMia/oomia.github.io
+  private: false
+  checked: '2026-12-31'
+- title: 글 원고 저장소
+  kind: code
+  url: https://github.com/ooMia/oomia.github.io.docs
+  private: true
+  checked: '2026-12-31'
+- title: 변환 엔진 저장소
+  kind: code
+  url: https://github.com/ooMia/oomia.github.io.engine
+  private: true
+  checked: '2026-12-31'
+- title: 공통 정책 저장소
+  kind: decision
+  url: https://github.com/ooMia/oomia.github.io.knowledge
+  private: false
+  checked: '2026-12-31'
+- title: 플랫폼을 만든 이유와 구조
+  kind: article
+  url: https://oomia.github.io/articles/tech/log/publishing-platform-1/
+  private: false
+  checked: '2026-12-31'
+- title: 타임라인 기록
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/publishing-platform/entry.yaml
+  private: true
+  checked: '2026-12-31'
+- title: Site 캐시 실험·요약 사이드바 작업
+  kind: note
+  url: https://chatgpt.com/c/6b33cb39-c820-83ec-b48c-ea65708ce0ac
+  private: true
+  checked: '2026-12-31'
+- title: 빌드 캐시 PR
+  kind: experiment
+  url: https://github.com/ooMia/oomia.github.io/pull/111
+  private: false
+  checked: '2026-12-31'
+- title: Turbo 벤치마크
+  kind: experiment
+  url: https://github.com/ooMia/oomia.github.io/issues/108
+  private: false
+  checked: '2026-12-31'
+- title: 콜론 렌더링 수정
+  kind: decision
+  url: https://github.com/ooMia/oomia.github.io/pull/113
+  private: false
+  checked: '2026-12-31'
+- title: web-deploy-convention 플레이북
+  kind: document
+  url: https://github.com/ooMia/TIL/tree/main/ai/playbooks/web-deploy-convention
+  private: false
+  checked: '2026-12-31'
+- title: 비공개 기록 위치 색인
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/pull/86
+  private: true
+  checked: '2026-12-31'
+- title: 홈
+  kind: document
+  url: https://oomia.github.io/
+  private: false
+  checked: '2026-12-31'
+- title: 'perf: Site CI에서 Turbo 빌드 캐시 효과 측정'
+  kind: decision
+  url: https://github.com/ooMia/oomia.github.io/pull/108
+  private: false
+  checked: '2026-12-31'

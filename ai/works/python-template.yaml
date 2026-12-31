@@ -1,0 +1,16 @@
+id: python-template
+title: Python 프로젝트 템플릿
+aliases:
+- py-template
+type: software
+fields:
+- python
+- developer-tools
+summary: uv 기반 빌드·테스트·포맷 환경을 구성했다.
+related: []
+records:
+- title: py-template 저장소
+  kind: code
+  url: https://github.com/ooMia/py-template
+  private: true
+  checked: '2026-12-31'

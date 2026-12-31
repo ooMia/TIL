@@ -1,0 +1,17 @@
+id: intersection-observer
+title: '[JavaScript] IntersectionObserver API 활용 이벤트 처리'
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: '[JavaScript] IntersectionObserver API 활용 이벤트 처리에 관한 글을 작성했다.'
+related: []
+records:
+- title: '[JavaScript] IntersectionObserver API 활용 이벤트 처리'
+  kind: article
+  url: https://spems.tistory.com/entry/JavaScript-IntersectionObserver-API-%ED%99%9C%EC%9A%A9-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%B2%98%EB%A6%AC
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2023-07
+  end: 2023-07

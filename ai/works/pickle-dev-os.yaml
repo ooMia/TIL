@@ -1,0 +1,34 @@
+id: pickle-dev-os
+title: Pickle 미니앱 작업 큐
+aliases:
+- pickle-dev-os
+- 에이전트 핸드오프
+type: software
+fields:
+- agents
+- flask
+- sqlite
+summary: 작업 큐의 이벤트 증분 동기화와 에이전트 핸드오프 표시를 구현하고 검증했다.
+related:
+- bus-connection
+records:
+- title: 미니앱 제약·동기화 작업 대화
+  kind: note
+  url: https://chatgpt.com/c/6b342eb8-d6ac-83ec-a4a2-1ac4afab9127
+  private: true
+  checked: '2026-12-31'
+- title: pickle-dev-os 저장소
+  kind: code
+  url: https://github.com/ooMia/pickle-dev-os
+  private: true
+  checked: '2026-12-31'
+- title: Flask 읽기 전용 버스 동기화와 에이전트 핸드오프 배지
+  kind: decision
+  url: https://github.com/ooMia/pickle-dev-os/pull/2
+  private: true
+  checked: '2026-12-31'
+- title: Pickle 런타임 정책 고정 및 이벤트 커서 기반 PR·Issue 동기화
+  kind: decision
+  url: https://github.com/ooMia/pickle-dev-os/pull/1
+  private: true
+  checked: '2026-12-31'

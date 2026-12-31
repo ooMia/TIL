@@ -1,0 +1,14 @@
+id: school-scheduler
+title: 학교 스케줄러
+aliases: []
+type: software
+fields:
+- coursework
+summary: 학교 스케줄러 관련 프로젝트 자료를 기록했다.
+related: []
+records:
+- title: 프로젝트 자료
+  kind: document
+  url: https://github.com/ooMia/school-projects/tree/main/%EC%9B%B9%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC1/hansung-scheduler-main
+  private: true
+  checked: '2026-12-31'

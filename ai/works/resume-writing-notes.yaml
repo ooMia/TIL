@@ -1,0 +1,17 @@
+id: resume-writing-notes
+title: 이력서 작성 요령
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: 이력서 작성 요령에 관한 글을 작성했다.
+related: []
+records:
+- title: 이력서 작성 요령
+  kind: article
+  url: https://spems.tistory.com/entry/%EC%9D%B4%EB%A0%A5%EC%84%9C-%EC%9E%91%EC%84%B1-%EC%9A%94%EB%A0%B9
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2024-01
+  end: 2024-01

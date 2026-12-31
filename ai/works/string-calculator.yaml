@@ -1,0 +1,42 @@
+id: string-calculator
+title: "문자열 계산기"
+aliases:
+  - "우테코 계산기"
+  - "java-calculator-8"
+  - "프리코스 1주차"
+type: software
+fields:
+  - "Java"
+period:
+  start: "2025-10"
+  end: "2025-10"
+summary: "우아한테크코스 프리코스 과제로, 문자열에서 구분자를 찾아 숫자를 더하는 계산기를 Java로 만들었다."
+related:
+  - woowa-precourse
+  - junit-discovery
+records:
+  - title: "계산기 저장소"
+    kind: code
+    url: "https://github.com/ooMia/java-calculator-8"
+    private: false
+    checked: "2026-12-31"
+  - title: "구분자 파서를 테스트로 확인하기"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/woowa-precourse-parameterized-test/"
+    private: false
+    checked: "2026-12-31"
+  - title: "유틸리티 클래스를 만든 경험"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/woowa-precourse-utility/"
+    private: false
+    checked: "2026-12-31"
+  - title: "여섯 번 다시 풀며 바꾼 기준"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32815ba1e2d4e14d2b21cc"
+    private: true
+    checked: null
+  - title: "커스텀 구분자 커밋의 순서"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281deb560db2372b51fb1"
+    private: true
+    checked: null

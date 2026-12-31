@@ -1,0 +1,17 @@
+id: visual-studio-lnk-error
+title: '[Visual Studio] Error Code: LNK1168 Tip'
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: '[Visual Studio] Error Code: LNK1168 Tip에 관한 글을 작성했다.'
+related: []
+records:
+- title: '[Visual Studio] Error Code: LNK1168 Tip'
+  kind: article
+  url: https://spems.tistory.com/entry/Visual-Studio-Error-Code-LNK1168-Tips
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2022-11
+  end: 2022-11

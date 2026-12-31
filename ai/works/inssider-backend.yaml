@@ -1,0 +1,72 @@
+id: inssider-backend
+title: "인싸이더 백엔드"
+aliases:
+  - "인싸이더"
+  - "Inssider"
+  - "Inssiders"
+  - "밈 서비스"
+type: software
+fields:
+  - "웹"
+period:
+  start: "2025-05"
+  end: "2025-06"
+summary: "밈과 유행을 모아 보는 팀 서비스의 백엔드. 회원과 글, 댓글 API를 만들고 배포를 자동화했다."
+related:
+  - inssider-scraper
+records:
+- title: 백엔드 저장소
+  kind: code
+  url: https://github.com/Inssiders/BE-main
+  private: false
+  checked: '2026-12-31'
+- title: 이전 백엔드 저장소
+  kind: code
+  url: https://github.com/Inssiders/BE-main-archive-1
+  private: false
+  checked: '2026-12-31'
+- title: 이전 프론트엔드 저장소
+  kind: code
+  url: https://github.com/Inssiders/FE-main-archive-1
+  private: false
+  checked: '2026-12-31'
+- title: Spring 틀 저장소
+  kind: code
+  url: https://github.com/ooMia/inssider-spring-template
+  private: false
+  checked: '2026-12-31'
+- title: 팀 소개와 화면
+  kind: document
+  url: https://github.com/Inssiders/.github
+  private: false
+  checked: '2026-12-31'
+- title: 이메일 인증과 권한 경계
+  kind: note
+  url: https://app.notion.com/p/43a38a0baa3281cc983ac9dca715f2dc
+  private: true
+  checked: null
+- title: API 표현과 문서 링크
+  kind: note
+  url: https://app.notion.com/p/43a38a0baa32810299c4c06bfc8d5aa1
+  private: true
+  checked: null
+- title: 회의 준비
+  kind: note
+  url: https://app.notion.com/p/44138a0baa32817c99f2e553ceef7546
+  private: true
+  checked: null
+- title: 공개 API 테스트 커밋
+  kind: code
+  url: https://github.com/Inssiders/BE-main/commit/8b27a50b462ec7dd9b42e2707bd03ad3e68ae342
+  private: false
+  checked: '2026-12-31'
+- title: 이메일 기능 커밋
+  kind: code
+  url: https://github.com/Inssiders/BE-main-archive-1/commit/d9f97a08db6cf7f91aed3826e9248f39f3a08fdb
+  private: false
+  checked: '2026-12-31'
+- title: 비공개 기록 위치 색인
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/pull/86
+  private: true
+  checked: '2026-12-31'

@@ -1,0 +1,17 @@
+id: github-unfollow
+title: Unfollow users who don't follow me back and have been inactive for 12 months.
+aliases: []
+type: software
+fields:
+- development
+summary: Unfollow users who don't follow me back and have been inactive for 12 months. 관련 자료를 Gist로 공개했다.
+related: []
+records:
+- title: Unfollow users who don't follow me back and have been inactive for 12 months.
+  kind: code
+  url: https://gist.github.com/ooMia/a1b9852abfe56583b3adbf618e8c6fbc
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2024-10
+  end: 2024-10

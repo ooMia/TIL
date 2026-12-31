@@ -1,0 +1,22 @@
+id: github-pr-image-repair
+title: PR 첨부 이미지 링크 복구
+aliases:
+- PR 이미지 깨짐
+type: problem-solving
+fields:
+- github
+- documentation
+summary: 기존 PR 이미지 파일 및 링크를 확인해 본문 링크를 수정했으며 인증 화면에서의 최종 렌더링은 미확인이다.
+related:
+- korean-tts
+records:
+- title: 이미지 복구 요청
+  kind: note
+  url: https://chatgpt.com/dots?id=de9f60b64d9e8ff9fc240155842a8c46e3a9f32fecfb46a0f04d95547b8b9d82~6b321bad374c819f86fbc426f9a40e61&message_id=Sentinel_6d00cbb50d688191ab09e8784ddfd47f
+  private: true
+  checked: '2026-12-31'
+- title: 이미지 복구 대상 PR
+  kind: document
+  url: https://github.com/ooMia/korean-tts-kit/pull/30
+  private: false
+  checked: '2026-12-31'

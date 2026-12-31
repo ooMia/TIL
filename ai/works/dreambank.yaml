@@ -1,0 +1,31 @@
+id: dreambank
+title: "DreamBank 쿠버네티스 실습"
+aliases:
+  - "드림뱅크"
+  - "Minikube"
+  - "Kubernetes"
+type: software
+fields:
+  - "인프라"
+summary: "DreamBank 서비스를 Minikube에서 돌리고 복구한 실습이다."
+records:
+- title: 로컬 복구와 데이터 볼륨
+  kind: note
+  url: https://app.notion.com/p/43a38a0baa3281b2b16ae4f7be7e44e0
+  private: true
+  checked: null
+- title: 클러스터 안과 밖의 접근
+  kind: note
+  url: https://app.notion.com/p/43a38a0baa32811d891ae361a1a18da6
+  private: true
+  checked: null
+- title: 저장 공간 연결 경고
+  kind: note
+  url: https://app.notion.com/p/43a38a0baa32816a9709cfca52bcb245
+  private: true
+  checked: null
+- title: 비공개 기록 위치 색인
+  kind: document
+  url: https://github.com/ooMia/oomia.github.io.docs/pull/86
+  private: true
+  checked: '2026-12-31'

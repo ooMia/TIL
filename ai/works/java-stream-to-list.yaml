@@ -1,0 +1,17 @@
+id: java-stream-to-list
+title: '[Java] Stream to List'
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: '[Java] Stream to List에 관한 글을 작성했다.'
+related: []
+records:
+- title: '[Java] Stream to List'
+  kind: article
+  url: https://spems.tistory.com/entry/Java-Stream-to-List
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2023-04
+  end: 2023-04

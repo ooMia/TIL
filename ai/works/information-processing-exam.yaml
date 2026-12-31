@@ -1,0 +1,32 @@
+id: information-processing-exam
+title: 2025년 1회 정보처리기사 합격 후기
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: 2025년 1회 정보처리기사 합격 후기에 관한 글을 작성했다.
+related: []
+records:
+- title: 2025년 1회 정보처리기사 합격 후기
+  kind: article
+  url: https://spems.tistory.com/entry/2025%EB%85%84-1%ED%9A%8C-%EC%A0%95%EB%B3%B4%EC%B2%98%EB%A6%AC%EA%B8%B0%EC%82%AC-%EC%B5%9C%EC%A2%85-%ED%95%A9%EA%B2%A9-%ED%9B%84%EA%B8%B0
+  private: false
+  checked: '2026-12-31'
+- title: Programming
+  kind: article
+  url: https://velog.io/@oomia/eip-Programming
+  private: false
+  checked: '2026-12-31'
+- title: Database
+  kind: article
+  url: https://velog.io/@oomia/eip-Database
+  private: false
+  checked: '2026-12-31'
+- title: Scheduling
+  kind: article
+  url: https://velog.io/@oomia/eip-Scheduling
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2025-06
+  end: 2025-06

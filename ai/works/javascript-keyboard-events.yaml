@@ -1,0 +1,17 @@
+id: javascript-keyboard-events
+title: '[JavaScript] 키보드 입력에 따른 event 처리'
+aliases: []
+type: problem-solving
+fields:
+- technical-writing
+summary: '[JavaScript] 키보드 입력에 따른 event 처리에 관한 글을 작성했다.'
+related: []
+records:
+- title: '[JavaScript] 키보드 입력에 따른 event 처리'
+  kind: article
+  url: https://spems.tistory.com/entry/JavaScript-%ED%82%A4%EB%B3%B4%EB%93%9C-%EC%9E%85%EB%A0%A5%EC%97%90-%EB%94%B0%EB%A5%B8-event-%EC%B2%98%EB%A6%AC
+  private: false
+  checked: '2026-12-31'
+period:
+  start: 2023-07
+  end: 2023-07
