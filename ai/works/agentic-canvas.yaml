@@ -1,13 +1,17 @@
 id: agentic-canvas
 title: "Agentic Canvas"
+aliases:
+  - "에이전트와 같이 고치는 캔버스"
 type: software
 fields:
   - "web"
   - "visualization"
+  - "agents"
+  - "publishing"
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "캔버스에서 시각 자료를 제작하는 앱과 여러 버전의 실험을 진행했다."
+summary: "사람과 에이전트가 같은 문서를 브라우저와 도구로 함께 편집하고 슬라이드와 포트폴리오를 내보내는 앱을 만들었다."
 related:
   - canvas-board
   - agentic-slide
@@ -22,13 +26,18 @@ records:
     url: "https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/apps/lab"
     private: true
     checked: "2026-12-31"
-  - title: "Agentic Slide 폴더"
-    kind: code
-    url: "https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/apps/agentic-slide"
-    private: true
-    checked: "2026-12-31"
   - title: "AgenticCanvas 테스트 결과 · 외부 자산 재사용"
     kind: note
     url: "https://app.notion.com/p/43938a0baa328151809dc44a7f58e9bd"
     private: true
     checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/agentic-canvas.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/agentic-canvas.yaml"
+    private: true
+    checked: "2026-12-31"

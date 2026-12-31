@@ -4,7 +4,9 @@ aliases:
   - "손글씨 숫자 분류"
 type: software
 fields:
-  - learning
+  - "learning"
+  - "python"
+  - "machine-learning"
 period:
   start: "2026-10"
   end: "2026-10"
@@ -14,6 +16,16 @@ related:
 records:
   - title: "[핸즈온 머신러닝 with 사이킷런, 파이토치] 내가 직접 쓴 숫자 구분하기"
     kind: article
-    url: https://spems.tistory.com/entry/%ED%95%B8%EC%A6%88%EC%98%A8-%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D-with-%EC%82%AC%EC%9D%B4%ED%82%B7%EB%9F%B0-%ED%8C%8C%EC%9D%B4%ED%86%A0%EC%B9%98-%EB%82%B4%EA%B0%80-%EC%A7%81%EC%A0%91-%EC%93%B4-%EC%88%AB%EC%9E%90-%EA%B5%AC%EB%B6%84%ED%95%98%EA%B8%B0
+    url: "https://spems.tistory.com/entry/%ED%95%B8%EC%A6%88%EC%98%A8-%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D-with-%EC%82%AC%EC%9D%B4%ED%82%B7%EB%9F%B0-%ED%8C%8C%EC%9D%B4%ED%86%A0%EC%B9%98-%EB%82%B4%EA%B0%80-%EC%A7%81%EC%A0%91-%EC%93%B4-%EC%88%AB%EC%9E%90-%EA%B5%AC%EB%B6%84%ED%95%98%EA%B8%B0"
     private: false
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/handwritten-digits.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/handwritten-digits.yaml"
+    private: true
     checked: "2026-12-31"

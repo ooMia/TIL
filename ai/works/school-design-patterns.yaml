@@ -12,6 +12,7 @@ period:
 summary: "수업에서 다룬 디자인 패턴을 예제 코드로 구현했다."
 related:
   - school-computer-vision
+  - university-fall-semester
 records:
   - title: "과목 자료 폴더"
     kind: document
@@ -21,5 +22,15 @@ records:
   - title: "패턴별 실습 코드"
     kind: code
     url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Design_Patterns/src"
+    private: true
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/school-design-patterns.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/school-design-patterns.yaml"
     private: true
     checked: "2026-12-31"

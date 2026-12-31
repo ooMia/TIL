@@ -7,6 +7,8 @@ fields:
   - "web"
   - "build"
 summary: "정적 빌더와 게임 엔진 구성을 작업했다."
+related:
+  - blog-submodules
 records:
   - title: "game.engine 저장소"
     kind: code
@@ -36,5 +38,10 @@ records:
   - title: "game.engine PR #7 · Hotfix/ci"
     kind: document
     url: "https://github.com/ooMia/game.engine/pull/7"
+    private: true
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/game-engine-builder.yaml"
     private: true
     checked: "2026-12-31"

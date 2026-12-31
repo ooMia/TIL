@@ -13,9 +13,12 @@ type: problem-solving
 fields:
   - "learning"
 period:
-  start: "2023-04"
+  start: "2003-11"
   end: "2025-06"
-summary: "기사 시험을 준비한 글이다. 책과 공개 강의로 이론을 마크다운에 정리하고, 언어 모델이 낸 SQL 문제와 기출을 되풀이해 풀었다."
+summary: "자격·어학 시험 이력과 함께 빅데이터분석기사와 정보처리기사 시험을 준비하며 정리한 이론과 SQL 문제 풀이, 합격 후기를 모았다."
+related:
+  - korean-history-exam
+  - online-courses
 records:
   - title: "제6회 빅데이터분석기사 필기/실기 합격 후기"
     kind: article
@@ -46,4 +49,59 @@ records:
     kind: article
     url: "https://velog.io/@oomia/eip-Scheduling"
     private: false
+    checked: "2026-12-31"
+  - title: "한자능력급수 7급 시험 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/hanja-7.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "정보처리기능사 시험 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/info-craftsman.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "빅데이터분석기사 시험 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/bigdata-engineer.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "SQLD 시험 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/sqld.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "AWS Certified Cloud Practitioner 시험 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/aws-cloud-practitioner.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "정보처리기사 필기 시험 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/info-engineer-written.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "정보처리기사 시험 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/info-engineer.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "TOEIC 등 시험 이력 모음"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/tree/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history"
+    private: true
+    checked: "2026-12-31"
+  - title: "AWS Certified Cloud Practitioner 공개 배지"
+    kind: document
+    url: "https://www.credly.com/badges/607e69c6-cd16-44eb-90e5-6bd435b41ca4/linked_in_profile"
+    private: false
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/certification-notes.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/certification-notes.yaml"
+    private: true
     checked: "2026-12-31"

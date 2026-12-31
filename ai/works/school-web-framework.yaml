@@ -14,19 +14,26 @@ related:
   - school-scheduler
   - java-tutoring
   - school-computer-vision
+  - member-management
+  - university-fall-semester
 records:
   - title: "과목 자료 폴더"
     kind: document
     url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Web_Framework_1"
     private: true
     checked: "2026-12-31"
-  - title: "웹 프레임워크 두 번째 팀 프로젝트 자료"
-    kind: document
-    url: "https://github.com/ooMia/school-projects/tree/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%9B%B9%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC2"
-    private: true
-    checked: "2026-12-31"
   - title: "레시피 앱 실습"
     kind: code
     url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Web_Framework_1/recipes-app-02"
+    private: true
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/school-web-framework.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/school-web-framework.yaml"
     private: true
     checked: "2026-12-31"

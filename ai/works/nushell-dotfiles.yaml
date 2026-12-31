@@ -2,6 +2,8 @@ id: nushell-dotfiles
 title: "Nushell 개발 환경 설정"
 aliases:
   - "dotfiles"
+  - "어느 PC에서나 같은 명령줄"
+  - "Nushell 개인 환경"
 type: software
 fields:
   - "infra"
@@ -10,7 +12,7 @@ fields:
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "Windows·WSL·macOS 개발 환경 설정을 모았다."
+summary: "Windows·WSL·macOS에서 쓰는 Nushell 설정과 설치 절차를 모으고 Windows와 WSL의 파일 검색과 폴더 이동 명령을 통일했다."
 records:
   - title: "dotfiles 저장소"
     kind: code
@@ -20,5 +22,15 @@ records:
   - title: "dotfiles 안내서"
     kind: document
     url: "https://github.com/ooMia/dotfiles/blob/a5325c6c9e76c38bb234a3af9f86b529433148316242f5ad0a3787ce5e07b9ab/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/nushell-dotfiles.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/nushell-dotfiles.yaml"
     private: true
     checked: "2026-12-31"

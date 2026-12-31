@@ -2,67 +2,78 @@ id: nextjs-routing-notes
 title: "Next.js 라우팅 공식 문서 정리"
 type: problem-solving
 fields:
-  - web
-  - learning
+  - "web"
+  - "learning"
 period:
   start: "2023-09"
   end: "2023-10"
 summary: "Next.js 공식 문서의 라우팅 개념을 장마다 읽고 글 열한 편으로 정리했다."
 related:
   - react-study
+  - study-notes
 records:
   - title: "Next.js Routing Concepts"
     kind: article
-    url: https://velog.io/@oomia/Terminology
+    url: "https://velog.io/@oomia/Terminology"
     private: false
     checked: "2026-12-31"
   - title: "Defining Routes"
     kind: article
-    url: https://velog.io/@oomia/Defining-Routes
+    url: "https://velog.io/@oomia/Defining-Routes"
     private: false
     checked: "2026-12-31"
   - title: "Pages and Layouts"
     kind: article
-    url: https://velog.io/@oomia/Pages-and-Layouts
+    url: "https://velog.io/@oomia/Pages-and-Layouts"
     private: false
     checked: "2026-12-31"
   - title: "Linking and Navigating"
     kind: article
-    url: https://velog.io/@oomia/Linking-and-Navigating
+    url: "https://velog.io/@oomia/Linking-and-Navigating"
     private: false
     checked: "2026-12-31"
   - title: "Route Groups"
     kind: article
-    url: https://velog.io/@oomia/Route-Groups
+    url: "https://velog.io/@oomia/Route-Groups"
     private: false
     checked: "2026-12-31"
   - title: "Dynamic Routes"
     kind: article
-    url: https://velog.io/@oomia/Dynamic-Routes
+    url: "https://velog.io/@oomia/Dynamic-Routes"
     private: false
     checked: "2026-12-31"
   - title: "Loading UI and Streaming"
     kind: article
-    url: https://velog.io/@oomia/Loading-UI-and-Streaming
+    url: "https://velog.io/@oomia/Loading-UI-and-Streaming"
     private: false
     checked: "2026-12-31"
   - title: "Error Handling"
     kind: article
-    url: https://velog.io/@oomia/Error-Handling
+    url: "https://velog.io/@oomia/Error-Handling"
     private: false
     checked: "2026-12-31"
   - title: "Parallel Routes"
     kind: article
-    url: https://velog.io/@oomia/Parallel-Routes
+    url: "https://velog.io/@oomia/Parallel-Routes"
     private: false
     checked: "2026-12-31"
   - title: "Intercepting Routes"
     kind: article
-    url: https://velog.io/@oomia/Intercepting-Routes
+    url: "https://velog.io/@oomia/Intercepting-Routes"
     private: false
     checked: "2026-12-31"
   - title: "Route Handlers"
     kind: article
-    url: https://velog.io/@oomia/Route-Handlers
+    url: "https://velog.io/@oomia/Route-Handlers"
     private: false
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/nextjs-routing-notes.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/nextjs-routing-notes.yaml"
+    private: true
     checked: "2026-12-31"

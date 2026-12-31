@@ -2,22 +2,26 @@ id: asac-projects
 title: "ASAC 웹 풀스택 과정 프로젝트"
 aliases:
   - "ASAC"
-  - "웹소켓 통신 서버"
-  - "캐싱 프록시 서버"
   - "asac-productivity-tools"
   - "[ASAC] 팀 프로젝트 대비 생산성 도구 정리"
   - "asac-web-stack-admission"
   - "ASAC 웹풀스택 교육 3기 합격"
-type: software
+  - "ASAC 웹 풀스택 교육 과정"
+type: problem-solving
 fields:
   - "web"
+  - "learning"
 period:
   start: "2023-07"
   end: "2024-01"
-summary: "ASAC 웹 풀스택 3기 과정에서 한 스타트업 연계 프로젝트와 과정 기록이다."
+summary: "ASAC 웹 풀스택 3기에서 백준 그래프 문제 22개 중 19개를 풀고 원티드 화면 구현과 시놀 기업 연계 프로젝트에 참여했다."
 related:
   - websocket-server-retro
   - caching-proxy-retro
+  - algorithm-practice
+  - wanted-clone
+  - sinor-si-project
+  - bokjob
 records:
   - title: "ASAC 웹풀스택 교육 3기 합격"
     kind: article
@@ -63,4 +67,19 @@ records:
     kind: document
     url: "https://github.com/3rd-asac/next-react-tutorial/pull/2"
     private: false
+    checked: "2026-12-31"
+  - title: "ASAC 그래프 문제 풀이와 개인·기업 연계 프로젝트"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/asac-web-fullstack.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/asac-projects.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/asac-projects.yaml"
+    private: true
     checked: "2026-12-31"

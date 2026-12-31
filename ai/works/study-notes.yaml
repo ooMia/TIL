@@ -40,12 +40,9 @@ related:
   - encapsulation-notes
   - woowa-precourse
   - programming-practice
+  - mcp-reregistration
+  - nextjs-routing-notes
 records:
-  - title: "MCP 재등록 실패"
-    kind: note
-    url: "https://app.notion.com/p/41a38a0baa3281e19601d10c0c85966b"
-    private: true
-    checked: null
   - title: "Velog 글 전체"
     kind: article
     url: "https://velog.io/@oomia"
@@ -121,11 +118,6 @@ records:
     url: "https://velog.io/@oomia/Hoisting"
     private: false
     checked: null
-  - title: "Next.js Routing Concepts"
-    kind: article
-    url: "https://velog.io/@oomia/Terminology"
-    private: false
-    checked: null
   - title: "Solidity Notes"
     kind: article
     url: "https://velog.io/@oomia/Solidity-Notes"
@@ -151,3 +143,13 @@ records:
     url: "https://app.notion.com/p/44238a0baa328188a479c6a785432473"
     private: true
     checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/study-notes.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/study-notes.yaml"
+    private: true
+    checked: "2026-12-31"

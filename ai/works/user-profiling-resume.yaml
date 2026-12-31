@@ -16,9 +16,15 @@ related:
   - fde-portfolio-standard
   - fde-profile-poc
   - resume-writing-notes
+  - application-prep
 records:
   - title: "PR #83에 남은 작업 요약 (대화 원문 주소 없음)"
     kind: note
     url: "https://github.com/ooMia/TIL/blob/0c3e17c31909090155724c3dc7495870abdf4b73/ai/works/user-profiling-resume.yaml"
     private: false
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/user-profiling-resume.yaml"
+    private: true
     checked: "2026-12-31"

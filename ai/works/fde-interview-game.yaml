@@ -1,5 +1,9 @@
 id: fde-interview-game
 title: "FDE 면접 시뮬레이션"
+aliases:
+  - "가상 면접관과 연습하는 면접"
+  - "FDE Interview"
+  - "면접 연습실"
 type: software
 fields:
   - "agents"
@@ -8,7 +12,7 @@ fields:
 period:
   start: "2026-11"
   end: "2026-11"
-summary: "직무 설명 기반의 가상 면접 환경을 구성했다."
+summary: "채용 공고와 이력서를 읽은 가상 면접관과 면접하고, 회고와 근거를 붙인 평가를 남기는 연습실을 만들었다."
 related:
   - experience-interviews
 records:
@@ -130,5 +134,15 @@ records:
   - title: "개발 평가 계약 v0.2"
     kind: document
     url: "https://app.notion.com/p/ffb38a0baa3283f1809501e127170471"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/fde-interview-game.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/fde-interview-game.yaml"
     private: true
     checked: "2026-12-31"

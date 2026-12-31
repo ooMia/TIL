@@ -28,3 +28,13 @@ records:
     url: "https://github.com/ooMia/ops-infra/blob/8117391856be36a60ebf219bcb478e091be3209d/scripts/gcp_pull_manifest.py"
     private: true
     checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/transfer.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/transfer.yaml"
+    private: true
+    checked: "2026-12-31"

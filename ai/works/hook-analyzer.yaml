@@ -14,7 +14,7 @@ fields:
 period:
   start: "2024-10"
   end: "2025-10"
-summary: "업사이드 아카데미 팀 프로젝트다. 훅 컨트랙트의 소스를 규칙으로 살펴 위험 유형을 찾는 정적 분석기와, 결과를 보여 주는 화면을 맡았다."
+summary: "업사이드 아카데미 팀 프로젝트에서 배포된 훅 컨트랙트의 소스 코드를 규칙별로 검사하는 정적 분석기와 결과 화면을 맡았다."
 related:
   - hook-permission-detector
   - upside-academy
@@ -59,11 +59,6 @@ records:
   - title: "v4 기술 원고"
     kind: note
     url: "https://app.notion.com/p/43a38a0baa32812aae2af85291494da8"
-    private: true
-    checked: null
-  - title: "백서 번역 판단"
-    kind: note
-    url: "https://app.notion.com/p/44238a0baa3281bea4e5eb5fbb03b3f1"
     private: true
     checked: null
   - title: "gamza-static 안내서"
@@ -204,5 +199,15 @@ records:
   - title: "비공개 기록 위치와 관련 자료"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L45"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/hook-analyzer.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/hook-analyzer.yaml"
     private: true
     checked: "2026-12-31"

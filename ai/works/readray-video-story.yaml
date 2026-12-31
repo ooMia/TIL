@@ -2,8 +2,8 @@ id: readray-video-story
 title: "영상 여덟 개로 만든 이야기 글"
 type: problem-solving
 fields:
-  - publishing
-  - voice
+  - "publishing"
+  - "voice"
 period:
   start: "2026-10"
   end: "2026-10"
@@ -13,6 +13,16 @@ related:
 records:
   - title: "STT 스토리텔링 컨텐츠 제작"
     kind: note
-    url: https://app.notion.com/p/40738a0baa32813bb63acb800ccabdf9
+    url: "https://app.notion.com/p/40738a0baa32813bb63acb800ccabdf9"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/readray-video-story.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/readray-video-story.yaml"
     private: true
     checked: "2026-12-31"

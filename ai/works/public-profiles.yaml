@@ -72,3 +72,38 @@ records:
     url: "https://app.notion.com/p/44238a0baa328133ac50c5cfad08e664"
     private: true
     checked: null
+  - title: "소개글 축소 요청 · 폰과 여왕의 칸 비유"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281f49845eff405851b31"
+    private: true
+    checked: null
+  - title: "체스 성장 표현 수정 · 보안 지향과 개발자 정체성"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281f38abbfbcea05d5094"
+    private: true
+    checked: null
+  - title: "Notion 일일 기록"
+    kind: note
+    url: "https://www.notion.so/softsquared/b281d789ee5346e7905c1d21891cf7bc"
+    private: true
+    checked: null
+  - title: "백준 프로필"
+    kind: document
+    url: "https://www.acmicpc.net/user/hs1891179"
+    private: true
+    checked: null
+  - title: "프로그래머스 이력서"
+    kind: document
+    url: "https://career.programmers.co.kr/pr/oomia"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/public-profiles.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/public-profiles.yaml"
+    private: true
+    checked: "2026-12-31"

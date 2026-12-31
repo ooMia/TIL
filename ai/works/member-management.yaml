@@ -4,17 +4,28 @@ aliases:
   - "웹프레임워크2 팀 프로젝트"
 type: software
 fields:
-  - web
-  - learning
+  - "web"
+  - "learning"
 period:
   start: "2022-02"
   end: "2022-06"
 summary: "가입할 때 이메일로 인증번호를 보내고, 비밀번호 재설정과 회원 관리 화면을 붙인 수업 팀 프로젝트다."
 related:
   - school-scheduler
+  - school-web-framework
 records:
   - title: "계획서, 발표 자료, 소스 코드"
     kind: code
-    url: https://github.com/ooMia/school-projects/tree/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%9B%B9%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC2
+    url: "https://github.com/ooMia/school-projects/tree/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%9B%B9%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC2"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/member-management.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/member-management.yaml"
     private: true
     checked: "2026-12-31"

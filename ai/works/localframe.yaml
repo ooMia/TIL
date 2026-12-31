@@ -2,23 +2,33 @@ id: localframe
 title: "긴 영상에서 구간만 골라 보는 웹 화면"
 type: software
 fields:
-  - web
+  - "web"
 summary: "여러 원본 영상의 구간을 따로 또는 이어서 재생하고 자막을 넣어 내보내는 화면을 설계했다."
 related:
   - link-summary-router
 records:
   - title: "[LOCALFRAME-MEDIA] 영상 내보내기와 자막 처리 설계"
     kind: note
-    url: https://app.notion.com/p/43938a0baa32812687ccdf0769bc501e
+    url: "https://app.notion.com/p/43938a0baa32812687ccdf0769bc501e"
     private: true
     checked: null
   - title: "웹 UI 브레인스토밍 · 로컬 영상 구간 재생"
     kind: note
-    url: https://app.notion.com/p/43938a0baa3281359760eaba20d4b669
+    url: "https://app.notion.com/p/43938a0baa3281359760eaba20d4b669"
     private: true
     checked: null
   - title: "파이썬 스크립트 리뷰 · OpenRouter 프록시 검증"
     kind: note
-    url: https://app.notion.com/p/43938a0baa32817b9b84da8dc08aa6d1
+    url: "https://app.notion.com/p/43938a0baa32817b9b84da8dc08aa6d1"
     private: true
     checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/localframe.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/localframe.yaml"
+    private: true
+    checked: "2026-12-31"

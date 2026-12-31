@@ -1,22 +1,90 @@
 # ai/works — 작업마다 기록이 어디 있는지 적는 곳
 
-작업 하나가 파일 하나다. 여기 있는 `<id>.yaml`이 원본이고, 한눈에 보는 목록 [`RECORDS.md`](../RECORDS.md)는 이 파일들에서 만든다. 내용을 옮겨 적지 않고 위치만 가리킨다.
+작업 하나가 파일 하나다. 여기 있는 `<id>.yaml`이 원본이고, 한눈에 보는 목록은 이 파일들에서 만든다. 내용을 옮겨 적지 않고 위치만 가리킨다.
+
+## 만든 것 (직접 고치지 않는다)
+
+| 파일 | 내용 | 커밋 |
+| --- | --- | --- |
+| [`ai/RECORDS.md`](../RECORDS.md) | 요약(작업·기록·공개·비공개 수), 분야별 분포 표, `highlight: true` 대표 작업, 분야별 파일 링크 | 예 |
+| `ai/records/<분야>.md` | 첫 번째 `fields` 값(`fields[0]`)마다 그 분야 전체 작업 표 | 예 |
+| `ai/works/works.index.json` | `query` 가 읽는 정규화 JSON. 없거나 작업 파일보다 낡으면 `query` 가 작업 파일을 직접 읽는다 | 아니오(`.gitignore`) |
+| `ai/works/.private-repos.local.json` | `sync-visibility` 가 만든 비공개 저장소 로컬 캐시 | 아니오(`.gitignore`) |
+
+`python3 ai/scripts/works.py build` 로 다시 만든다.
 
 ## 찾기
 
 이름을 대충만 알아도 된다. 제목, 옛 이름, 저장소 이름이 모두 검색된다.
 
-```bash
-grep -rli "업사이드" ai/works     # 작업 파일을 찾는다
-grep -i "업사이드" ai/RECORDS.md  # 한 줄에서 모든 위치를 본다
+```nu
+# 실행 환경: Windows Native Nushell 0.118 또는 Linux/WSL bash
+# cwd: 저장소 루트 (ooMia/TIL)
+# 사전 조건: Python 3.8 이상(python3 또는 python), ai/works/*.yaml
+# 성공 기준: 종료 코드 0, 표준 출력에 결과(표·JSON·Markdown). 결과가 0개여도 0이다
+grep -rli "업사이드" ai/works                              # 작업 파일을 찾는다
+python3 ai/scripts/works.py query --search "업사이드"
 ```
+
+### `query` 사용 예
+
+```nu
+# 분야 agents 의 공개 링크만 탭 구분 표로
+python3 ai/scripts/works.py query --public --field agents --format table
+
+# 조합: 소프트웨어 유형 + 코드 기록 + "bus" 검색
+python3 ai/scripts/works.py query --type software --kind code --search "bus"
+
+# 마크다운 표로
+python3 ai/scripts/works.py query --search "업사이드" --format md
+
+# JSON 을 NuShell 표로 받기
+python3 ai/scripts/works.py query --public --field web --format json | from json | get works | select id title
+
+# 통계
+python3 ai/scripts/works.py query --stats
+```
+
+| 플래그 | 뜻 |
+| --- | --- |
+| `--public` | 비공개·규칙에 걸린 링크를 뺀다 |
+| `--field <값>` | 분야. 값(`agents`)과 보여 줄 이름(`AI 에이전트`) 모두 받는다 |
+| `--type <값>` | `software` 또는 `problem-solving` |
+| `--kind <값>` | `code`, `article`, `decision`, `experiment`, `document`, `note` 가운데 하나. 그 종류의 기록만 남긴다 |
+| `--highlight` | `highlight: true` 대표 작업만 |
+| `--search <글>` | id·제목·다른 이름·요약·기록 제목에서 부분일치(대소문자 무시) |
+| `--stats` | 목록 대신 통계 |
+| `--format <값>` | `table`(탭 구분, 기본), `json`, `md` |
+
+## 공개용 목록과 비공개 규칙
+
+인사 담당자 등 외부에 보여 줄 목록은 공개 링크만 남겨 따로 만든다. 거르는 것은 세 가지다.
+
+1. `private: true` 로 적은 기록
+2. `_visibility.json` 의 `private_url_patterns` 에 맞는 주소(예: ChatGPT 대화, Notion 페이지, GitHub Projects)
+3. `sync-visibility` 로 받은 로컬 캐시에 있는 비공개 저장소(`github.com/<owner>/<repo>`) 주소
+
+공개 기록이 하나도 없는 작업은 빠진다. 비공개 저장소 이름 목록은 공개 저장소에 적지 않고 gitignore 한 로컬 캐시에만 둔다. `_visibility.json` 에는 URL 규칙만 둔다.
+
+```nu
+# 실행 환경: Windows Native Nushell 0.118 또는 Linux/WSL bash
+# cwd: 저장소 루트 (ooMia/TIL)
+# 사전 조건: gh 인증(선택, sync-visibility 에만), Python 3.8 이상
+# 성공 기준: 종료 코드 0, 출력 파일에 "(비공개" 표시와 비공개 주소 0건
+python3 ai/scripts/works.py sync-visibility   # gh repo list ooMia --limit 200 --json name,isPrivate → ai/works/.private-repos.local.json
+python3 ai/scripts/works.py build --public-only --out ai/RECORDS.public.md
+```
+
+- `--out` 기본값은 `ai/RECORDS.public.md` 다. 기본 위치에 만들면 저장소 안 상대 링크가 그대로 맞는다. 다른 위치로 내보내면 그 위치에서 `ai/` 까지의 상대 경로로 링크를 고쳐 쓴다.
+- `sync-visibility --from <파일>` 은 같은 `gh` 출력을 파일에서 읽는다(시험·오프라인용). `--owner`, `--limit` 로 인자를 바꾼다.
+- `query --public` 도 같은 규칙으로 거른다. `check` 는 `private_url_patterns` 에 맞는 주소를 `private: false` 로 적으면 위반으로 잡고, 로컬 캐시에 있는 비공개 저장소 주소를 `private: false` 로 적으면 경고한다.
 
 ## 더하기
 
 1. 먼저 위 방법으로 찾는다. 있는 작업이면 그 파일의 `records`에 더하고, 없으면 `ai/works/<id>.yaml`을 새로 만든다.
 2. 직접 확인한 것만 적는다. 모르는 선택 필드는 지우고, 열지 못한 곳은 `checked: null`로 둔다.
 3. 검사한다: `python3 ai/scripts/works.py check`
-4. 작업 파일만 담아 PR을 올린다. 목록은 다시 만들지 않아도 된다. 여러 PR이 같은 목록을 고치면 서로 충돌하기 때문이다. 목록이 낡았다는 경고가 보이면 다음에 정리하는 사람이 `python3 ai/scripts/works.py build`로 한 번에 다시 만든다.
+4. 작업 파일만 담아 PR을 올린다. 목록(`ai/RECORDS.md`, `ai/records/`)은 다시 만들지 않아도 된다. 여러 PR이 같은 목록을 고치면 서로 충돌하기 때문이다. 목록이 낡았다는 경고가 보이면 다음에 정리하는 사람이 `python3 ai/scripts/works.py build`로 한 번에 다시 만든다.
 
 작업을 끝내면서 새로운 곳에 기록을 남겼다면, 그 기록도 같은 방법으로 더한다.
 
@@ -26,11 +94,12 @@ title: "Codex 대화 검색"      # 필수
 aliases:                     # 옛 이름, 저장소 이름, 흔히 부르는 말
   - "codex-history-sql"
 type: software               # 필수. software 또는 problem-solving
-fields:                      # 필수. 아래의 이미 쓰는 값을 먼저 고른다. 첫 값이 목록의 묶음이 된다
+fields:                      # 필수. 아래의 이미 쓰는 값을 먼저 고른다. 첫 값이 records/<분야>.md 묶음이 된다
   - agents
 period:                      # YYYY-MM. 모르면 지운다
   start: "2026-11"
 summary: "대화 기록을 따로 복사해 색인을 만들고 읽기만 되는 도구로 찾아보게 했다."  # 필수. 한 문장
+highlight: true              # 선택. 대표 작업이면 true → RECORDS.md 위쪽에 나온다
 related:                     # 관련 작업의 id
   - local-mcp
 records:                     # 필수. 하나 이상
@@ -46,6 +115,8 @@ records:                     # 필수. 하나 이상
 - GitHub의 파일이나 폴더는 커밋 해시로 고정한 주소를 쓴다.
 - 글에서 링크할 때는 `[제목](주소)`로 쓰고, 비공개면 뒤에 `(비공개)`를 붙인다.
 - 이 저장소는 공개다. `private: true`여도 비밀번호, 토큰, 서명된 주소, 연락처, 개인 경로는 적지 않는다. 다른 사람의 사적인 내용이 드러나는 제목도 쓰지 않는다.
+- ChatGPT 대화, Notion 페이지처럼 `_visibility.json` 의 규칙에 맞는 주소는 `private: true` 로 적는다. `private: false` 로 적으면 `check` 가 위반으로 잡는다.
+- `ai/works/` 에는 `<id>.yaml` 과 `README.md`, `_visibility.json`, 점(.)으로 시작하는 로컬 파일만 둔다. 다른 파일이 있으면 `check` 가 위반으로 잡는다.
 
 ## 새 기록을 찾아볼 곳
 

@@ -5,10 +5,11 @@ aliases:
   - "제17회 SAS 분석 챔피언십"
 type: problem-solving
 fields:
-  - learning
+  - "learning"
+  - "machine-learning"
 period:
   start: "2019-12"
-summary: "제17회 SAS 분석 챔피언십에서 홈쇼핑 매출액을 랜덤 포레스트로 예측하고, 상관관계로 쓸모 있는 변수를 골랐다. 우수상을 받았다."
+summary: "상관관계 분석으로 변수를 고르고 랜덤 포레스트로 홈쇼핑 매출액을 예측해 제17회 SAS 분석 챔피언십 우수상을 받았다."
 related:
   - handwritten-digits
 records:
@@ -16,4 +17,24 @@ records:
     kind: article
     url: "https://byline.network/2019/11/08-21/"
     private: false
+    checked: "2026-12-31"
+  - title: "제17회 SAS 분석 챔피언십 안내 기사"
+    kind: article
+    url: "https://www.newswire.co.kr/newsRead.php?no=889337"
+    private: false
+    checked: null
+  - title: "제17회 SAS 분석 챔피언십 우수상과 예측 모델"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/award-sas.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/sas-championship.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/sas-championship.yaml"
+    private: true
     checked: "2026-12-31"

@@ -31,6 +31,7 @@ related:
   - experience-timeline
   - orakle-conference
   - udc-conference
+  - node-guardians
 records:
   - title: "과제 1 PDF. 블록체인과 DeFi 용어 정리"
     kind: document
@@ -66,11 +67,6 @@ records:
     kind: article
     url: "https://spems.tistory.com/tag/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C%20%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8"
     private: false
-    checked: "2026-12-31"
-  - title: "ng-questplay 저장소"
-    kind: code
-    url: "https://github.com/ooMia/ng-questplay"
-    private: true
     checked: "2026-12-31"
   - title: "업사이드 아카데미 1기"
     kind: article
@@ -160,5 +156,20 @@ records:
   - title: "교육 과정을 돌아본 자기소개서 초안"
     kind: note
     url: "https://app.notion.com/p/44138a0baa3281198379f656b949c46c"
+    private: true
+    checked: "2026-12-31"
+  - title: "업사이드 아카데미 1기 교육과 과제"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/upside-academy-first.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/upside-academy.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/upside-academy.yaml"
     private: true
     checked: "2026-12-31"

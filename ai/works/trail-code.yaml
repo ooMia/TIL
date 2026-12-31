@@ -7,7 +7,6 @@ fields:
   - "agents"
   - "ai"
   - "llm"
-  - "agent"
   - "local-llm"
 summary: "LangGraph·Pydantic·Ollama 로컬 모델(qwen3.5, gemma4)로 자가 교정 루프와 저장소 개념 그래프 인덱싱을 탐색했다."
 related:
@@ -29,3 +28,13 @@ records:
     url: "https://app.notion.com/p/43a38a0baa3281fd9ed8f430739b2414"
     private: true
     checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/trail-code.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/trail-code.yaml"
+    private: true
+    checked: "2026-12-31"

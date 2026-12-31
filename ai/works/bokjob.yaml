@@ -1,14 +1,16 @@
 id: bokjob
 title: "BokJob 팀 프로젝트"
 aliases:
-  - "Flask와 Spring 카운터"
+  - "KDT-BokJob"
 type: software
 fields:
   - "web"
 period:
   start: "2023-10"
   end: "2023-11"
-summary: "외국인 노동자를 위한 구인 구직 서비스를 해커톤에서 3주 동안 만들었다. 기획을 총괄하고 추천과 인성 검사를 맡는 Flask 서버를 혼자 만들었으며, 장려상을 받았다."
+summary: "외국인 노동자용 다국어 구인·구직 서비스의 기획을 총괄하고 Flask로 협업 필터링 추천과 인성 검사 기능을 구현해 제5회 K-디지털 트레이닝 해커톤 장려상을 받았다."
+related:
+  - asac-projects
 records:
   - title: "팀 프로젝트 회고"
     kind: note
@@ -124,4 +126,29 @@ records:
     kind: note
     url: "https://softsquared.notion.site/2e9ecc3f8ae7411b8fe25d8c18780b15"
     private: false
+    checked: "2026-12-31"
+  - title: "제5회 K-디지털 트레이닝 해커톤 장려상과 담당 업무"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/award-kdt-hackathon.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "추천 시스템을 구현한 Flask 코드"
+    kind: code
+    url: "https://github.com/KDT-BokJob/project-please-back/tree/f440b4da289215f49e26e4540a572fdbfc98976c/flask"
+    private: false
+    checked: "2026-12-31"
+  - title: "제5회 K-디지털 트레이닝 해커톤 공지"
+    kind: document
+    url: "https://k-digitalhackathon.kr/notice/notice.asp?idx=8"
+    private: false
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/bokjob.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/bokjob.yaml"
+    private: true
     checked: "2026-12-31"

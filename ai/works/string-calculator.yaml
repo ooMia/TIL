@@ -120,3 +120,13 @@ records:
     url: "https://app.notion.com/p/43a38a0baa3281a28e0edc9066e18c60"
     private: true
     checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/string-calculator.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/string-calculator.yaml"
+    private: true
+    checked: "2026-12-31"

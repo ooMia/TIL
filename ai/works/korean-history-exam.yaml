@@ -9,7 +9,7 @@ fields:
 period:
   start: "2026-05"
   end: "2026-06"
-summary: "채점을 자동으로 하고 풀이의 확신도를 기록하며 시험을 준비한 방법을 남긴 글이다."
+summary: "한국사능력검정시험을 준비하며 자동 채점과 풀이 확신도 기록을 활용해 제78회 시험에서 1급을 받았다."
 records:
   - title: "78회 한국사능력검정시험 1급 합격 후기"
     kind: article
@@ -20,4 +20,19 @@ records:
     kind: document
     url: "https://spems.tistory.com/tag/%ED%95%9C%EA%B5%AD%EC%82%AC%EB%8A%A5%EB%A0%A5%EA%B2%80%EC%A0%95%EC%8B%9C%ED%97%98"
     private: false
+    checked: "2026-12-31"
+  - title: "제78회 한국사능력검정시험 1급 취득 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/korean-history-1.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/korean-history-exam.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/korean-history-exam.yaml"
+    private: true
     checked: "2026-12-31"

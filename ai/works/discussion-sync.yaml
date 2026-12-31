@@ -23,3 +23,8 @@ records:
     url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/scripts/publish_discussion.py"
     private: true
     checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/discussion-sync.yaml"
+    private: true
+    checked: "2026-12-31"

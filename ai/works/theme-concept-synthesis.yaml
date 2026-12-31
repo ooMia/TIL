@@ -10,6 +10,7 @@ summary: "콘셉트 이미지와 와이어프레임을 바탕으로 화면 테�
 related:
   - ui-ux-standard
   - portfolio
+  - til-rules
 records:
   - title: "실행 절차와 적용 기준"
     kind: document
@@ -25,4 +26,14 @@ records:
     kind: document
     url: "https://github.com/ooMia/TIL/pull/55"
     private: false
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/theme-concept-synthesis.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/theme-concept-synthesis.yaml"
+    private: true
     checked: "2026-12-31"

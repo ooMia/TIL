@@ -2,6 +2,8 @@ id: google-ai-search-mcp
 title: "Google AI 검색 MCP"
 aliases:
   - "mcp-ai-search"
+  - "AI 검색 답변에서 출처 꺼내기"
+  - "Google AI Mode"
 type: software
 fields:
   - "agents"
@@ -10,7 +12,7 @@ fields:
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "Google AI Mode 결과와 인용 URL 추출 CLI 및 MCP를 작업했다."
+summary: "Google AI Mode 답변과 인용 주소를 추출해 CLI와 MCP에서 같은 결과를 제공하도록 구현했다."
 records:
   - title: "mcp-ai-search 저장소"
     kind: code
@@ -20,5 +22,15 @@ records:
   - title: "mcp-ai-search 안내서"
     kind: document
     url: "https://github.com/ooMia/mcp-ai-search/blob/a04f14dfc4841051d0a26c4fb57a2cf346404577/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/google-ai-search-mcp.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/google-ai-search-mcp.yaml"
     private: true
     checked: "2026-12-31"

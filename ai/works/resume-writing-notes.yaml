@@ -9,9 +9,15 @@ period:
 summary: "이력서를 작성할 때 고려할 사항을 정리했다."
 related:
   - study-notes
+  - application-prep
 records:
   - title: "이력서 작성 요령"
     kind: article
     url: "https://spems.tistory.com/entry/%EC%9D%B4%EB%A0%A5%EC%84%9C-%EC%9E%91%EC%84%B1-%EC%9A%94%EB%A0%B9"
     private: false
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/resume-writing-notes.yaml"
+    private: true
     checked: "2026-12-31"

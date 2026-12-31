@@ -17,3 +17,8 @@ records:
     url: "https://spems.tistory.com/entry/Win11-Administrator-%EA%B3%84%EC%A0%95-%ED%99%9C%EC%84%B1%ED%99%94"
     private: false
     checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/windows-admin-account.yaml"
+    private: true
+    checked: "2026-12-31"

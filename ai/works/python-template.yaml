@@ -2,6 +2,7 @@ id: python-template
 title: "Python 프로젝트 템플릿"
 aliases:
   - "py-template"
+  - "Python 프로젝트 시작 틀"
 type: software
 fields:
   - "learning"
@@ -10,7 +11,7 @@ fields:
 period:
   start: "2026-10"
   end: "2026-10"
-summary: "uv 기반 빌드·테스트·포맷 환경을 구성했다."
+summary: "uv를 기반으로 의존성 관리와 빌드, 테스트, 코드 포맷을 설정한 Python 프로젝트 템플릿을 만들었다."
 records:
   - title: "py-template 저장소"
     kind: code
@@ -20,5 +21,15 @@ records:
   - title: "py-template 안내서"
     kind: document
     url: "https://github.com/ooMia/py-template/blob/264e39cc8bd9ac88e53df058c11a3496061eb3ee/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/python-template.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/python-template.yaml"
     private: true
     checked: "2026-12-31"

@@ -5,8 +5,8 @@ aliases:
   - "Node Guardians"
 type: software
 fields:
-  - web3
-  - learning
+  - "web3"
+  - "learning"
 period:
   start: "2024-08"
   end: "2024-08"
@@ -16,6 +16,16 @@ related:
 records:
   - title: "ng-questplay 저장소"
     kind: code
-    url: https://github.com/ooMia/ng-questplay
+    url: "https://github.com/ooMia/ng-questplay"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/node-guardians.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/node-guardians.yaml"
     private: true
     checked: "2026-12-31"

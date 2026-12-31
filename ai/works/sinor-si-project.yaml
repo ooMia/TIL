@@ -1,17 +1,21 @@
 id: sinor-si-project
 title: "Sinor SI 프로젝트"
+aliases:
+  - "시놀"
+  - "응답 캐싱 서버 / 이벤트 UI 서버"
 type: software
 fields:
   - "web"
   - "backend"
   - "caching"
 period:
-  start: "2024-01"
+  start: "2023-11"
   end: "2024-04"
-summary: "인증과 캐시 및 서비스 경계의 설계와 미완성 작업을 기록했다. 팀 프로젝트가 끝난 뒤에도 이어서 고친 저장소다."
+summary: "시놀 프로젝트에서 Redis 캐시를 설계하고 RabbitMQ 기반 웹소켓 통신을 구현했으며 팀 작업이 끝난 뒤에도 인증과 서비스 경계를 다듬었다."
 related:
   - websocket-server-retro
   - caching-proxy-retro
+  - asac-projects
 records:
   - title: "sinor-si-project 저장소"
     kind: code
@@ -26,5 +30,25 @@ records:
   - title: "인증 서버 코드"
     kind: code
     url: "https://github.com/ooMia/sinor-si-project/tree/8eaa24bb667f76447f417ad1497ad524b38e9900/auth"
+    private: true
+    checked: "2026-12-31"
+  - title: "시놀 프로젝트 발표 자료"
+    kind: document
+    url: "https://docs.google.com/presentation/d/1DU9uEzS1jA0FX4g1GuKxZim6KH2tM6SwSDQ5WlUIwrU/edit"
+    private: false
+    checked: "2026-12-31"
+  - title: "시놀 프로젝트 보고서"
+    kind: document
+    url: "https://docs.google.com/document/d/13Z7awWGhhnyoxKOLt292T8SQLxJO5QR1SVbNYLbIpm4/edit"
+    private: false
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/sinor-si-project.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/sinor-si-project.yaml"
     private: true
     checked: "2026-12-31"

@@ -1,0 +1,10 @@
+{
+  "about": "공개용 목록(build --public-only, query --public)에서 거르는 비공개 URL 규칙이다. 비공개 저장소 이름은 여기 적지 않고 로컬 캐시(ai/works/.private-repos.local.json, gitignore)에만 둔다. python3 ai/scripts/works.py sync-visibility 로 갱신한다.",
+  "private_url_patterns": [
+    "^https?://chatgpt\\.com/c/",
+    "^https?://chatgpt\\.com/dots",
+    "^https?://app\\.notion\\.com/",
+    "^https?://(www\\.)?notion\\.so/",
+    "^https?://github\\.com/users/[^/]+/projects/"
+  ]
+}

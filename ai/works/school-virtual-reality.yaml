@@ -13,6 +13,7 @@ summary: "가상현실 수업에서 배운 내용을 강의 노트로 정리했�
 related:
   - java-tutoring
   - school-computer-vision
+  - university-fall-semester
 records:
   - title: "과목 자료 폴더"
     kind: document
@@ -22,5 +23,15 @@ records:
   - title: "가상현실 수업 노트"
     kind: note
     url: "https://github.com/ooMia/2022-2/blob/42c089104f17e910a2fde53dd4ec2bc48a267763/Virtual_Reality/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/school-virtual-reality.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/school-virtual-reality.yaml"
     private: true
     checked: "2026-12-31"

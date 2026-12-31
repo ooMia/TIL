@@ -2,17 +2,28 @@ id: mcp-reregistration
 title: "WSL에서 다시 등록한 도구 서버"
 type: problem-solving
 fields:
-  - agents
-  - infra
+  - "agents"
+  - "infra"
 period:
   start: "2026-11"
   end: "2026-11"
 summary: "macOS에서 Windows로 옮긴 뒤 도구 서버 등록이 실패하자, 두 PC의 등록 목록을 비교해 실행 환경을 WSL로 맞췄다."
 related:
   - local-mcp
+  - study-notes
 records:
   - title: "Windows ChatGPT에서 MCP 재등록 실패"
     kind: note
-    url: https://app.notion.com/p/41a38a0baa3281e19601d10c0c85966b
+    url: "https://app.notion.com/p/41a38a0baa3281e19601d10c0c85966b"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/mcp-reregistration.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/mcp-reregistration.yaml"
     private: true
     checked: "2026-12-31"
