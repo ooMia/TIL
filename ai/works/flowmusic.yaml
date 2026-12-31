@@ -3,11 +3,10 @@ title: "Google Flow Music 매일 로그인 보너스"
 aliases:
   - "P3"
   - "일일 로그인 보너스"
-type: problem-solving
-fields:
-  - "agents"
-  - "automation"
-  - "credits"
+form: tool
+domain: [daily, agents]
+problem: [automate]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

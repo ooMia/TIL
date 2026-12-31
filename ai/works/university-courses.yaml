@@ -1,8 +1,9 @@
 id: university-courses
 title: "대학 수강 과목 정리"
-type: problem-solving
-fields:
-  - "learning"
+form: record
+domain: [education]
+context: [class]
+unverified: [team]
 period:
   start: "2018-02"
   end: "2023-08"

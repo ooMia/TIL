@@ -2,9 +2,10 @@ id: cloud-architecture-patterns
 title: "클라우드 애플리케이션 현대화"
 aliases:
   - "[클라우드 애플리케이션 아키텍처 패턴] 현대화된 소프트웨어"
-type: problem-solving
-fields:
-  - "publishing"
+form: publication
+domain: [infra]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2026-04"
   end: "2026-04"

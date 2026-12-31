@@ -1,8 +1,10 @@
 id: paired-script-env-alias
 title: "셸별 스크립트와 환경 변수 별칭 관리"
-type: problem-solving
-fields:
-  - "infra"
+form: guide
+domain: [devtools]
+tech: [shell]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

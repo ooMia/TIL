@@ -7,10 +7,12 @@ aliases:
   - "gamza-static"
   - "gamza-core"
   - "훅 정적 분석"
-type: software
-fields:
-  - "web3"
-  - "security"
+form: tool
+domain: [web3, security]
+tech: [python, solidity, static-analysis]
+problem: [detect]
+context: [bootcamp, team]
+role: "정적 분석기와 결과 화면"
 period:
   start: "2024-10"
   end: "2025-10"

@@ -2,11 +2,11 @@ id: github-pr-image-repair
 title: "PR 첨부 이미지 링크 복구"
 aliases:
   - "PR 이미지 깨짐"
-type: problem-solving
-fields:
-  - "infra"
-  - "github"
-  - "documentation"
+form: fix
+domain: [knowledge]
+problem: [diagnose]
+context: [personal, solo]
+unverified: [period]
 summary: "기존 PR 이미지 파일 및 링크를 확인해 본문 링크를 수정했으며 인증 화면에서의 최종 렌더링은 미확인이다."
 related:
   - korean-tts

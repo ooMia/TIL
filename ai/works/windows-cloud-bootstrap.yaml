@@ -1,8 +1,9 @@
 id: windows-cloud-bootstrap
 title: "Windows 클라우드 환경 준비"
-type: problem-solving
-fields:
-  - "infra"
+form: guide
+domain: [infra]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

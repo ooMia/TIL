@@ -5,9 +5,10 @@ aliases:
   - "FDE-ready"
   - "질문과 답변"
   - "Structured 경험"
-type: problem-solving
-fields:
-  - "publishing"
+form: guide
+domain: [knowledge, career]
+problem: [organize]
+context: [job-search, solo]
 period:
   start: "2026-12"
   end: "2026-12"

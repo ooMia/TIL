@@ -2,10 +2,11 @@ id: lending-audit
 title: "대출 컨트랙트 서로 점검하기"
 aliases:
   - "Upside_Lending_Audit"
-type: problem-solving
-fields:
-  - "web3"
-  - "security"
+form: study
+domain: [web3, security]
+tech: [solidity, foundry]
+problem: [detect, verify]
+context: [bootcamp, solo]
 period:
   start: "2024-09"
   end: "2024-09"

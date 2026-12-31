@@ -5,11 +5,11 @@ aliases:
   - "대기오염 측정값을 이어서 모으기"
   - "경량 ETL"
   - "증분 적재 실습"
-type: software
-fields:
-  - "learning"
-  - "python"
-  - "data-engineering"
+form: study
+domain: [data]
+tech: [python]
+problem: [automate, learn]
+context: [personal, solo]
 period:
   start: "2026-03"
   end: "2026-03"

@@ -4,11 +4,11 @@ aliases:
   - "mcp-ai-search"
   - "AI 검색 답변에서 출처 꺼내기"
   - "Google AI Mode"
-type: software
-fields:
-  - "agents"
-  - "mcp"
-  - "search"
+form: tool
+domain: [agents]
+tech: [typescript, mcp]
+problem: [connect]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

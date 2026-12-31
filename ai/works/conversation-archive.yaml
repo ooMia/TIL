@@ -4,9 +4,10 @@ aliases:
   - "채팅 아카이브"
   - "대화 내보내기"
   - "Notion"
-type: problem-solving
-fields:
-  - "learning"
+form: guide
+domain: [knowledge]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

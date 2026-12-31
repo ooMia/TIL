@@ -1,9 +1,10 @@
 id: readray-video-story
 title: "영상 여덟 개로 만든 이야기 글"
-type: problem-solving
-fields:
-  - "publishing"
-  - "voice"
+form: publication
+domain: [publishing, voice]
+tech: [llm]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-10"
   end: "2026-10"

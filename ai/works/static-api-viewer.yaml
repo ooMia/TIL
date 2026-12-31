@@ -2,9 +2,11 @@ id: static-api-viewer
 title: "서버 없이 보는 API 응답"
 aliases:
   - "astro-template"
-type: software
-fields:
-  - "web"
+form: tool
+domain: [web]
+tech: [astro, typescript, github-actions]
+problem: [automate]
+context: [personal, solo]
 period:
   start: "2025-06"
   end: "2025-06"

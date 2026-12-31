@@ -2,9 +2,10 @@ id: tistory-start
 title: "티스토리 첫 글"
 aliases:
   - "티스토리를 시작하면서"
-type: problem-solving
-fields:
-  - "publishing"
+form: publication
+domain: [publishing]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2018-12"
   end: "2018-12"

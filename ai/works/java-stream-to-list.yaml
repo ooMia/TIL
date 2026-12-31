@@ -2,9 +2,11 @@ id: java-stream-to-list
 title: "Stream을 List로 변환하기"
 aliases:
   - "[Java] Stream to List"
-type: problem-solving
-fields:
-  - "java"
+form: study
+domain: [programming]
+tech: [java]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2023-04"
   end: "2023-04"

@@ -3,9 +3,11 @@ title: "두 토큰을 바꾸는 거래소 컨트랙트"
 aliases:
   - "DEX 과제"
   - "CPMM"
-type: software
-fields:
-  - "web3"
+form: study
+domain: [web3]
+tech: [solidity, foundry]
+problem: [learn]
+context: [bootcamp, solo]
 period:
   start: "2024-08"
   end: "2024-08"

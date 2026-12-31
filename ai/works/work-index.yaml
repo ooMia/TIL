@@ -3,11 +3,11 @@ title: "작업 기록 색인"
 aliases:
   - "ai/works"
   - "RECORDS.md"
-type: problem-solving
-fields:
-  - "publishing"
-  - "documentation"
-  - "automation"
+form: guide
+domain: [knowledge]
+tech: [python, github-actions]
+problem: [organize, verify]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

@@ -3,11 +3,11 @@ title: "매일 문서 정합성 환류"
 aliases:
   - "TIL 문서 정합성 환류"
   - "문서 정합성 환류"
-type: problem-solving
-fields:
-  - "agents"
-  - "automation"
-  - "docs"
+form: tool
+domain: [knowledge, agents]
+tech: [github-actions]
+problem: [automate]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

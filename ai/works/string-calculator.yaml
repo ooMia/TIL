@@ -4,9 +4,11 @@ aliases:
   - "우테코 계산기"
   - "java-calculator-8"
   - "프리코스 1주차"
-type: software
-fields:
-  - "java"
+form: study
+domain: [programming]
+tech: [java, junit]
+problem: [learn, verify]
+context: [bootcamp, solo]
 period:
   start: "2025-10"
   end: "2025-10"

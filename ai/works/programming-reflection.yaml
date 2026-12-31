@@ -1,8 +1,9 @@
 id: programming-reflection
 title: "프로그래밍에 대한 생각"
-type: problem-solving
-fields:
-  - "publishing"
+form: publication
+domain: [programming]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2018-12"
   end: "2018-12"

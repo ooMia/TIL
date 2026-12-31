@@ -1,9 +1,10 @@
 id: upside-aws-assignments
 title: "업사이드 AWS 과제"
-type: problem-solving
-fields:
-  - "web3"
-  - "coursework"
+form: study
+domain: [infra, web3]
+tech: [aws]
+problem: [learn]
+context: [bootcamp, solo]
 period:
   start: "2024-07"
   end: "2024-10"

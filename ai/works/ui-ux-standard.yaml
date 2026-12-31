@@ -3,9 +3,11 @@ title: "화면을 고치기 전의 진단 기준"
 aliases:
   - "UI/UX 스킬"
   - "디자인 가이드 비교"
-type: problem-solving
-fields:
-  - "web"
+form: guide
+domain: [design, web]
+tech: [llm]
+problem: [verify, organize]
+context: [personal, solo]
 period:
   start: "2026-12"
 summary: "설정이 흩어진 화면을 고치기 전에 공식 디자인 문서에서 기준을 뽑고, 기준 없이 만든 시안과 비교했다."

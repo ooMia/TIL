@@ -3,11 +3,11 @@ title: "OpenRouter 텍스트 프록시"
 aliases:
   - "Temporary OpenRouter Free Model Proxy"
   - "openrouter-proxy.py"
-type: software
-fields:
-  - "python"
-  - "llm"
-  - "infra"
+form: tool
+domain: [infra, agents]
+tech: [python, llm, cloudflare]
+problem: [connect]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

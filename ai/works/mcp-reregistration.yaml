@@ -1,9 +1,10 @@
 id: mcp-reregistration
 title: "WSL에서 다시 등록한 도구 서버"
-type: problem-solving
-fields:
-  - "agents"
-  - "infra"
+form: fix
+domain: [agents, infra]
+tech: [mcp, wsl]
+problem: [diagnose]
+context: [personal, solo]
 period:
   start: "2026-11"
   end: "2026-11"

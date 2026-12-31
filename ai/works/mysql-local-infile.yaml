@@ -2,9 +2,11 @@ id: mysql-local-infile
 title: "MySQL Workbench 파일 불러오기 오류"
 aliases:
   - "[MySQL] Workbench LOAD DATA LOCAL INFILE ERROR"
-type: problem-solving
-fields:
-  - "learning"
+form: fix
+domain: [data]
+tech: [mysql]
+problem: [diagnose]
+context: [personal, solo]
 period:
   start: "2023-05"
   end: "2023-05"

@@ -3,11 +3,11 @@ title: "PowerShell DPAPI 쇼츠 영상"
 aliases:
   - "pwsh-dpapi-wsl 쇼츠"
   - "DPAPI·WSL 쇼츠"
-type: problem-solving
-fields:
-  - "security"
-  - "windows"
-  - "video"
+form: publication
+domain: [security, devtools]
+tech: [powershell, wsl]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

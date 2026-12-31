@@ -1,8 +1,10 @@
 id: event-relay
 title: "이슈와 PR 댓글 전달 자동화"
-type: software
-fields:
-  - "agents"
+form: tool
+domain: [agents, devtools]
+tech: [github-actions]
+problem: [automate]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

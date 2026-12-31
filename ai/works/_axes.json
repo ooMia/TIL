@@ -1,0 +1,126 @@
+{
+  "about": "ai/works/<id>.yaml 의 분류 축과 쓸 수 있는 값이다. 값을 고를 때는 test 의 말이 맞는지 본다. 새 값은 세 작업 이상에 쓰일 때 더한다.",
+  "axes": {
+    "form": {
+      "label": "형태",
+      "question": "끝났을 때 무엇이 남았나",
+      "min": 1, "max": 1,
+      "values": {
+        "service": {"label": "서비스", "test": "다른 사람이 쓰는 화면이나 API가 남았다"},
+        "tool": {"label": "도구", "test": "일을 대신하거나 돕는 프로그램이 남았다"},
+        "environment": {"label": "실행 환경", "test": "무언가를 돌릴 서버, 네트워크, 개발 환경이 남았다"},
+        "experiment": {"label": "실험", "test": "비교하거나 측정한 결과가 남았다"},
+        "guide": {"label": "안내", "test": "다른 사람이나 에이전트가 따라 할 절차, 규칙, 정리한 자료가 남았다"},
+        "study": {"label": "학습", "test": "익히려고 푼 문제, 따라 만든 코드, 공부한 내용이 남았다"},
+        "publication": {"label": "글과 발행물", "test": "절차도 공부도 아닌 읽을거리가 남았다. 회고, 서평, 번역, 영상, 포트폴리오"},
+        "fix": {"label": "고친 것", "test": "새로 만든 것 없이, 이미 있던 것이 제대로 돌게 됐다"},
+        "record": {"label": "이력", "test": "다닌 곳, 치른 시험, 다룰 줄 아는 기술처럼 사실만 남았다. problem 을 적지 않는다"}
+      }
+    },
+    "domain": {
+      "label": "분야",
+      "question": "그 분야를 몰랐다면 할 수 없었나",
+      "min": 1, "max": 3,
+      "values": {
+        "agents": {"label": "AI 에이전트", "test": "에이전트에게 일을 맡기거나, 에이전트가 쓸 도구와 규칙을 다룬다"},
+        "ml": {"label": "기계 학습", "test": "모델을 학습시키거나 모델의 정확도와 속도를 다룬다"},
+        "infra": {"label": "서버와 네트워크", "test": "서버, 컨테이너, 네트워크, 배포를 다룬다"},
+        "devtools": {"label": "개발 도구", "test": "편집기, 셸, Git, 패키지 관리처럼 개발하는 자리를 다룬다"},
+        "security": {"label": "보안", "test": "비밀값, 권한, 취약점, 공격을 다룬다"},
+        "web": {"label": "웹", "test": "브라우저에서 보이는 화면이나 웹 서비스를 다룬다"},
+        "backend": {"label": "백엔드", "test": "서버 API, 캐시, 메시지, 동시 처리를 다룬다"},
+        "data": {"label": "데이터", "test": "데이터베이스 설계, 수집, 분석을 다룬다"},
+        "mobile": {"label": "모바일", "test": "휴대전화나 손목시계에서 도는 앱을 다룬다"},
+        "web3": {"label": "Web3", "test": "블록체인과 스마트 컨트랙트를 다룬다"},
+        "programming": {"label": "프로그래밍 기초", "test": "언어 문법, 자료구조, 알고리즘, 객체 설계를 다룬다"},
+        "design": {"label": "화면 설계", "test": "배치, 색, 시각 자료를 정하는 일을 다룬다"},
+        "publishing": {"label": "글 발행", "test": "글이나 자료를 써서 내보내는 일과 그 시스템을 다룬다"},
+        "voice": {"label": "음성과 영상", "test": "음성, 영상, 아바타를 다룬다"},
+        "knowledge": {"label": "기록과 문서", "test": "흩어진 기록과 문서를 찾고 맞추고 관리한다"},
+        "career": {"label": "취업과 채용", "test": "채용 공고, 이력서, 면접, 구인 구직을 다룬다"},
+        "education": {"label": "교육", "test": "가르치거나, 배우는 사람이 쓸 것을 다룬다"},
+        "daily": {"label": "생활", "test": "개발이나 취업이 아닌 일상의 일을 다룬다"}
+      }
+    },
+    "tech": {
+      "label": "기술",
+      "question": "직접 코드를 쓰거나 설정했나",
+      "min": 0, "max": null,
+      "values": {
+        "java": {"label": "Java"},
+        "spring": {"label": "Spring"},
+        "junit": {"label": "JUnit"},
+        "gradle": {"label": "Gradle"},
+        "python": {"label": "Python"},
+        "flask": {"label": "Flask"},
+        "scikit-learn": {"label": "scikit-learn"},
+        "javascript": {"label": "JavaScript"},
+        "typescript": {"label": "TypeScript"},
+        "nodejs": {"label": "Node.js"},
+        "react": {"label": "React"},
+        "nextjs": {"label": "Next.js"},
+        "astro": {"label": "Astro"},
+        "c": {"label": "C"},
+        "rust": {"label": "Rust"},
+        "solidity": {"label": "Solidity"},
+        "foundry": {"label": "Foundry"},
+        "static-analysis": {"label": "정적 분석"},
+        "sql": {"label": "SQL"},
+        "mysql": {"label": "MySQL"},
+        "sqlite": {"label": "SQLite"},
+        "redis": {"label": "Redis"},
+        "rabbitmq": {"label": "RabbitMQ"},
+        "firebase": {"label": "Firebase"},
+        "android": {"label": "Android"},
+        "docker": {"label": "Docker"},
+        "kubernetes": {"label": "쿠버네티스"},
+        "linux": {"label": "리눅스"},
+        "hyperv": {"label": "Hyper-V"},
+        "wsl": {"label": "WSL"},
+        "shell": {"label": "셸 스크립트"},
+        "nushell": {"label": "Nushell"},
+        "powershell": {"label": "PowerShell"},
+        "vscode": {"label": "VS Code"},
+        "github-actions": {"label": "GitHub Actions"},
+        "caddy": {"label": "Caddy"},
+        "cloudflare": {"label": "Cloudflare"},
+        "gcp": {"label": "Google Cloud"},
+        "aws": {"label": "AWS"},
+        "openbao": {"label": "OpenBao"},
+        "mcp": {"label": "MCP"},
+        "llm": {"label": "생성형 AI"},
+        "obsidian": {"label": "Obsidian"},
+        "excel": {"label": "엑셀"}
+      }
+    },
+    "problem": {
+      "label": "문제",
+      "question": "시작할 때 무엇이 어려웠나",
+      "min": 1, "max": 2,
+      "values": {
+        "diagnose": {"label": "원인 찾기", "test": "왜 안 되는지 몰랐다"},
+        "verify": {"label": "맞는지 확인하기", "test": "맞는지 믿을 수 없어 확인할 방법이 필요했다"},
+        "automate": {"label": "반복 줄이기", "test": "같은 일을 손으로 되풀이했다"},
+        "organize": {"label": "흩어진 것 정리하기", "test": "여러 곳에 흩어져 찾거나 고르기 어려웠다"},
+        "connect": {"label": "따로 놀던 것 잇기", "test": "따로 있는 것들이 서로 닿지 않았다"},
+        "isolate": {"label": "맡길 범위 나누기", "test": "함께 두면 위험하거나 한쪽 문제가 번졌다"},
+        "detect": {"label": "놓친 것 찾기", "test": "사람이 보면 놓치는 것을 규칙으로 찾아야 했다"},
+        "learn": {"label": "만들며 익히기", "test": "몰라서 직접 해 봐야 했다"}
+      }
+    },
+    "context": {
+      "label": "계기",
+      "question": "왜 하게 됐고, 혼자였나",
+      "min": 1, "max": null,
+      "values": {
+        "personal": {"label": "개인", "test": "맡긴 사람이나 과정이 기록에 없다"},
+        "class": {"label": "수업", "test": "학교 수업의 과제이거나 수업을 도운 일이다"},
+        "bootcamp": {"label": "교육 과정", "test": "학교 밖 교육 과정이나 그 선발 과제에서 했다"},
+        "contest": {"label": "대회", "test": "해커톤이나 공모전에 내려고 했다"},
+        "job-search": {"label": "지원 준비", "test": "채용이나 채용 시험에 지원하려고 했다"},
+        "solo": {"label": "혼자", "test": "함께한 사람이 기록에 없다. 일을 시킨 에이전트는 사람으로 세지 않는다"},
+        "team": {"label": "팀", "test": "다른 사람과 나눠 했다. role 에 맡은 부분을 적는다"}
+      }
+    }
+  }
+}

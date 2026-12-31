@@ -5,11 +5,11 @@ aliases:
   - "Work OS"
   - "2계층 작업 ID"
   - "ghp"
-type: software
-fields:
-  - "agents"
-  - "github"
-  - "workflow"
+form: guide
+domain: [knowledge, agents]
+tech: [nushell]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

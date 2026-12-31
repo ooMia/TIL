@@ -2,12 +2,11 @@ id: fde-portfolio-standard
 title: "FDE Portfolio Standard 스킬"
 aliases:
   - "FDE 포트폴리오 평가·표현 표준"
-type: problem-solving
-fields:
-  - "publishing"
-  - "ai"
-  - "prompt-engineering"
-  - "career"
+form: guide
+domain: [career, agents]
+tech: [llm]
+problem: [organize, verify]
+context: [job-search, solo]
 period:
   start: "2026-11"
   end: "2026-11"

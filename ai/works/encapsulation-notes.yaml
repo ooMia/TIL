@@ -2,9 +2,10 @@ id: encapsulation-notes
 title: "캡슐화와 정보 은닉"
 aliases:
   - "객체지향 특징 - 캡슐화, 정보 은닉"
-type: problem-solving
-fields:
-  - "learning"
+form: study
+domain: [programming]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2024-01"
   end: "2024-01"

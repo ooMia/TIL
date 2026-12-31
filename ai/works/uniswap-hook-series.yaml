@@ -3,11 +3,11 @@ title: "Uniswap 훅 분석 연재"
 aliases:
   - "Uniswap v4 Hook"
   - "uniswap-v4-hook-series"
-type: problem-solving
-fields:
-  - "web3"
-  - "defi"
-  - "uniswap"
+form: publication
+domain: [web3]
+tech: [solidity]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2024-09"
   end: "2024-09"

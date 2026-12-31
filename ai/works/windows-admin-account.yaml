@@ -2,9 +2,10 @@ id: windows-admin-account
 title: "Windows 11 관리자 계정 설정"
 aliases:
   - "[Win11] Administrator 계정 활성화"
-type: problem-solving
-fields:
-  - "infra"
+form: guide
+domain: [devtools]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2023-07"
   end: "2023-07"

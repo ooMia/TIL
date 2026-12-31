@@ -6,9 +6,11 @@ aliases:
   - "공유기"
   - "테더링"
   - "네트워크 복구"
-type: problem-solving
-fields:
-  - "infra"
+form: fix
+domain: [infra]
+tech: [hyperv]
+problem: [diagnose, organize]
+context: [personal, solo]
 period:
   start: "2026-07"
 summary: "네 겹으로 겹친 홈 네트워크가 정상인 날의 상태를 남겨, 끊겼을 때 비교할 기준을 만들었다."

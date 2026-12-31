@@ -3,10 +3,11 @@ title: "AWS 인스턴스에 스왑 메모리 설정"
 aliases:
   - "스왑 메모리"
   - "swap-2G.sh"
-type: software
-fields:
-  - "infra"
-  - "shell"
+form: tool
+domain: [infra]
+tech: [aws, shell]
+problem: [automate]
+context: [personal, solo]
 period:
   start: "2024-06"
   end: "2024-06"

@@ -1,9 +1,10 @@
 id: knowledge-research
 title: "개발과 기록이 함께 가는 방법 연구"
-type: problem-solving
-fields:
-  - "publishing"
-  - "learning"
+form: guide
+domain: [knowledge]
+tech: [obsidian]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-11"
   end: "2026-11"

@@ -4,9 +4,12 @@ aliases:
   - "드림뱅크"
   - "Minikube"
   - "Kubernetes"
-type: software
-fields:
-  - "infra"
+form: environment
+domain: [infra]
+tech: [kubernetes]
+problem: [diagnose, learn]
+context: [personal, solo]
+unverified: [period]
 summary: "DreamBank 서비스를 Minikube에서 돌리고 복구한 실습이다."
 records:
   - title: "로컬 복구와 데이터 볼륨"

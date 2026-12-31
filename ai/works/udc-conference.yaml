@@ -1,8 +1,8 @@
 id: udc-conference
 title: "UDC 2024 컨퍼런스"
-type: problem-solving
-fields:
-  - "web3"
+form: record
+domain: [web3]
+context: [personal, solo]
 period:
   start: "2024-11"
   end: "2025-01"

@@ -2,12 +2,12 @@ id: trail-code
 title: "Trail-Code 연동 및 로컬 멀티 에이전트 실험"
 aliases:
   - "Trail-Code"
-type: problem-solving
-fields:
-  - "agents"
-  - "ai"
-  - "llm"
-  - "local-llm"
+form: experiment
+domain: [agents, ml]
+tech: [python, llm]
+problem: [learn]
+context: [personal, solo]
+unverified: [period]
 summary: "LangGraph·Pydantic·Ollama 로컬 모델(qwen3.5, gemma4)로 자가 교정 루프와 저장소 개념 그래프 인덱싱을 탐색했다."
 related:
   - local-mcp

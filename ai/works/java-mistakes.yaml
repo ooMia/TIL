@@ -3,9 +3,11 @@ title: "실행해 보는 Java 실수 모음"
 aliases:
   - "100 Java Mistakes"
   - "Java 실수 100"
-type: software
-fields:
-  - "java"
+form: study
+domain: [programming]
+tech: [java, spring, astro, github-actions]
+problem: [learn, verify]
+context: [personal, solo]
 period:
   start: "2025-03"
   end: "2025-03"

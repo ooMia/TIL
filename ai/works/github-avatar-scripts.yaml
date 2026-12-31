@@ -4,10 +4,11 @@ aliases:
   - "GitHub 아바타"
   - "get_github_avatar.ps1"
   - "get_github_avatar.sh"
-type: software
-fields:
-  - "github"
-  - "shell"
+form: tool
+domain: [devtools]
+tech: [powershell, shell]
+problem: [automate]
+context: [personal, solo]
 period:
   start: "2024-07"
   end: "2024-07"

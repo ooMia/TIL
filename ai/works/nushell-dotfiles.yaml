@@ -4,11 +4,11 @@ aliases:
   - "dotfiles"
   - "어느 PC에서나 같은 명령줄"
   - "Nushell 개인 환경"
-type: software
-fields:
-  - "infra"
-  - "developer-tools"
-  - "nushell"
+form: environment
+domain: [devtools]
+tech: [nushell, wsl]
+problem: [automate]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

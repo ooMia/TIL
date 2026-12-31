@@ -5,10 +5,11 @@ aliases:
   - "Rari"
   - "Uranium"
   - "Upside_Template_Project"
-type: problem-solving
-fields:
-  - "web3"
-  - "security"
+form: study
+domain: [web3, security]
+tech: [solidity, foundry]
+problem: [diagnose, learn]
+context: [bootcamp, solo]
 period:
   start: "2024-08"
   end: "2024-09"

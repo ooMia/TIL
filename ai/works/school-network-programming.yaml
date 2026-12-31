@@ -2,10 +2,11 @@ id: school-network-programming
 title: "네트워크 프로그래밍 과목"
 aliases:
   - "Network_Programming"
-type: problem-solving
-fields:
-  - "learning"
-  - "coursework"
+form: study
+domain: [backend]
+tech: [java]
+problem: [learn]
+context: [class, solo]
 period:
   start: "2022-08"
   end: "2022-10"

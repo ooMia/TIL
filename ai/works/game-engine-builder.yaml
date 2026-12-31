@@ -2,10 +2,11 @@ id: game-engine-builder
 title: "게임 엔진 빌더"
 aliases:
   - "game.engine"
-type: software
-fields:
-  - "web"
-  - "build"
+form: tool
+domain: [web]
+problem: [automate]
+context: [personal, solo]
+unverified: [period]
 summary: "정적 빌더와 게임 엔진 구성을 작업했다."
 related:
   - blog-submodules

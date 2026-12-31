@@ -1,9 +1,10 @@
 id: agentic-slide
 title: "Agentic Slide"
-type: software
-fields:
-  - "web"
-  - "visualization"
+form: tool
+domain: [design, publishing]
+problem: [connect]
+context: [personal, solo]
+unverified: [period]
 summary: "포트폴리오 발표 자료를 편집하고 검토하는 도구를 만들었다."
 related:
   - agentic-canvas

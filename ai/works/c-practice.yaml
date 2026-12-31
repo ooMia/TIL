@@ -3,9 +3,11 @@ title: "C 언어 기초 문제 풀이"
 aliases:
   - "C언어"
   - "버블 정렬"
-type: software
-fields:
-  - "learning"
+form: study
+domain: [programming]
+tech: [c]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2018-12"
   end: "2020-07"

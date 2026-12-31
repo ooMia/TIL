@@ -4,10 +4,13 @@ aliases:
   - "WearOS 내비게이션"
   - "캡스톤디자인"
   - "졸업 작품"
-type: software
-fields:
-  - "mobile"
-  - "web"
+form: service
+domain: [mobile]
+tech: [android, java]
+problem: [connect]
+context: [class, team]
+role: "경로 이탈 경고와 안전 경로 탐색"
+award: "교내 캡스톤디자인 장려상"
 period:
   start: "2022-02"
   end: "2022-06"

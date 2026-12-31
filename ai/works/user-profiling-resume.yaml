@@ -3,11 +3,10 @@ title: "사용자 프로파일링 JSON 통합 및 2026-11 이력서 초안"
 aliases:
   - "user_profile.json"
   - "2026-11 이력서 초안"
-type: problem-solving
-fields:
-  - "publishing"
-  - "career"
-  - "documentation"
+form: publication
+domain: [career, knowledge]
+problem: [organize]
+context: [job-search, solo]
 period:
   start: "2026-11"
   end: "2026-11"

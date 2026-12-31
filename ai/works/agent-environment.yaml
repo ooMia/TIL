@@ -4,9 +4,11 @@ aliases:
   - "샌드박스"
   - "sbx"
   - "멀티 LLM 분업"
-type: software
-fields:
-  - "agents"
+form: environment
+domain: [agents, infra, security]
+tech: [mcp, docker, openbao]
+problem: [isolate, connect]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

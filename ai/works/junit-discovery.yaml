@@ -3,9 +3,11 @@ title: "편집기에 보이지 않던 테스트"
 aliases:
   - "VS Code JUnit"
   - "테스트 탐색"
-type: problem-solving
-fields:
-  - "java"
+form: fix
+domain: [devtools]
+tech: [java, junit, vscode]
+problem: [diagnose]
+context: [personal, solo]
 period:
   start: "2025-10"
   end: "2025-10"

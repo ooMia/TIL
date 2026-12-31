@@ -1,8 +1,10 @@
 id: localframe
 title: "긴 영상에서 구간만 골라 보는 웹 화면"
-type: software
-fields:
-  - "web"
+form: service
+domain: [web, voice]
+problem: [connect]
+context: [personal, solo]
+unverified: [period]
 summary: "여러 원본 영상의 구간을 따로 또는 이어서 재생하고 자막을 넣어 내보내는 화면을 설계했다."
 related:
   - link-summary-router

@@ -2,9 +2,10 @@ id: visual-studio-lnk-error
 title: "Visual Studio의 LNK1168 오류"
 aliases:
   - "[Visual Studio] Error Code: LNK1168 Tip"
-type: problem-solving
-fields:
-  - "infra"
+form: fix
+domain: [devtools]
+problem: [diagnose]
+context: [personal, solo]
 period:
   start: "2022-11"
   end: "2022-11"

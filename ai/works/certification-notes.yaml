@@ -9,9 +9,11 @@ aliases:
   - "[Python/pandas/scikit-learn] 빅데이터 분석기사 실기 유형2 풀이 샘플"
   - "information-processing-exam"
   - "2025년 1회 정보처리기사 합격 후기"
-type: problem-solving
-fields:
-  - "learning"
+form: study
+domain: [data, programming]
+tech: [python, sql]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2003-11"
   end: "2025-06"

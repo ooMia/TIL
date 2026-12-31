@@ -4,11 +4,11 @@ aliases:
   - "가상 면접관과 연습하는 면접"
   - "FDE Interview"
   - "면접 연습실"
-type: software
-fields:
-  - "agents"
-  - "ai"
-  - "web"
+form: service
+domain: [career, agents, web]
+tech: [python, react, typescript, llm]
+problem: [verify, learn]
+context: [job-search, solo]
 period:
   start: "2026-11"
   end: "2026-11"

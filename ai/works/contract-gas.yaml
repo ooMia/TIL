@@ -5,9 +5,11 @@ aliases:
   - "Lottery 과제"
   - "ERC20 과제"
   - "가스 비용"
-type: problem-solving
-fields:
-  - "web3"
+form: study
+domain: [web3]
+tech: [solidity, foundry]
+problem: [learn, verify]
+context: [bootcamp, solo]
 period:
   start: "2024-08"
   end: "2024-08"

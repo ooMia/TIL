@@ -5,9 +5,11 @@ aliases:
   - "SOOP"
   - "sooplive"
   - "유저스크립트"
-type: software
-fields:
-  - "web"
+form: tool
+domain: [web, daily]
+tech: [javascript]
+problem: [automate]
+context: [personal, solo]
 period:
   start: "2025-06"
   end: "2026-08"

@@ -3,11 +3,11 @@ title: "Uniswap v4 백서 한국어 번역"
 aliases:
   - "Uniswap v4 Core whitepaper translation"
   - "Uniswap v4 Core 백서 번역"
-type: problem-solving
-fields:
-  - "web3"
-  - "writing"
-  - "publishing"
+form: publication
+domain: [web3, publishing]
+tech: [llm]
+problem: [organize, learn]
+context: [personal, solo]
 period:
   start: "2025-10"
   end: "2025-10"

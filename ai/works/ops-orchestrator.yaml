@@ -1,10 +1,10 @@
 id: ops-orchestrator
 title: "서비스 배포 오케스트레이터"
-type: software
-fields:
-  - "infra"
-  - "devops"
-  - "python"
+form: tool
+domain: [infra]
+tech: [python, docker]
+problem: [detect, automate]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

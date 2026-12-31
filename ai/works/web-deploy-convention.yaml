@@ -1,8 +1,9 @@
 id: web-deploy-convention
 title: "웹 배포 규칙"
-type: problem-solving
-fields:
-  - "infra"
+form: guide
+domain: [infra, web]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

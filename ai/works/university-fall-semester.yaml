@@ -3,9 +3,11 @@ title: "2022년 2학기 수업 실습"
 aliases:
   - "2022-2"
   - "university-2022"
-type: software
-fields:
-  - "learning"
+form: study
+domain: [programming, ml, web]
+problem: [learn]
+context: [class]
+unverified: [team]
 period:
   start: "2022-08"
   end: "2022-12"

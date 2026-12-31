@@ -4,11 +4,9 @@ aliases:
   - "2026 국가직"
   - "2026 서울시"
   - "civil-service-exam-2026"
-type: problem-solving
-fields:
-  - "learning"
-  - "study"
-  - "exam"
+form: record
+domain: [daily]
+context: [job-search, solo]
 period:
   start: "2026-01"
   end: "2026-06"

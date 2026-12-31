@@ -2,9 +2,11 @@ id: linux-namespaces
 title: "격리된 프로세스 공간 만들어 보기"
 aliases:
   - "Binary Hacks Rebooted 4.37 실습"
-type: problem-solving
-fields:
-  - "infra"
+form: experiment
+domain: [infra]
+tech: [docker, linux]
+problem: [isolate, learn]
+context: [personal, solo]
 period:
   start: "2025-11"
   end: "2025-11"

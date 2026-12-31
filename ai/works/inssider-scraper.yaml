@@ -3,9 +3,12 @@ title: "유행 영상 수집기"
 aliases:
   - "인싸이더 수집기"
   - "유튜브 수집"
-type: software
-fields:
-  - "web"
+form: tool
+domain: [data, backend]
+tech: [python, docker]
+problem: [automate]
+context: [personal, team]
+role: "해시태그로 영상을 찾아 저장하는 수집기"
 period:
   start: "2025-04"
   end: "2025-05"

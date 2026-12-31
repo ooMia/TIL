@@ -2,9 +2,11 @@ id: eclipse-sts-setup
 title: "macOS에서 Eclipse와 STS 설정"
 aliases:
   - "[MacOS] STS3 Spring setting with Eclipse 4.21"
-type: problem-solving
-fields:
-  - "java"
+form: guide
+domain: [devtools]
+tech: [java, spring]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2023-06"
   end: "2023-06"

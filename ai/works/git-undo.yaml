@@ -1,9 +1,10 @@
 id: git-undo
 title: "Git 사용자 명령 git-undo"
-type: software
-fields:
-  - "infra"
-  - "development"
+form: tool
+domain: [devtools]
+tech: [shell]
+problem: [automate]
+context: [personal, solo]
 period:
   start: "2025-03"
   end: "2025-03"

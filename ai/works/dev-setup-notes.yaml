@@ -1,8 +1,11 @@
 id: dev-setup-notes
 title: "개발 환경에서 막힌 곳 찾기"
-type: problem-solving
-fields:
-  - "infra"
+form: fix
+domain: [devtools]
+tech: [shell]
+problem: [diagnose]
+context: [personal, solo]
+unverified: [period]
 summary: "셸, 패키지 관리자, 데이터베이스, 편집기를 설치하다 막힌 단계를 로그로 나눠 기록했다."
 related:
   - nushell-dotfiles

@@ -2,9 +2,10 @@ id: github-desktop-basics
 title: "GitHub Desktop의 커밋과 가져오기"
 aliases:
   - "Github Desktop Commit & Fetch"
-type: problem-solving
-fields:
-  - "infra"
+form: guide
+domain: [devtools]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2022-10"
   end: "2022-10"

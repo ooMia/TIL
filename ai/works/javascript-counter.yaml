@@ -2,10 +2,11 @@ id: javascript-counter
 title: "JavaScript 카운터 실습"
 aliases:
   - "[JavaScript] simple Counter"
-type: problem-solving
-fields:
-  - "publishing"
-  - "technical-writing"
+form: study
+domain: [web]
+tech: [javascript]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2023-07"
   end: "2023-07"

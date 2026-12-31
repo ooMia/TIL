@@ -5,9 +5,11 @@ aliases:
   - "se-2-challenges"
   - "Staker"
   - "Vendor"
-type: software
-fields:
-  - "web3"
+form: study
+domain: [web3]
+tech: [solidity]
+problem: [learn, verify]
+context: [personal, solo]
 period:
   start: "2024-06"
   end: "2024-06"

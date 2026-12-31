@@ -2,9 +2,10 @@ id: hackathon-web-tips
 title: "해커톤 웹 개발 팁"
 aliases:
   - "[해커톤] 웹 개발 팁 정리"
-type: problem-solving
-fields:
-  - "web"
+form: guide
+domain: [web]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2023-04"
   end: "2023-04"

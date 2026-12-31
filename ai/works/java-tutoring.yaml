@@ -2,10 +2,11 @@ id: java-tutoring
 title: "Java 튜터링"
 aliases:
   - "Tutoring_JAVA"
-type: problem-solving
-fields:
-  - "learning"
-  - "coursework"
+form: guide
+domain: [education, programming]
+tech: [java]
+problem: [organize]
+context: [class, solo]
 period:
   start: "2022-09"
   end: "2022-10"

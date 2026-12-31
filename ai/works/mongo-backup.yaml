@@ -2,10 +2,12 @@ id: mongo-backup
 title: "컨테이너 백업 스크립트"
 aliases:
   - "stop_and_backup.sh"
-type: software
-fields:
-  - "infra"
-  - "shell"
+form: tool
+domain: [infra, data]
+tech: [shell]
+problem: [automate]
+context: [personal, solo]
+unverified: [period]
 summary: "셸 환경별 경로 차이를 처리하는 MongoDB 백업 스크립트를 작성했다."
 related:
   - ops-infra

@@ -2,10 +2,12 @@ id: discussion-sync
 title: "경험 문답 동기화"
 aliases:
   - "fde-sync"
-type: software
-fields:
-  - "agents"
-  - "python"
+form: tool
+domain: [knowledge, career]
+tech: [python, wsl]
+problem: [automate, organize]
+context: [job-search, solo]
+unverified: [period]
 summary: "WSL에서 fde-sync로 공용 템플릿과 GitHub 토론의 경험 문답을 동기화하고 색인·발행하는 스크립트를 만들었다."
 related:
   - experience-interviews

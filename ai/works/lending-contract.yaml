@@ -3,9 +3,11 @@ title: "예치와 대출 컨트랙트"
 aliases:
   - "Lending 과제"
   - "Upside_Lending"
-type: software
-fields:
-  - "web3"
+form: study
+domain: [web3]
+tech: [solidity, foundry]
+problem: [learn]
+context: [bootcamp, solo]
 period:
   start: "2024-09"
   end: "2024-09"

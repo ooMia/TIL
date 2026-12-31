@@ -1,10 +1,10 @@
 id: canvas-archive
 title: "캔버스 구성 요소 보관소"
-type: software
-fields:
-  - "publishing"
-  - "design"
-  - "web"
+form: tool
+domain: [design, publishing]
+tech: [nodejs, sqlite]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

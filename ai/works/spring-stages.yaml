@@ -3,10 +3,11 @@ title: "단계로 나눈 Spring 예제"
 aliases:
   - "spring-template"
   - "스프링 부트 온보딩 가이드"
-type: problem-solving
-fields:
-  - "java"
-  - "web"
+form: study
+domain: [backend]
+tech: [java, spring, gradle, docker]
+problem: [learn, organize]
+context: [personal, solo]
 period:
   start: "2025-11"
   end: "2025-12"

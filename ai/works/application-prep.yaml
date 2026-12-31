@@ -1,10 +1,10 @@
 id: application-prep
 title: "개발 직무 지원 자료"
-type: problem-solving
-fields:
-  - "learning"
-  - "career"
-  - "writing"
+form: guide
+domain: [career]
+problem: [organize]
+context: [job-search, solo]
+unverified: [period]
 summary: "채용 공고별로 지원 기준과 제출 자료를 정리했다."
 related:
   - experience-interviews

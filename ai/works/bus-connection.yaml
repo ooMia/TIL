@@ -5,10 +5,11 @@ aliases:
   - "bus-mcp"
   - "에이전트 메시지 버스"
   - "요청 밀반입"
-type: problem-solving
-fields:
-  - "infra"
-  - "security"
+form: fix
+domain: [infra, security]
+tech: [python, caddy]
+problem: [diagnose]
+context: [personal, solo]
 period:
   start: "2026-12"
 summary: "한 사람의 요청을 거절한 뒤 다른 사람의 요청까지 실패하던 원인을 찾아 서버와 프록시를 함께 고쳤다."

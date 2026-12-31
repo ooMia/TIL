@@ -6,8 +6,9 @@
 
 | 파일 | 내용 | 커밋 |
 | --- | --- | --- |
-| [`ai/RECORDS.md`](../RECORDS.md) | 요약(작업·기록·공개·비공개 수), 분야별 분포 표, `highlight: true` 대표 작업, 분야별 파일 링크 | 예 |
-| `ai/records/<분야>.md` | 첫 번째 `fields` 값(`fields[0]`)마다 그 분야 전체 작업 표 | 예 |
+| [`ai/RECORDS.md`](../RECORDS.md) | 요약(작업·기록·공개·비공개 수), 저장한 묶음마다의 분포, `highlight: true` 대표 작업 | 예 |
+| `ai/records/<분야>.md` | 분야마다 작업과 링크 전체. 분야가 둘인 작업은 두 파일에 모두 나온다 | 예 |
+| `ai/records/by-<묶음>.md` | 나머지 저장한 묶음(형태, 기술, 문제, 계기 등)의 짧은 목록 | 예 |
 | `ai/works/works.index.json` | `query` 가 읽는 정규화 JSON. 없거나 작업 파일보다 낡으면 `query` 가 작업 파일을 직접 읽는다 | 아니오(`.gitignore`) |
 | `ai/works/.private-repos.local.json` | `sync-visibility` 가 만든 비공개 저장소 로컬 캐시 | 아니오(`.gitignore`) |
 
@@ -32,8 +33,8 @@ python3 ai/scripts/works.py query --search "업사이드"
 # 분야 agents 의 공개 링크만 탭 구분 표로
 python3 ai/scripts/works.py query --public --field agents --format table
 
-# 조합: 소프트웨어 유형 + 코드 기록 + "bus" 검색
-python3 ai/scripts/works.py query --type software --kind code --search "bus"
+# 조합: 도구 + 코드 기록 + "bus" 검색
+python3 ai/scripts/works.py query --where form=tool --kind code --search "bus"
 
 # 마크다운 표로
 python3 ai/scripts/works.py query --search "업사이드" --format md
@@ -48,13 +49,36 @@ python3 ai/scripts/works.py query --stats
 | 플래그 | 뜻 |
 | --- | --- |
 | `--public` | 비공개·규칙에 걸린 링크를 뺀다 |
-| `--field <값>` | 분야. 값(`agents`)과 보여 줄 이름(`AI 에이전트`) 모두 받는다 |
-| `--type <값>` | `software` 또는 `problem-solving` |
+| `--where <축>=<값>` | 축의 값으로 고른다. `domain=web,web3`처럼 쉼표는 또는, 여러 번 쓰면 그리고. 보여 줄 이름도 받는다 |
+| `--field <값>` | 분야나 기술 하나. 값(`agents`)과 보여 줄 이름(`AI 에이전트`) 모두 받는다 |
+| `--type <값>` | 형태 하나. 예전 말인 `software`(서비스, 도구, 실행 환경)와 `problem-solving`(나머지)도 받는다 |
 | `--kind <값>` | `code`, `article`, `decision`, `experiment`, `document`, `note` 가운데 하나. 그 종류의 기록만 남긴다 |
 | `--highlight` | `highlight: true` 대표 작업만 |
 | `--search <글>` | id·제목·다른 이름·요약·기록 제목에서 부분일치(대소문자 무시) |
 | `--stats` | 목록 대신 통계 |
 | `--format <값>` | `table`(탭 구분, 기본), `json`, `md` |
+
+### 원하는 기준으로 묶기
+
+같은 작업을 어느 축으로든 묶는다. 값이 여럿인 작업은 그 값마다 나오고, 수는 "작업"과 "나온 자리"로 나눠 센다.
+
+```nu
+python3 ai/scripts/works.py view --by domain                      # 분야마다
+python3 ai/scripts/works.py view --by tech --where form=tool      # 도구만 골라 기술마다
+python3 ai/scripts/works.py view --by problem --where domain=web --where context=team
+python3 ai/scripts/works.py view --by domain --once               # 첫 값에만 한 번
+python3 ai/scripts/works.py view --name tools-by-tech             # 저장한 묶음
+```
+
+자주 쓰는 묶음은 [`ai/works-views/`](../works-views/)`<id>.yaml`에 저장한다. 명령과 목록 파일이 같은 정의를 쓴다.
+
+```yaml
+title: "도구를 기술별로"
+by: tech                  # form, domain, tech, problem, context 가운데 하나
+where: ["form=tool"]      # 선택. 여러 개면 모두 맞아야 한다
+once: false               # 선택. true 면 첫 값에만
+layout: single            # 선택. single 은 짧은 목록 한 파일. split 은 분야별 묶음 하나만 쓴다
+```
 
 ## 공개용 목록과 비공개 규칙
 
@@ -83,7 +107,7 @@ python3 ai/scripts/works.py build --public-only --out ai/RECORDS.public.md
 
 1. 먼저 위 방법으로 찾는다. 있는 작업이면 그 파일의 `records`에 더하고, 없으면 `ai/works/<id>.yaml`을 새로 만든다.
 2. 직접 확인한 것만 적는다. 모르는 선택 필드는 지우고, 열지 못한 곳은 `checked: null`로 둔다.
-3. 검사한다: `python3 ai/scripts/works.py check`
+3. 검사한다: `python3 ai/scripts/works.py check`. PR을 연 뒤 더한 커밋도 같은 검사를 받는다.
 4. 작업 파일만 담아 PR을 올린다. 목록(`ai/RECORDS.md`, `ai/records/`)은 다시 만들지 않아도 된다. 여러 PR이 같은 목록을 고치면 서로 충돌하기 때문이다. 목록이 낡았다는 경고가 보이면 다음에 정리하는 사람이 `python3 ai/scripts/works.py build`로 한 번에 다시 만든다.
 
 작업을 끝내면서 새로운 곳에 기록을 남겼다면, 그 기록도 같은 방법으로 더한다.
@@ -93,9 +117,14 @@ id: codex-history            # 필수. 파일 이름과 같고 바꾸지 않는�
 title: "Codex 대화 검색"      # 필수
 aliases:                     # 옛 이름, 저장소 이름, 흔히 부르는 말
   - "codex-history-sql"
-type: software               # 필수. software 또는 problem-solving
-fields:                      # 필수. 아래의 이미 쓰는 값을 먼저 고른다. 첫 값이 records/<분야>.md 묶음이 된다
-  - agents
+form: tool                   # 끝났을 때 무엇이 남았나 (1개)
+domain: [agents, knowledge]  # 그 분야를 몰랐다면 할 수 없었나 (1~3개, 가장 가까운 것부터)
+tech: [mcp, python, sqlite]  # 직접 코드를 쓰거나 설정했나 (없으면 지운다)
+problem: [connect, isolate]  # 시작할 때 무엇이 어려웠나 (1~2개, form 이 record 면 지운다)
+context: [personal, solo]    # 왜 하게 됐나(1개 이상) + solo 나 team
+# role: "맡은 부분"          # team 이면 필수
+# award: "받은 상"           # 있으면
+# unverified: [period]       # 확인하지 못해 비워 둔 것
 period:                      # YYYY-MM. 모르면 지운다
   start: "2026-11"
 summary: "대화 기록을 따로 복사해 색인을 만들고 읽기만 되는 도구로 찾아보게 했다."  # 필수. 한 문장
@@ -110,13 +139,22 @@ records:                     # 필수. 하나 이상
     checked: "2026-12-31"    # 직접 열어 본 날. 못 열었으면 null
 ```
 
-- `fields`에 이미 쓰는 값: `agents`, `infra`, `security`, `publishing`, `voice`, `web3`, `java`, `web`, `mobile`, `learning`, `unsorted`.
 - `url`은 `https://` 주소다. 이 저장소의 파일은 `ai/`로 시작하는 경로로 적으면 파일이 있는지도 검사한다.
 - GitHub의 파일이나 폴더는 커밋 해시로 고정한 주소를 쓴다.
 - 글에서 링크할 때는 `[제목](주소)`로 쓰고, 비공개면 뒤에 `(비공개)`를 붙인다.
 - 이 저장소는 공개다. `private: true`여도 비밀번호, 토큰, 서명된 주소, 연락처, 개인 경로는 적지 않는다. 다른 사람의 사적인 내용이 드러나는 제목도 쓰지 않는다.
 - ChatGPT 대화, Notion 페이지처럼 `_visibility.json` 의 규칙에 맞는 주소는 `private: true` 로 적는다. `private: false` 로 적으면 `check` 가 위반으로 잡는다.
-- `ai/works/` 에는 `<id>.yaml` 과 `README.md`, `_visibility.json`, 점(.)으로 시작하는 로컬 파일만 둔다. 다른 파일이 있으면 `check` 가 위반으로 잡는다.
+- `ai/works/` 에는 `<id>.yaml` 과 `README.md`, `_visibility.json`, `_axes.json`, 점(.)으로 시작하는 로컬 파일만 둔다. 다른 파일이 있으면 `check` 가 위반으로 잡는다.
+
+### 분류 값 고르기
+
+- 쓸 수 있는 값과 값마다의 판단 문장은 [`_axes.json`](_axes.json)에 있다. 문장이 맞는 값만 고른다. 목록에 없는 값은 `check`가 막는다.
+- 축마다 질문이 하나다. 언어나 도구는 `tech`, 수업이나 대회는 `context`, 글이라는 모양은 `form`에 적고 `domain`에 섞지 않는다.
+- **`domain`:** 스쳐 간 분야는 넣지 않는다. 웹 화면이 있어도 어려움이 캐시에 있었으면 `backend`다.
+- **`tech`:** 읽기만 했거나 추천받은 기술은 넣지 않는다.
+- **`context`:** 계기 하나 이상과 `solo`, `team` 가운데 하나를 함께 적는다. 기록에 다른 사람이 나오지 않으면 `solo`다. 일을 시킨 에이전트는 사람으로 세지 않는다.
+- **새 값:** 세 작업 이상에 쓰일 때 `_axes.json`에 판단 문장과 함께 더한다. 그전에는 가장 가까운 값을 쓴다.
+- **모르는 것:** 추측하지 않고 필드를 비운 뒤 `unverified`에 이름을 적는다. 쓸 수 있는 이름은 `period`, `form`, `domain`, `problem`, `context`, `team`, `role`이고, `team`은 혼자였는지 팀이었는지 모른다는 뜻이다. 비웠는데 적지 않았거나, 채웠는데 지우지 않으면 `check`가 막는다. 남은 것은 `grep -l "^unverified" ai/works/*.yaml`로 찾는다.
 
 ## 새 기록을 찾아볼 곳
 

@@ -5,9 +5,11 @@ aliases:
   - "BOJ"
   - "코딩 테스트"
   - "세그먼트 트리"
-type: software
-fields:
-  - "java"
+form: study
+domain: [programming]
+tech: [java, python, gradle, github-actions]
+problem: [automate, learn]
+context: [personal, solo]
 period:
   start: "2022-11"
   end: "2026-07"

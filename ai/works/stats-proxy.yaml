@@ -2,12 +2,12 @@ id: stats-proxy
 title: "stats-proxy"
 aliases:
   - "Cloudflare Workers SVG 캐싱 프록시"
-type: software
-fields:
-  - "infra"
-  - "cloudflare"
-  - "caching"
-  - "serverless"
+form: service
+domain: [infra, web]
+tech: [typescript, cloudflare]
+problem: [connect]
+context: [personal, solo]
+unverified: [period]
 summary: "Edge Cache와 KV stale fallback으로 GitHub 프로필 배지 SVG를 캐싱하는 Cloudflare Workers 프록시를 구현했다."
 related:
   - caching-proxy-retro

@@ -1,10 +1,11 @@
 id: graph-view
 title: "그래프 시각화 실습"
-type: software
-fields:
-  - "learning"
-  - "python"
-  - "visualization"
+form: study
+domain: [data, programming]
+tech: [python]
+problem: [learn]
+context: [personal, solo]
+unverified: [period]
 summary: "Python 그래프 시각화 실습 코드를 남겼다."
 related:
   - programming-practice

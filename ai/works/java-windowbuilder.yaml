@@ -2,9 +2,11 @@ id: java-windowbuilder
 title: "Eclipse에서 Java GUI 설계하기"
 aliases:
   - "[Java GUI Design- Eclipse] Using WindowBuilder Plug-in"
-type: problem-solving
-fields:
-  - "java"
+form: guide
+domain: [programming, devtools]
+tech: [java]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2022-11"
   end: "2022-11"

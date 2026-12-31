@@ -3,9 +3,11 @@ title: "열리자마자 닫히던 터미널"
 aliases:
   - "WSL 배포판 오류"
   - "Invalid WSL distribution"
-type: problem-solving
-fields:
-  - "infra"
+form: fix
+domain: [devtools]
+tech: [vscode, wsl]
+problem: [diagnose]
+context: [personal, solo]
 period:
   start: "2025-11"
 summary: "편집기의 Bash 터미널이 바로 종료되던 문제를 WSL 기본 배포판 설정에서 찾아 고쳤다."

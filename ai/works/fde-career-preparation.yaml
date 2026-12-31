@@ -3,10 +3,10 @@ title: "FDE 지원 준비 체크리스트"
 aliases:
   - "FDE Career Preparation"
   - "fde-career-preparation.md"
-type: problem-solving
-fields:
-  - "career"
-  - "documentation"
+form: guide
+domain: [career]
+problem: [organize, verify]
+context: [job-search, solo]
 period:
   start: "2026-11"
   end: "2026-11"

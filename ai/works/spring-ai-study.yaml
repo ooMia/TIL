@@ -2,9 +2,11 @@ id: spring-ai-study
 title: "Spring AI 독서 기록"
 aliases:
   - "[이것이 Spring AI다] Spring, 백엔드 프레임워크 아니었어?"
-type: problem-solving
-fields:
-  - "java"
+form: publication
+domain: [backend, agents]
+tech: [spring]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2026-03"
   end: "2026-03"

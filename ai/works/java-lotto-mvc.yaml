@@ -3,10 +3,11 @@ title: "순수 Java로 만든 MVC 템플릿"
 aliases:
   - "java-lotto"
   - "POJO MVC 템플릿"
-type: software
-fields:
-  - "java"
-  - "learning"
+form: study
+domain: [programming]
+tech: [java, junit]
+problem: [organize, learn]
+context: [bootcamp, solo]
 period:
   start: "2024-02"
   end: "2024-03"

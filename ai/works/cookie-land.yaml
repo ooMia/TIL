@@ -4,9 +4,11 @@ aliases:
   - "쿠키랜드"
   - "Upside_Cookie_Land"
   - "가위바위보 카지노"
-type: software
-fields:
-  - "web3"
+form: study
+domain: [web3]
+tech: [solidity, foundry]
+problem: [learn]
+context: [bootcamp, solo]
 period:
   start: "2024-09"
   end: "2024-09"

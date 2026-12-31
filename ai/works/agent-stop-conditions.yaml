@@ -3,9 +3,11 @@ title: "에이전트가 멈출 조건"
 aliases:
   - "멈춤 조건"
   - "다시 보내지 않기"
-type: problem-solving
-fields:
-  - "agents"
+form: guide
+domain: [agents]
+tech: [python]
+problem: [verify, isolate]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

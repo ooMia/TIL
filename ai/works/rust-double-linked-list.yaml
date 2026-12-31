@@ -3,10 +3,11 @@ title: "Rust 이중 연결 리스트"
 aliases:
   - "DoubleLinkedListExample.rs"
   - "연결 리스트"
-type: problem-solving
-fields:
-  - "rust"
-  - "data-structures"
+form: study
+domain: [programming]
+tech: [rust]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2024-11"
   end: "2024-11"

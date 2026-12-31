@@ -2,11 +2,11 @@ id: github-projects-helper
 title: "GitHub Projects Nushell 헬퍼"
 aliases:
   - "gh project helper"
-type: software
-fields:
-  - "infra"
-  - "github"
-  - "nushell"
+form: tool
+domain: [devtools]
+tech: [nushell]
+problem: [automate]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

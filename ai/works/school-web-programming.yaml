@@ -2,10 +2,10 @@ id: school-web-programming
 title: "웹 프로그래밍 과목"
 aliases:
   - "Web_Programming"
-type: problem-solving
-fields:
-  - "learning"
-  - "coursework"
+form: study
+domain: [web]
+problem: [learn]
+context: [class, solo]
 period:
   start: "2022-09"
   end: "2022-10"

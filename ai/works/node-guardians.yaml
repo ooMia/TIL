@@ -3,10 +3,11 @@ title: "스마트 컨트랙트 퀘스트 풀이"
 aliases:
   - "ng-questplay"
   - "Node Guardians"
-type: software
-fields:
-  - "web3"
-  - "learning"
+form: study
+domain: [web3]
+tech: [solidity, foundry]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2024-08"
   end: "2024-08"

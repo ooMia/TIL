@@ -1,8 +1,9 @@
 id: theme-concept-synthesis
 title: "테마와 화면 구성 결합"
-type: problem-solving
-fields:
-  - "agents"
+form: guide
+domain: [design, agents]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

@@ -4,9 +4,11 @@ aliases:
   - "java-rl-sandbox"
   - "퐁"
   - "강화학습"
-type: software
-fields:
-  - "java"
+form: environment
+domain: [programming, ml]
+tech: [java, spring]
+problem: [isolate, learn]
+context: [personal, solo]
 period:
   start: "2025-11"
   end: "2025-11"

@@ -4,11 +4,11 @@ aliases:
   - "에이전트 핸드오프"
   - "다음 할 일을 고르는 작업판"
   - "ooMia Dev OS"
-type: software
-fields:
-  - "agents"
-  - "flask"
-  - "sqlite"
+form: tool
+domain: [agents]
+tech: [python, flask, sqlite]
+problem: [organize, connect]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

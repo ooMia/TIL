@@ -1,9 +1,10 @@
 id: tts-comparison
 title: "음성 합성 성능 비교"
-type: problem-solving
-fields:
-  - "voice"
-  - "performance"
+form: experiment
+domain: [voice, ml]
+problem: [verify]
+context: [personal, solo]
+unverified: [period]
 summary: "학습 시점과 작업자 수, 추론 백엔드를 바꿔 비교하는 실험을 준비했다."
 related:
   - korean-tts

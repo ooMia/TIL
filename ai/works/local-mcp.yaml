@@ -9,9 +9,11 @@ aliases:
   - "HMR 실험"
   - "대화창으로 개발하기"
   - "LOCAL-DEV-MCP v2"
-type: software
-fields:
-  - "agents"
+form: tool
+domain: [agents, devtools]
+tech: [mcp, python]
+problem: [connect]
+context: [personal, solo]
 period:
   start: "2026-10"
   end: "2026-12"

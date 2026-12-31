@@ -5,9 +5,11 @@ aliases:
   - "무료 모델 체인"
   - "LilysAI"
   - "Readray 요약"
-type: software
-fields:
-  - "publishing"
+form: tool
+domain: [publishing, agents]
+tech: [typescript, llm]
+problem: [automate, isolate]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"
