@@ -3,7 +3,7 @@
 > **역할:** 작업 이름을 대충만 알아도 그 작업의 코드, 글, 결정, 문서, 대화가 있는 곳을 찾는다. 이 파일에는 요약과 묶음별 안내만 있고, 작업마다의 링크는 분야별 파일에 있다.
 > **유지 규칙:** 이 파일과 [`records/`](records/)는 [`works/`](works/README.md)의 작업 파일에서 `python3 ai/scripts/works.py build` 로 만든다. 직접 고치지 않는다. 찾는 법과 더하는 법은 [안내](works/README.md)에 있다.
 
-작업 227개, 기록 2447개 (공개 1097개, 비공개 1350개). `(비공개)`는 리포 주인의 계정으로 로그인해야 열린다. `(확인 안 함)`은 아직 열어 보지 못한 곳이다.
+작업 227개, 기록 2448개 (공개 1098개, 비공개 1350개). `(비공개)`는 리포 주인의 계정으로 로그인해야 열린다. `(확인 안 함)`은 아직 열어 보지 못한 곳이다.
 
 다른 축으로 묶거나 골라 보려면 `python3 ai/scripts/works.py view --by tech --where form=tool` 처럼 쓴다.
 
@@ -18,8 +18,8 @@
 | 서버와 네트워크 | 30 | 237 | 76 | 161 | [records/infra.md](records/infra.md) |
 | 개발 도구 | 29 | 260 | 68 | 192 | [records/devtools.md](records/devtools.md) |
 | 보안 | 15 | 197 | 100 | 97 | [records/security.md](records/security.md) |
-| 웹 | 34 | 677 | 344 | 333 | [records/web.md](records/web.md) |
-| 백엔드 | 11 | 159 | 114 | 45 | [records/backend.md](records/backend.md) |
+| 웹 | 34 | 678 | 345 | 333 | [records/web.md](records/web.md) |
+| 백엔드 | 11 | 160 | 115 | 45 | [records/backend.md](records/backend.md) |
 | 데이터 | 10 | 59 | 29 | 30 | [records/data.md](records/data.md) |
 | 모바일 | 2 | 15 | 4 | 11 | [records/mobile.md](records/mobile.md) |
 | Web3 | 22 | 226 | 148 | 78 | [records/web3.md](records/web3.md) |
@@ -28,7 +28,7 @@
 | 글 발행 | 22 | 622 | 262 | 360 | [records/publishing.md](records/publishing.md) |
 | 음성과 영상 | 7 | 109 | 76 | 33 | [records/voice.md](records/voice.md) |
 | 기록과 문서 | 18 | 141 | 64 | 77 | [records/knowledge.md](records/knowledge.md) |
-| 취업과 채용 | 21 | 188 | 45 | 143 | [records/career.md](records/career.md) |
+| 취업과 채용 | 21 | 189 | 46 | 143 | [records/career.md](records/career.md) |
 | 교육 | 8 | 37 | 4 | 33 | [records/education.md](records/education.md) |
 | 생활 | 6 | 34 | 14 | 20 | [records/daily.md](records/daily.md) |
 

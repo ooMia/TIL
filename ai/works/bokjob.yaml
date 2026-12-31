@@ -136,7 +136,7 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/award-kdt-hackathon.yaml"
     private: true
     checked: "2026-12-31"
-  - title: "추천 시스템을 구현한 Flask 코드"
+  - title: "최종판 Flask 폴더 (추천·인성 검사 모듈 제외)"
     kind: code
     url: "https://github.com/KDT-BokJob/project-please-back/tree/f440b4da289215f49e26e4540a572fdbfc98976c/flask"
     private: false
@@ -155,4 +155,9 @@ records:
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/bokjob.yaml"
     private: true
+    checked: "2026-12-31"
+  - title: "심사 전 개발한 추천·인성 검사 모듈"
+    kind: code
+    url: "https://github.com/KDT-BokJob/project-please-back/tree/b62ef77e76f888b6e37780dc6c016d84089b57e3/flask/src"
+    private: false
     checked: "2026-12-31"
