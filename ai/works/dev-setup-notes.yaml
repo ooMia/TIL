@@ -1,0 +1,84 @@
+id: dev-setup-notes
+title: "개발 환경에서 막힌 곳 찾기"
+type: problem-solving
+fields:
+  - "infra"
+summary: "셸, 패키지 관리자, 데이터베이스, 편집기를 설치하다 막힌 단계를 로그로 나눠 기록했다."
+related:
+  - nushell-dotfiles
+records:
+  - title: "Git GPG 진단 · 셸 실행 파일, Git 설정, 키 저장 경로"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281debac0d8ec58791d6f"
+    private: true
+    checked: null
+  - title: "Java 계산기 Windows 실행 · VS Code 클래스 해석 실패"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328141a5acde3b46ac9785"
+    private: true
+    checked: null
+  - title: "VS Code Java · @formatter:off와 실제 포매터 설정"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32818f95ebe29f500c0859"
+    private: true
+    checked: null
+  - title: "Zsh 프로젝트별 히스토리 · 전환 훅과 플러그인 책임 분리"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32819c9861d04454ba2e02"
+    private: true
+    checked: null
+  - title: "Bun Dev Drive · 캐시 경로와 VS Code 환경 상속"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32814db183df99c36ebe13"
+    private: true
+    checked: null
+  - title: "GitFlow 설치 · GnuWin32 wget TLS 협상 실패"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281dcb069d64823c93934"
+    private: true
+    checked: null
+  - title: "MySQL 9.1 초기화 · auto.cnf 생성 실패"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328139a1d8ec369b036b7a"
+    private: true
+    checked: null
+  - title: "Chocolatey 설치 실패 · uv Python과 패키지 의존성 구분"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281f1925cd5156881f146"
+    private: true
+    checked: null
+  - title: "Commit small integrate big · GitFlow 제약과 기본 Git 명령 활용"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281efba20d5b3247818c3"
+    private: true
+    checked: null
+  - title: "Install Docker Desktop Mac · CPU 호환성 오류와 Compose 설치 탐색"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281c4836fd53534135a33"
+    private: true
+    checked: null
+  - title: "VSCode 파일 설정 · 도구 소유 파일 Readonly 원칙과 TypeScript 스니펫"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281b2985ff107ff8af4b6"
+    private: true
+    checked: null
+  - title: "VS Code 터미널 초기화 방법 · 충돌 보고와 환경 계층별 복구 계획"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa32814e9425d3deb7479a02"
+    private: true
+    checked: null
+  - title: "Windows 데이터 사용량 확인"
+    kind: note
+    url: "https://app.notion.com/p/42238a0baa32803f967ee0d93d0d5a47"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/dev-setup-notes.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/dev-setup-notes.yaml"
+    private: true
+    checked: "2026-12-31"

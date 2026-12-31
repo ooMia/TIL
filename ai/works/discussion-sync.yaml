@@ -1,12 +1,15 @@
 id: discussion-sync
 title: "경험 문답 동기화"
+aliases:
+  - "fde-sync"
 type: software
 fields:
   - "agents"
   - "python"
-summary: "경험을 불러오고 GitHub 토론을 색인하고 발행하는 스크립트를 작성했다."
+summary: "WSL에서 fde-sync로 공용 템플릿과 GitHub 토론의 경험 문답을 동기화하고 색인·발행하는 스크립트를 만들었다."
 related:
   - experience-interviews
+  - local-mcp
 records:
   - title: "경험 가져오기"
     kind: code
@@ -21,5 +24,10 @@ records:
   - title: "토론 글 발행"
     kind: code
     url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/scripts/publish_discussion.py"
+    private: true
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/discussion-sync.yaml"
     private: true
     checked: "2026-12-31"

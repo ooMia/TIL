@@ -1,0 +1,28 @@
+id: dreamhack-start
+title: "Dreamhack 입문"
+type: problem-solving
+fields:
+  - "security"
+  - "learning"
+period:
+  start: "2024-05"
+  end: "2024-05"
+summary: "해킹 공부를 시작하며 Dreamhack을 소개하는 글을 썼다."
+related:
+  - study-notes
+records:
+  - title: "Introduction to Dreamhack"
+    kind: article
+    url: "https://velog.io/@oomia/Introduction-to-Dreamhack"
+    private: false
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/dreamhack-start.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/dreamhack-start.yaml"
+    private: true
+    checked: "2026-12-31"

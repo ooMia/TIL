@@ -1,14 +1,23 @@
 id: openrouter-proxy
-title: Temporary OpenRouter Free Model Proxy
-aliases: [openrouter-proxy.py]
+title: "OpenRouter 텍스트 프록시"
+aliases:
+  - "Temporary OpenRouter Free Model Proxy"
+  - "openrouter-proxy.py"
 type: software
-fields: [python, proxy, cloudflare, llm]
-period: { start: 2026-12, end: 2026-12 }
-summary: Cloudflare Named Tunnel을 통해 로컬(127.0.0.1:8765)로 임시 텍스트 전용 OpenRouter 릴레이를 제공하는 비밀 Gist 스크립트다.
-related: [local-llm-calculator]
+fields:
+  - "python"
+  - "llm"
+  - "infra"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "Cloudflare Tunnel을 통해 OpenRouter에 텍스트 요청을 전달하는 임시 Python 프록시를 만들었다."
+related:
+  - local-llm-calculator
+  - openrouter-reviewer
 records:
-  - title: Secret Gist: openrouter-proxy.py
+  - title: "내 Gist 목록에서 openrouter-proxy.py 찾기"
     kind: code
-    url: https://gist.github.com/ooMia/c6776edf277cbccbfb906729dca522cc
+    url: "https://gist.github.com/mine?direction=desc&sort=updated"
     private: true
-    checked: 2026-12-31
+    checked: null

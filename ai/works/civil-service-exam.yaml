@@ -12,7 +12,7 @@ fields:
 period:
   start: "2026-01"
   end: "2026-06"
-summary: "2026년 1월부터 독학해 국가직(4월)·서울시(6월) 시험에 응시했다."
+summary: "2026년 1월부터 집에서 혼자 공부해 국가직(4월)과 서울시(6월) 시험을 치렀다."
 related:
   - korean-history-exam
 records:
@@ -20,4 +20,29 @@ records:
     kind: note
     url: "https://github.com/ooMia/TIL/blob/0c3e17c31909090155724c3dc7495870abdf4b73/ai/works/civil-service-exam-2026.yaml"
     private: false
+    checked: "2026-12-31"
+  - title: "공무원 시험 독학 기간"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/civil-service-study.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "국가직 시험 응시 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/exam-national-2026.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "서울시 시험 응시 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/exam-seoul-2026.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/civil-service-exam.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/civil-service-exam.yaml"
+    private: true
     checked: "2026-12-31"

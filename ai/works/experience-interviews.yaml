@@ -16,6 +16,9 @@ related:
   - local-mcp
   - home-network
   - report-publishing
+  - discussion-sync
+  - fde-portfolio-standard
+  - fde-profile-poc
 records:
   - title: "경험 초안 폴더"
     kind: note
@@ -75,5 +78,80 @@ records:
   - title: "FDE-ready PR #4 · refactor: 경험 데이터를 Pkl에서 YAML로 전환"
     kind: document
     url: "https://github.com/ooMia/FDE-ready/pull/4"
+    private: true
+    checked: "2026-12-31"
+  - title: "[PF-EVID-P4] Publishing Platform 외부 리뷰와 반영 판단"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281ecaa67fc7bc00a5e91"
+    private: true
+    checked: null
+  - title: "[FDE-DOC] 키워드 사용 기준"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa328120b82ce2fb96018040"
+    private: true
+    checked: null
+  - title: "QnA: P3 · LOCAL-DEV-MCP 기술 검토"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32813fab4dd7ce6198abf4"
+    private: true
+    checked: null
+  - title: "[FDE-DOC] 공통 frontmatter 기능"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32811e83d4c335a8ce10d1"
+    private: true
+    checked: null
+  - title: "[FDE-DOC] Structured 템플릿"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32814dbebeed27055aea49"
+    private: true
+    checked: null
+  - title: "[FDE-QNA] Q&A 템플릿"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32811e92cdf76e41efbd94"
+    private: true
+    checked: null
+  - title: "근거 관리 설계 · Evidence DB 도입 판단"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281bab525e3a18c0cd705"
+    private: true
+    checked: null
+  - title: "COMMIT: FDE-ready · WSL 이관과 로컬 서명 커밋"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281678b03cff830624745"
+    private: true
+    checked: null
+  - title: "Structured 라벨 정의 · Draft 재사용과 입증 범위"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32812f8761f5dc7c25f56a"
+    private: true
+    checked: null
+  - title: "[FDE-GIT] FDE-ready 커밋 범위 선별"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32812ab177fefe89bd300c"
+    private: true
+    checked: null
+  - title: "[FDE-DOC] Draft 템플릿 v0.3.0 · 중복 없는 출처와 판본"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281bfa0f1f70a8fae6e98"
+    private: true
+    checked: null
+  - title: "[DOC-ART] P4 Publishing Platform 대표 작업물 위치"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281d0a651e0754f28cce8"
+    private: true
+    checked: null
+  - title: "[FDE-DOC] 참조 문서판 대조와 중단된 이관"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32818f99d5ff302b5f4d0e"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/experience-interviews.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/experience-interviews.yaml"
     private: true
     checked: "2026-12-31"

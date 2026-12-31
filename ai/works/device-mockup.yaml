@@ -5,6 +5,9 @@ fields:
   - "publishing"
   - "design"
   - "web"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "웹 화면을 입체 기기 목업에 표시하는 작업을 진행했다."
 related:
   - canvas-board
@@ -23,5 +26,15 @@ records:
   - title: "기기 목업 패키징"
     kind: code
     url: "https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/scripts/pack-devices.mjs"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/device-mockup.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/device-mockup.yaml"
     private: true
     checked: "2026-12-31"

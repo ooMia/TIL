@@ -5,10 +5,12 @@ aliases:
   - "mcp-web-stack"
   - "게이트웨이 VM"
   - "검색·크롤링 MCP"
+  - "1-Gateway MCP Stack"
 type: software
 fields:
   - "infra"
   - "agents"
+  - "mcp"
 period:
   start: "2026-12"
   end: "2026-12"
@@ -21,8 +23,10 @@ related:
   - gcp-iap-ssh-windows-nushell
   - mcp-web-ui-and-cf-tunnel
   - tailscale-userspace-keyless-ssh
+  - canvas-board
+  - ops-infra
 records:
-  - title: "mcp-web-stack 저장소"
+  - title: "mcp-web-stack · GCP에서 Caddy로 검색·크롤링·인용·캔버스 도구 연결"
     kind: code
     url: "https://github.com/ooMia/mcp-web-stack"
     private: true
@@ -180,5 +184,10 @@ records:
   - title: "비공개 기록 위치와 관련 자료"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L34"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/one-gateway.yaml"
     private: true
     checked: "2026-12-31"

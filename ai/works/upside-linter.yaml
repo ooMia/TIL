@@ -4,6 +4,9 @@ type: problem-solving
 fields:
   - "web3"
   - "coursework"
+period:
+  start: "2024-07"
+  end: "2024-10"
 summary: "과제 원본 이름이 PDF 목록에 남아 있으나 파일 자체는 확보되지 않았다."
 related:
   - upside-academy
@@ -11,5 +14,20 @@ records:
   - title: "미확보 과제 원본 이름 목록"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/sources.yaml#L36-L38"
+    private: true
+    checked: "2026-12-31"
+  - title: "Linter 제목 제안 · 실전 규칙을 직접 구현하는 기술 기고"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281ef8345f9c167c3b19b"
+    private: true
+    checked: null
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/upside-linter.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/upside-linter.yaml"
     private: true
     checked: "2026-12-31"

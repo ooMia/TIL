@@ -1,0 +1,49 @@
+id: media-workbench
+title: "영상 자료화와 음성 인식 비교 연구"
+type: software
+fields:
+  - "voice"
+  - "agents"
+period:
+  start: "2026-11"
+  end: "2026-11"
+summary: "영상의 말을 글로 옮기고 여러 설정의 결과를 같은 자료로 비교하는 연구 환경을 조사하고 설계했다."
+related:
+  - korean-tts
+  - local-mcp
+records:
+  - title: "[STT-LAB-DESIGN] 전사 실험과 MCP 통합 경계"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281a9890bf0e34d71d273"
+    private: true
+    checked: null
+  - title: "프로젝트 요약 보고서"
+    kind: document
+    url: "https://app.notion.com/p/41638a0baa32804eb405f6f26e6289f4"
+    private: true
+    checked: "2026-12-31"
+  - title: "통합 설계 v0.3"
+    kind: document
+    url: "https://app.notion.com/p/42238a0baa32820f8cb3810d01c42876"
+    private: true
+    checked: "2026-12-31"
+  - title: "평가 지표와 통계 비교 조사"
+    kind: document
+    url: "https://app.notion.com/p/9af38a0baa3283b48f29015eef30dc3f"
+    private: true
+    checked: "2026-12-31"
+  - title: "기술 스택의 도입 이익과 비용 조사"
+    kind: document
+    url: "https://app.notion.com/p/b2e38a0baa328389b09201df716d50b2"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/media-workbench.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/media-workbench.yaml"
+    private: true
+    checked: "2026-12-31"

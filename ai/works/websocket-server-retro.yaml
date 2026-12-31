@@ -2,14 +2,22 @@ id: websocket-server-retro
 title: "웹소켓 통신 서버 회고"
 aliases:
   - "[스타트업 연계] 웹소켓 통신 서버 프로젝트 간단 회고"
-type: problem-solving
+  - "앱과 실시간으로 주고받는 서버"
+  - "웹소켓 통신 서버"
+  - "websocket_rabbitmq"
+  - "websocket_js"
+type: software
 fields:
+  - "web"
+  - "java"
+  - "spring"
+  - "rabbitmq"
   - "publishing"
   - "technical-writing"
 period:
   start: "2024-01"
   end: "2024-01"
-summary: "스타트업 연계 프로젝트에서 웹소켓 통신 서버를 개발한 과정을 돌아봤다."
+summary: "5인 팀에서 React Native 앱과 Spring 서버 사이에 RabbitMQ로 STOMP와 AMQP 메시지를 중개하는 웹소켓 서버의 기획부터 배포까지 맡았다."
 related:
   - sinor-si-project
   - asac-projects
@@ -22,5 +30,25 @@ records:
   - title: "웹소켓 통신 서버 코드"
     kind: code
     url: "https://github.com/ooMia/sinor-si-project/tree/8eaa24bb667f76447f417ad1497ad524b38e9900/websocket"
+    private: true
+    checked: "2026-12-31"
+  - title: "AMQP 라이브러리 미호환 문제 해결"
+    kind: note
+    url: "https://softsquared.notion.site/28e741036ecb42389923a913b6e320aa"
+    private: false
+    checked: "2026-12-31"
+  - title: "Node에서 연결을 시험한 코드"
+    kind: code
+    url: "https://github.com/ooMia/websocket_js"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/websocket-server-retro.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/websocket-server-retro.yaml"
     private: true
     checked: "2026-12-31"

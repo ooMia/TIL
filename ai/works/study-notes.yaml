@@ -40,12 +40,9 @@ related:
   - encapsulation-notes
   - woowa-precourse
   - programming-practice
+  - mcp-reregistration
+  - nextjs-routing-notes
 records:
-  - title: "MCP 재등록 실패"
-    kind: note
-    url: "https://app.notion.com/p/41a38a0baa3281e19601d10c0c85966b"
-    private: true
-    checked: null
   - title: "Velog 글 전체"
     kind: article
     url: "https://velog.io/@oomia"
@@ -121,11 +118,6 @@ records:
     url: "https://velog.io/@oomia/Hoisting"
     private: false
     checked: null
-  - title: "Next.js Routing Concepts"
-    kind: article
-    url: "https://velog.io/@oomia/Terminology"
-    private: false
-    checked: null
   - title: "Solidity Notes"
     kind: article
     url: "https://velog.io/@oomia/Solidity-Notes"
@@ -134,5 +126,30 @@ records:
   - title: "비공개 기록 위치와 관련 자료"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L49"
+    private: true
+    checked: "2026-12-31"
+  - title: "Edge Functions vs Node.js · SEPA와 미국 증권 공시 학습"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281df8c4bc34686edd39f"
+    private: true
+    checked: null
+  - title: "정적 페이지 캐싱 방법 · 브라우징 중 자동 오프라인 보존 요구"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281b1a0d9e700e2de00a7"
+    private: true
+    checked: null
+  - title: "영속성 저장소 추천 · 무료 요금제와 커스텀 로직·개인화 요구"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa328188a479c6a785432473"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/study-notes.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/study-notes.yaml"
     private: true
     checked: "2026-12-31"

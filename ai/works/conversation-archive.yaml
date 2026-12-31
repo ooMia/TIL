@@ -7,6 +7,9 @@ aliases:
 type: problem-solving
 fields:
   - "learning"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "지난 대화를 주제별 페이지로 옮겨 둔 보관함이다."
 records:
   - title: "채팅 아카이브"
@@ -18,4 +21,14 @@ records:
     kind: document
     url: "https://github.com/ooMia/TIL/pull/80"
     private: false
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/conversation-archive.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/conversation-archive.yaml"
+    private: true
     checked: "2026-12-31"

@@ -10,13 +10,17 @@ aliases:
 type: software
 fields:
   - "learning"
+  - "database"
+  - "mysql"
+  - "coursework"
 period:
   start: "2022-09"
-  end: "2022-09"
-summary: "데이터베이스 설계 수업에서 주제를 선정하고 ERD와 설계 문서, 최종 보고서를 작성했다."
+  end: "2022-11"
+summary: "데이터베이스 설계 수업에서 온라인 스포츠 의류 쇼핑몰의 업무를 분석하고 ERD와 화면 설계서, 최종 보고서를 작성했다."
 related:
   - school-scheduler
   - school-computer-vision
+  - university-fall-semester
 records:
   - title: "DB설계 - [Week1] 주제 및 ERD 조사"
     kind: article
@@ -36,5 +40,15 @@ records:
   - title: "학교 프로젝트 자료"
     kind: document
     url: "https://github.com/ooMia/school-projects/tree/7bf3b07b5fd6b9c538a83617abf4b632d197921c/DB%EC%84%A4%EA%B3%84"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/db-design-course.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/db-design-course.yaml"
     private: true
     checked: "2026-12-31"

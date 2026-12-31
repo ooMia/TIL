@@ -7,6 +7,9 @@ fields:
   - "infra"
   - "github"
   - "nushell"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "Projects v2 CLI의 반복 오류를 처리하는 Nushell 모듈과 플레이북을 작업했다."
 related:
   - work-os
@@ -25,4 +28,14 @@ records:
     kind: decision
     url: "https://github.com/ooMia/TIL/pull/62"
     private: false
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/github-projects-helper.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/github-projects-helper.yaml"
+    private: true
     checked: "2026-12-31"

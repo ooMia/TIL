@@ -1,0 +1,18 @@
+id: technical-skills
+title: "기술 활용 경험 정리"
+aliases:
+  - "숙련도별 기술"
+type: problem-solving
+fields:
+  - "learning"
+summary: "프로그래밍 언어와 프레임워크, 데이터베이스, 배포 도구를 실제로 사용해 본 수준에 따라 분류했다."
+related:
+  - experience-timeline
+  - portfolio
+  - resume-writing-notes
+records:
+  - title: "숙련도별 기술 목록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/skills.yaml"
+    private: true
+    checked: "2026-12-31"

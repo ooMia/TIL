@@ -29,3 +29,53 @@ records:
     url: "https://github.com/ooMia/FDE-ready/pull/1"
     private: true
     checked: "2026-12-31"
+  - title: "프로필 근거 정정"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281afaa69cd7f1a988817"
+    private: true
+    checked: null
+  - title: "근거 중심 포트폴리오 작성법"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281adb8bad082a5252774"
+    private: true
+    checked: null
+  - title: "FDE 지원 순서와 기여도 구분"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281cca666ffef4e33379b"
+    private: true
+    checked: null
+  - title: "진로 선호와 직업훈련"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa328147b2acea03c495ed24"
+    private: true
+    checked: null
+  - title: "자기소개 초안"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281699efcefd41701cda0"
+    private: true
+    checked: null
+  - title: "모듈형 토이 프로젝트 구상"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa328181b81ddc54d6e18905"
+    private: true
+    checked: null
+  - title: "데이터 무결성과 지원 동기"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281d1842dfffec6cfd822"
+    private: true
+    checked: null
+  - title: "이력서 초안"
+    kind: document
+    url: "https://app.notion.com/p/40e38a0baa32802fb6bdfeaeb47cfd1a"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/application-prep.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/application-prep.yaml"
+    private: true
+    checked: "2026-12-31"

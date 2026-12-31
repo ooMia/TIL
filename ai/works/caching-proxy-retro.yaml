@@ -2,14 +2,22 @@ id: caching-proxy-retro
 title: "캐싱 프록시 서버 회고"
 aliases:
   - "[스타트업 연계] 캐싱 프록시 서버 프로젝트 간단 회고"
-type: problem-solving
+  - "응답을 기억해 두는 프록시 서버"
+  - "캐싱 프록시 서버"
+  - "2024년 SI 프로젝트"
+type: software
 fields:
+  - "web"
+  - "java"
+  - "spring"
+  - "redis"
+  - "mysql"
   - "publishing"
   - "technical-writing"
 period:
   start: "2024-01"
   end: "2024-01"
-summary: "스타트업 연계 프로젝트에서 캐싱 프록시 서버를 구현한 경험을 정리했다."
+summary: "Redis 캐시의 초기 구조와 보관 시간을 운영 중에 바꾸는 버전 관리 방식을 설계해 같은 요청의 응답 시간을 1,475ms에서 39ms로 줄였다."
 related:
   - sinor-si-project
   - asac-projects
@@ -27,5 +35,25 @@ records:
   - title: "프록시 서버 코드"
     kind: code
     url: "https://github.com/ooMia/sinor-si-project/tree/8eaa24bb667f76447f417ad1497ad524b38e9900/proxy"
+    private: true
+    checked: "2026-12-31"
+  - title: "시놀 프로젝트 안내 (ASAC 3기)"
+    kind: note
+    url: "https://softsquared.notion.site/11dd0d5ff11346c2b6c27d9226761517"
+    private: false
+    checked: "2026-12-31"
+  - title: "시놀 프로젝트 주차별 요약"
+    kind: note
+    url: "https://softsquared.notion.site/cca550df240d46d88551128115c2d86c"
+    private: false
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/caching-proxy-retro.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/caching-proxy-retro.yaml"
     private: true
     checked: "2026-12-31"

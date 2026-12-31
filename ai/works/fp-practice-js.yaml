@@ -11,9 +11,15 @@ fields:
 summary: "순수 함수를 사용하는 JavaScript 예제를 작성해 Gist로 공개했다."
 related:
   - snippets
+  - programming-practice
 records:
   - title: "함수형 프로그래밍 연습 코드"
     kind: code
     url: "https://gist.github.com/ooMia/66c05607112fe9387fa1cb9af1be5091"
     private: false
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/fp-practice-js.yaml"
+    private: true
     checked: "2026-12-31"

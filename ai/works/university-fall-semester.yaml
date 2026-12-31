@@ -1,0 +1,40 @@
+id: university-fall-semester
+title: "2022년 2학기 수업 실습"
+aliases:
+  - "2022-2"
+  - "university-2022"
+type: software
+fields:
+  - "learning"
+period:
+  start: "2022-08"
+  end: "2022-12"
+summary: "인공지능, 컴퓨터 비전, 네트워크, 웹, 가상현실 수업에서 푼 과제와 실습 코드를 모았다."
+related:
+  - db-design-course
+  - school-scheduler
+  - java-tutoring
+  - school-computer-vision
+  - school-design-patterns
+  - school-teaching-assistant
+records:
+  - title: "2022년 2학기 · 전공 실습과 조교·튜터링 자료"
+    kind: code
+    url: "https://github.com/ooMia/2022-2"
+    private: true
+    checked: "2026-12-31"
+  - title: "전공 과제와 팀 프로젝트 저장소"
+    kind: code
+    url: "https://github.com/ooMia/school-projects"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/university-2022.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/university-2022.yaml"
+    private: true
+    checked: "2026-12-31"

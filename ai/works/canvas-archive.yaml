@@ -5,6 +5,9 @@ fields:
   - "publishing"
   - "design"
   - "web"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "검증한 시각화 부품과 조합을 공유하는 보관소를 만들었다."
 related:
   - canvas-board
@@ -42,5 +45,15 @@ records:
   - title: "canvas-core-mcp PR #29 · 검증한 부품·조합·완성본을 Git으로 공유하는 큐레이션 아카이브 추가"
     kind: document
     url: "https://github.com/ooMia/canvas-core-mcp/pull/29"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/canvas-archive.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/canvas-archive.yaml"
     private: true
     checked: "2026-12-31"

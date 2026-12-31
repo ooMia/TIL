@@ -11,10 +11,44 @@ fields:
   - "activity"
 period:
   start: "2026-10"
-summary: "2026년 10월 KOSA 청년미래플러스 활동을 시작했다는 기록이 있으며 세부 내용은 확인하지 못했다."
+summary: "KOSA 청년미래플러스에서 세 차례 멘토링을 받으며 FDE 직무를 조사하고 이력서와 포트폴리오, 면접을 준비했다."
+related:
+  - fde-job-research
+  - fde-interview-game
+  - portfolio
 records:
   - title: "Notion: KOSA Activity (조회 당시 항목 없음)"
     kind: note
     url: "https://app.notion.com/p/00mia/40538a0baa328006aa4be2e70f35de72?v=40538a0baa328069aa4f000c2cabb34d"
     private: true
     checked: null
+  - title: "멘토링 2회차"
+    kind: note
+    url: "https://app.notion.com/p/41138a0baa3280f5a563d76ef5a54b20"
+    private: true
+    checked: "2026-12-31"
+  - title: "멘토링 3회차"
+    kind: note
+    url: "https://app.notion.com/p/42038a0baa328010b63ddef9f1d5142c"
+    private: true
+    checked: "2026-12-31"
+  - title: "지원 폼 요약: FDE 리크루팅 카니발 2026"
+    kind: note
+    url: "https://app.notion.com/p/41138a0baa328082a74dc9b307718694"
+    private: true
+    checked: null
+  - title: "KOSA 청년미래플러스 참여 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/kosa-start.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/kosa.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/kosa.yaml"
+    private: true
+    checked: "2026-12-31"

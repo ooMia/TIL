@@ -9,6 +9,7 @@ summary: "포트폴리오 원고부터 시각화 탐색까지 단계별 작업 �
 related:
   - agentic-slide
   - report-publishing
+  - portfolio
 records:
   - title: "원본 요청과 후속 작업 기록"
     kind: document
@@ -48,5 +49,10 @@ records:
   - title: "p06 visual exploration"
     kind: note
     url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/docs/portfolio-artifacts/prompts/p06-visual-exploration.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/portfolio-prompts.yaml"
     private: true
     checked: "2026-12-31"

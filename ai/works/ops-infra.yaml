@@ -5,7 +5,12 @@ fields:
   - "infra"
   - "devops"
   - "iac"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "서비스 배포 구성과 인프라 검증 도구를 관리했다."
+related:
+  - one-gateway
 records:
   - title: "운영 인프라 자동화 저장소"
     kind: code
@@ -50,5 +55,15 @@ records:
   - title: "ops-infra PR #1 · docs: 3기둥 IaC·Zero-SSH·Runtime Abstraction 설계 정본 (ARCHITECTURE.md + service.yaml v1 계약)"
     kind: document
     url: "https://github.com/ooMia/ops-infra/pull/1"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/ops-infra.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/ops-infra.yaml"
     private: true
     checked: "2026-12-31"

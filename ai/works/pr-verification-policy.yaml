@@ -9,6 +9,9 @@ fields:
   - "agents"
   - "testing"
   - "ci"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "PR 검증에서 핵심 계약의 실패 증거와 경고용 변이 테스트의 정책을 비교하고 검토했다."
 related:
   - avatar-kit
@@ -50,4 +53,14 @@ records:
     kind: decision
     url: "https://github.com/ooMia/avatar-kit/pull/8"
     private: false
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/pr-verification-policy.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/pr-verification-policy.yaml"
+    private: true
     checked: "2026-12-31"

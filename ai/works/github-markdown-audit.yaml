@@ -23,3 +23,8 @@ records:
     url: "https://chatgpt.com/dots?id=de9f60b64d9e8ff9fc240155842a8c46e3a9f32fecfb46a0f04d95547b8b9d82~6b321bad374c819f86fbc426f9a40e61&message_id=Sentinel_94c1aba8ab3c8191afe1c604482cc5af"
     private: true
     checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/github-markdown-audit.yaml"
+    private: true
+    checked: "2026-12-31"

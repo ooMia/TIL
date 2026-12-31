@@ -1,0 +1,35 @@
+id: tistory-skin
+title: "티스토리 스킨 고치기"
+type: software
+fields:
+  - "publishing"
+  - "web"
+summary: "공개된 티스토리 스킨의 문법을 분석하고, 직접 빌드해 올리는 과정에서 난 오류를 추적했다."
+related:
+  - publishing-platform
+records:
+  - title: "티스토리 스킨 분석 · 템플릿 문법과 아이콘 표현"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281b48c30e24859e24376"
+    private: true
+    checked: null
+  - title: "티스토리 개발 로그 · 원문을 보존한 인라인 레이아웃"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281e9a2dbca1a4e337256"
+    private: true
+    checked: null
+  - title: "Tistory 스킨 · 빌드 입력 누락과 업로드 응답 구분"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328186a2affe4158b1108e"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/tistory-skin.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/tistory-skin.yaml"
+    private: true
+    checked: "2026-12-31"

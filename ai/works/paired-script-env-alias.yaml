@@ -3,9 +3,13 @@ title: "셸별 스크립트와 환경 변수 별칭 관리"
 type: problem-solving
 fields:
   - "infra"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "셸이 달라도 같은 환경 변수 별칭을 쓰기 위한 스크립트 작성 규칙을 정리했다."
 related:
   - agent-environment
+  - til-rules
 records:
   - title: "구성 및 실행 가이드"
     kind: document
@@ -30,5 +34,15 @@ records:
   - title: "셸 별칭 설정"
     kind: code
     url: "https://github.com/ooMia/ops-infra/blob/8117391856be36a60ebf219bcb478e091be3209d/scripts/setup-aliases.sh"
+    private: true
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/paired-script-env-alias.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/paired-script-env-alias.yaml"
     private: true
     checked: "2026-12-31"

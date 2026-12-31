@@ -47,11 +47,6 @@ records:
     url: "https://app.notion.com/p/43a38a0baa32810d80bade2b6938f7c6"
     private: true
     checked: null
-  - title: "프로젝트별 서사와 근거"
-    kind: note
-    url: "https://app.notion.com/p/41a38a0baa32819e8adad1f80cc7318b"
-    private: true
-    checked: null
   - title: "타임라인 기록"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/year-end-report/entry.yaml"
@@ -155,5 +150,10 @@ records:
   - title: "비공개 기록 위치와 관련 자료"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L40"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/report-publishing.yaml"
     private: true
     checked: "2026-12-31"

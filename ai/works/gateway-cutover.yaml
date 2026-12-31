@@ -5,6 +5,9 @@ fields:
   - "infra"
   - "devops"
   - "networking"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "두 Cloudflare 터널 사이의 전환과 확인 절차를 만들었다."
 related:
   - one-gateway
@@ -17,5 +20,15 @@ records:
   - title: "ops-infra PR #23 · 🌐 feat(gateway-cutover): gw-edge·gw-local 듀얼 터널 컷오버 + 503 LOCAL_GPU_OFFLINE setup↔verify (순수 Nushell 0…"
     kind: document
     url: "https://github.com/ooMia/ops-infra/pull/23"
+    private: true
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/gateway-cutover.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/gateway-cutover.yaml"
     private: true
     checked: "2026-12-31"

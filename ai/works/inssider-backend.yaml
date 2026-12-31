@@ -335,3 +335,18 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L50"
     private: true
     checked: "2026-12-31"
+  - title: "회원가입 API · 이메일 검증 규칙과 반례"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281e89d7ef98471e1c603"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/inssider-backend.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/inssider-backend.yaml"
+    private: true
+    checked: "2026-12-31"

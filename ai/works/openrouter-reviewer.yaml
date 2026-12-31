@@ -3,12 +3,26 @@ title: "OpenRouter 리뷰어"
 type: software
 fields:
   - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "GitHub 웹훅으로 실행하는 OpenRouter 리뷰어의 구성과 배포 방법을 정리했다."
 related:
   - pr-verification-policy
+  - openrouter-proxy
 records:
   - title: "구성 및 실행 가이드"
     kind: document
     url: "ai/playbooks/openrouter-reviewer/README.md"
     private: false
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/openrouter-reviewer.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/openrouter-reviewer.yaml"
+    private: true
     checked: "2026-12-31"

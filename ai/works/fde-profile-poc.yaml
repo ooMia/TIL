@@ -1,11 +1,17 @@
 id: fde-profile-poc
 title: "FDE 프로필 생성 PoC"
+aliases:
+  - "프로필 하나로 만드는 이력서와 발표"
+  - "FDE Portfolio"
 type: software
 fields:
   - "publishing"
   - "portfolio"
   - "web"
-summary: "프로필, 산출물 생성 파이프라인과 어댑터 프로토타입을 작업했다."
+period:
+  start: "2026-11"
+  end: "2026-11"
+summary: "프로필 데이터 한 벌을 검증해 발표 슬라이드와 이력서, 웹 첫 화면을 생성하는 프로토타입을 만들었다."
 related:
   - experience-interviews
 records:
@@ -17,5 +23,25 @@ records:
   - title: "포트폴리오 앱"
     kind: code
     url: "https://github.com/ooMia/fde-profile-poc/tree/3bef987acf8b12fb81258b56891ca7ae6ce7ffeb/apps/portfolio"
+    private: true
+    checked: "2026-12-31"
+  - title: "FDE Python 서버 · 상대 import와 검사 실행 위치"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281c99bb7fd6a6e61b82a"
+    private: true
+    checked: null
+  - title: "FDE 커밋 분리 · 프로필 패키지 선행과 검증 출처"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281ee9ff8f7a7a6639b03"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/fde-profile-poc.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/fde-profile-poc.yaml"
     private: true
     checked: "2026-12-31"

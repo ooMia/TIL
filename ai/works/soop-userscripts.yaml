@@ -63,3 +63,23 @@ records:
     url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/experience/drafts/E02-experience-draft.md"
     private: true
     checked: "2026-12-31"
+  - title: "XPath to CSS 변환 · DOM 구조에서 속성 기반 선택자로 개선"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa32818d9ed3de426fc223aa"
+    private: true
+    checked: null
+  - title: "브라우저 플러그인 테스트 · 실제 사이트 재현과 검증 경계"
+    kind: note
+    url: "https://app.notion.com/p/44338a0baa32813eb087d37c23b4de93"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/soop-userscripts.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/soop-userscripts.yaml"
+    private: true
+    checked: "2026-12-31"

@@ -17,3 +17,8 @@ records:
     url: "https://spems.tistory.com/entry/JavaScript-IntersectionObserver-API-%ED%99%9C%EC%9A%A9-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%B2%98%EB%A6%AC"
     private: false
     checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/intersection-observer.yaml"
+    private: true
+    checked: "2026-12-31"

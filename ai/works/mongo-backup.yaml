@@ -7,9 +7,16 @@ fields:
   - "infra"
   - "shell"
 summary: "셸 환경별 경로 차이를 처리하는 MongoDB 백업 스크립트를 작성했다."
+related:
+  - ops-infra
 records:
   - title: "중지 및 백업 스크립트"
     kind: code
     url: "https://github.com/ooMia/java-rl-sandbox/blob/c51b5c58c0dbbce4b1eb7fb57f135b2b06ddd764/scripts/stop_and_backup.sh"
     private: false
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/mongo-backup.yaml"
+    private: true
     checked: "2026-12-31"

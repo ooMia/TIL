@@ -2,12 +2,17 @@ id: pickle-dev-os
 title: "Pickle 미니앱 작업 큐"
 aliases:
   - "에이전트 핸드오프"
+  - "다음 할 일을 고르는 작업판"
+  - "ooMia Dev OS"
 type: software
 fields:
   - "agents"
   - "flask"
   - "sqlite"
-summary: "작업 큐의 이벤트 증분 동기화와 에이전트 핸드오프 표시를 구현하고 검증했다."
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "이슈와 PR을 모은 작업 큐에 이벤트 증분 동기화와 인계 상태 표시를 구현하고, 선택한 작업의 계획을 에이전트에게 요청할 수 있게 했다."
 related:
   - bus-connection
 records:
@@ -54,5 +59,15 @@ records:
   - title: "pickle-dev-os 이슈 #3 · 멀티 에이전트 메시징 프로토콜 정의 (Codex · Claude · Pickle · agent-bus 공용 계약)"
     kind: decision
     url: "https://github.com/ooMia/pickle-dev-os/issues/3"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/pickle-dev-os.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/pickle-dev-os.yaml"
     private: true
     checked: "2026-12-31"

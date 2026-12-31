@@ -3,6 +3,9 @@ title: "리뷰 인계 절차"
 type: problem-solving
 fields:
   - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "리뷰가 중복되거나 누락됐을 때 근거를 확인하고 인계하는 방법을 정리했다."
 related:
   - pr-verification-policy
@@ -11,4 +14,14 @@ records:
     kind: document
     url: "ai/skills/evidence-led-review-handoff/SKILL.md"
     private: false
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/evidence-led-review-handoff.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/evidence-led-review-handoff.yaml"
+    private: true
     checked: "2026-12-31"
