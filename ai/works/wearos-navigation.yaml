@@ -7,7 +7,11 @@ aliases:
 type: software
 fields:
   - "mobile"
-summary: "스마트워치로 길을 안내하는 대학 캡스톤디자인 팀 프로젝트다."
+  - "web"
+period:
+  start: "2022-02"
+  end: "2022-06"
+summary: "시각장애인에게 진동과 음성으로 길을 안내하는 스마트워치 앱에서 경로 이탈 경고와 안전 경로 탐색을 맡아 교내 캡스톤디자인 장려상을 받았다."
 records:
   - title: "안내와 팀 저장소 주소"
     kind: code
@@ -33,4 +37,24 @@ records:
     kind: document
     url: "https://github.com/ooMia/WearOS-Navi/blob/01cbded6c4e0ced6e665502ef3aa5afd49739fa6/README.md"
     private: false
+    checked: "2026-12-31"
+  - title: "팀 저장소"
+    kind: code
+    url: "https://github.com/zbti84/WearOS-Navi"
+    private: true
+    checked: "2026-12-31"
+  - title: "캡스톤디자인 장려상과 보행자 안전 기능"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/award-capstone.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/wearos-navigation.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/wearos-navigation.yaml"
+    private: true
     checked: "2026-12-31"

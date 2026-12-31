@@ -180,3 +180,138 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L46"
     private: true
     checked: "2026-12-31"
+  - title: "RacingCar 병렬 성능 테스트 · 동기화와 비교 조건"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32818c9775d5f37dcc3512"
+    private: true
+    checked: null
+  - title: "RacingCar 병렬 reduce · Collector 오류와 JIT 진단"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281c3acdcef1b17c349ee"
+    private: true
+    checked: null
+  - title: "Java 병렬 테스트 · static BufferedWriter와 출력 캡처"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281358c6dd5af965c9adc"
+    private: true
+    checked: null
+  - title: "JUnit 5 매개변수 테스트 · 반복 어설션과 실행 비용"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32817ba371fa9787d235dc"
+    private: true
+    checked: null
+  - title: "Java 테스트 진단 · 실행 중단과 OutOfMemoryError 구분"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281208116ded19ee394e2"
+    private: true
+    checked: null
+  - title: "Java Lotto Git 서명 · 브랜치와 병합 결과의 구분"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328198b8e3ff75531aafcc"
+    private: true
+    checked: null
+  - title: "Java Lotto 예외 처리 · 재입력 정책과 생성자 조회"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281ee99b6c03ff402dbc2"
+    private: true
+    checked: null
+  - title: "Java 21·Gradle 제출 전 점검 · 성공 상태와 실행 위치"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32811cb072ccedf9ef901c"
+    private: true
+    checked: null
+  - title: "Java Christmas 리팩터링 · Strategy와 전후 예시"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328179b3c6d92681399cf2"
+    private: true
+    checked: null
+  - title: "Java 프리코스 IDE 선택 · 포맷 호환과 Spring 지원"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281159ee6e7fd6c0b4d27"
+    private: true
+    checked: null
+  - title: "RacingCar · 가변 위치와 해시 컬렉션 조회"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32814ba3a9e81286f42821"
+    private: true
+    checked: null
+  - title: "RacingCar · 자연 정렬과 동등성 계약 분리"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328193b2e8eaf70777e8d4"
+    private: true
+    checked: null
+  - title: "RacingCar 테스트 · 프로덕션 코드 없이 거리 상태 준비"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32819c947dcb2758a1786d"
+    private: true
+    checked: null
+  - title: "RacingCar Builder · 상속에서 끊기는 메서드 체인"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281e084b0ea3296dbff98"
+    private: true
+    checked: null
+  - title: "Lotto 팩토리 · 기본형 배열 변환과 Arrays 해석 오류"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32811aa677c98547a14142"
+    private: true
+    checked: null
+  - title: "RacingCar 시뮬레이션 생성자 · 주석 의도와 상태 갱신 구분"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281d293e0eb83dae4cf4d"
+    private: true
+    checked: null
+  - title: "RacingCar · 컬렉션 래퍼의 도메인 책임과 가변성"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328172b5b9dc2a703d4c3e"
+    private: true
+    checked: null
+  - title: "Java 실습 회고 · 요구사항과 테스트 체크리스트"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328145abfac59128e5edee"
+    private: true
+    checked: null
+  - title: "Iterator와 ListIterator 차이 · Java API 학습 회고"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281549d65c670c64791c5"
+    private: true
+    checked: null
+  - title: "Top-level class 규칙 · Java 스타일 가이드와 Presentation 인스턴스 명명"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281d5ab2ad92063a4f5d5"
+    private: true
+    checked: null
+  - title: "map peek reduce 성능 비교 · 파싱·검증·합산의 의미적 경계"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281bf8522f053671d53d2"
+    private: true
+    checked: null
+  - title: "예외 래핑 확인 방법 · 기본 예외 타입과 cause 체인 검증"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa328180b603c5c6fae38cb1"
+    private: true
+    checked: null
+  - title: "테스트 의미 분석 · RacingCarController 생성과 행동 검증"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa328143b3d8ec7b4ab68434"
+    private: true
+    checked: null
+  - title: "연산 오류 분석 · matches와 bonus 여부의 정수 키 결합"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281d2973dc0be2d6b079f"
+    private: true
+    checked: null
+  - title: "마인드셋 조정법 · 프리코스 러다이트 챌린지 제안"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281f38ee7e0799c2fe96b"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/woowa-precourse.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/woowa-precourse.yaml"
+    private: true
+    checked: "2026-12-31"

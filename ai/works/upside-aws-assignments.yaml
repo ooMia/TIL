@@ -4,6 +4,9 @@ type: problem-solving
 fields:
   - "web3"
   - "coursework"
+period:
+  start: "2024-07"
+  end: "2024-10"
 summary: "AWS 1차와 2차 과제 PDF의 이름을 확인했으나 원본은 확보되지 않았다."
 related:
   - upside-academy
@@ -11,5 +14,35 @@ records:
   - title: "미확보 과제 원본 이름 목록"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/sources.yaml#L30-L35"
+    private: true
+    checked: "2026-12-31"
+  - title: "AWS 보안 사고 대응 · 탐지·격리·사후 조치 설계"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281c18061ea303b667b23"
+    private: true
+    checked: null
+  - title: "AWS 위협 분석 워크샵 · 사고 시나리오와 원인 조사 보고서"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa328158a1b7e65d8207877a"
+    private: true
+    checked: null
+  - title: "AWS 인프라 설계 연습 · 예산·동시접속·탐지 알림·Well-Architected"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281aeb8eeef4cc5458b9e"
+    private: true
+    checked: null
+  - title: "AWS 아키텍처 분석 · RDS 및 S3 네트워크 경계 검토"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281b6a971c42796c7e582"
+    private: true
+    checked: null
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/upside-aws-assignments.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/upside-aws-assignments.yaml"
     private: true
     checked: "2026-12-31"

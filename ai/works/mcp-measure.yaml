@@ -5,6 +5,9 @@ fields:
   - "agents"
   - "mcp"
   - "performance"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "도구 동시 실행과 서버 기동 비용을 실험하고 측정 결과를 기록했다."
 related:
   - local-mcp
@@ -39,4 +42,39 @@ records:
     kind: document
     url: "https://github.com/ooMia/utility-mcp/pull/2"
     private: false
+    checked: "2026-12-31"
+  - title: "[INT-02·INT-03] 계측 문서·SQLite 마이그레이션 패치 통합 계획"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32818bb63ee826084da95b"
+    private: true
+    checked: null
+  - title: "[RF-01-CONC-P01] Calendar p95 재분석 및 후속 실험 계획"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32812e9fb3c9f500eb0832"
+    private: true
+    checked: null
+  - title: "성능 실험 스프레드시트 · 편집과 판정 기준"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa328155a35af55b9803def4"
+    private: true
+    checked: null
+  - title: "[UMCP-DEV-CHECK] 개발 도구와 관측 DB 점검"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281afa63ed379294f99bb"
+    private: true
+    checked: null
+  - title: "[INT-04] ASV 실행별 HOME 격리와 검증 조건"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281a0960fdd94c3d1bdf1"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/mcp-measure.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/mcp-measure.yaml"
+    private: true
     checked: "2026-12-31"

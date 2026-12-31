@@ -588,3 +588,193 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L32"
     private: true
     checked: "2026-12-31"
+  - title: "[LDMCP-GIT-SIGN] WSL MCP의 OpenPGP 서명 검증"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281d9a4eafe1ecc741504"
+    private: true
+    checked: null
+  - title: "SSH 서명 false 문제 해결 · 신뢰 검증과 게시 중단"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281dfa1c8d5ad4178d5f1"
+    private: true
+    checked: null
+  - title: "WSL uv 설치 방식 조사 · LOCAL-DEV-MCP 플랫폼 진단"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281e5aa89d4c2c4b7af6b"
+    private: true
+    checked: null
+  - title: "LOCAL-DEV-MCP · Claude 연결 방식과 설치 검증"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328152a43de0164742fa2f"
+    private: true
+    checked: null
+  - title: "개발 프로세스 재설계 · Codex 작업 범위와 사용자 리뷰"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281ddbc05f27379e260a6"
+    private: true
+    checked: null
+  - title: "LOCAL-DEV-MCP 기능 테스트 · Document Core와 Git 격리"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281e8b1cee48018c29f9a"
+    private: true
+    checked: null
+  - title: "개발 비밀값 로딩 · 명시적으로 실행한 프로세스만 주입"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281639503dc26c244b61b"
+    private: true
+    checked: null
+  - title: "LOCAL-DEV-MCP pstack 이식 · 세션별 Git 인덱스와 설치 버전"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32813781f3e4212480e02b"
+    private: true
+    checked: null
+  - title: "LOCAL-DEV-MCP 도구 도입 · 조건부 자동화와 중단 기준"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328170b9f8eb5541dbc026"
+    private: true
+    checked: null
+  - title: "LOCAL-DEV-MCP CLI · 종료 코드와 예외 분류"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328173904ec6f21c02b0a2"
+    private: true
+    checked: null
+  - title: "LOCAL-DEV-MCP · 재시도 전 미실행과 HEAD 조회 성공 보고"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32816dbf8fd9ef2f633325"
+    private: true
+    checked: null
+  - title: "[UMCP-LAB] 관측·Trail 개선 후보 PoC 계획"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281df8bacc98cc231aa6e"
+    private: true
+    checked: null
+  - title: "[UMCP-DEV-DEPLOY] 터널과 컨테이너 구성 검토"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281e3899bd59b115774e3"
+    private: true
+    checked: null
+  - title: "[INT-00] 기존 자산 회수 및 기준선 정리 · 분기"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281caa15ffc2ce368ede7"
+    private: true
+    checked: null
+  - title: "[GOV-UMCP] Utility MCP 설계 결정 주간 리뷰"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281609013dfbde4e2039a"
+    private: true
+    checked: null
+  - title: "[INT-06] Utility MCP 통합 후보 코드 리뷰"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32812fb1fdce5cdd545730"
+    private: true
+    checked: null
+  - title: "[INT-01] Git 구현 게시 및 로컬 동기화 · 분기"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281a7add0eab2bdec83fc"
+    private: true
+    checked: null
+  - title: "[UMCP-GIT] 로컬 브랜치와 실험 자료 보존"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281e0ba26f0e52af8809c"
+    private: true
+    checked: null
+  - title: "[UMCP-DEV-CONFIG] 개발 터널 프로필과 실행 함수 분리"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32811eade1c32e908296a8"
+    private: true
+    checked: null
+  - title: "[INT-01] Git 구현 게시 및 로컬 동기화 계획"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa328141969ffe77fb259a63"
+    private: true
+    checked: null
+  - title: "웹 요청 정책 설계 피드백 · HTTP Request Lab"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32815b8939f22e115fada1"
+    private: true
+    checked: null
+  - title: "[SELF-06] Native 파일 도구 독립 검증과 병합 차단"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32813f8531cda5dbb1ac2b"
+    private: true
+    checked: null
+  - title: "[INT-GIT] FF-only worktree 통합 구조"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa328123a5dbc143812e85cf"
+    private: true
+    checked: null
+  - title: "[INT-06] W04·W05 재개 검증과 WSL 적용 차단"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281c8b576e9baa9dd2043"
+    private: true
+    checked: null
+  - title: "[INT-00] 재개 가능한 종료와 로컬 개발 기준선"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281c58f4bf9dd4d40153b"
+    private: true
+    checked: null
+  - title: "[ADR04] 통합 테스트가 필요한 이유와 검증 경계"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281bf8d1aed7d3906e709"
+    private: true
+    checked: null
+  - title: "[INT-00] PERF부터 EXT까지의 실행 범위"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa328119a986cc2d3b842025"
+    private: true
+    checked: null
+  - title: "Utility MCP 작업 준비 · P5-TUN과 중복 계획 정리"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281f3b036dc32dbe647bd"
+    private: true
+    checked: null
+  - title: "[N06] 자기 강화 에이전트 · 전략 승격 게이트"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32815e8cf8e22c735c88f5"
+    private: true
+    checked: null
+  - title: "Utility-MCP CLI 실행 · 검증 경계와 자원 정리"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32815db16de630262ad62d"
+    private: true
+    checked: null
+  - title: "Python CLI 실행 연구 · Shellous와 sh의 생명주기 비교"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32815d9269de91a54f09e9"
+    private: true
+    checked: null
+  - title: "[REL-01] MCP-as-RPC · 타임아웃·취소·재시도 계약"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281588eaaf3074ae43251"
+    private: true
+    checked: null
+  - title: "[N05] MCP-as-RPC · 원격 아키텍처와 제품별 역할"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32814cb23dd5d22e1ed1e8"
+    private: true
+    checked: null
+  - title: "[LODEV-ARCH] LoDev WorkTrunk 리팩토링 설계"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281eea168e4979b6306b1"
+    private: true
+    checked: null
+  - title: "LoDev 초기 워크스페이스 · 첫 서명 커밋"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281d383bfdf459bcbbfbd"
+    private: true
+    checked: null
+  - title: "LoDev 호출 경계 · 도구 노출과 자동 선택"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328117819ec53a7d809f07"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/local-mcp.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/local-mcp.yaml"
+    private: true
+    checked: "2026-12-31"

@@ -7,9 +7,15 @@ fields:
 summary: "GitHub API의 여러 페이지에 나뉜 결과를 한 배열로 합치는 셸 도구를 만들었다."
 related:
   - til-rules
+  - agent-environment
 records:
   - title: "REST 목록 조회와 페이지 병합"
     kind: code
     url: "https://github.com/ooMia/TIL/blob/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/scripts/github-rest-list.sh"
     private: false
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/rest-list.yaml"
+    private: true
     checked: "2026-12-31"

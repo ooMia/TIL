@@ -17,3 +17,8 @@ records:
     url: "https://spems.tistory.com/entry/%EC%9D%B4%EA%B2%83%EC%9D%B4-Spring-AI%EB%8B%A4-Spring-%EB%B0%B1%EC%97%94%EB%93%9C-%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC-%EC%95%84%EB%8B%88%EC%97%88%EC%96%B4"
     private: false
     checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/spring-ai-study.yaml"
+    private: true
+    checked: "2026-12-31"

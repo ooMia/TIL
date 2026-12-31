@@ -2,11 +2,16 @@ id: translation
 title: "Uniswap v4 백서 한국어 번역"
 aliases:
   - "Uniswap v4 Core whitepaper translation"
+  - "Uniswap v4 Core 백서 번역"
 type: problem-solving
 fields:
   - "web3"
   - "writing"
-summary: "Uniswap v4 백서의 한국어 원고를 작성하고 원본 저장소에 번역을 제안했다."
+  - "publishing"
+period:
+  start: "2025-10"
+  end: "2025-10"
+summary: "Uniswap v4 Core 백서의 LaTeX 원고를 한국어로 번역해 원본 저장소에 제안했다."
 related:
   - hook-analyzer
   - uniswap-hook-series
@@ -20,4 +25,19 @@ records:
     kind: document
     url: "https://github.com/Uniswap/v4-core/pull/987"
     private: false
+    checked: "2026-12-31"
+  - title: "번역 판단 기록"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281bea4e5eb5fbb03b3f1"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/translation.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/translation.yaml"
+    private: true
     checked: "2026-12-31"

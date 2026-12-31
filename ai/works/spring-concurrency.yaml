@@ -1,0 +1,49 @@
+id: spring-concurrency
+title: "스레드 수에 따른 카운터 속도 비교"
+aliases:
+  - "spring-templates"
+  - "카운터 동시성 실험"
+  - "Counter 멀티스레딩 벤치마커"
+  - "Thread-safe Counter"
+type: problem-solving
+fields:
+  - "java"
+  - "spring"
+  - "performance"
+period:
+  start: "2024-04"
+  end: "2024-04"
+summary: "Java와 Spring Boot로 동시 접근을 제어하는 카운터를 여러 방식으로 구현하고 JUnit 5로 스레드 수에 따른 성능을 조건별로 25회씩 측정했다."
+related:
+  - java-map-order
+records:
+  - title: "측정 저장소와 결과 표"
+    kind: experiment
+    url: "https://github.com/spring-templates/spring-concurrency-thread"
+    private: true
+    checked: "2026-12-31"
+  - title: "측정 결과 표"
+    kind: experiment
+    url: "https://softsquared.notion.site/f314375356b54381a8878cf2dabd381b"
+    private: false
+    checked: "2026-12-31"
+  - title: "설계를 의논한 토론"
+    kind: decision
+    url: "https://github.com/spring-templates/spring-concurrency-thread/discussions"
+    private: true
+    checked: null
+  - title: "결과를 소개한 페이지"
+    kind: document
+    url: "https://spring-templates.github.io/spring-concurrency-thread/"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/spring-concurrency.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/spring-concurrency.yaml"
+    private: true
+    checked: "2026-12-31"

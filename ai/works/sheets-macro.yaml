@@ -1,0 +1,27 @@
+id: sheets-macro
+title: "행을 넣어도 수식이 남는 시트"
+type: problem-solving
+fields:
+  - "learning"
+summary: "Google Sheets에 행을 넣을 때 일부 수식이 빠지는 문제를 재현하고 복사 범위를 다시 정했다."
+records:
+  - title: "Google Sheets 매크로 · 행 삽입 후 수식 복사 실패"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328103bdbeda7bd2ed35af"
+    private: true
+    checked: null
+  - title: "Google Sheets 매크로 후속 · 쓰는 중간값도 유효해야 한다"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32815080ceff8d3ea7067a"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/sheets-macro.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/sheets-macro.yaml"
+    private: true
+    checked: "2026-12-31"

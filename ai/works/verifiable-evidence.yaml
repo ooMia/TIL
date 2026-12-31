@@ -3,6 +3,9 @@ title: "검증 가능한 근거 작성법"
 type: problem-solving
 fields:
   - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "실행 결과를 검증하고 근거를 남기는 절차를 정리했다."
 related:
   - til-rules
@@ -11,4 +14,14 @@ records:
     kind: document
     url: "ai/playbooks/verifiable-evidence/README.md"
     private: false
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/verifiable-evidence.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/verifiable-evidence.yaml"
+    private: true
     checked: "2026-12-31"

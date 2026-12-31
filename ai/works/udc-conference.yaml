@@ -20,3 +20,8 @@ records:
     url: "https://spems.tistory.com/entry/UDC-2024-Conference-%ED%9B%84%EA%B8%B0-2"
     private: false
     checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/udc-conference.yaml"
+    private: true
+    checked: "2026-12-31"

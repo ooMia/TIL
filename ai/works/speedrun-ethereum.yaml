@@ -8,7 +8,10 @@ aliases:
 type: software
 fields:
   - "web3"
-summary: "스테이킹과 토큰 판매 컨트랙트를 만드는 공개 챌린지 풀이다."
+period:
+  start: "2024-06"
+  end: "2024-06"
+summary: "NFT, 스테이킹, 토큰 판매, 주사위 게임, 거래소 컨트랙트를 만들어 이더리움 공개 챌린지 다섯 단계를 통과했다."
 records:
   - title: "Staker 컨트랙트"
     kind: code
@@ -60,3 +63,13 @@ records:
     url: "https://velog.io/@oomia/Simple-NFT-Example"
     private: false
     checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/speedrun-ethereum.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/speedrun-ethereum.yaml"
+    private: true
+    checked: "2026-12-31"

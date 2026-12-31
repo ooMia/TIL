@@ -3,11 +3,15 @@ title: "프로그래밍 언어 실습 모음"
 aliases:
   - "prac"
   - "프로그래밍 연습 문제"
-type: problem-solving
+  - "언어별 연습 코드"
+type: software
 fields:
   - "learning"
   - "programming"
-summary: "C·Java·JavaScript·Python·SQL·웹 실습 자료를 모았다."
+period:
+  start: "2023-06"
+  end: "2023-08"
+summary: "C·Java·JavaScript·Python·SQL과 웹 개발을 익히며 작성한 코드를 언어별로 모았다."
 related:
   - c-practice
   - gatsby
@@ -41,5 +45,15 @@ records:
   - title: "자바스크립트 실습 모음"
     kind: code
     url: "https://github.com/ooMia/prac/tree/709e9bb75cd610c53f4f9dacf9cd22d401006389/jsPrac"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/programming-practice.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/programming-practice.yaml"
     private: true
     checked: "2026-12-31"

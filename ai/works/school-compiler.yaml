@@ -1,10 +1,17 @@
 id: school-compiler
 title: "컴파일러 과목"
-type: problem-solving
+aliases:
+  - "소스 코드를 읽는 컴파일러 앞단"
+  - "컴파일러 과제"
+type: software
 fields:
   - "learning"
   - "coursework"
-summary: "DFA와 어휘 분석기, 하향식 및 상향식 파서 과제를 정리했다."
+  - "c"
+period:
+  start: "2022-02"
+  end: "2022-06"
+summary: "컴파일러 수업에서 유한 상태 자동자(DFA), 어휘 분석기, 하향식·상향식 구문 분석기를 C로 구현했다."
 related:
   - school-scheduler
 records:
@@ -31,5 +38,15 @@ records:
   - title: "HW4 - bottom up parser"
     kind: document
     url: "https://github.com/ooMia/school-projects/blob/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%BB%B4%ED%8C%8C%EC%9D%BC%EB%9F%AC/HW4%20-%20bottom%20up%20parser.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/school-compiler.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/school-compiler.yaml"
     private: true
     checked: "2026-12-31"

@@ -1,0 +1,53 @@
+id: fde-job-research
+title: "FDE 채용 공고와 직무 조사"
+type: problem-solving
+fields:
+  - "learning"
+period:
+  start: "2026-10"
+  end: "2026-11"
+summary: "국내외 채용 공고와 직무 사례를 모아 필요한 역량을 정리하고 면접 준비 자료로 이었다."
+related:
+  - kosa
+  - fde-interview-game
+records:
+  - title: "FDE는 무엇이며, 왜 지금 주목받는가?"
+    kind: document
+    url: "https://app.notion.com/p/40738a0baa3280adae63e639a8503ee6"
+    private: true
+    checked: "2026-12-31"
+  - title: "FDE 필요 역량, 직무 기술서 분석"
+    kind: document
+    url: "https://app.notion.com/p/40938a0baa3280c4b9b4cba782794646"
+    private: true
+    checked: "2026-12-31"
+  - title: "국내 FDE 직무 사례 분석 및 종합 인사이트"
+    kind: document
+    url: "https://app.notion.com/p/41538a0baa3280e095f5f36f7b7ec00a"
+    private: true
+    checked: null
+  - title: "채용 공고 모음"
+    kind: document
+    url: "https://app.notion.com/p/41738a0baa328085b77fc6dd22053d7a"
+    private: true
+    checked: null
+  - title: "사람인과 인크루트 공고 29건"
+    kind: document
+    url: "https://app.notion.com/p/41738a0baa32807da6e6f740beece38f"
+    private: true
+    checked: null
+  - title: "6개사 채용공고 조사 기록"
+    kind: document
+    url: "https://app.notion.com/p/d1938a0baa32822a9ced0140a819a016"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/fde-job-research.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/fde-job-research.yaml"
+    private: true
+    checked: "2026-12-31"

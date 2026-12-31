@@ -1,0 +1,65 @@
+id: university-courses
+title: "대학 수강 과목 정리"
+type: problem-solving
+fields:
+  - "learning"
+period:
+  start: "2018-02"
+  end: "2023-08"
+summary: "학기별 수강 내역과 컴퓨터공학 전공 및 교양 강의 자료를 모았다."
+related:
+  - education-history
+  - wearos-navigation
+  - member-management
+  - school-compiler
+  - db-design-course
+  - school-scheduler
+  - university-fall-semester
+  - school-web-framework
+  - school-web-programming
+  - school-network-programming
+  - school-design-patterns
+  - school-computer-vision
+  - school-virtual-reality
+  - school-teaching-assistant
+records:
+  - title: "학부 이수 내역과 과목별 작업"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/hansung-university.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "English in Engineering and Technology 강의실"
+    kind: document
+    url: "https://learn.hansung.ac.kr/course/view.php?id=363"
+    private: true
+    checked: null
+  - title: "4차 산업혁명과 디지털 비즈니스 강의실"
+    kind: document
+    url: "https://learn.hansung.ac.kr/course/view.php?id=419"
+    private: true
+    checked: null
+  - title: "객체지향언어1 강의실"
+    kind: document
+    url: "https://learn.hansung.ac.kr/course/view.php?id=1278"
+    private: true
+    checked: null
+  - title: "자료구조 강의실"
+    kind: document
+    url: "https://learn.hansung.ac.kr/course/view.php?id=1283"
+    private: true
+    checked: null
+  - title: "컴퓨터구조 강의실"
+    kind: document
+    url: "https://learn.hansung.ac.kr/course/view.php?id=1289"
+    private: true
+    checked: null
+  - title: "프로그래밍랩 강의실"
+    kind: document
+    url: "https://learn.hansung.ac.kr/course/view.php?id=1293"
+    private: true
+    checked: null
+  - title: "데이터마이닝 강의실"
+    kind: document
+    url: "https://learn.hansung.ac.kr/course/view.php?id=1320"
+    private: true
+    checked: null

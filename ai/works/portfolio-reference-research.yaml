@@ -13,6 +13,7 @@ summary: "Canvas와 개인 사이트의 포트폴리오 사례를 조사하고 �
 related:
   - report-publishing
   - conversation-archive
+  - portfolio
 records:
   - title: "포트폴리오 정기 조사 요청"
     kind: note
@@ -27,5 +28,10 @@ records:
   - title: "포트폴리오 제작 준비 자료"
     kind: document
     url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/docs/portfolio-preparation.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/portfolio-reference-research.yaml"
     private: true
     checked: "2026-12-31"

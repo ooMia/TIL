@@ -3,12 +3,26 @@ title: "Windows와 Nushell에서 GCP IAP로 접속하기"
 type: problem-solving
 fields:
   - "infra"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "Windows와 Nushell에서 GCP IAP로 접속하기에 필요한 설정과 확인 절차를 문서화했다."
 related:
   - one-gateway
+  - ops-infra
 records:
   - title: "구성 및 실행 가이드"
     kind: document
     url: "ai/playbooks/gcp-iap-ssh-windows-nushell/README.md"
     private: false
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/gcp-iap-ssh-windows-nushell.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/gcp-iap-ssh-windows-nushell.yaml"
+    private: true
     checked: "2026-12-31"

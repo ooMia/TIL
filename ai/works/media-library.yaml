@@ -21,3 +21,8 @@ records:
     url: "https://github.com/ooMia/media/blob/04deeb2fa7add036d71c7ef062e3e4a4cbd6370d/README.md"
     private: false
     checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/media-library.yaml"
+    private: true
+    checked: "2026-12-31"

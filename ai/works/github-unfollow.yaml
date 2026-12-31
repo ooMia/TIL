@@ -8,6 +8,8 @@ period:
   start: "2024-10"
   end: "2024-10"
 summary: "맞팔로우 여부와 비활성 기간을 확인하는 스크립트를 작성했다."
+related:
+  - snippets
 records:
   - title: "팔로우 목록 비교 스크립트"
     kind: code
@@ -18,4 +20,9 @@ records:
     kind: code
     url: "https://gist.github.com/ooMia/a1b9852abfe56583b3adbf618e8c6fbc/bc62e290a70b0afd451cbffd604ec71cda1a04d7"
     private: false
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/github-unfollow.yaml"
+    private: true
     checked: "2026-12-31"

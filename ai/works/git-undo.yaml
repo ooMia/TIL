@@ -8,6 +8,8 @@ period:
   start: "2025-03"
   end: "2025-03"
 summary: "Git 작업을 되돌리는 사용자 명령과 사용법을 공개했다."
+related:
+  - snippets
 records:
   - title: "[git custom command] git-undo"
     kind: code
@@ -18,4 +20,19 @@ records:
     kind: code
     url: "https://gist.github.com/ooMia/67ef91cd37f36a2dac73a2c38f24f505/325b18582825fa2e0d687f672dc6db7b19a3c9ac"
     private: false
+    checked: "2026-12-31"
+  - title: "Git undo 스크립트 · 확인 생략은 명시 옵션으로만"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281caae32c0a383050495"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/git-undo.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/git-undo.yaml"
+    private: true
     checked: "2026-12-31"

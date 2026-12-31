@@ -6,7 +6,12 @@ type: problem-solving
 fields:
   - "learning"
   - "coursework"
+period:
+  start: "2022-10"
+  end: "2022-10"
 summary: "수업 조교로 참여하며 프로젝트 자료를 남겼다."
+related:
+  - university-fall-semester
 records:
   - title: "과목 자료 폴더"
     kind: document
@@ -16,5 +21,15 @@ records:
   - title: "첫 번째 프로젝트"
     kind: code
     url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/TA/Project1"
+    private: true
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/school-teaching-assistant.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/school-teaching-assistant.yaml"
     private: true
     checked: "2026-12-31"

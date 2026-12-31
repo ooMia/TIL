@@ -6,11 +6,12 @@ type: problem-solving
 fields:
   - "learning"
 period:
-  start: "2026-10"
+  start: "2026-09"
   end: "2026-12"
 summary: "요약 도구 Readray를 쓰며 남긴 소개와 사용 경험 글이다."
 related:
   - link-summary-router
+  - readray-video-story
 records:
   - title: "Readray 소개"
     kind: article
@@ -26,4 +27,29 @@ records:
     kind: document
     url: "https://spems.tistory.com/tag/Readray"
     private: false
+    checked: "2026-12-31"
+  - title: "내용 요약 기반 LinkCard 컴포넌트"
+    kind: note
+    url: "https://app.notion.com/p/40738a0baa3281039c57ec577f1b89a8"
+    private: true
+    checked: "2026-12-31"
+  - title: "Readray 소개 및 사용 후기"
+    kind: note
+    url: "https://app.notion.com/p/38e38a0baa3283b8943381e58df5d323"
+    private: true
+    checked: "2026-12-31"
+  - title: "Readray 앰배서더 활동 시작"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/history/readray-ambassador-start.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/readray-ambassador.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/readray-ambassador.yaml"
+    private: true
     checked: "2026-12-31"

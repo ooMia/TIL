@@ -6,10 +6,14 @@ type: problem-solving
 fields:
   - "learning"
   - "coursework"
+period:
+  start: "2022-09"
+  end: "2022-10"
 summary: "Java 튜터링의 첫 주차 자료와 가위바위보 예제를 정리했다."
 related:
   - school-virtual-reality
   - school-web-framework
+  - university-fall-semester
 records:
   - title: "과목 자료 폴더"
     kind: document
@@ -26,8 +30,13 @@ records:
     url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Tutoring_JAVA/1stWeek"
     private: true
     checked: "2026-12-31"
-  - title: "과목별 자료 저장소"
+  - title: "상위 작업과의 연결 기록"
     kind: document
-    url: "https://github.com/ooMia/2022-2"
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/java-tutoring.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/java-tutoring.yaml"
     private: true
     checked: "2026-12-31"

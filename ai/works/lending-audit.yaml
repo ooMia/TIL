@@ -1,0 +1,31 @@
+id: lending-audit
+title: "대출 컨트랙트 서로 점검하기"
+aliases:
+  - "Upside_Lending_Audit"
+type: problem-solving
+fields:
+  - "web3"
+  - "security"
+period:
+  start: "2024-09"
+  end: "2024-09"
+summary: "같은 과제로 만든 대출 컨트랙트들을 모아 공통 약점과 각자의 약점을 심각도별로 정리했다."
+related:
+  - lending-contract
+  - upside-academy
+records:
+  - title: "대출 컨트랙트 감사 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Lending_Audit"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/lending-audit.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/lending-audit.yaml"
+    private: true
+    checked: "2026-12-31"

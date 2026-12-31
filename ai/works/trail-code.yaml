@@ -7,7 +7,6 @@ fields:
   - "agents"
   - "ai"
   - "llm"
-  - "agent"
   - "local-llm"
 summary: "LangGraph·Pydantic·Ollama 로컬 모델(qwen3.5, gemma4)로 자가 교정 루프와 저장소 개념 그래프 인덱싱을 탐색했다."
 related:
@@ -18,4 +17,24 @@ records:
     kind: note
     url: "https://github.com/ooMia/TIL/blob/0c3e17c31909090155724c3dc7495870abdf4b73/ai/works/trail-code.yaml"
     private: false
+    checked: "2026-12-31"
+  - title: "Trail 업그레이드 오류 · 설치 권한과 그래프 합성 실패"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281989f9ac8ab836c9a81"
+    private: true
+    checked: null
+  - title: "Trail 실행 설정 · 로컬 Ollama 우선과 Groq 대체 주소"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281fd9ed8f430739b2414"
+    private: true
+    checked: null
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/trail-code.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/trail-code.yaml"
+    private: true
     checked: "2026-12-31"

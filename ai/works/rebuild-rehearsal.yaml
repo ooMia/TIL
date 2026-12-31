@@ -3,6 +3,9 @@ title: "실행 환경 재구축 리허설"
 type: problem-solving
 fields:
   - "infra"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "문서와 코드에서 실행 환경을 다시 구축하는 과정을 점검했다."
 related:
   - agent-environment
@@ -21,4 +24,14 @@ records:
     kind: decision
     url: "https://github.com/ooMia/TIL/issues/32"
     private: false
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/rebuild-rehearsal.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/rebuild-rehearsal.yaml"
+    private: true
     checked: "2026-12-31"

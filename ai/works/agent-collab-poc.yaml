@@ -3,9 +3,13 @@ title: "협업 검증 실험"
 type: problem-solving
 fields:
   - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "Pickle과 Claude가 로컬과 원격에서 초안 PR을 주고받는 절차를 실험했다."
 related:
   - agent-environment
+  - til-rules
 records:
   - title: "구성 및 실행 가이드"
     kind: document
@@ -16,4 +20,14 @@ records:
     kind: document
     url: "https://github.com/ooMia/TIL/pull/12"
     private: false
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/agent-collab-poc.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/agent-collab-poc.yaml"
+    private: true
     checked: "2026-12-31"

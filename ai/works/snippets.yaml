@@ -12,6 +12,8 @@ fields:
 summary: "따로 저장소를 만들지 않은 짧은 스크립트와 설정이다."
 related:
   - fp-practice-js
+  - git-undo
+  - github-unfollow
 records:
   - title: "gist 전체"
     kind: code
@@ -57,4 +59,14 @@ records:
     kind: document
     url: "https://gist.github.com/ooMia?page=2"
     private: false
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/snippets.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/snippets.yaml"
+    private: true
     checked: "2026-12-31"

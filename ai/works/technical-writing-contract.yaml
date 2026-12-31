@@ -8,10 +8,14 @@ fields:
   - "publishing"
   - "writing"
   - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "독자용 글의 원칙과 에이전트 검증 계약을 분리하는 기술 글 작성 기준을 정리했다."
 related:
   - snapshot-essays
   - github-projects-helper
+  - til-rules
 records:
   - title: "snapshot-essay-writer 스킬"
     kind: document
@@ -52,4 +56,14 @@ records:
     kind: document
     url: "https://github.com/ooMia/TIL/pull/58"
     private: false
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/technical-writing-contract.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/technical-writing-contract.yaml"
+    private: true
     checked: "2026-12-31"

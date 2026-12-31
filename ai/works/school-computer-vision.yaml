@@ -6,10 +6,14 @@ type: problem-solving
 fields:
   - "learning"
   - "coursework"
+period:
+  start: "2022-08"
+  end: "2022-09"
 summary: "컴퓨터 비전 수업 자료와 주차별 실습 변경 내역을 모았다."
 related:
   - db-design-course
   - school-network-programming
+  - university-fall-semester
 records:
   - title: "과목 자료 폴더"
     kind: document
@@ -24,5 +28,15 @@ records:
   - title: "두 번째 주차 실습 PR #2"
     kind: document
     url: "https://github.com/ooMia/2022-2/pull/2"
+    private: true
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/school-computer-vision.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/school-computer-vision.yaml"
     private: true
     checked: "2026-12-31"

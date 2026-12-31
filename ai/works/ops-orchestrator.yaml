@@ -5,6 +5,9 @@ fields:
   - "infra"
   - "devops"
   - "python"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "서비스 선언을 실행하고 실제 상태와 대조하는 도구를 개발했다."
 related:
   - ops-infra
@@ -32,5 +35,15 @@ records:
   - title: "ops-infra PR #4 · feat(orchestrator): 멀티 타깃 오케스트레이션 Phase 1 — 계약 v1.1 · 어댑터 렌더러 · route drift · status 스냅샷"
     kind: document
     url: "https://github.com/ooMia/ops-infra/pull/4"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 흐름도와 검토 메모"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/ops-orchestrator.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/ops-orchestrator.yaml"
     private: true
     checked: "2026-12-31"

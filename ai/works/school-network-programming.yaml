@@ -6,9 +6,13 @@ type: problem-solving
 fields:
   - "learning"
   - "coursework"
+period:
+  start: "2022-08"
+  end: "2022-10"
 summary: "Windows와 Java 환경에서 네트워크 프로그래밍을 실습했다."
 related:
   - school-computer-vision
+  - university-fall-semester
 records:
   - title: "과목 자료 폴더"
     kind: document
@@ -23,5 +27,15 @@ records:
   - title: "Windows 네트워크 실습"
     kind: code
     url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Network_Programming/NetP06-Win"
+    private: true
+    checked: "2026-12-31"
+  - title: "상위 작업과의 연결 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/pdf/school-network-programming.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 기간 보충 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/70df4ece7fbc08906fa6e6f23d029b0b13026ad7/content/works/add/school-network-programming.yaml"
     private: true
     checked: "2026-12-31"
