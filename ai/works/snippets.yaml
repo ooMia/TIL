@@ -8,7 +8,7 @@ aliases:
   - "연결 리스트"
 type: software
 fields:
-  - "학습"
+  - "learning"
 summary: "따로 저장소를 만들지 않은 짧은 스크립트와 설정이다."
 records:
   - title: "gist 전체"

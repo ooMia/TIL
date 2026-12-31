@@ -6,7 +6,7 @@ aliases:
   - "졸업 작품"
 type: software
 fields:
-  - "모바일"
+  - "mobile"
 summary: "스마트워치로 길을 안내하는 대학 캡스톤디자인 팀 프로젝트다."
 records:
   - title: "안내와 팀 저장소 주소"

@@ -7,7 +7,7 @@ aliases:
   - "가스 비용"
 type: problem-solving
 fields:
-  - "Web3"
+  - "web3"
 period:
   start: "2024-08"
   end: "2024-08"

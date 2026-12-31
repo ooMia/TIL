@@ -10,7 +10,7 @@ aliases:
   - "GPT-SoVITS"
 type: software
 fields:
-  - "음성과 아바타"
+  - "voice"
 period:
   start: "2026-11"
   end: "2026-12"

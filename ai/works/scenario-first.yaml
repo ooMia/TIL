@@ -6,7 +6,7 @@ aliases:
   - "TDD 흐름"
 type: problem-solving
 fields:
-  - "Java"
+  - "java"
 period:
   start: "2025-08"
   end: "2025-12"

@@ -8,7 +8,7 @@ aliases:
   - "MODUAI"
 type: problem-solving
 fields:
-  - "AI 에이전트"
+  - "agents"
 period:
   start: "2026-12"
   end: "2026-12"

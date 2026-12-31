@@ -6,7 +6,7 @@ aliases:
   - "전체 구조 그림"
 type: problem-solving
 fields:
-  - "인프라"
+  - "infra"
 period:
   start: "2026-12"
 summary: "흩어진 서버, 저장소, PC에서 무엇이 어디서 도는지 공개 응답과 기록을 맞춰 한 장으로 그렸다."

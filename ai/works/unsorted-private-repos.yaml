@@ -4,7 +4,7 @@ aliases:
   - "미분류 저장소"
 type: software
 fields:
-  - "미분류"
+  - "unsorted"
 summary: "저장소 목록에서 이름만 확인했고 아직 열어 보지 않은 비공개 저장소다."
 records:
   - title: "pickle-dev-os 저장소"

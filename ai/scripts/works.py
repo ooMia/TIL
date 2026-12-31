@@ -24,6 +24,9 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 TYPES = {"software": "소프트웨어", "problem-solving": "문제 해결"}
 KINDS = {"code": "코드", "article": "글", "decision": "결정", "experiment": "실험·측정",
          "document": "문서", "note": "메모·대화"}
+# 목록에서 묶음 제목으로 보여 줄 말. 여기에 없는 값도 쓸 수 있고, 그때는 값을 그대로 보여 준다.
+FIELDS = {"agents": "AI 에이전트", "infra": "인프라", "security": "보안", "publishing": "글과 발행", "voice": "음성과 아바타",
+          "web3": "Web3", "java": "Java", "web": "웹", "mobile": "모바일", "learning": "학습", "unsorted": "미분류"}
 REQUIRED = ("id", "title", "type", "fields", "summary", "records")
 OPTIONAL = ("aliases", "period", "related")
 RECORD = ("title", "kind", "url", "private", "checked")
@@ -304,10 +307,14 @@ def link(record):
     return f"[{cell(record['title'])}]({url})" + (f" ({', '.join(marks)})" if marks else "")
 
 
+def field(value):
+    return FIELDS.get(key(value), value)
+
+
 def render(works):
     groups = {}
     for name in sorted(works):
-        groups.setdefault(works[name]["fields"][0], []).append(name)
+        groups.setdefault(field(works[name]["fields"][0]), []).append(name)
     out = [
         "# ai/RECORDS — 해 온 작업의 기록 목록",
         "",
@@ -325,7 +332,7 @@ def render(works):
             period = work.get("period") or {}
             start, end = period.get("start"), period.get("end")
             when = f"{start}–{end}" if start and end and start != end else start or end
-            about = ", ".join(filter(None, [TYPES[work["type"]], when, *map(cell, work["fields"][1:])]))
+            about = ", ".join(filter(None, [TYPES[work["type"]], when, *(cell(field(each)) for each in work["fields"][1:])]))
             records = []
             for kind, label in KINDS.items():
                 links = [link(record) for record in work["records"] if record["kind"] == kind]

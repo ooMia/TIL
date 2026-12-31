@@ -7,7 +7,7 @@ aliases:
   - "유저스크립트"
 type: software
 fields:
-  - "웹"
+  - "web"
 period:
   start: "2025-06"
   end: "2026-08"

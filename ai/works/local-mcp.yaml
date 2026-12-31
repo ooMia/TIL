@@ -10,7 +10,7 @@ aliases:
   - "대화창으로 개발하기"
 type: software
 fields:
-  - "AI 에이전트"
+  - "agents"
 period:
   start: "2026-10"
   end: "2026-12"

@@ -26,8 +26,8 @@ title: "Codex 대화 검색"      # 필수
 aliases:                     # 옛 이름, 저장소 이름, 흔히 부르는 말
   - "codex-history-sql"
 type: software               # 필수. software 또는 problem-solving
-fields:                      # 필수. 이미 쓰는 값을 먼저 고른다. 첫 값이 목록의 묶음이 된다
-  - "AI 에이전트"
+fields:                      # 필수. 아래의 이미 쓰는 값을 먼저 고른다. 첫 값이 목록의 묶음이 된다
+  - agents
 period:                      # YYYY-MM. 모르면 지운다
   start: "2026-11"
 summary: "대화 기록을 따로 복사해 색인을 만들고 읽기만 되는 도구로 찾아보게 했다."  # 필수. 한 문장
@@ -41,6 +41,7 @@ records:                     # 필수. 하나 이상
     checked: "2026-12-31"    # 직접 열어 본 날. 못 열었으면 null
 ```
 
+- `fields`에 이미 쓰는 값: `agents`, `infra`, `security`, `publishing`, `voice`, `web3`, `java`, `web`, `mobile`, `learning`, `unsorted`.
 - `url`은 `https://` 주소다. 이 저장소의 파일은 `ai/`로 시작하는 경로로 적으면 파일이 있는지도 검사한다.
 - GitHub의 파일이나 폴더는 커밋 해시로 고정한 주소를 쓴다.
 - 글에서 링크할 때는 `[제목](주소)`로 쓰고, 비공개면 뒤에 `(비공개)`를 붙인다.

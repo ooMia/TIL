@@ -7,7 +7,7 @@ aliases:
   - "Readray 요약"
 type: software
 fields:
-  - "글과 발행"
+  - "publishing"
 period:
   start: "2026-12"
   end: "2026-12"

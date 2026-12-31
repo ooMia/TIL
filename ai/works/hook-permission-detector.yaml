@@ -5,8 +5,8 @@ aliases:
   - "slither-detector"
 type: software
 fields:
-  - "Web3"
-  - "보안"
+  - "web3"
+  - "security"
 period:
   start: "2025-04"
 summary: "켜 둔 권한과 실제로 구현한 함수를 맞춰 보고, 구현이 빠진 훅을 알려 주는 Slither 탐지기를 만들었다."

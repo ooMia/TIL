@@ -7,8 +7,8 @@ aliases:
   - "검색·크롤링 MCP"
 type: software
 fields:
-  - "인프라"
-  - "AI 에이전트"
+  - "infra"
+  - "agents"
 period:
   start: "2026-12"
   end: "2026-12"

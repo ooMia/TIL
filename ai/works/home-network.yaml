@@ -8,7 +8,7 @@ aliases:
   - "네트워크 복구"
 type: problem-solving
 fields:
-  - "인프라"
+  - "infra"
 period:
   start: "2026-07"
 summary: "네 겹으로 겹친 홈 네트워크가 정상인 날의 상태를 남겨, 끊겼을 때 비교할 기준을 만들었다."
@@ -30,12 +30,12 @@ records:
     url: "https://oomia.github.io/articles/tech/log/share-mobile-date-without-tethering/"
     private: false
     checked: "2026-12-31"
-  - title: "OpenWrt 설치 중 만난 VHDX 오류"
+  - title: "OpenWrt x86을 Hyper-V에 설치하며 만난 VHDX Sparse 오류"
     kind: article
     url: "https://spems.tistory.com/entry/OpenWrt-x86%EC%9D%84-Hyper-V%EC%97%90-%EC%84%A4%EC%B9%98%ED%95%98%EB%A9%B0-%EB%A7%8C%EB%82%9C-VHDX-Sparse-%EC%98%A4%EB%A5%98"
     private: false
     checked: null
-  - title: "가상 스위치와 랜카드 잇기"
+  - title: "OpenWrt Hyper-V 구성에서 External Switch와 물리 NIC 매핑하기"
     kind: article
     url: "https://spems.tistory.com/entry/OpenWrt-Hyper-V-%EA%B5%AC%EC%84%B1%EC%97%90%EC%84%9C-External-Switch%EC%99%80-%EB%AC%BC%EB%A6%AC-NIC-%EB%A7%A4%ED%95%91%ED%95%98%EA%B8%B0"
     private: false

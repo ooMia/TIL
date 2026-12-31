@@ -7,7 +7,7 @@ aliases:
   - "Vendor"
 type: software
 fields:
-  - "Web3"
+  - "web3"
 summary: "스테이킹과 토큰 판매 컨트랙트를 만드는 공개 챌린지 풀이다."
 records:
   - title: "Staker 컨트랙트"
@@ -28,5 +28,10 @@ records:
   - title: "블록 거래 추출 스크립트"
     kind: code
     url: "https://gist.github.com/ooMia/0ae5e8573ae5cb36da8eaa9fe29a6057"
+    private: false
+    checked: null
+  - title: "Web3 입문 - Speed Run Ethereum"
+    kind: article
+    url: "https://spems.tistory.com/entry/Web3-%EC%9E%85%EB%AC%B8-Speed-Run-Ethereum"
     private: false
     checked: null

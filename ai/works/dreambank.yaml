@@ -6,7 +6,7 @@ aliases:
   - "Kubernetes"
 type: software
 fields:
-  - "인프라"
+  - "infra"
 summary: "DreamBank 서비스를 Minikube에서 돌리고 복구한 실습이다."
 records:
   - title: "로컬 복구와 데이터 볼륨"

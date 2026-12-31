@@ -5,7 +5,7 @@ aliases:
   - "Invalid WSL distribution"
 type: problem-solving
 fields:
-  - "인프라"
+  - "infra"
 period:
   start: "2025-11"
 summary: "편집기의 Bash 터미널이 바로 종료되던 문제를 WSL 기본 배포판 설정에서 찾아 고쳤다."

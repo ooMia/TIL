@@ -5,7 +5,7 @@ aliases:
   - "디자인 가이드 비교"
 type: problem-solving
 fields:
-  - "웹"
+  - "web"
 period:
   start: "2026-12"
 summary: "설정이 흩어진 화면을 고치기 전에 공식 디자인 문서에서 기준을 뽑고, 기준 없이 만든 시안과 비교했다."

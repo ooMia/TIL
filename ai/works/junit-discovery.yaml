@@ -5,7 +5,7 @@ aliases:
   - "테스트 탐색"
 type: problem-solving
 fields:
-  - "Java"
+  - "java"
 period:
   start: "2025-10"
   end: "2025-10"

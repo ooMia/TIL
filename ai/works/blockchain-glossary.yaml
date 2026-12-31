@@ -6,8 +6,8 @@ aliases:
   - "blogc"
 type: software
 fields:
-  - "Web3"
-  - "글과 발행"
+  - "web3"
+  - "publishing"
 period:
   start: "2024-07"
   end: "2024-09"

@@ -9,8 +9,8 @@ aliases:
   - "훅 정적 분석"
 type: software
 fields:
-  - "Web3"
-  - "보안"
+  - "web3"
+  - "security"
 period:
   start: "2024-10"
   end: "2025-10"
