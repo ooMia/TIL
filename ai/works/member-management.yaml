@@ -6,6 +6,9 @@ type: software
 fields:
   - web
   - learning
+period:
+  start: "2022-02"
+  end: "2022-06"
 summary: "가입할 때 이메일로 인증번호를 보내고, 비밀번호 재설정과 회원 관리 화면을 붙인 수업 팀 프로젝트다."
 related:
   - school-scheduler

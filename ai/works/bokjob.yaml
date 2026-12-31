@@ -5,7 +5,10 @@ aliases:
 type: software
 fields:
   - "web"
-summary: "데이터와 Flask, Spring을 함께 쓴 팀 프로젝트의 회고다."
+period:
+  start: "2023-10"
+  end: "2023-11"
+summary: "외국인 노동자를 위한 구인 구직 서비스를 해커톤에서 3주 동안 만들었다. 기획을 총괄하고 추천과 인성 검사를 맡는 Flask 서버를 혼자 만들었으며, 장려상을 받았다."
 records:
   - title: "팀 프로젝트 회고"
     kind: note
@@ -105,5 +108,20 @@ records:
   - title: "팀 백엔드 저장소"
     kind: code
     url: "https://github.com/KDT-BokJob/project-please-back"
+    private: false
+    checked: "2026-12-31"
+  - title: "팀 저장소 모음"
+    kind: code
+    url: "https://github.com/orgs/KDT-BokJob/repositories"
+    private: false
+    checked: "2026-12-31"
+  - title: "해커톤 준비 기록"
+    kind: note
+    url: "https://www.notion.so/K-DT-1a46b10690ce4d9299c8ddf0f5379439"
+    private: true
+    checked: null
+  - title: "개발자 기술 면접 노트 글의 프로젝트 이력"
+    kind: note
+    url: "https://softsquared.notion.site/2e9ecc3f8ae7411b8fe25d8c18780b15"
     private: false
     checked: "2026-12-31"

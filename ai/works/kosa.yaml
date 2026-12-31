@@ -11,10 +11,40 @@ fields:
   - "activity"
 period:
   start: "2026-10"
-summary: "2026년 10월 KOSA 청년미래플러스 활동을 시작했다는 기록이 있으며 세부 내용은 확인하지 못했다."
+summary: "KOSA 청년미래플러스에서 멘토링을 세 번 받았다. FDE 직무를 조사하고 이력서와 포트폴리오, 면접 준비로 이었다."
 records:
   - title: "Notion: KOSA Activity (조회 당시 항목 없음)"
     kind: note
     url: "https://app.notion.com/p/00mia/40538a0baa328006aa4be2e70f35de72?v=40538a0baa328069aa4f000c2cabb34d"
+    private: true
+    checked: null
+  - title: "멘토링 2회차"
+    kind: note
+    url: "https://app.notion.com/p/41138a0baa3280f5a563d76ef5a54b20"
+    private: true
+    checked: "2026-12-31"
+  - title: "멘토링 3회차"
+    kind: note
+    url: "https://app.notion.com/p/42038a0baa328010b63ddef9f1d5142c"
+    private: true
+    checked: "2026-12-31"
+  - title: "조사 글: FDE는 무엇이며, 왜 지금 주목받는가?"
+    kind: article
+    url: "https://app.notion.com/p/40738a0baa3280adae63e639a8503ee6"
+    private: true
+    checked: "2026-12-31"
+  - title: "조사 글: FDE 필요 역량, 직무 기술서 분석"
+    kind: article
+    url: "https://app.notion.com/p/40938a0baa3280c4b9b4cba782794646"
+    private: true
+    checked: "2026-12-31"
+  - title: "조사 글: 국내 FDE 직무 사례 분석"
+    kind: article
+    url: "https://app.notion.com/p/41538a0baa3280e095f5f36f7b7ec00a"
+    private: true
+    checked: null
+  - title: "지원 폼 요약: FDE 리크루팅 카니발 2026"
+    kind: note
+    url: "https://app.notion.com/p/41138a0baa328082a74dc9b307718694"
     private: true
     checked: null

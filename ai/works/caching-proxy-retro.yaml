@@ -9,7 +9,7 @@ fields:
 period:
   start: "2024-01"
   end: "2024-01"
-summary: "스타트업 연계 프로젝트에서 캐싱 프록시 서버를 구현한 경험을 정리했다."
+summary: "느린 메인 서버 앞에 캐시 서버를 두어 같은 요청을 1,475ms에서 39ms로 줄였다. 초기 구조와, 지우지 않고 버전으로 넘기는 Redis 설계를 맡았다."
 related:
   - sinor-si-project
   - asac-projects
@@ -33,4 +33,14 @@ records:
     kind: code
     url: "https://github.com/ooMia/sinor-si-project"
     private: true
+    checked: "2026-12-31"
+  - title: "시놀 프로젝트 안내 (ASAC 3기)"
+    kind: note
+    url: "https://softsquared.notion.site/11dd0d5ff11346c2b6c27d9226761517"
+    private: false
+    checked: "2026-12-31"
+  - title: "시놀 프로젝트 주차별 요약"
+    kind: note
+    url: "https://softsquared.notion.site/cca550df240d46d88551128115c2d86c"
+    private: false
     checked: "2026-12-31"

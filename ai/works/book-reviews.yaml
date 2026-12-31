@@ -9,6 +9,8 @@ aliases:
 type: problem-solving
 fields:
   - "learning"
+period:
+  start: "2024-04"
 summary: "책을 읽고 직접 해 본 실습과 함께 남긴 서평 모음이다."
 related:
   - local-llm-calculator

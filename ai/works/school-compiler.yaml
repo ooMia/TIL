@@ -4,6 +4,9 @@ type: problem-solving
 fields:
   - "learning"
   - "coursework"
+period:
+  start: "2022-02"
+  end: "2022-06"
 summary: "DFA와 어휘 분석기, 하향식 및 상향식 파서 과제를 정리했다."
 related:
   - school-scheduler

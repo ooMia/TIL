@@ -9,7 +9,7 @@ fields:
 period:
   start: "2024-01"
   end: "2024-01"
-summary: "스타트업 연계 프로젝트에서 웹소켓 통신 서버를 개발한 과정을 돌아봤다."
+summary: "React Native 앱과 실시간으로 주고받는 서버다. 다섯 명 팀에서 웹소켓 서버의 기획부터 설계, 구현, 배포까지 혼자 맡았다."
 related:
   - sinor-si-project
   - asac-projects
@@ -24,3 +24,13 @@ records:
     url: "https://github.com/ooMia/sinor-si-project/tree/8eaa24bb667f76447f417ad1497ad524b38e9900/websocket"
     private: true
     checked: "2026-12-31"
+  - title: "AMQP 라이브러리 미호환 문제 해결"
+    kind: note
+    url: "https://softsquared.notion.site/28e741036ecb42389923a913b6e320aa"
+    private: false
+    checked: "2026-12-31"
+  - title: "Node에서 연결을 시험한 코드"
+    kind: code
+    url: "https://github.com/ooMia/websocket_js"
+    private: true
+    checked: null

@@ -157,3 +157,8 @@ records:
     url: "https://app.notion.com/p/44138a0baa32813fa5a1c5fe2528476c"
     private: true
     checked: null
+  - title: "교육 과정을 돌아본 자기소개서 초안"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281198379f656b949c46c"
+    private: true
+    checked: "2026-12-31"

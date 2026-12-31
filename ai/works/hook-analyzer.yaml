@@ -14,7 +14,7 @@ fields:
 period:
   start: "2024-10"
   end: "2025-10"
-summary: "체인에 올라간 훅 컨트랙트의 소스를 내려받아 규칙으로 위험 유형을 찾고 결과를 파일로 남긴다."
+summary: "업사이드 아카데미 팀 프로젝트다. 훅 컨트랙트의 소스를 규칙으로 살펴 위험 유형을 찾는 정적 분석기와, 결과를 보여 주는 화면을 맡았다."
 related:
   - hook-permission-detector
   - upside-academy

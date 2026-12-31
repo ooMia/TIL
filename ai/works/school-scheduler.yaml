@@ -4,6 +4,9 @@ type: software
 fields:
   - "learning"
   - "coursework"
+period:
+  start: "2022-08"
+  end: "2022-12"
 summary: "학교 일정 관리 앱의 소스 코드와 팀 발표 자료를 정리했다."
 related:
   - school-web-framework

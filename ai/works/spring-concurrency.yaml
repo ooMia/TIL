@@ -6,12 +6,30 @@ aliases:
 type: problem-solving
 fields:
   - java
-summary: "같은 수까지 세는 카운터를 여러 방식으로 만들고 스레드 수를 바꿔 가며 속도와 메모리를 재었다."
+period:
+  start: "2024-04"
+  end: "2024-04"
+summary: "같은 수까지 세는 카운터를 여러 방식으로 만들고 스레드 수를 바꿔 가며 스물다섯 번씩 재었다. 둘이 한 작업에서 구현과 측정, 문서를 주로 맡았다."
 related:
   - java-map-order
 records:
   - title: "측정 저장소와 결과 표"
     kind: experiment
     url: https://github.com/spring-templates/spring-concurrency-thread
+    private: true
+    checked: "2026-12-31"
+  - title: "측정 결과 표"
+    kind: experiment
+    url: "https://softsquared.notion.site/f314375356b54381a8878cf2dabd381b"
+    private: false
+    checked: "2026-12-31"
+  - title: "설계를 의논한 토론"
+    kind: decision
+    url: "https://github.com/spring-templates/spring-concurrency-thread/discussions"
+    private: true
+    checked: null
+  - title: "결과를 소개한 페이지"
+    kind: document
+    url: "https://spring-templates.github.io/spring-concurrency-thread/"
     private: true
     checked: "2026-12-31"

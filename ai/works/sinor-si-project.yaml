@@ -8,7 +8,7 @@ fields:
 period:
   start: "2024-01"
   end: "2024-04"
-summary: "인증과 캐시 및 서비스 경계의 설계와 미완성 작업을 기록했다."
+summary: "인증과 캐시 및 서비스 경계의 설계와 미완성 작업을 기록했다. 팀 프로젝트가 끝난 뒤에도 이어서 고친 저장소다."
 related:
   - websocket-server-retro
   - caching-proxy-retro

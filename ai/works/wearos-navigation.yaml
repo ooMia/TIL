@@ -8,9 +8,9 @@ type: software
 fields:
   - "mobile"
 period:
-  start: "2022-06"
+  start: "2022-02"
   end: "2022-06"
-summary: "스마트워치로 길을 안내하는 대학 캡스톤디자인 팀 프로젝트다."
+summary: "시각장애인이 화면을 보지 않고 진동과 음성으로 길을 찾는 손목시계 앱을 네 명이 만들었다. 경로 이탈 경고와 안전한 경로 탐색을 맡았고, 교내 캡스톤디자인에서 장려상을 받았다."
 records:
   - title: "안내와 팀 저장소 주소"
     kind: code
@@ -36,4 +36,9 @@ records:
     kind: document
     url: "https://github.com/ooMia/WearOS-Navi/blob/01cbded6c4e0ced6e665502ef3aa5afd49739fa6/README.md"
     private: false
+    checked: "2026-12-31"
+  - title: "팀 저장소"
+    kind: code
+    url: "https://github.com/zbti84/WearOS-Navi"
+    private: true
     checked: "2026-12-31"

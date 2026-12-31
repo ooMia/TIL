@@ -1,0 +1,19 @@
+id: sas-championship
+title: "홈쇼핑 매출액 예측 모델"
+aliases:
+  - "SAS 분석 챔피언십"
+  - "제17회 SAS 분석 챔피언십"
+type: problem-solving
+fields:
+  - learning
+period:
+  start: "2019-12"
+summary: "제17회 SAS 분석 챔피언십에서 홈쇼핑 매출액을 랜덤 포레스트로 예측하고, 상관관계로 쓸모 있는 변수를 골랐다. 우수상을 받았다."
+related:
+  - handwritten-digits
+records:
+  - title: "제17회 SAS 분석 챔피언십 결과 기사"
+    kind: article
+    url: "https://byline.network/2019/11/08-21/"
+    private: false
+    checked: "2026-12-31"

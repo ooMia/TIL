@@ -1,0 +1,32 @@
+id: java-lotto-mvc
+title: "순수 Java로 만든 MVC 템플릿"
+aliases:
+  - "java-lotto"
+  - "POJO MVC 템플릿"
+type: software
+fields:
+  - java
+  - learning
+period:
+  start: "2024-02"
+  end: "2024-03"
+summary: "우아한테크코스의 로또 문제를 4주 동안 풀며, MVC 패턴을 따르는 정해진 형태의 인터페이스를 설계하고 구현했다."
+related:
+  - woowa-precourse
+  - spring-concurrency
+records:
+  - title: "템플릿 저장소"
+    kind: code
+    url: "https://github.com/spring-templates/java-lotto"
+    private: true
+    checked: "2026-12-31"
+  - title: "저장소 위키"
+    kind: document
+    url: "https://github.com/spring-templates/java-lotto/wiki"
+    private: true
+    checked: null
+  - title: "소개 페이지"
+    kind: document
+    url: "https://spring-templates.github.io/java-lotto/"
+    private: true
+    checked: "2026-12-31"

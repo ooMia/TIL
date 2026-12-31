@@ -4,6 +4,9 @@ type: problem-solving
 fields:
   - "web3"
   - "coursework"
+period:
+  start: "2024-07"
+  end: "2024-10"
 summary: "과제 원본 이름이 PDF 목록에 남아 있으나 파일 자체는 확보되지 않았다."
 related:
   - upside-academy

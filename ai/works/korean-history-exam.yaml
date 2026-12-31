@@ -7,7 +7,7 @@ type: problem-solving
 fields:
   - "learning"
 period:
-  start: "2026-06"
+  start: "2026-05"
   end: "2026-06"
 summary: "채점을 자동으로 하고 풀이의 확신도를 기록하며 시험을 준비한 방법을 남긴 글이다."
 records:

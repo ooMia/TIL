@@ -1,0 +1,21 @@
+id: dog-harness-qr
+title: "반려견 하네스 AnyMall의 QR 코드"
+aliases:
+  - "AnyMall"
+  - "애니몰"
+  - "캠퍼스CEO 캡스톤어워즈"
+type: software
+fields:
+  - web
+  - learning
+period:
+  start: "2022-06"
+summary: "제4회 캠퍼스CEO 캡스톤어워즈에 낸 반려견 하네스에서, 동물 등록 정보를 조회하는 QR 코드를 Python으로 만들었다. 장려상을 받았다."
+related:
+  - wearos-navigation
+records:
+  - title: "중앙일보 기사"
+    kind: article
+    url: "https://www.joongang.co.kr/article/25083044"
+    private: false
+    checked: null
