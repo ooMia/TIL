@@ -88,6 +88,7 @@
 | 컨셉 이미지·와이어프레임으로 테마 만들기 | [theme-concept-synthesis](skills/theme-concept-synthesis/SKILL.md) |
 | 코드 작성 전 UI/UX 흐름·설정·내비게이션 구조 진단·설계 | [ui-ux-architecture](skills/ui-ux-architecture/SKILL.md) · [공식 출처 기록](skills/ui-ux-architecture/references/official-sources.md) |
 | 가설을 검증하거나 선택지 A/B를 비교하는 조사 프롬프트 만들기 | [search-verification](skills/search-verification/SKILL.md) · [작업 예시](skills/search-verification/references/worked-examples.md) |
+| 사용자의 기억·판단·소유권 경계를 여러 항목 배치로 인터뷰하기 | [interview](skills/interview/SKILL.md) · [작업 예시](skills/interview/references/worked-examples.md) |
 | PR 협업 지표 뽑기 | [til-stats](analytics/til-stats/README.md) |
 | 파일 churn 기준선(Hot·Cold 후보) 뽑기 | [churn-baseline](analytics/churn-baseline/README.md) |
 | 이슈·PR 댓글 중계(검토 전 초안) | [event-relay](automation/event-relay/README.md) |
