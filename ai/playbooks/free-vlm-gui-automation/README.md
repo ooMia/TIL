@@ -15,8 +15,9 @@
 | 적용한 수정 설계 | `core`/`llm_vendor`/`run` 분리·하드 가드·`policy.json` v2 | [§4](#design) |
 | 재현·데모 체크리스트 | 오프라인 `--demo`와 실기 실행 예시 | [§5](#replay) |
 | 추가 실측 | `stream=True` 한계·OpenRouter 모델 스냅샷·웹 검색 과금 | [§6](#extra) |
-| 공식 문서 | 근거 URL | [§7](#sources) |
-| 확인 안 함 · 한계 | 실측하지 않은 항목 | [§8](#unverified) |
+| UIA InvokePattern 3조건 실측 | 가려짐·최소화·Cloaked 실측, Search 예측 반전, `--label` 통제 함정 | [§7](#uia) |
+| 공식 문서 | 근거 URL | [§8](#sources) |
+| 확인 안 함 · 한계 | 실측하지 않은 항목 | [§9](#unverified) |
 
 <a id="files"></a>
 ## 구성 파일
@@ -35,7 +36,7 @@
 
 **쓴다:** Windows 데스크톱 앱을 반복 클릭으로 조작하는데, 유료 API 없이 무료 티어 VLM으로 좌표를 얻고 싶을 때. 같은 작업을 반복 실행해 LLM 호출을 캐시로 줄이고 싶을 때.
 
-**쓰지 않는다:** DOM·접근성 트리(UI Automation)로 버튼을 찾을 수 있는 작업. 이 플레이북은 그 경우를 우선하지 않는다(비용·정확도 모두 트리가 유리).
+**쓰지 않는다:** DOM·접근성 트리(UI Automation)로 버튼을 찾을 수 있는 작업. 이 플레이북은 그 경우를 우선하지 않는다(비용·정확도 모두 트리가 유리). Windows 11 메모장 `+` 버튼은 UIA `InvokePattern`으로 `0.047s`·LLM 토큰 0으로 눌렀다([§7](#uia)).
 
 | 안티패턴 | 왜 나쁜가 | 대신 |
 | --- | --- | --- |
@@ -72,7 +73,7 @@
 | `particle` — `particle-ai/particle-1:free` | `(0.62, 0.07, true)` | `(0.96, 0.15, true)` | step 0: `Δrx=-0.13`, `Δry=+0.03` · step 1: `Δrx=0.00`, `Δry=+0.01` |
 | `gemma26b` — `google/gemma-4-26b-a4b-it:free` | `(0.74, 0.07, true)` | HTTP `429`로 차단(스텝 없음) | step 0: `Δrx=-0.01`, `Δry=+0.03` |
 
-- 기준선(baseline)은 `gemini-3.5-flash-lite`의 좌표다. `diff=True`는 **대상 창 안의 일부 픽셀이 바뀌었다**는 뜻일 뿐, 의도한 `+` 버튼을 정확히 눌렀다는 뜻은 아니다. 예를 들어 `particle`의 step 0은 기준선보다 `Δrx=-0.13` 왼쪽이라 다른 탭/영역을 눌렀을 가능성이 있다. 의미적 확인(semantic confirmation)이나 UIA 대조는 하지 않았다([확인 안 함](#unverified)). 교차 모델 근접도(5px·13px)만 측정했다.
+- 기준선(baseline)은 `gemini-3.5-flash-lite`의 좌표다. `diff=True`는 **대상 창 안의 일부 픽셀이 바뀌었다**는 뜻일 뿐, 의도한 `+` 버튼을 정확히 눌렀다는 뜻은 아니다. 예를 들어 `particle`의 step 0은 기준선보다 `Δrx=-0.13` 왼쪽이라 다른 탭/영역을 눌렀을 가능성이 있다. 의미적 확인(semantic confirmation)이나 VLM 좌표의 UIA 대조는 하지 않았다([확인 안 함](#unverified)). 교차 모델 근접도(5px·13px)만 측정했다. UIA `InvokePattern` 자체의 3조건 실측은 [§7](#uia)에서 따로 다룬다.
 - `gemini-3.5-flash-lite`의 정확한 `reasoning_tokens`는 응답 필드에 오지 않아 `?`로 둔다.
 
 <a id="first-fail"></a>
@@ -215,8 +216,37 @@ python3 -B run.py --vendor openrouter --policy policy-particle.json --task-id be
 - **OpenRouter 웹 검색은 `:free` 모델에서도 별도 과금이다.** `openrouter:web_search` 서버 툴(구 `:online`은 deprecated)은 `Parallel` `$0.001–$0.005`, `Perplexity` `$0.005`, `Exa` `$0.007–$0.015`, `Firecrawl` `$0.005 + $0.0125/result`다. 그래서 내장 무료 웹 검색 모델은 OpenRouter에 `0`개다.
 - **조사 순서 교훈:** 이 벤치마크는 외부 Search로 baseline·반증을 먼저 받고([search-verification](../../skills/search-verification/SKILL.md) 템플릿 C), 로컬 Windows에서 실측 교차검증하는 순서로 진행했다.
 
+<a id="uia"></a>
+## 7. UIA InvokePattern 3조건 실측 (2027-01-01, Windows 11 한국어 메모장)
+
+> **결론:** Windows 11 메모장(WinUI 3/XAML Islands) `+` 버튼(`AutomationId='AddButton'`, `Name='새 탭 추가'`)은 **가려짐·최소화 상태에서는 `InvokePattern.Invoke()`로 새 탭을 만들 수 있고**(`0.047s`, LLM 토큰 0, 마우스 이동 0px), **다른 가상 데스크톱(`DWMWA_CLOAKED=2`)에서는 UIA 트리가 접혀 찾을 수 없다.** 외부 Search baseline은 `Cloaked` 조건부 채택·`Minimized` 보류를 예측했지만 실측은 **정반대**였다. 단, `Invoke()`는 포그라운드 포커스를 탈취한다.
+
+**방법:** Python 3.12 + `comtypes`로 `UIAutomationCore.dll`(`IUIAutomation`)을 불러 최상위 HWND 기준 `TreeScope.Descendants`를 탐색하고, `AutomationId='AddButton'`·`Name='새 탭 추가'`(한국어 Windows 11 메모장) 버튼에 `IUIAutomationInvokePattern.Invoke()`를 호출했다. 스크립트는 `SetCursorPos`·`SetForegroundWindow`를 호출하지 않는다. 판정 기준은 3조건: ① 전후 `GetForegroundWindow()` HWND와 `GetCursorPos()`가 불변 ② `Invoke()`가 오류 없이 `2.0s` 안에 반환 ③ 같은 HWND 안 `ControlType.TabItem` 수가 `+1`.
+
+| 창 상태 | 실제 `state` | `buttons` | `AddButton` | `Invoke()` | 탭 증감 | 마우스 이동 | 포그라운드 (`gate1`) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 가려짐 (Occluded) | `minimized: False, cloaked: 0` | 21 | 노출 (`offscreen=False`) | 성공 (`0.047s`) | `3 → 4` (사용자 확인) | 0px | 탈취 (`461278 → 66378`) |
+| 최소화 (Minimized) | `minimized: True, rect: [-32000, -32000, -31801, -31966]` | 21 | 노출 (`offscreen=False`) | 성공 (`0.047s`) | `3 → 4` (사용자 확인) | 0px | 탈취 (`461278 → 66382`) |
+| 가상 데스크톱 (Cloaked) | `minimized: False, cloaked: 2` | 3 | 미 노출 | 실행 불가 | `tabs_before=0` (실패) | - | - |
+
+- 탭 증감의 `(사용자 확인)`은 `Invoke()` 뒤 새 탭이 생긴 것을 사용자가 화면으로도 확인했다는 뜻이다. `gate1`은 포그라운드 불변 조건이며 마우스 이동은 두 상태 모두 `0px`였다.
+- **외부 Search baseline 예측과 실측 반전:** baseline은 `Occluded`·`Cloaked`를 조건부 채택, `Minimized`는 창이 `-32000` 오프스크린으로 이동하고 가시성 검사에서 걸릴 수 있어 실측 통과 전 보류로 봤다. 실측에서는 `Minimized`(`rect` 원점 `-32000`)여도 버튼 `21`개가 그대로 살아 있었고 `AddButton`이 `offscreen=False`로 노출돼 `0.047s` 만에 새 탭이 생겼다. 반대로 `cloaked: 2`(다른 가상 데스크톱)는 트리가 `buttons=3`·`tabs=0`으로 접혀 `AddButton`을 찾지 못했다.
+- **포커스 탈취 주의:** 마우스 커서는 `0px` 이동했지만 `AddButton.Invoke()` 호출 자체가 메모장으로 포그라운드를 가져갔다. 최소화 상태에서는 최상위 HWND `66378`이 아니라 다른 HWND `66382`가 포그라운드가 됐다.
+
+**초기 통제 실행(`--label` 함정) — 창 상태를 만들지 않은 라벨**
+
+처음 실행은 `--label occluded`/`minimized`/`cloaked` 이름표만 바꾸고 **창 상태를 실제로 바꾸지 않았다.** 세 번 모두 `minimized: False, cloaked: 0`(그냥 열린 메모장)으로 측정돼 `tabs 6→7→8→9`(`0.047~0.125s`, 커서 `0px`, 메모장이 처음부터 포그라운드가 아니었던 실행은 포그라운드 탈취)만 남았다. 이 통제 실행으로 확인된 것은 `AutomationId='AddButton'`·`Name='새 탭 추가'`와 포커스 탈취뿐이다.
+
+**규칙: 로그 라벨은 창 상태를 만들지 않는다 — 측정 전에 `IsIconic()`과 `DWMWA_CLOAKED`를 기록하고 기대 상태인지 assert한다.**
+
+**파이프라인 적용 순서**
+
+1. 대상 HWND의 `DWMWA_CLOAKED == 0`인지 먼저 확인한다(`cloaked != 0`이면 UIA 단계를 건너뛴다).
+2. UIA에서 목표 컨트롤의 `InvokePattern`을 찾으면 `Invoke()`를 우선한다 — `0.047s`, LLM 토큰 0, 가려짐·최소화에서 동작한다.
+3. UIA가 컨트롤을 노출하지 못할 때만 VLM 스크린샷/클릭(§2~§5)으로 폴백한다.
+
 <a id="sources"></a>
-## 7. 공식 문서
+## 8. 공식 문서
 
 - OpenRouter Free Models Router(`openrouter/free`·응답 `model`): <https://openrouter.ai/docs/guides/routing/routers/free-router>
 - OpenRouter Reasoning Tokens(`max_tokens`가 reasoning과 가시 출력을 합산, `finish_reason=length` 시 빈 `content`): <https://openrouter.ai/docs/guides/best-practices/reasoning-tokens>
@@ -229,12 +259,18 @@ python3 -B run.py --vendor openrouter --policy policy-particle.json --task-id be
 - NVIDIA NIM Nemotron 3.5 Super VL API Reference(`nvidia/nemotron-3.5-super-vl-120b-a12b`, Base URL `https://integrate.api.nvidia.com/v1`): <https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/apireference>
 - Win32 `GetSystemMetrics`(`SM_XVIRTUALSCREEN`·`SM_YVIRTUALSCREEN`): <https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsystemmetrics>
 - Win32 `DWMWA_CLOAKED`(DWM cloaked 창 제외): <https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute>
+- UIA Invoke 컨트롤 패턴(`Invoke()`는 즉시 반환해야 하며, 호출 뒤 결과는 별도 재조회로 판정): <https://learn.microsoft.com/en-us/dotnet/framework/ui-automation/implementing-the-ui-automation-invoke-control-pattern>
+- Microsoft `winapp` CLI UI Automation(`TreeScope.Descendants` 탐색·`invoke` 흐름): <https://learn.microsoft.com/en-us/windows/apps/dev-tools/winapp-cli/ui-automation>
 - 이 저장소의 관련 플레이북: [gemini-free-router](../gemini-free-router/README.md) · [openrouter-reviewer](../openrouter-reviewer/README.md)
 
 <a id="unverified"></a>
-## 8. 확인 안 함 · 한계
+## 9. 확인 안 함 · 한계
 
-- **정답 픽셀·의미적 정확도(사람의 스크린샷 대조, UIA 검증):** 확인하지 않았다. `diff=True`는 대상 창 안의 일부 픽셀이 바뀌었다는 것만 증명한다. 의도한 `+` 버튼을 눌렀는지는 별개이며, 예를 들어 `particle`의 step 0은 `Δrx=-0.13`으로 다른 탭/영역을 눌렀을 가능성이 남는다. 측정한 것은 `diff=True`와 모델 간 상대 좌표 차이(`5px`·`13px`, `Δrx`/`Δry`)뿐이다.
+- **정답 픽셀·의미적 정확도(사람의 스크린샷 대조, VLM 좌표의 UIA 검증):** 확인하지 않았다. `diff=True`는 대상 창 안의 일부 픽셀이 바뀌었다는 것만 증명한다. 의도한 `+` 버튼을 눌렀는지는 별개이며, 예를 들어 `particle`의 step 0은 `Δrx=-0.13`으로 다른 탭/영역을 눌렀을 가능성이 남는다. 측정한 것은 `diff=True`와 모델 간 상대 좌표 차이(`5px`·`13px`, `Δrx`/`Δry`)뿐이다. UIA `InvokePattern` 자체의 3조건 실측은 [§7](#uia)에서 별도로 했다.
+- **`Invoke()` 뒤 포그라운드 복구:** `SetForegroundWindow(fg_before)`로 원래 포그라운드 창을 되돌리는 동작은 확인하지 않았다(실측 스크립트는 `SetForegroundWindow`를 호출하지 않았다).
+- **`cloaked=2`에 남은 버튼 3개의 정체·클래스와 HWND `66382`의 정체·클래스:** 확인하지 않았다. 관찰한 것은 개수(`buttons=3`, `tabs_before=0`)와 포그라운드 HWND 값이 `66378`이 아니라 `66382`였다는 점뿐이다.
+- **다른 Windows 11 빌드·영어 로케일의 `AutomationId`:** 확인하지 않았다. 실측은 한국어 Windows 11 메모장의 `AddButton`·`새 탭 추가` 1건이다.
+- **메모장 외 앱(WinUI 3·Electron·브라우저):** 확인하지 않았다. UIA `InvokePattern` 동작은 메모장 1개 앱에서만 측정했다.
 - **`gemini-3.5-flash-lite`의 정확한 `reasoning_tokens`:** 응답 필드에 오지 않아 확인하지 못했다(`?`).
 - **실 Windows에서 `policy.json` 2회차 `llm_calls=0`:** 확인하지 않았다. 오프라인 `--demo`에서만 확인했다.
 - **NVIDIA NIM 일일 한도·데이터 정책:** 확인하지 않았다. `503`은 이미지 안전 심사 게이트 장애로 관찰됐고, 한도·보존 정책은 공식 문서로 확정하지 않았다.
