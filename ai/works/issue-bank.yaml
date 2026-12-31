@@ -1,10 +1,10 @@
 id: issue-bank
 title: "면접 질문 은행"
-type: problem-solving
-fields:
-  - "learning"
-  - "career"
-  - "education"
+form: guide
+domain: [career, education]
+problem: [organize, verify]
+context: [job-search, solo]
+unverified: [period]
 summary: "면접 질문과 피드백을 평가 기준에 반영하는 절차를 정리했다."
 related:
   - fde-interview-game

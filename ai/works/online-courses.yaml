@@ -8,9 +8,11 @@ aliases:
   - "패스트캠퍼스 Java/Spring 웹 개발"
   - "fastcampus-sql"
   - "패스트캠퍼스 SQL 데이터 분석"
-type: problem-solving
-fields:
-  - "learning"
+form: study
+domain: [backend, data]
+tech: [java, spring, sql]
+problem: [learn]
+context: [bootcamp, solo]
 period:
   start: "2023-05"
   end: "2023-06"

@@ -3,11 +3,10 @@ title: "스냅샷 에세이"
 aliases:
   - "snapshot essay"
   - "해시 고정 스냅샷 에세이"
-type: problem-solving
-fields:
-  - "publishing"
-  - "writing"
-  - "essays"
+form: publication
+domain: [publishing]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

@@ -2,11 +2,11 @@ id: relational-algebra-quiz
 title: "관계대수 퀴즈 생성기"
 aliases:
   - "Relational Algebra Quiz Generator"
-type: software
-fields:
-  - "web"
-  - "database"
-  - "education"
+form: service
+domain: [education, data, web]
+problem: [learn, automate]
+context: [personal, solo]
+unverified: [period]
 summary: "조인·디비전 연산 등을 포함한 관계대수 문제와 오답 선지를 자동 생성하는 대화형 웹 도구를 만들었다."
 related:
   - db-design-course

@@ -3,9 +3,11 @@ title: "한국사능력검정시험 준비"
 aliases:
   - "한능검"
   - "채점 자동화"
-type: problem-solving
-fields:
-  - "learning"
+form: study
+domain: [education]
+tech: [excel]
+problem: [learn, automate]
+context: [personal, solo]
 period:
   start: "2026-05"
   end: "2026-06"

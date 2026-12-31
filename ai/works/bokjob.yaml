@@ -2,9 +2,13 @@ id: bokjob
 title: "BokJob 팀 프로젝트"
 aliases:
   - "KDT-BokJob"
-type: software
-fields:
-  - "web"
+form: service
+domain: [career, web, backend]
+tech: [spring, flask, python, mysql, docker]
+problem: [connect, automate]
+context: [contest, team]
+role: "기획 총괄, 추천과 인성 검사를 맡은 Flask 서버"
+award: "제5회 K-디지털 트레이닝 해커톤 장려상"
 period:
   start: "2023-10"
   end: "2023-11"

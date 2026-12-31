@@ -3,9 +3,12 @@ title: "조각 코드 모음"
 aliases:
   - "gist"
   - "ERDCloud"
-type: software
-fields:
-  - "learning"
+form: tool
+domain: [devtools]
+tech: [python, javascript, rust]
+problem: [organize, automate]
+context: [personal, solo]
+unverified: [period]
 summary: "따로 저장소를 만들지 않은 짧은 스크립트와 설정이다."
 related:
   - fp-practice-js

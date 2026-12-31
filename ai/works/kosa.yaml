@@ -4,11 +4,9 @@ aliases:
   - "KOSA 청년미래플러스"
   - "KOSA Activity"
   - "kosa-2026"
-type: problem-solving
-fields:
-  - "learning"
-  - "career"
-  - "activity"
+form: record
+domain: [career]
+context: [job-search, bootcamp, solo]
 period:
   start: "2026-10"
 summary: "KOSA 청년미래플러스에서 세 차례 멘토링을 받으며 FDE 직무를 조사하고 이력서와 포트폴리오, 면접을 준비했다."

@@ -4,11 +4,11 @@ aliases:
   - "Canvas 컨셉 이미지"
   - "wireframe"
   - "포트폴리오 best practice"
-type: problem-solving
-fields:
-  - "publishing"
-  - "portfolio"
-  - "design"
+form: study
+domain: [career, design]
+problem: [organize]
+context: [job-search, solo]
+unverified: [period]
 summary: "Canvas와 개인 사이트의 포트폴리오 사례를 조사하고 시각 참고 중심에서 근거와 독자의 이해 중심으로 방향을 조정했다."
 related:
   - report-publishing

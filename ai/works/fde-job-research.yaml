@@ -1,8 +1,9 @@
 id: fde-job-research
 title: "FDE 채용 공고와 직무 조사"
-type: problem-solving
-fields:
-  - "learning"
+form: study
+domain: [career]
+problem: [organize]
+context: [job-search, solo]
 period:
   start: "2026-10"
   end: "2026-11"

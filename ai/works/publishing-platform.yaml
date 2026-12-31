@@ -6,9 +6,11 @@ aliases:
   - "블로그 플랫폼"
   - "Engine"
   - "Knowledge"
-type: software
-fields:
-  - "publishing"
+form: service
+domain: [publishing, web]
+tech: [astro, typescript, llm, github-actions]
+problem: [automate, organize]
+context: [personal, solo]
 period:
   start: "2026-10"
   end: "2026-10"

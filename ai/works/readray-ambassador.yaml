@@ -2,9 +2,11 @@ id: readray-ambassador
 title: "Readray 앰배서더"
 aliases:
   - "Readray Ambassador"
-type: problem-solving
-fields:
-  - "learning"
+form: publication
+domain: [publishing]
+tech: [mcp]
+problem: [connect]
+context: [personal, solo]
 period:
   start: "2026-09"
   end: "2026-12"

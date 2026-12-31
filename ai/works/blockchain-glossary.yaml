@@ -4,10 +4,12 @@ aliases:
   - "Blog-chain"
   - "블로그체인"
   - "blogc"
-type: software
-fields:
-  - "web3"
-  - "publishing"
+form: service
+domain: [web3, publishing]
+tech: [obsidian, github-actions]
+problem: [organize]
+context: [bootcamp, team]
+unverified: [role]
 period:
   start: "2024-07"
   end: "2024-09"

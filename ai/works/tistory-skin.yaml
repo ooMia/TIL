@@ -1,9 +1,10 @@
 id: tistory-skin
 title: "티스토리 스킨 고치기"
-type: software
-fields:
-  - "publishing"
-  - "web"
+form: fix
+domain: [publishing, web]
+problem: [diagnose]
+context: [personal, solo]
+unverified: [period]
 summary: "공개된 티스토리 스킨의 문법을 분석하고, 직접 빌드해 올리는 과정에서 난 오류를 추적했다."
 related:
   - publishing-platform

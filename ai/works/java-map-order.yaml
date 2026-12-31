@@ -5,9 +5,11 @@ aliases:
   - "동등성"
   - "Pattern"
   - "ParameterizedTest"
-type: problem-solving
-fields:
-  - "java"
+form: fix
+domain: [programming]
+tech: [java, junit]
+problem: [diagnose, learn]
+context: [personal, solo]
 period:
   start: "2025-12"
   end: "2025-12"

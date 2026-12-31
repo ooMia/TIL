@@ -3,11 +3,11 @@ title: "FDE 프로필 생성 PoC"
 aliases:
   - "프로필 하나로 만드는 이력서와 발표"
   - "FDE Portfolio"
-type: software
-fields:
-  - "publishing"
-  - "portfolio"
-  - "web"
+form: tool
+domain: [career, publishing]
+tech: [typescript]
+problem: [automate, verify]
+context: [job-search, solo]
 period:
   start: "2026-11"
   end: "2026-11"

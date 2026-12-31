@@ -5,10 +5,11 @@ aliases:
   - "프로그래밍 연습 문제"
   - "언어별 연습 코드"
   - "source set for practice"
-type: software
-fields:
-  - "learning"
-  - "programming"
+form: study
+domain: [programming]
+tech: [java, javascript, python, sql, c]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2023-06"
   end: "2023-08"

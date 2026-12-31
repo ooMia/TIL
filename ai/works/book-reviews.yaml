@@ -6,9 +6,10 @@ aliases:
   - "핸즈온 머신러닝"
   - "피지컬 AI"
   - "Binary Hacks"
-type: problem-solving
-fields:
-  - "learning"
+form: publication
+domain: [programming]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2024-04"
 summary: "책을 읽고 직접 해 본 실습과 함께 남긴 서평 모음이다."

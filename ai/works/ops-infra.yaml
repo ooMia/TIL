@@ -1,10 +1,10 @@
 id: ops-infra
 title: "운영 인프라 자동화"
-type: software
-fields:
-  - "infra"
-  - "devops"
-  - "iac"
+form: environment
+domain: [infra]
+tech: [docker, nushell]
+problem: [organize, automate]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

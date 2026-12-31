@@ -4,11 +4,10 @@ aliases:
   - "Bing Rewards"
   - "자동 출석"
   - "P2"
-type: software
-fields:
-  - "agents"
-  - "automation"
-  - "rewards"
+form: tool
+domain: [daily, agents]
+problem: [automate]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

@@ -1,8 +1,11 @@
 id: local-image-registry
 title: "PC마다 다시 받지 않는 이미지 보관소"
-type: problem-solving
-fields:
-  - "infra"
+form: environment
+domain: [infra]
+tech: [docker]
+problem: [organize]
+context: [personal, solo]
+unverified: [period]
 summary: "컨테이너 이미지를 PC마다 새로 받지 않도록 외장 드라이브에 두고 다시 쓰는 방법을 실험했다."
 related:
   - home-network

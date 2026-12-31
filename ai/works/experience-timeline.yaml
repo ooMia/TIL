@@ -2,9 +2,11 @@ id: experience-timeline
 title: "경험 타임라인"
 aliases:
   - "타임라인 페이지"
-type: software
-fields:
-  - "publishing"
+form: tool
+domain: [knowledge, publishing]
+tech: [typescript]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

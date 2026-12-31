@@ -1,0 +1,31 @@
+name: works-check
+
+# PR 에 커밋을 더했을 때 작업 기록의 형식만 검사한다. 전체 테스트는 til-verify 가 PR 을 열 때와 병합할 때 돌린다.
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - ai/works/**
+      - ai/works-views/**
+      - ai/scripts/works.py
+      - ai/scripts/works_axes.py
+      - ai/scripts/check-works.sh
+      - .github/workflows/works-check.yaml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: works-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: ai
+          persist-credentials: false
+      - run: bash ai/scripts/check-works.sh

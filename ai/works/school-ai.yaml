@@ -2,10 +2,10 @@ id: school-ai
 title: "인공지능 과목"
 aliases:
   - "Artificial_Intelligence"
-type: problem-solving
-fields:
-  - "learning"
-  - "coursework"
+form: study
+domain: [ml]
+problem: [learn]
+context: [class, solo]
 period:
   start: "2022-08"
   end: "2022-08"

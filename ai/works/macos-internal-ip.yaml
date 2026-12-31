@@ -2,9 +2,11 @@ id: macos-internal-ip
 title: "macOS에서 내부 IP 확인하기"
 aliases:
   - "[MacOS/zsh] get internal ip from console"
-type: problem-solving
-fields:
-  - "infra"
+form: guide
+domain: [infra]
+tech: [shell]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2023-06"
   end: "2023-06"

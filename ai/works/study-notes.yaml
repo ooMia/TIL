@@ -7,9 +7,12 @@ aliases:
   - "MSSQL"
   - "정보처리기사 공부"
   - "IntelliJ"
-type: problem-solving
-fields:
-  - "learning"
+form: publication
+domain: [programming]
+tech: [java, javascript]
+problem: [learn, organize]
+context: [personal, solo]
+unverified: [period]
 summary: "작업 하나로 묶지 않은 공부 글과 문제 해결 글을 블로그별로 모아 둔 곳이다."
 related:
   - local-mcp

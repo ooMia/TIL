@@ -3,11 +3,10 @@ title: "기술 글 작성 및 검증 계약"
 aliases:
   - "technical-writing"
   - "글 카드·근거 등급"
-type: problem-solving
-fields:
-  - "publishing"
-  - "writing"
-  - "agents"
+form: guide
+domain: [publishing, agents]
+problem: [organize, verify]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

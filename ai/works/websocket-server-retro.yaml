@@ -6,14 +6,12 @@ aliases:
   - "웹소켓 통신 서버"
   - "websocket_rabbitmq"
   - "websocket_js"
-type: software
-fields:
-  - "web"
-  - "java"
-  - "spring"
-  - "rabbitmq"
-  - "publishing"
-  - "technical-writing"
+form: service
+domain: [backend, mobile]
+tech: [java, spring, rabbitmq]
+problem: [connect]
+context: [bootcamp, team]
+role: "웹소켓 서버의 기획부터 배포까지"
 period:
   start: "2024-01"
   end: "2024-01"

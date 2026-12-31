@@ -2,9 +2,10 @@ id: opencv-visual-studio
 title: "Windows에서 OpenCV 개발 환경 구성"
 aliases:
   - "Install OpenCV 4.6.0 & set properties on Visual Studio 2019 in Windows OS"
-type: problem-solving
-fields:
-  - "learning"
+form: guide
+domain: [devtools, ml]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2022-09"
   end: "2022-09"

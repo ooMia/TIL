@@ -1,8 +1,11 @@
 id: sheets-macro
 title: "행을 넣어도 수식이 남는 시트"
-type: problem-solving
-fields:
-  - "learning"
+form: fix
+domain: [daily]
+tech: [javascript]
+problem: [diagnose]
+context: [personal, solo]
+unverified: [period]
 summary: "Google Sheets에 행을 넣을 때 일부 수식이 빠지는 문제를 재현하고 복사 범위를 다시 정했다."
 records:
   - title: "Google Sheets 매크로 · 행 삽입 후 수식 복사 실패"

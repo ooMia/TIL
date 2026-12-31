@@ -5,15 +5,12 @@ aliases:
   - "응답을 기억해 두는 프록시 서버"
   - "캐싱 프록시 서버"
   - "2024년 SI 프로젝트"
-type: software
-fields:
-  - "web"
-  - "java"
-  - "spring"
-  - "redis"
-  - "mysql"
-  - "publishing"
-  - "technical-writing"
+form: service
+domain: [backend]
+tech: [java, spring, redis, mysql, docker]
+problem: [automate]
+context: [bootcamp, team]
+role: "캐시 서버의 초기 구조와 보관 시간 버전 관리 설계"
 period:
   start: "2024-01"
   end: "2024-01"

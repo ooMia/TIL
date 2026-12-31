@@ -7,12 +7,12 @@ aliases:
   - "데이터베이스 설계 과목"
   - "Database_Design"
   - "DB 설계 과제"
-type: software
-fields:
-  - "learning"
-  - "database"
-  - "mysql"
-  - "coursework"
+form: study
+domain: [data]
+tech: [mysql]
+problem: [organize, learn]
+context: [class, team]
+unverified: [role]
 period:
   start: "2022-09"
   end: "2022-11"

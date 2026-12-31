@@ -2,10 +2,9 @@ id: school-teaching-assistant
 title: "수업 조교 기록"
 aliases:
   - "TA"
-type: problem-solving
-fields:
-  - "learning"
-  - "coursework"
+form: record
+domain: [education]
+context: [class, solo]
 period:
   start: "2022-10"
   end: "2022-10"

@@ -2,10 +2,12 @@ id: member-management
 title: "이메일로 확인하는 회원 관리"
 aliases:
   - "웹프레임워크2 팀 프로젝트"
-type: software
-fields:
-  - "web"
-  - "learning"
+form: service
+domain: [web]
+tech: [nodejs, javascript]
+problem: [verify]
+context: [class, team]
+unverified: [role]
 period:
   start: "2022-02"
   end: "2022-06"

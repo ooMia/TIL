@@ -5,9 +5,12 @@ aliases:
   - "Inssider"
   - "Inssiders"
   - "밈 서비스"
-type: software
-fields:
-  - "web"
+form: service
+domain: [web, backend]
+tech: [java, spring, docker, github-actions]
+problem: [automate]
+context: [personal, team]
+unverified: [role]
 period:
   start: "2025-05"
   end: "2025-06"

@@ -1,10 +1,10 @@
 id: mcp-measure
 title: "MCP 성능 측정"
-type: problem-solving
-fields:
-  - "agents"
-  - "mcp"
-  - "performance"
+form: experiment
+domain: [agents]
+tech: [mcp, python]
+problem: [verify]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

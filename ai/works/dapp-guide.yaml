@@ -3,10 +3,11 @@ title: "DApp 만들기 안내서"
 aliases:
   - "hands-on-dapp"
   - "DApp 연재"
-type: problem-solving
-fields:
-  - "web3"
-  - "web"
+form: guide
+domain: [web3, web]
+tech: [solidity, foundry, nextjs]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2025-02"
   end: "2025-07"

@@ -4,9 +4,11 @@ aliases:
   - "fluent-react"
   - "전문가를 위한 리액트"
   - "Next.js 틀"
-type: problem-solving
-fields:
-  - "web"
+form: study
+domain: [web]
+tech: [react, nextjs, typescript, github-actions]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2025-02"
   end: "2025-03"

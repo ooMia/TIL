@@ -3,10 +3,11 @@ title: "빠진 훅 함수 탐지기"
 aliases:
   - "Slither 탐지기"
   - "slither-detector"
-type: software
-fields:
-  - "web3"
-  - "security"
+form: tool
+domain: [web3, security]
+tech: [python, solidity, static-analysis]
+problem: [detect]
+context: [bootcamp, solo]
 period:
   start: "2025-04"
 summary: "켜 둔 권한과 실제로 구현한 함수를 맞춰 보고, 구현이 빠진 훅을 알려 주는 Slither 탐지기를 만들었다."

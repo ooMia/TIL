@@ -6,9 +6,11 @@ aliases:
   - "포트폴리오"
   - "크리스마스 에디션"
   - "christmas-edition"
-type: problem-solving
-fields:
-  - "publishing"
+form: fix
+domain: [publishing]
+tech: [github-actions, astro]
+problem: [diagnose, verify]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

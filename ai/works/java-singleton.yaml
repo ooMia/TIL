@@ -2,9 +2,11 @@ id: java-singleton
 title: "동기화를 적용한 싱글턴"
 aliases:
   - "[Java] Singleton Pattern using synchronized"
-type: problem-solving
-fields:
-  - "java"
+form: study
+domain: [programming]
+tech: [java]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2023-07"
   end: "2023-07"

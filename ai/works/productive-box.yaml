@@ -1,9 +1,11 @@
 id: productive-box
 title: "productive-box"
-type: software
-fields:
-  - "infra"
-  - "developer-tools"
+form: tool
+domain: [devtools]
+tech: [github-actions]
+problem: [automate]
+context: [personal, solo]
+unverified: [period]
 summary: "GitHub 프로필에 활동을 표시하는 워크플로를 구성했으며 이전 저장소는 열 수 없다."
 related:
   - public-profiles

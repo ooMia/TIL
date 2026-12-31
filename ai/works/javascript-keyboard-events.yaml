@@ -2,10 +2,11 @@ id: javascript-keyboard-events
 title: "키보드 입력 이벤트 처리"
 aliases:
   - "[JavaScript] 키보드 입력에 따른 event 처리"
-type: problem-solving
-fields:
-  - "publishing"
-  - "technical-writing"
+form: study
+domain: [web]
+tech: [javascript]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2023-07"
   end: "2023-07"

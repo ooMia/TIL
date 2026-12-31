@@ -1,8 +1,10 @@
 id: docker-windows-config
 title: "Windows Docker 설정"
-type: problem-solving
-fields:
-  - "infra"
+form: guide
+domain: [infra, devtools]
+tech: [docker]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

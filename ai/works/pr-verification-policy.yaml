@@ -4,11 +4,11 @@ aliases:
   - "Red–Green"
   - "mutation testing"
   - "contracts"
-type: problem-solving
-fields:
-  - "agents"
-  - "testing"
-  - "ci"
+form: guide
+domain: [agents, devtools]
+tech: [github-actions]
+problem: [verify]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

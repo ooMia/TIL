@@ -2,10 +2,10 @@ id: school-virtual-reality
 title: "가상현실 과목"
 aliases:
   - "Virtual_Reality"
-type: problem-solving
-fields:
-  - "learning"
-  - "coursework"
+form: study
+domain: [programming]
+problem: [learn]
+context: [class, solo]
 period:
   start: "2022-08"
   end: "2022-10"

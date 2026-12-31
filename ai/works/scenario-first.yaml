@@ -4,9 +4,11 @@ aliases:
   - "우테코 기출"
   - "java-woowa-practice"
   - "TDD 흐름"
-type: problem-solving
-fields:
-  - "java"
+form: study
+domain: [programming]
+tech: [java, junit]
+problem: [learn]
+context: [bootcamp, solo]
 period:
   start: "2025-08"
   end: "2025-12"

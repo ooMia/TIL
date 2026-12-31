@@ -1,10 +1,10 @@
 id: gateway-cutover
 title: "게이트웨이 터널 전환"
-type: software
-fields:
-  - "infra"
-  - "devops"
-  - "networking"
+form: tool
+domain: [infra]
+tech: [nushell, cloudflare]
+problem: [verify, automate]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

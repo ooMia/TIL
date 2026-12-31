@@ -2,9 +2,11 @@ id: blog-submodules
 title: "하위 저장소로 나눈 이전 블로그"
 aliases:
   - "이전 블로그 저장소"
-type: software
-fields:
-  - "publishing"
+form: experiment
+domain: [publishing, web]
+tech: [github-actions, astro]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2025-09"
   end: "2026-09"

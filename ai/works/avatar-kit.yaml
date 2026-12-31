@@ -5,9 +5,11 @@ aliases:
   - "립싱크"
   - "가상 아바타"
   - "Control Core"
-type: software
-fields:
-  - "voice"
+form: tool
+domain: [voice]
+tech: [typescript]
+problem: [verify]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

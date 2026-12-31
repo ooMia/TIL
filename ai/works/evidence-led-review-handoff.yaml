@@ -1,8 +1,9 @@
 id: evidence-led-review-handoff
 title: "리뷰 인계 절차"
-type: problem-solving
-fields:
-  - "agents"
+form: guide
+domain: [agents]
+problem: [verify, organize]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

@@ -2,9 +2,10 @@ id: modulo-operation
 title: "나머지 연산 학습"
 aliases:
   - "[Khan Academy] Modulo Operation"
-type: problem-solving
-fields:
-  - "learning"
+form: study
+domain: [programming]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2023-07"
   end: "2023-07"

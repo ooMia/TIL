@@ -2,10 +2,12 @@ id: llm-test-generator
 title: "LLM 테스트 코드 생성기"
 aliases:
   - "테스트 생성기"
-type: software
-fields:
-  - "agents"
-  - "llm"
+form: tool
+domain: [agents, devtools]
+tech: [llm]
+problem: [automate]
+context: [personal, solo]
+unverified: [period]
 summary: "LLM 테스트 코드 생성기 작업이 기록 색인에 언급되어 있으나 원본 위치는 확인되지 않았다."
 records:
   - title: "원본을 찾지 못한 작업 목록"

@@ -3,11 +3,11 @@ title: "Python 프로젝트 템플릿"
 aliases:
   - "py-template"
   - "Python 프로젝트 시작 틀"
-type: software
-fields:
-  - "learning"
-  - "python"
-  - "developer-tools"
+form: tool
+domain: [devtools]
+tech: [python]
+problem: [automate]
+context: [personal, solo]
 period:
   start: "2026-10"
   end: "2026-10"

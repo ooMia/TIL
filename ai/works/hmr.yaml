@@ -1,10 +1,10 @@
 id: hmr
 title: "MCP 도구 교체 실험"
-type: problem-solving
-fields:
-  - "agents"
-  - "mcp"
-  - "performance"
+form: experiment
+domain: [agents]
+tech: [mcp, python]
+problem: [verify]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

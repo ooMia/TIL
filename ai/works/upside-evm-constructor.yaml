@@ -1,9 +1,9 @@
 id: upside-evm-constructor
 title: "EVM Constructor Analysis"
-type: problem-solving
-fields:
-  - "web3"
-  - "coursework"
+form: study
+domain: [web3]
+problem: [learn]
+context: [bootcamp, solo]
 period:
   start: "2024-07"
   end: "2024-10"

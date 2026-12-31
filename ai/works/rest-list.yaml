@@ -1,9 +1,11 @@
 id: rest-list
 title: "GitHub REST 목록 병합 도구"
-type: software
-fields:
-  - "infra"
-  - "automation"
+form: tool
+domain: [devtools]
+tech: [shell]
+problem: [automate]
+context: [personal, solo]
+unverified: [period]
 summary: "GitHub API의 여러 페이지에 나뉜 결과를 한 배열로 합치는 셸 도구를 만들었다."
 related:
   - til-rules

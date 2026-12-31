@@ -3,19 +3,26 @@
 
 사용: python3 ai/scripts/works.py check [폴더]
       python3 ai/scripts/works.py build [폴더] [--public-only] [--out <파일>]
-      python3 ai/scripts/works.py query [폴더] [--public] [--field <값>] [--type <값>] [--kind <값>]
-                                        [--highlight] [--search <글>] [--stats] [--format table|json|md]
+      python3 ai/scripts/works.py view [폴더] --by <축> [--where <축>=<값>[,<값>]]... [--once] [--public]
+                                       [--name <저장한 묶음>] [--format table|json|md]
+      python3 ai/scripts/works.py query [폴더] [--public] [--where <축>=<값>]... [--field <값>] [--type <값>]
+                                        [--kind <값>] [--highlight] [--search <글>] [--stats]
+                                        [--format table|json|md]
       python3 ai/scripts/works.py sync-visibility [폴더] [--from <gh 출력 파일>] [--owner ooMia]
       폴더의 기본값은 ai/works 다.
 종료 코드: 0 통과(경고가 있어도 0), 1 위반 있음, 2 사용법이 틀림, 3 파일·명령을 읽거나 쓰지 못함.
 
+- 분류 축은 form, domain, tech, problem, context 다섯이고 쓸 수 있는 값은 ai/works/_axes.json 에 있다.
+  읽기와 검사와 묶기는 works_axes.py 가 한다. 목록에 없는 값과, 비웠는데 unverified 에 적지 않은 것은 위반이다.
+- view: 작업을 고른 축의 값마다 묶어 보여 준다. 값이 여럿인 작업은 그 값마다 나오고, --once 면 첫 값에만 나온다.
+  자주 쓰는 묶음은 ai/works-views/<id>.yaml 에 저장하고, 목록 파일도 같은 정의로 만든다.
 - check: 파일 하나만 보고 알 수 있는 잘못과 겹치는 제목(위반), 함께 고쳐야 풀리는 것(경고)을 본다.
-  상위 폴더의 RECORDS.md, records/<분야>.md 이 작업 파일에서 만든 것과 같은지도 본다. 로컬 색인이 있으면 그것도 본다.
-- build: 검사를 통과하면 RECORDS.md(요약과 분야별 안내), records/<분야>.md(분야별 전체 목록),
-  works.index.json(query 용 정규화 JSON, gitignore 한 로컬 캐시)을 다시 만든다. --public-only 는
+  상위 폴더의 RECORDS.md, records/ 의 목록이 작업 파일에서 만든 것과 같은지도 본다. 로컬 색인이 있으면 그것도 본다.
+- build: 검사를 통과하면 RECORDS.md(요약과 묶음별 안내), records/<분야>.md(분야별 전체 목록),
+  records/by-<묶음>.md(나머지 묶음의 짧은 목록), works.index.json(query 용 정규화 JSON, gitignore 한 로컬 캐시)을 다시 만든다. --public-only 는
   공개 링크만 남긴 목록을 --out(기본: RECORDS.md 옆 RECORDS.public.md)에 쓴다.
 - query: works.index.json 이 작업 파일보다 새것이면 그것을, 아니면 작업 파일을 직접 읽어 조건으로 찾는다.
-  색인은 gitignore 한 로컬 캐시라 없어도 된다(작업 파일 194개를 읽는 데 0.1초 안쪽).
+  색인은 gitignore 한 로컬 캐시라 없어도 된다(작업 파일 200여 개를 읽는 데 0.3초 안쪽).
 - sync-visibility: `gh repo list <owner> --limit 200 --json name,isPrivate` 로 비공개 저장소 이름을
   받아 gitignore 한 로컬 캐시 ai/works/.private-repos.local.json 에 적는다. 공개 저장소에는 적지 않는다.
 - 비공개 판정: record.private == True, 또는 주소가 _visibility.json 의 private_url_patterns(없으면
@@ -35,20 +42,23 @@ import subprocess
 import sys
 from urllib.parse import parse_qsl, unquote, urlsplit
 
-TYPES = {"software": "소프트웨어", "problem-solving": "문제 해결"}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import works_axes as axes_lib  # noqa: E402
+from works_axes import AXES, AxisError  # noqa: E402
+
+# 예전 질의의 --type 값. 형태로 바꿔 찾는다.
+OLD_TYPES = {"software": ("service", "tool", "environment"),
+             "problem-solving": ("experiment", "guide", "study", "publication", "fix", "record")}
 KINDS = {"code": "코드", "article": "글", "decision": "결정", "experiment": "실험·측정",
          "document": "문서", "note": "메모·대화"}
-# 목록에서 묶음 제목으로 보여 줄 말. 여기에 없는 값도 쓸 수 있고, 그때는 값을 그대로 보여 준다.
-FIELDS = {"agents": "AI 에이전트", "infra": "인프라", "security": "보안", "publishing": "글과 발행", "voice": "음성과 아바타",
-          "web3": "Web3", "java": "Java", "web": "웹", "mobile": "모바일", "learning": "학습", "unsorted": "미분류"}
-REQUIRED = ("id", "title", "type", "fields", "summary", "records")
-OPTIONAL = ("aliases", "period", "related", "highlight")
+REQUIRED = ("id", "title", "summary", "records")
+OPTIONAL = ("aliases", *AXES, "role", "award", "unverified", "period", "related", "highlight")
 RECORD = ("title", "kind", "url", "private", "checked")
 VISIBILITY_FILE = "_visibility.json"
 LOCAL_REPOS_FILE = ".private-repos.local.json"
 INDEX_FILE = "works.index.json"
 # 이 폴더에서 작업 파일이 아닌 것으로 아는 파일. 점(.)으로 시작하는 파일은 로컬 전용이라 거른다.
-OTHER_FILES = ("README.md", VISIBILITY_FILE, INDEX_FILE)
+OTHER_FILES = ("README.md", VISIBILITY_FILE, INDEX_FILE, axes_lib.AXES_FILE)
 # _visibility.json 이 없을 때 쓰는 비공개 URL 규칙. 공개 링크로 내보내면 안 되는 주소들이다.
 DEFAULT_PRIVATE_PATTERNS = (
     r"^https?://chatgpt\.com/c/",
@@ -71,7 +81,7 @@ LEAKS = (
 )
 
 
-class Invalid(Exception):
+class Invalid(ValueError):
     pass
 
 
@@ -301,13 +311,13 @@ def check_url(url, root):
                     yield f"토큰이나 서명이 든 주소다: {name}="
 
 
-def check_work(name, work, root, patterns=()):
+def check_work(name, work, root, patterns=(), axes=None):
     """파일 하나만 보고 알 수 있는 위반을 차례로 준다."""
     for field in REQUIRED:
         if work.get(field) in (None, "", [], {}):
             yield f"필수 필드가 없거나 비었다: {field}"
     for field in work:
-        if field not in REQUIRED + OPTIONAL:
+        if field not in REQUIRED + OPTIONAL + ("type", "fields"):
             yield f"모르는 필드다: {field}"
     if work.get("id") != name:
         yield f"id 는 파일 이름과 같아야 한다: {work.get('id')}"
@@ -316,11 +326,11 @@ def check_work(name, work, root, patterns=()):
     for field in ("title", "summary"):
         if work.get(field) and not isinstance(work[field], str):
             yield f"{field} 는 문자열이다"
-    if work.get("type") and work["type"] not in TYPES:
-        yield f"type 은 {', '.join(TYPES)} 가운데 하나다"
+    if axes:
+        yield from axes_lib.check(work, axes)
     if "highlight" in work and not isinstance(work["highlight"], bool):
         yield "highlight 는 true 나 false 다"
-    for field in ("fields", "aliases", "related"):
+    for field in ("aliases", "related"):
         if work.get(field) and not texts(work[field]):
             yield f"{field} 는 문자열 목록이다"
     period = work.get("period") or {}
@@ -391,10 +401,17 @@ def across(works):
 
 
 def inspect(folder, root):
-    """(works, errors, warnings, patterns, local) — 파일을 읽어 검사한다."""
+    """(works, errors, warnings, patterns, local, axes, views) — 파일을 읽어 검사한다."""
     patterns, vis_errors = load_visibility(folder)
     errors = list(vis_errors)
     warnings = []
+    axes, views = None, {}
+    try:
+        axes = axes_lib.load_axes(folder)
+        views, view_errors = axes_lib.load_views(folder, axes, parse)
+        errors += view_errors
+    except AxisError as error:
+        errors.append((axes_lib.AXES_FILE, str(error)))
     works = {}
     files = sorted(os.listdir(folder))
     for file in files:
@@ -411,7 +428,7 @@ def inspect(folder, root):
         except Invalid as error:
             errors.append((file, str(error)))
             continue
-        found = list(dict.fromkeys(check_work(name, work, root, patterns)))
+        found = list(dict.fromkeys(check_work(name, work, root, patterns, axes)))
         errors += [(file, message) for message in found]
         if not found:
             works[name] = work
@@ -429,7 +446,7 @@ def inspect(folder, root):
             if record.get("private") is False and is_private_record(record, (), local):
                 warnings.append((name + ".yaml",
                                  f"로컬 캐시의 비공개 저장소 주소인데 private: false 다: {record.get('url')}"))
-    return works, errors, warnings, patterns, local
+    return works, errors, warnings, patterns, local, axes, views
 
 
 # --- 목록 만들기 ---
@@ -454,28 +471,9 @@ def record_marks(record, private):
     return f" ({', '.join(marks)})" if marks else ""
 
 
-def field(value):
-    return FIELDS.get(key(value), value)
-
-
-def group_fields(works):
-    """[(파일 이름에 쓸 slug, 보여 줄 분야 이름, [작업 id])] — 분야 이름 순."""
-    buckets = {}
-    for name in sorted(works):
-        raw = works[name]["fields"][0]
-        buckets.setdefault(key(raw), [field(raw), []])[1].append(name)
-    used, groups = set(), []
-    for rawkey in sorted(buckets):
-        label, names = buckets[rawkey]
-        slug = re.sub(r"[^a-z0-9]+", "-", rawkey).strip("-") or "field"
-        candidate, number = slug, 2
-        while candidate in used:
-            candidate = f"{slug}-{number}"
-            number += 1
-        used.add(candidate)
-        groups.append((candidate, label, names))
-    groups.sort(key=lambda item: (item[1], item[0]))
-    return groups
+def labels(axes, work, *names):
+    """고른 축의 값을 보여 줄 이름으로 이은 목록."""
+    return [axes_lib.label(axes, axis, value) for axis in names for value in axes_lib.values(work, axis)]
 
 
 def summarize(works, names, patterns, local=()):
@@ -490,11 +488,17 @@ def summarize(works, names, patterns, local=()):
     return len(names), total, total - private, private
 
 
-def row(name, work, records, base, works, patterns):
+def when(work):
     period = work.get("period") or {}
     start, end = period.get("start"), period.get("end")
-    when = f"{start}–{end}" if start and end and start != end else start or end
-    about = ", ".join(filter(None, [TYPES[work["type"]], when, *(cell(field(each)) for each in work["fields"][1:])]))
+    return f"{start}–{end}" if start and end and start != end else start or end
+
+
+def row(name, work, records, base, works, patterns, axes):
+    about = ", ".join(filter(None, [*labels(axes, work, "form"), when(work),
+                                    *labels(axes, work, "domain", "tech", "problem", "context")]))
+    facts = "".join(f"<br>{what}: {cell(work[field])}" for field, what in (("role", "맡은 부분"), ("award", "수상"))
+                    if work.get(field))
     parts = []
     for kind, label in KINDS.items():
         links = [link(record, base, is_private_record(record, patterns)) for record in records if record["kind"] == kind]
@@ -504,19 +508,45 @@ def row(name, work, records, base, works, patterns):
     if related:
         parts.append("관련 작업: " + " · ".join(related))
     return (f"| **{cell(work['title'])}**<br>[{name}]({base}works/{name}.yaml) | "
-            f"{cell(', '.join(work.get('aliases') or []))} | {cell(work['summary'])}<br>({about}) | "
+            f"{cell(', '.join(work.get('aliases') or []))} | {cell(work['summary'])}{facts}<br>({cell(about)}) | "
             f"{'<br>'.join(parts)} |")
 
 
-def render_records(works, patterns):
-    """RECORDS.md — 요약, 분야별 분포, 대표 작업, 분야별 파일 안내만 두는 슬림한 첫 화면."""
-    groups = group_fields(works)
+def view_note(view, axes):
+    """묶음의 조건을 한 문장으로 쓴다."""
+    parts = [f"{axes[view['by']]['label']}(`{view['by']}`)마다 묶었다."]
+    if view["where"]:
+        parts.append("고른 조건: " + ", ".join(f"`{each}`" for each in view["where"]) + ".")
+    parts.append("값이 여럿인 작업은 첫 값에만 나온다." if view["once"] else "값이 여럿인 작업은 그 값마다 나온다.")
+    return " ".join(parts)
+
+
+def view_table(works, groups, patterns, link_of):
+    """묶음마다 작업과 기록의 수를 세는 표. 끝줄은 자리의 합과 겹치지 않게 센 작업 수다."""
+    out = ["| 묶음 | 작업 | 기록 | 공개 | 비공개 | 바로 가기 |", "| --- | ---: | ---: | ---: | ---: | --- |"]
+    for value, label, names in groups:
+        w, r, p, q = summarize(works, names, patterns)
+        out.append(f"| {cell(label)} | {w} | {r} | {p} | {q} | {link_of(value, label)} |")
+    return out
+
+
+def counts(groups):
+    placed = [name for _, _, names in groups for name in names]
+    return f"작업 {len(set(placed))}개, 나온 자리 {len(placed)}곳"
+
+
+def slug_of(value):
+    return value or "none"
+
+
+def render_records(works, patterns, axes, views):
+    """RECORDS.md — 요약, 저장한 묶음마다의 분포, 대표 작업만 두는 슬림한 첫 화면."""
     total_w, total_r, pub, priv = summarize(works, None, patterns)
     out = [
         "# ai/RECORDS — 해 온 작업의 기록 목록",
         "",
         "> **역할:** 작업 이름을 대충만 알아도 그 작업의 코드, 글, 결정, 문서, 대화가 있는 곳을 찾는다. "
-        "이 파일에는 요약과 분야별 안내만 있고, 작업마다의 링크는 분야별 파일에 있다.",
+        "이 파일에는 요약과 묶음별 안내만 있고, 작업마다의 링크는 분야별 파일에 있다.",
         "> **유지 규칙:** 이 파일과 [`records/`](records/)는 "
         "[`works/`](works/README.md)의 작업 파일에서 `python3 ai/scripts/works.py build` 로 만든다. 직접 고치지 않는다. "
         "찾는 법과 더하는 법은 [안내](works/README.md)에 있다.",
@@ -524,59 +554,82 @@ def render_records(works, patterns):
         f"작업 {total_w}개, 기록 {total_r}개 (공개 {pub}개, 비공개 {priv}개). "
         "`(비공개)`는 리포 주인의 계정으로 로그인해야 열린다. `(확인 안 함)`은 아직 열어 보지 못한 곳이다.",
         "",
-        "분야별 전체 목록은 아래 파일에 있다. 조건으로 찾으려면 `python3 ai/scripts/works.py query` 를 쓴다.",
-        "",
-        "## 분야별 목록",
-        "",
-        "| 분야 | 작업 | 기록 | 공개 | 비공개 | 바로 가기 |",
-        "| --- | ---: | ---: | ---: | ---: | --- |",
+        "다른 축으로 묶거나 골라 보려면 `python3 ai/scripts/works.py view --by tech --where form=tool` 처럼 쓴다.",
     ]
-    for slug, label, names in groups:
-        w, r, p, q = summarize(works, names, patterns)
-        out.append(f"| {cell(label)} | {w} | {r} | {p} | {q} | [records/{slug}.md](records/{slug}.md) |")
+    ordered = sorted(views, key=lambda name: (views[name]["layout"] != "split", name))
+    for name in ordered:
+        view = views[name]
+        chosen, groups = axes_lib.apply_view(works, axes, view)
+        split = view["layout"] == "split"
+        out += ["", f"## {cell(view['title'])} 목록", "", f"{counts(groups)}. {view_note(view, axes)}", ""]
+        if split:
+            out += view_table(chosen, groups, patterns,
+                              lambda value, _: f"[records/{slug_of(value)}.md](records/{slug_of(value)}.md)")
+        else:
+            out.append(f"[records/by-{name}.md](records/by-{name}.md): "
+                       + " · ".join(f"{cell(label)} {len(names)}" for _, label, names in groups))
     highlights = [name for name in sorted(works) if works[name].get("highlight") is True]
     if highlights:
-        place = {}
-        for slug, label, names in groups:
-            for name in names:
-                place[name] = (slug, label)
         out += ["", "## 핵심 대표 작업", "", "| 작업 | 분야 | 요약 |", "| --- | --- | --- |"]
         for name in highlights:
             work = works[name]
-            slug, label = place[name]
             out.append(f"| **{cell(work['title'])}**<br>[{name}](works/{name}.yaml) | "
-                       f"[{cell(label)}](records/{slug}.md) | {cell(work['summary'])} |")
+                       f"{cell(', '.join(labels(axes, work, 'domain')))} | {cell(work['summary'])} |")
     return "\n".join(out) + "\n"
 
 
-def render_field(slug, label, names, works, patterns):
+GENERATED = ("> 이 파일은 [`ai/works/`](../works/README.md)의 작업 파일에서 `python3 ai/scripts/works.py build` 가 만든다. "
+             "직접 고치지 않는다.")
+
+
+def render_field(slug, label, names, works, patterns, axes):
     w, r, p, q = summarize(works, names, patterns)
     out = [
         f"# ai/records/{slug} — {label}",
         "",
         f"[← ai/RECORDS.md](../RECORDS.md) · 작업 {w}개, 기록 {r}개 (공개 {p} · 비공개 {q})",
         "",
-        "> 이 파일은 [`ai/works/`](../works/README.md)의 작업 파일에서 `python3 ai/scripts/works.py build` 가 만든다. "
-        "직접 고치지 않는다.",
+        GENERATED,
         "",
         "| 작업 | 다른 이름 | 요약 | 기록 |",
         "| --- | --- | --- | --- |",
     ]
     for name in names:
-        out.append(row(name, works[name], works[name]["records"], "../", works, patterns))
+        out.append(row(name, works[name], works[name]["records"], "../", works, patterns, axes))
     return "\n".join(out) + "\n"
 
 
-def field_files(works, patterns):
-    """{slug: 분야별 파일 내용} — 위에서 정한 순서를 지킨다."""
-    return {slug: render_field(slug, label, names, works, patterns)
-            for slug, label, names in group_fields(works)}
+def render_view(name, view, works, axes):
+    """records/by-<묶음>.md — 묶음마다 작업의 제목과 한 줄 요약만 적는다. 링크는 작업 파일에 있다."""
+    chosen, groups = axes_lib.apply_view(works, axes, view)
+    out = [f"# ai/records/by-{name} — {view['title']}", "",
+           f"[← ai/RECORDS.md](../RECORDS.md) · {counts(groups)}. {view_note(view, axes)}", "", GENERATED]
+    others = [axis for axis in ("form", "domain", "tech") if axis != view["by"]]
+    for _, label, names in groups:
+        out += ["", f"## {label} ({len(names)})", ""]
+        for each in names:
+            work = chosen[each]
+            about = ", ".join(filter(None, [*labels(axes, work, *others), when(work)]))
+            out.append(f"- [{cell(work['title'])}](../works/{each}.yaml): {cell(about)}")
+    return "\n".join(out) + "\n"
+
+
+def field_files(works, patterns, axes, views):
+    """{파일 이름: 내용} — records/ 에 둘 목록 전부."""
+    files = {}
+    for name, view in views.items():
+        if view["layout"] == "split":
+            chosen, groups = axes_lib.apply_view(works, axes, view)
+            for value, label, names in groups:
+                files[slug_of(value)] = render_field(slug_of(value), label, names, chosen, patterns, axes)
+        else:
+            files[f"by-{name}"] = render_view(name, view, works, axes)
+    return files
 
 
 def index_entry(name, work, records=None):
-    item = {"id": name, "title": work["title"], "type": work["type"],
-            "fields": list(work["fields"]), "summary": work["summary"]}
-    for optional in ("aliases", "period", "related", "highlight"):
+    item = {"id": name, "title": work["title"], "summary": work["summary"]}
+    for optional in OPTIONAL:
         if work.get(optional) not in (None, [], {}):
             item[optional] = work[optional]
     item["records"] = [dict(record) for record in (work["records"] if records is None else records)]
@@ -588,7 +641,7 @@ def render_index(works):
     lines = [
         "{",
         f'  "about": {json.dumps(INDEX_ABOUT, ensure_ascii=False)},',
-        '  "version": 1,',
+        '  "version": 2,',
         '  "works": [',
     ]
     items = [index_entry(name, works[name]) for name in sorted(works)]
@@ -607,15 +660,15 @@ def load_index(folder):
             data = json.load(stream)
     except (OSError, UnicodeDecodeError, ValueError):
         return None
-    if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("works"), list):
+    if not isinstance(data, dict) or data.get("version") != 2 or not isinstance(data.get("works"), list):
         return None
     works = {}
     for item in data["works"]:
         if not isinstance(item, dict) or not isinstance(item.get("id"), str):
             return None
-        if not all(part in item for part in ("title", "type", "fields", "summary", "records")):
+        if not all(part in item for part in ("title", "summary", "records")):
             return None
-        if not isinstance(item["records"], list) or not isinstance(item["fields"], list) or not item["fields"]:
+        if not isinstance(item["records"], list):
             return None
         works[item["id"]] = item
     # 삭제되거나 이름이 바뀐 파일은 수정 시각만으로 감지할 수 없다.
@@ -691,11 +744,9 @@ def public_records(works, patterns, local):
     return kept
 
 
-def render_public(works, patterns, local, base=""):
+def render_public(works, patterns, local, axes, base=""):
     selected = public_records(works, patterns, local)
-    groups = {}
-    for name in selected:
-        groups.setdefault(field(works[name]["fields"][0]), []).append(name)
+    groups = axes_lib.group({name: works[name] for name in selected}, axes, "domain", once=True)
     total = sum(len(records) for records in selected.values())
     out = [
         "# 공개 작업 기록 목록",
@@ -704,28 +755,37 @@ def render_public(works, patterns, local, base=""):
         "직접 고치지 않는다.",
         "> `private: true` 기록, 비공개 URL 규칙에 맞는 링크, 로컬 캐시의 비공개 저장소로 확인된 링크는 뺐다.",
         "",
-        f"작업 {len(selected)}개, 공개 기록 {total}개. 공개 링크가 하나도 없는 작업은 뺐다.",
+        f"작업 {len(selected)}개, 공개 기록 {total}개. 공개 링크가 하나도 없는 작업은 뺐다. "
+        "분야가 여럿인 작업은 첫 분야에만 적는다.",
     ]
-    for label in sorted(groups):
+    for _, label, names in groups:
         out += ["", f"## {cell(label)}", "", "| 작업 | 다른 이름 | 요약 | 공개 기록 |", "| --- | --- | --- | --- |"]
-        for name in groups[label]:
-            out.append(row(name, works[name], selected[name], base, selected, patterns))
+        for name in names:
+            out.append(row(name, works[name], selected[name], base, selected, patterns, axes))
     return "\n".join(out) + "\n"
 
 
 # --- 찾기 ---
-def field_matches(value, wanted):
-    return key(value) == key(wanted) or field(value) == wanted.strip()
+def field_matches(axes, work, wanted):
+    """--field: 분야나 기술의 값 또는 보여 줄 이름."""
+    text = wanted.strip()
+    return any(key(value) == key(text) or axes_lib.label(axes, axis, value) == text
+               for axis in ("domain", "tech") for value in axes_lib.values(work, axis))
 
 
-def select_entries(works, args, patterns, local):
+def select_entries(works, args, patterns, local, axes):
     entries = []
+    if args.type:
+        forms = OLD_TYPES.get(args.type) or (axes_lib.resolve(axes, "form", args.type),)
     needle = (args.search or "").casefold()
+    wheres = axes_lib.parse_where(axes, args.where)
     for name in sorted(works):
         work = works[name]
-        if args.field and not any(field_matches(each, args.field) for each in work.get("fields") or []):
+        if args.field and not field_matches(axes, work, args.field):
             continue
-        if args.type and work.get("type") != args.type:
+        if args.type and work.get("form") not in forms:
+            continue
+        if not axes_lib.matches(work, wheres):
             continue
         if args.highlight and work.get("highlight") is not True:
             continue
@@ -757,11 +817,11 @@ def select_entries(works, args, patterns, local):
     return entries
 
 
-def query_table(entries, patterns, local):
+def query_table(entries, patterns, local, axes):
     def clean(text):
         return re.sub(r"[\t\r\n]+", " ", str(text))
 
-    lines = ["id\t제목\t분야\t유형\t기록"]
+    lines = ["id\t제목\t분야\t형태\t기록"]
     for entry in entries:
         work = entry["work"]
         records = []
@@ -770,16 +830,16 @@ def query_table(entries, patterns, local):
             records.append(f"[{KINDS[record['kind']]}] {record['title']} {record['url']}{record_marks(record, private)}")
         lines.append("\t".join([
             entry["id"], clean(work["title"]),
-            clean(", ".join(field(each) for each in work["fields"])),
-            clean(TYPES.get(work["type"], work["type"])),
+            clean(", ".join(labels(axes, work, "domain"))),
+            clean(", ".join(labels(axes, work, "form"))),
             clean(" · ".join(records)),
         ]))
     return "\n".join(lines) + "\n"
 
 
-def query_md(entries, patterns, local):
+def query_md(entries, patterns, local, axes):
     total = sum(len(entry["records"]) for entry in entries)
-    out = [f"작업 {len(entries)}개, 기록 {total}개.", "", "| 작업 | 분야 | 유형 | 기록 |", "| --- | --- | --- | --- |"]
+    out = [f"작업 {len(entries)}개, 기록 {total}개.", "", "| 작업 | 분야 | 형태 | 기록 |", "| --- | --- | --- | --- |"]
     for entry in entries:
         work = entry["work"]
         parts = []
@@ -788,9 +848,9 @@ def query_md(entries, patterns, local):
                      for record in entry["records"] if record["kind"] == kind]
             if links:
                 parts.append(f"{label}: " + " · ".join(links))
-        fields_text = ", ".join(cell(field(each)) for each in work["fields"])
-        out.append(f"| **{cell(work['title'])}**<br>[{entry['id']}](ai/works/{entry['id']}.yaml) | {fields_text} | "
-                   f"{TYPES.get(work['type'], work['type'])} | {'<br>'.join(parts)} |")
+        out.append(f"| **{cell(work['title'])}**<br>[{entry['id']}](ai/works/{entry['id']}.yaml) | "
+                   f"{cell(', '.join(labels(axes, work, 'domain')))} | {cell(', '.join(labels(axes, work, 'form')))} | "
+                   f"{'<br>'.join(parts)} |")
     return "\n".join(out) + "\n"
 
 
@@ -802,23 +862,27 @@ def query_json(entries, patterns, local):
     return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
 
-def stats_for(entries, patterns, local):
+def stats_for(entries, patterns, local, axes):
+    """분야는 값마다 세므로 합이 작업 수보다 클 수 있다."""
     stats = {"works": len(entries), "records": 0, "public": 0, "private": 0, "highlight": 0,
-             "fields": {}, "types": {}, "kinds": {}}
+             "domain": {}, "form": {}, "kinds": {}}
     for entry in entries:
         work = entry["work"]
-        label = field(work["fields"][0])
-        bucket = stats["fields"].setdefault(label, {"works": 0, "records": 0, "public": 0, "private": 0})
-        bucket["works"] += 1
+        buckets = [stats["domain"].setdefault(label, {"works": 0, "records": 0, "public": 0, "private": 0})
+                   for label in labels(axes, work, "domain") or [axes_lib.NOTHING]]
+        for bucket in buckets:
+            bucket["works"] += 1
         if work.get("highlight") is True:
             stats["highlight"] += 1
-        stats["types"][work["type"]] = stats["types"].get(work["type"], 0) + 1
+        for label in labels(axes, work, "form") or [axes_lib.NOTHING]:
+            stats["form"][label] = stats["form"].get(label, 0) + 1
         for record in entry["records"]:
             private = is_private_record(record, patterns, local)
             stats["records"] += 1
             stats["private" if private else "public"] += 1
-            bucket["records"] += 1
-            bucket["private" if private else "public"] += 1
+            for bucket in buckets:
+                bucket["records"] += 1
+                bucket["private" if private else "public"] += 1
             stats["kinds"][record["kind"]] = stats["kinds"].get(record["kind"], 0) + 1
     return stats
 
@@ -827,13 +891,11 @@ def stats_table(stats):
     lines = [f"작업\t{stats['works']}", f"기록\t{stats['records']}", f"공개\t{stats['public']}",
              f"비공개\t{stats['private']}", f"대표 작업\t{stats['highlight']}", "",
              "분야\t작업\t기록\t공개\t비공개"]
-    for label in sorted(stats["fields"]):
-        bucket = stats["fields"][label]
+    for label in sorted(stats["domain"]):
+        bucket = stats["domain"][label]
         lines.append(f"{label}\t{bucket['works']}\t{bucket['records']}\t{bucket['public']}\t{bucket['private']}")
-    lines += ["", "유형\t작업"]
-    for code, label in TYPES.items():
-        if code in stats["types"]:
-            lines.append(f"{label}\t{stats['types'][code]}")
+    lines += ["", "형태\t작업"]
+    lines += [f"{label}\t{number}" for label, number in stats["form"].items()]
     lines += ["", "종류\t기록"]
     for code, label in KINDS.items():
         if code in stats["kinds"]:
@@ -845,17 +907,44 @@ def stats_md(stats):
     out = [f"작업 {stats['works']}개, 기록 {stats['records']}개 (공개 {stats['public']}개 · 비공개 {stats['private']}개), "
            f"대표 작업 {stats['highlight']}개.", "",
            "| 분야 | 작업 | 기록 | 공개 | 비공개 |", "| --- | ---: | ---: | ---: | ---: |"]
-    for label in sorted(stats["fields"]):
-        bucket = stats["fields"][label]
+    for label in sorted(stats["domain"]):
+        bucket = stats["domain"][label]
         out.append(f"| {cell(label)} | {bucket['works']} | {bucket['records']} | {bucket['public']} | {bucket['private']} |")
-    out += ["", "| 유형 | 작업 |", "| --- | ---: |"]
-    for code, label in TYPES.items():
-        if code in stats["types"]:
-            out.append(f"| {label} | {stats['types'][code]} |")
+    out += ["", "| 형태 | 작업 |", "| --- | ---: |"]
+    out += [f"| {cell(label)} | {number} |" for label, number in stats["form"].items()]
     out += ["", "| 종류 | 기록 |", "| --- | ---: |"]
     for code, label in KINDS.items():
         if code in stats["kinds"]:
             out.append(f"| {label} | {stats['kinds'][code]} |")
+    return "\n".join(out) + "\n"
+
+
+def view_groups(works, wheres, args, patterns, local, axes):
+    """view 가 보여 줄 (고른 작업, 묶음 목록). --public 이면 공개 기록이 있는 작업만 남긴다."""
+    chosen = {name: works[name] for name in works if axes_lib.matches(works[name], wheres)}
+    if args.public:
+        shown = public_records(chosen, patterns, local)
+        chosen = {name: dict(chosen[name], records=records) for name, records in shown.items()}
+    return chosen, axes_lib.group(chosen, axes, args.by, args.once)
+
+
+def view_text(chosen, groups, args, axes):
+    placed = sum(len(names) for _, _, names in groups)
+    if args.format == "json":
+        payload = {"by": args.by, "once": args.once, "counts": {"works": len(chosen), "placements": placed},
+                   "groups": [{"value": value, "label": label, "works": names} for value, label, names in groups]}
+        return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    out = [f"{counts(groups)}."] if args.format == "md" else ["묶음\tid\t제목\t분야\t기술"]
+    for _, label, names in groups:
+        if args.format == "md":
+            out += ["", f"## {label} ({len(names)})", ""]
+        for name in names:
+            work = chosen[name]
+            if args.format == "md":
+                out.append(f"- [{cell(work['title'])}](ai/works/{name}.yaml): {cell(work['summary'])}")
+            else:
+                out.append("\t".join([label, name, work["title"], ", ".join(labels(axes, work, "domain")),
+                                      ", ".join(labels(axes, work, "tech"))]))
     return "\n".join(out) + "\n"
 
 
@@ -869,19 +958,19 @@ def report(errors, warnings, works):
 
 
 def cmd_check(folder, root):
-    works, errors, warnings, patterns, local = inspect(folder, root)
+    works, errors, warnings, patterns, local, axes, views = inspect(folder, root)
     if not errors:
         listing, records_dir, index_path = output_paths(folder)
-        if read_text(listing) != render_records(works, patterns):
+        if read_text(listing) != render_records(works, patterns, axes, views):
             warnings.append(("RECORDS.md", f"목록이 작업 파일과 다르다. {BASE_MESSAGE}"))
-        expected = field_files(works, patterns)
+        expected = field_files(works, patterns, axes, views)
         for slug, text in expected.items():
             if read_text(os.path.join(records_dir, slug + ".md")) != text:
-                warnings.append((f"records/{slug}.md", f"분야별 목록이 작업 파일과 다르다. {BASE_MESSAGE}"))
+                warnings.append((f"records/{slug}.md", f"목록이 작업 파일과 다르다. {BASE_MESSAGE}"))
         if os.path.isdir(records_dir):
             for file in sorted(os.listdir(records_dir)):
                 if file.endswith(".md") and file[:-3] not in expected:
-                    warnings.append((f"records/{file}", f"작업 파일에 없는 분야별 목록이 남아 있다. {BASE_MESSAGE}"))
+                    warnings.append((f"records/{file}", f"작업 파일에 없는 목록이 남아 있다. {BASE_MESSAGE}"))
         if os.path.isfile(index_path) and read_text(index_path) != render_index(works):
             warnings.append((INDEX_FILE, f"색인이 작업 파일과 다르다. {BASE_MESSAGE}"))
     report(errors, warnings, works)
@@ -889,7 +978,7 @@ def cmd_check(folder, root):
 
 
 def cmd_build(folder, root, public_only, out):
-    works, errors, warnings, patterns, local = inspect(folder, root)
+    works, errors, warnings, patterns, local, axes, views = inspect(folder, root)
     if not errors:
         listing, records_dir, index_path = output_paths(folder)
         if public_only:
@@ -898,13 +987,13 @@ def cmd_build(folder, root, public_only, out):
             relative = os.path.relpath(ai_dir, os.path.dirname(out_path)).replace(os.sep, "/")
             base = "" if relative == "." else relative + "/"
             selected = public_records(works, patterns, local)
-            write_text(out_path, render_public(works, patterns, local, base))
+            write_text(out_path, render_public(works, patterns, local, axes, base))
             report(errors, warnings, works)
             print(f"공개 목록: {out_path} (작업 {len(selected)}개, 공개 기록 "
                   f"{sum(len(records) for records in selected.values())}개)")
             return 0
-        write_text(listing, render_records(works, patterns))
-        expected = field_files(works, patterns)
+        write_text(listing, render_records(works, patterns, axes, views))
+        expected = field_files(works, patterns, axes, views)
         for slug, text in expected.items():
             write_text(os.path.join(records_dir, slug + ".md"), text)
         if os.path.isdir(records_dir):
@@ -919,27 +1008,63 @@ def cmd_build(folder, root, public_only, out):
     return 1 if errors else 0
 
 
-def cmd_query(folder, root, args):
+def read_works(folder):
+    """질의에 쓸 (works, patterns, local, axes, 종료 코드). 읽지 못하면 works 가 None 이다."""
     patterns, vis_errors = load_visibility(folder)
     if vis_errors:
         for file, message in vis_errors:
             print(f"위반: {file}: {message}", file=sys.stderr)
-        return 1
+        return None, None, None, None, 1
     try:
         local = load_private_repos(folder)
     except (OSError, UnicodeDecodeError, ValueError) as error:
         print(f"오류: {LOCAL_REPOS_FILE}: 로컬 캐시를 읽지 못했다: {error}", file=sys.stderr)
-        return 3
+        return None, None, None, None, 3
+    try:
+        axes = axes_lib.load_axes(folder)
+    except AxisError as error:
+        print(f"위반: {axes_lib.AXES_FILE}: {error}", file=sys.stderr)
+        return None, None, None, None, 1
     works = load_index(folder) if index_fresh(folder) else None
     if works is None:
         works, parse_errors = parse_folder(folder)
         if parse_errors:
             for file, message in parse_errors:
                 print(f"위반: {file}: {message}", file=sys.stderr)
-            return 1
-    entries = select_entries(works, args, patterns, local)
+            return None, None, None, None, 1
+    return works, patterns, local, axes, 0
+
+
+def cmd_view(folder, args):
+    works, patterns, local, axes, code = read_works(folder)
+    if works is None:
+        return code
+    if args.name:
+        views, errors = axes_lib.load_views(folder, axes, parse)
+        for file, message in errors:
+            print(f"위반: {file}: {message}", file=sys.stderr)
+        if args.name not in views:
+            raise AxisError(f"저장한 묶음이 없다: {args.name} (있는 묶음: {', '.join(sorted(views))})")
+        view = views[args.name]
+        args.by = args.by or view["by"]
+        args.where = view["where"] + (args.where or [])
+        args.once = args.once or view["once"]
+    if not args.by:
+        raise AxisError("--by 나 --name 이 있어야 한다")
+    chosen, groups = view_groups(works, axes_lib.parse_where(axes, args.where), args, patterns, local, axes)
+    sys.stdout.write(view_text(chosen, groups, args, axes))
+    if args.format == "table":
+        print(counts(groups), file=sys.stderr)
+    return 0
+
+
+def cmd_query(folder, root, args):
+    works, patterns, local, axes, code = read_works(folder)
+    if works is None:
+        return code
+    entries = select_entries(works, args, patterns, local, axes)
     if args.stats:
-        stats = stats_for(entries, patterns, local)
+        stats = stats_for(entries, patterns, local, axes)
         if args.format == "json":
             sys.stdout.write(json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
         elif args.format == "md":
@@ -950,9 +1075,9 @@ def cmd_query(folder, root, args):
     if args.format == "json":
         sys.stdout.write(query_json(entries, patterns, local))
     elif args.format == "md":
-        sys.stdout.write(query_md(entries, patterns, local))
+        sys.stdout.write(query_md(entries, patterns, local, axes))
     else:
-        sys.stdout.write(query_table(entries, patterns, local))
+        sys.stdout.write(query_table(entries, patterns, local, axes))
         print(f"작업 {len(entries)}개, 기록 {sum(len(entry['records']) for entry in entries)}개", file=sys.stderr)
     return 0
 
@@ -1016,13 +1141,23 @@ def build_parser():
     query = commands.add_parser("query", help="작업을 조건으로 찾는다")
     query.add_argument("folder", nargs="?")
     query.add_argument("--public", action="store_true", help="비공개·규칙에 걸린 링크를 뺀다")
-    query.add_argument("--field", help="분야 이름이나 값 (예: agents, 웹)")
-    query.add_argument("--type", choices=list(TYPES), help="작업 유형")
+    query.add_argument("--where", action="append", metavar="축=값", help="축의 값으로 고른다. 쉼표는 또는, 여러 번 쓰면 그리고")
+    query.add_argument("--field", help="분야나 기술의 이름 또는 값 (예: agents, 웹, java)")
+    query.add_argument("--type", help="형태. software, problem-solving 은 형태 여럿을 묶은 말이다")
     query.add_argument("--kind", choices=list(KINDS), help="기록 종류")
     query.add_argument("--highlight", action="store_true", help="대표 작업만")
     query.add_argument("--search", help="id·제목·다른 이름·요약·기록 제목에서 부분일치")
     query.add_argument("--stats", action="store_true", help="목록 대신 통계를 보여 준다")
     query.add_argument("--format", choices=["table", "json", "md"], default="table", help="출력 형식")
+
+    view = commands.add_parser("view", help="작업을 고른 축의 값마다 묶어 보여 준다")
+    view.add_argument("folder", nargs="?")
+    view.add_argument("--by", choices=AXES, help="묶는 축")
+    view.add_argument("--where", action="append", metavar="축=값", help="축의 값으로 고른다. 쉼표는 또는, 여러 번 쓰면 그리고")
+    view.add_argument("--once", action="store_true", help="값이 여럿이어도 첫 값에만 넣는다")
+    view.add_argument("--name", help="ai/works-views 에 저장한 묶음의 id")
+    view.add_argument("--public", action="store_true", help="공개 기록이 있는 작업만")
+    view.add_argument("--format", choices=["table", "json", "md"], default="table", help="출력 형식")
 
     sync = commands.add_parser("sync-visibility", help="비공개 저장소 목록을 로컬 캐시로 갱신한다")
     sync.add_argument("folder", nargs="?")
@@ -1045,9 +1180,14 @@ def main(args):
             return cmd_check(folder, root)
         if options.command == "build":
             return cmd_build(folder, root, options.public_only, options.out)
+        if options.command == "view":
+            return cmd_view(folder, options)
         if options.command == "query":
             return cmd_query(folder, root, options)
         return cmd_sync(folder, options)
+    except AxisError as error:
+        print(f"사용법: {error}", file=sys.stderr)
+        return 2
     except (OSError, UnicodeDecodeError) as error:
         print(f"오류: 파일을 읽거나 쓰지 못했다: {error}", file=sys.stderr)
         return 3

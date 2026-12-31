@@ -5,9 +5,11 @@ aliases:
   - "계산기 에이전트"
   - "llama3.2"
   - "qwen"
-type: software
-fields:
-  - "agents"
+form: experiment
+domain: [ml, agents]
+tech: [llm, python]
+problem: [verify, isolate]
+context: [personal, solo]
 period:
   start: "2026-04"
   end: "2026-06"

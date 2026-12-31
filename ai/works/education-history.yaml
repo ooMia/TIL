@@ -1,8 +1,9 @@
 id: education-history
 title: "학업 이력 정리"
-type: problem-solving
-fields:
-  - "learning"
+form: record
+domain: [education]
+context: [personal, solo]
+unverified: [period]
 summary: "학교별 재학 기간과 학업을 중단한 시기, 학기별 장학 내역을 정리했다."
 related:
   - university-courses

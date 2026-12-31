@@ -4,11 +4,14 @@ aliases:
   - "AnyMall"
   - "애니몰"
   - "캠퍼스CEO 캡스톤어워즈"
-type: software
-fields:
-  - "web"
-  - "learning"
-  - "python"
+form: service
+domain: [web]
+tech: [python]
+problem: [connect]
+context: [contest]
+role: "동물 등록 정보를 조회하는 QR 코드 구현"
+award: "제4회 캠퍼스CEO 캡스톤어워즈 장려상"
+unverified: [team]
 period:
   start: "2022-06"
 summary: "반려견 하네스 AnyMall에 동물 등록 정보를 조회하는 QR 코드를 Python으로 구현해 제4회 캠퍼스CEO 캡스톤어워즈 장려상을 받았다."

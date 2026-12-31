@@ -3,10 +3,12 @@ title: "홈쇼핑 매출액 예측 모델"
 aliases:
   - "SAS 분석 챔피언십"
   - "제17회 SAS 분석 챔피언십"
-type: problem-solving
-fields:
-  - "learning"
-  - "machine-learning"
+form: study
+domain: [ml, data]
+problem: [learn]
+context: [contest]
+award: "제17회 SAS 분석 챔피언십 우수상"
+unverified: [team]
 period:
   start: "2019-12"
 summary: "상관관계 분석으로 변수를 고르고 랜덤 포레스트로 홈쇼핑 매출액을 예측해 제17회 SAS 분석 챔피언십 우수상을 받았다."

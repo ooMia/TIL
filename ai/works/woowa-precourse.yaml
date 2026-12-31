@@ -3,9 +3,11 @@ title: "우아한테크코스 프리코스"
 aliases:
   - "우테코"
   - "프리코스"
-type: software
-fields:
-  - "java"
+form: study
+domain: [programming]
+tech: [java, junit, gradle]
+problem: [learn]
+context: [bootcamp, solo]
 period:
   start: "2025-10"
   end: "2025-11"

@@ -7,10 +7,12 @@ aliases:
   - "asac-web-stack-admission"
   - "ASAC 웹풀스택 교육 3기 합격"
   - "ASAC 웹 풀스택 교육 과정"
-type: problem-solving
-fields:
-  - "web"
-  - "learning"
+form: study
+domain: [web, programming]
+tech: [nextjs, spring]
+problem: [learn, organize]
+context: [bootcamp, team]
+unverified: [role]
 period:
   start: "2023-07"
   end: "2024-01"

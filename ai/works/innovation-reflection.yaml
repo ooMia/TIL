@@ -2,9 +2,10 @@ id: innovation-reflection
 title: "기술 혁신을 대하는 자세"
 aliases:
   - "거대한 혁신을 마주한, 오늘날 우리의 자세"
-type: problem-solving
-fields:
-  - "publishing"
+form: publication
+domain: [knowledge]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-05"
   end: "2026-05"

@@ -3,11 +3,12 @@ title: "JavaScript 함수형 프로그래밍 연습"
 aliases:
   - "fp_practice"
   - "fp_practice.js"
-type: problem-solving
-fields:
-  - "learning"
-  - "javascript"
-  - "functional-programming"
+form: study
+domain: [programming]
+tech: [javascript]
+problem: [learn]
+context: [personal, solo]
+unverified: [period]
 summary: "순수 함수를 사용하는 JavaScript 예제를 작성해 Gist로 공개했다."
 related:
   - snippets

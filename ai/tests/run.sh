@@ -233,8 +233,10 @@ work_dir="$tmp/worksroot/works"
 work_ok='id: first
 title: 첫 작업  # 주석
 aliases: [하나, "둘, 셋"]
-type: software
-fields: [web]
+form: tool
+domain: [web]
+problem: [automate, connect]
+context: [personal, solo]
 period: {start: 2024-07}
 summary: "한 문장이다."
 records:
@@ -282,7 +284,18 @@ broken() {
 broken "파일 이름과 다른 id"  'id: first' 'id: other'                       '파일 이름과 같아야'
 broken "빠진 필수 필드"       'summary: "한 문장이다."' ''                  '필수 필드가 없거나'
 broken "모르는 필드"          'period:' 'date:'                             '모르는 필드'
-broken "없는 type"            'type: software' 'type: app'                  'type 은'
+broken "없는 form"            'form: tool' 'form: app'                      'form 에 없는 값'
+broken "없는 domain"          'domain: [web]' 'domain: [web, frontend]'     'domain 에 없는 값'
+broken "분야 넷"              'domain: [web]' 'domain: [web, infra, data, ml]' '3개까지'
+broken "같은 값 두 번"        'domain: [web]' 'domain: [web, web]'          '같은 값이 두 번'
+broken "예전 형식"            'form: tool' 'type: software'                 'type 과 fields 는 없어졌다'
+broken "빠진 problem"         'problem: [automate, connect]' ''             'problem 이(가) 없다'
+broken "이력에 문제"          'form: tool' 'form: record'                   'problem 을 적지 않는다'
+broken "혼자인지 모름"        '[personal, solo]' '[personal]'               'solo 나 team'
+broken "팀인데 역할 없음"     '[personal, solo]' '[personal, team]'         'role 이(가) 없다'
+broken "혼자인데 역할"        '[personal, solo]' $'[personal, solo]\nrole: "전부"' 'role 을 적지 않는다'
+broken "적고도 확인 필요"     '[personal, solo]' $'[personal, solo]\nunverified: [period]' 'unverified 에서 지운다'
+broken "없는 확인 필요 이름"  '[personal, solo]' $'[personal, solo]\nunverified: [title]' '적을 수 없는 이름'
 broken "없는 kind"            'kind: code' 'kind: pdf'                      'kind 는'
 broken "잘못된 period"        '2024-07' '2024-13'                           'YYYY-MM'
 broken "private 이 문자열"    'private: true' 'private: "yes"'              'private 은'
@@ -295,7 +308,7 @@ broken "토큰이 든 주소"       'example/tool' 'example/tool?X-Amz-Signature
 broken "이메일"               '한 문장이다.' 'someone@example.com'          '이메일'
 broken "비밀값 모양"          '한 문장이다.' 'ghp_abcdefghijklmnopqrstuv'   '비밀값'
 broken "읽을 수 없는 YAML"    'title: 첫 작업' 'title: 첫: 작업'            '큰따옴표로 감싼다'
-broken "같은 키 두 번"        'type: software' 'title: 또'                  '같은 키'
+broken "같은 키 두 번"        'form: tool' 'title: 또'                   '같은 키'
 
 # --- works.py: 비공개 필터·3단 목록·질의 ---
 # has/lacks/file_has/file_lacks: $tmp/out·$tmp/err 또는 파일에 문자열이 있는지 본다.
@@ -308,7 +321,7 @@ file_lacks() { grep -qF -- "$3" "$2" && { fail=$((fail + 1)); printf '실패: %s
 bl_dir="$tmp/blroot/works"
 bl_work() {
   rm -rf -- "$tmp/blroot"; mkdir -p "$bl_dir" || setup_fail "비공개 규칙 사례"
-  printf '%s\n' "id: black" "title: \"비공개 규칙 시험\"" "type: software" "fields: [web]" \
+  printf '%s\n' "id: black" "title: \"비공개 규칙 시험\"" "form: tool" "domain: [web]" "problem: [connect]" "context: [personal, solo]" "unverified: [period]" \
     "summary: \"규칙에 걸리는 주소를 적어 본다.\"" "records:" "  - title: \"시험 기록\"" \
     "    kind: note" "    url: \"$1\"" "    private: $2" "    checked: 2026-01-02" >"$bl_dir/black.yaml" || setup_fail "비공개 규칙 사례 파일"
 }
@@ -337,7 +350,7 @@ expect "비공개 규칙: 잘못된 JSON" 1 "$py" -B "$works" check "$bl_dir"
 printf '%s\n' '{"private_url_patterns": "^https"}' >"$bl_dir/_visibility.json"
 expect "비공개 규칙: 목록이 아닌 규칙" 1 "$py" -B "$works" check "$bl_dir"
 
-# 질의·공개 목록용 사본. 작업 3개(알파 web+agents/highlight, 베타 infra, 감마 learning), 기록 8개(공개 5, 비공개 3).
+# 질의·공개 목록용 사본. 작업 3개(알파 web+agents/highlight, 베타 infra, 감마 education), 기록 8개(공개 5, 비공개 3).
 qroot="$tmp/qroot"
 qdir="$qroot/works"
 q_reset() {
@@ -346,8 +359,12 @@ q_reset() {
 id: alpha-work
 title: "알파 작업"
 aliases: ["알파별칭"]
-type: software
-fields: [web, agents]
+form: tool
+domain: [web, agents]
+tech: [python]
+problem: [connect]
+context: [personal, solo]
+unverified: [period]
 summary: "검색용 요약 알파이다."
 highlight: true
 records:
@@ -376,8 +393,11 @@ YAML
 id: beta-work
 title: "베타 문제 해결"
 aliases: ["beta"]
-type: problem-solving
-fields: [infra]
+form: fix
+domain: [infra]
+problem: [diagnose]
+context: [class, team]
+unverified: [period, role]
 summary: "인프라 문제를 풀었다."
 records:
   - title: "공개 결정 글"
@@ -394,8 +414,11 @@ YAML
   cat >"$qdir/gamma-work.yaml" <<'YAML'
 id: gamma-work
 title: "감마 문서"
-type: software
-fields: [learning]
+form: service
+domain: [education]
+problem: [learn]
+context: [personal, solo]
+unverified: [period]
 summary: "학습 문서를 만들었다."
 records:
   - title: "감마 기록 제목"
@@ -420,11 +443,11 @@ said "분야별 목록: 다시 검사" "경고 0개" out
 expect "분야별 목록: RECORDS.md" 0 test -f "$qroot/RECORDS.md"
 expect "분야별 목록: records/web.md" 0 test -f "$qroot/records/web.md"
 expect "분야별 목록: records/infra.md" 0 test -f "$qroot/records/infra.md"
-expect "분야별 목록: records/learning.md" 0 test -f "$qroot/records/learning.md"
+expect "분야별 목록: records/education.md" 0 test -f "$qroot/records/education.md"
 expect "색인: build 가 만든다" 0 test -f "$qdir/works.index.json"
 file_has "메인 뷰: 요약 수치" "$qroot/RECORDS.md" "작업 3개, 기록 8개 (공개 5개, 비공개 3개)"
 file_has "메인 뷰: web 링크" "$qroot/RECORDS.md" "[records/web.md](records/web.md)"
-file_has "메인 뷰: infra 링크" "$qroot/RECORDS.md" "| 인프라 | 1 | 2 | 1 | 1 | [records/infra.md](records/infra.md) |"
+file_has "메인 뷰: infra 링크" "$qroot/RECORDS.md" "| 서버와 네트워크 | 1 | 2 | 1 | 1 | [records/infra.md](records/infra.md) |"
 file_has "메인 뷰: 대표 작업" "$qroot/RECORDS.md" "**알파 작업**"
 file_lacks "메인 뷰: 슬림" "$qroot/RECORDS.md" "https://example.org/beta-decision"
 [ "$(wc -l <"$qroot/RECORDS.md")" -lt 30 ] && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: RECORDS.md 가 슬림하지 않다 (%s줄)\n' "$(wc -l <"$qroot/RECORDS.md")"; }
@@ -432,11 +455,11 @@ file_has "분야 뷰 web: 작업 행" "$qroot/records/web.md" "**알파 작업**
 file_has "분야 뷰 web: 공개 링크" "$qroot/records/web.md" "[공개 코드](https://github.com/example/alpha)"
 file_has "분야 뷰 web: 비공개 표시" "$qroot/records/web.md" "[ChatGPT 대화](https://chatgpt.com/c/1234-abcd) (비공개)"
 file_has "분야 뷰 infra" "$qroot/records/infra.md" "**베타 문제 해결**"
-file_has "분야 뷰 learning" "$qroot/records/learning.md" "**감마 문서**"
+file_has "분야 뷰 education" "$qroot/records/education.md" "**감마 문서**"
 file_lacks "분야 뷰 web: 다른 분야 없음" "$qroot/records/web.md" "**베타 문제 해결**"
 printf 'x\n' >>"$qroot/records/web.md"
 expect "분야별 목록: 어긋나면 경고" 0 "$py" -B "$works" check "$qdir"
-said "분야별 목록: 어긋남" "분야별 목록이 작업 파일과 다르다" err
+said "분야별 목록: 어긋남" "목록이 작업 파일과 다르다" err
 expect "분야별 목록: 다시 만들기" 0 "$py" -B "$works" build "$qdir"
 
 # query: 필터·조합·통계·출력 형식
@@ -494,13 +517,56 @@ has "질의: md 작업 행" '| **알파 작업**<br>[alpha-work](ai/works/alpha-
 has "질의: md 공개 링크" '[공개 코드](https://github.com/example/alpha)' out
 has "질의: md 비공개 표시" '[ChatGPT 대화](https://chatgpt.com/c/1234-abcd) (비공개)' out
 expect "질의: --format table" 0 "$py" -B "$works" query "$qdir" --format table
-has "질의: table 머리" "id${tab}제목${tab}분야${tab}유형${tab}기록" out
+has "질의: table 머리" "id${tab}제목${tab}분야${tab}형태${tab}기록" out
 has "질의: table 행" "alpha-work${tab}알파 작업" out
 has "질의: table 링크" '[코드] 공개 코드 https://github.com/example/alpha' out
 expect "질의: 없는 type 은 사용법 오류" 2 "$py" -B "$works" query "$qdir" --type app
+expect "질의: --type 새 형태" 0 "$py" -B "$works" query "$qdir" --type fix --format json
+has "질의: --type 새 형태 beta" 'beta-work' out
+expect "질의: --where" 0 "$py" -B "$works" query "$qdir" --where domain=web --where "tech=Python" --format json
+has "질의: --where 작업 1" '"works": 1' out
+expect "질의: --where 없는 값" 2 "$py" -B "$works" query "$qdir" --where tech=cobol
 expect "질의: 없는 kind 는 사용법 오류" 2 "$py" -B "$works" query "$qdir" --kind pdf
 expect "질의: 없는 format 은 사용법 오류" 2 "$py" -B "$works" query "$qdir" --format xml
 expect "질의: 없는 폴더" 3 "$py" -B "$works" query "$tmp/missing"
+
+# view: 같은 작업을 고른 축으로 묶는다. 알파는 분야가 둘이라 두 곳에 나온다.
+expect "묶음: --by domain" 0 "$py" -B "$works" view "$qdir" --by domain --format json
+has "묶음: 작업은 겹치지 않게 센다" '"works": 3,' out
+has "묶음: 나온 자리" '"placements": 4' out
+expect "묶음: 분야가 둘인 작업" 0 "$py" -B "$works" view "$qdir" --by domain
+has "묶음: 웹에 알파" "웹${tab}alpha-work" out
+has "묶음: 에이전트에 알파" "AI 에이전트${tab}alpha-work" out
+said "묶음: 센 수" "작업 3개, 나온 자리 4곳" err
+expect "묶음: --once" 0 "$py" -B "$works" view "$qdir" --by domain --once
+has "묶음: --once 첫 분야" "웹${tab}alpha-work" out
+lacks "묶음: --once 둘째 분야 없음" "AI 에이전트${tab}alpha-work" out
+expect "묶음: 값 없는 작업" 0 "$py" -B "$works" view "$qdir" --by tech
+has "묶음: 값 없음" "값 없음${tab}beta-work" out
+expect "묶음: --where 또는" 0 "$py" -B "$works" view "$qdir" --by problem --where form=fix,service --format json
+has "묶음: --where 또는 작업 2" '"works": 2,' out
+expect "묶음: --where 그리고" 0 "$py" -B "$works" view "$qdir" --by problem --where form=fix --where domain=web --format json
+has "묶음: --where 그리고 작업 0" '"works": 0,' out
+expect "묶음: 없는 축" 2 "$py" -B "$works" view "$qdir" --by color
+expect "묶음: 없는 값" 2 "$py" -B "$works" view "$qdir" --by tech --where domain=cooking
+expect "묶음: 기준 없음" 2 "$py" -B "$works" view "$qdir"
+expect "묶음: --public" 0 "$py" -B "$works" view "$qdir" --by form --public --format md
+has "묶음: --public 알파" '[알파 작업](ai/works/alpha-work.yaml)' out
+# 저장한 묶음: 명령과 목록 파일이 같은 정의를 쓴다.
+mkdir -p "$qroot/works-views" || setup_fail "묶음 폴더"
+printf 'title: "분야별"\nby: domain\nlayout: split\n' >"$qroot/works-views/domain.yaml"
+printf 'title: "도구"\nby: problem\nwhere: ["form=tool"]\n' >"$qroot/works-views/tools.yaml"
+expect "저장한 묶음: 만들기" 0 "$py" -B "$works" build "$qdir"
+file_has "저장한 묶음: 목록 파일" "$qroot/records/by-tools.md" '[알파 작업](../works/alpha-work.yaml)'
+file_lacks "저장한 묶음: 조건 밖 작업 없음" "$qroot/records/by-tools.md" 'beta-work'
+file_has "저장한 묶음: 첫 화면" "$qroot/RECORDS.md" '[records/by-tools.md](records/by-tools.md)'
+expect "저장한 묶음: --name" 0 "$py" -B "$works" view "$qdir" --name tools --format json
+has "저장한 묶음: --name 작업 1" '"works": 1,' out
+expect "저장한 묶음: 없는 이름" 2 "$py" -B "$works" view "$qdir" --name missing
+printf 'title: "틀림"\nby: color\n' >"$qroot/works-views/bad.yaml"
+expect "저장한 묶음: 틀린 정의" 1 "$py" -B "$works" check "$qdir"
+said "저장한 묶음: 틀린 정의" "works-views/bad.yaml" err
+rm -r -- "$qroot/works-views"
 # 로컬 캐시(.private-repos.local.json)에 있는 비공개 저장소는 private: false 여도 --public·--public-only 가 거른다.
 printf '%s\n' '{"owner": "ExampleOrg", "private_repos": ["secret-tool"]}' >"$qdir/.private-repos.local.json"
 expect "로컬 캐시: check 는 경고" 0 "$py" -B "$works" check "$qdir"

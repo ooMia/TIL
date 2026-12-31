@@ -2,10 +2,10 @@ id: school-computer-vision
 title: "컴퓨터 비전 과목"
 aliases:
   - "Computer_Vision"
-type: problem-solving
-fields:
-  - "learning"
-  - "coursework"
+form: study
+domain: [ml]
+problem: [learn]
+context: [class, solo]
 period:
   start: "2022-08"
   end: "2022-09"

@@ -6,11 +6,11 @@ aliases:
   - "게이트웨이 VM"
   - "검색·크롤링 MCP"
   - "1-Gateway MCP Stack"
-type: software
-fields:
-  - "infra"
-  - "agents"
-  - "mcp"
+form: environment
+domain: [infra, agents]
+tech: [mcp, docker, caddy]
+problem: [connect, organize]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

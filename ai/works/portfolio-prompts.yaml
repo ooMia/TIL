@@ -1,10 +1,10 @@
 id: portfolio-prompts
 title: "포트폴리오 제작 프롬프트"
-type: problem-solving
-fields:
-  - "agents"
-  - "ai"
-  - "design"
+form: guide
+domain: [career, design, agents]
+problem: [organize]
+context: [job-search, solo]
+unverified: [period]
 summary: "포트폴리오 원고부터 시각화 탐색까지 단계별 작업 요청을 문서로 보관했다."
 related:
   - agentic-slide

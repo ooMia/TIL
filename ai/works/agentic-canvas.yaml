@@ -2,12 +2,11 @@ id: agentic-canvas
 title: "Agentic Canvas"
 aliases:
   - "에이전트와 같이 고치는 캔버스"
-type: software
-fields:
-  - "web"
-  - "visualization"
-  - "agents"
-  - "publishing"
+form: tool
+domain: [design, publishing, agents]
+tech: [typescript, mcp]
+problem: [connect]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

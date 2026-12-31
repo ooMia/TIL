@@ -3,11 +3,11 @@ title: "보안 평면 클라우드 개통"
 aliases:
   - "클라우드 보안 평면"
   - "OpenBao 자동 언실"
-type: software
-fields:
-  - "security"
-  - "infra"
-  - "cloud"
+form: environment
+domain: [security, infra]
+tech: [docker, openbao, caddy, gcp, cloudflare]
+problem: [isolate]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

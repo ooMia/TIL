@@ -8,9 +8,11 @@ aliases:
   - "보이스 클로닝"
   - "내 목소리"
   - "GPT-SoVITS"
-type: software
-fields:
-  - "voice"
+form: tool
+domain: [voice, ml]
+tech: [python, docker]
+problem: [verify]
+context: [personal, solo]
 period:
   start: "2026-11"
   end: "2026-12"

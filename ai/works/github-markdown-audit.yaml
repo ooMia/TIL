@@ -3,11 +3,11 @@ title: "GitHub Markdown 취소선 점검"
 aliases:
   - "물결표 취소선 검사"
   - "GitHub strikethrough"
-type: problem-solving
-fields:
-  - "infra"
-  - "github"
-  - "documentation"
+form: fix
+domain: [knowledge]
+problem: [detect]
+context: [personal, solo]
+unverified: [period]
 summary: "저장소의 Issue와 PR 본문 및 댓글에서 실제 Markdown 취소선으로 해석된 범위 표기를 조사했다."
 related:
   - til-rules

@@ -2,10 +2,11 @@ id: cast-tx-extractor
 title: "블록에서 거래 추출하기"
 aliases:
   - "cast.sh"
-type: software
-fields:
-  - "web3"
-  - "shell"
+form: tool
+domain: [web3]
+tech: [foundry, shell]
+problem: [automate]
+context: [personal, solo]
 period:
   start: "2024-09"
   end: "2024-09"

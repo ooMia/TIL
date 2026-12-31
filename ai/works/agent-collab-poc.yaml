@@ -1,8 +1,10 @@
 id: agent-collab-poc
 title: "협업 검증 실험"
-type: problem-solving
-fields:
-  - "agents"
+form: experiment
+domain: [agents]
+tech: [github-actions]
+problem: [verify, connect]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

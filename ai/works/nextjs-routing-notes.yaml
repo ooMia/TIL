@@ -1,9 +1,10 @@
 id: nextjs-routing-notes
 title: "Next.js 라우팅 공식 문서 정리"
-type: problem-solving
-fields:
-  - "web"
-  - "learning"
+form: study
+domain: [web]
+tech: [nextjs, react]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2023-09"
   end: "2023-10"

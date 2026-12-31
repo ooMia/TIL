@@ -11,10 +11,11 @@ aliases:
   - "업사이드 아카데미 2기 모집"
   - "upside-third-recruitment"
   - "업사이드 아카데미 3기 모집"
-type: problem-solving
-fields:
-  - "web3"
-  - "security"
+form: study
+domain: [web3, security]
+tech: [solidity]
+problem: [learn]
+context: [bootcamp, solo]
 period:
   start: "2024-07"
   end: "2024-10"

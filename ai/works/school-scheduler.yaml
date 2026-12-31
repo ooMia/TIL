@@ -4,13 +4,12 @@ aliases:
   - "끌어다 놓는 수업 시간표"
   - "효율부기"
   - "hansung-scheduler"
-type: software
-fields:
-  - "web"
-  - "learning"
-  - "coursework"
-  - "react"
-  - "javascript"
+form: service
+domain: [web, education]
+tech: [react, javascript]
+problem: [organize]
+context: [class, team]
+unverified: [role]
 period:
   start: "2022-08"
   end: "2022-12"

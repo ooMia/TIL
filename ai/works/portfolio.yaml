@@ -5,11 +5,11 @@ aliases:
   - "포트폴리오 시안"
   - "evidence-card"
   - "4쪽 포트폴리오"
-type: problem-solving
-fields:
-  - "publishing"
-  - "portfolio"
-  - "design"
+form: publication
+domain: [career, design]
+tech: [typescript]
+problem: [organize]
+context: [job-search, solo]
 period:
   start: "2026-12"
   end: "2026-12"

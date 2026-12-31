@@ -4,10 +4,11 @@ aliases:
   - "암호학 과제"
   - "crypto_assignments"
   - "머클 트리"
-type: software
-fields:
-  - "web3"
-  - "security"
+form: study
+domain: [web3, security]
+tech: [python]
+problem: [learn, verify]
+context: [bootcamp, solo]
 period:
   start: "2024-07"
   end: "2024-08"

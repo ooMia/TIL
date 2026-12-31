@@ -3,10 +3,11 @@ title: "의존성 취약점 정리"
 aliases:
   - "Dependabot"
   - "의존성 알림"
-type: problem-solving
-fields:
-  - "publishing"
-  - "security"
+form: fix
+domain: [security, publishing]
+tech: [typescript]
+problem: [verify]
+context: [personal, solo]
 period:
   start: "2026-12"
 summary: "사이트 패키지의 취약점을 두 단계로 나눠 줄이고, 결과가 달라질 수 있는 변경은 같은 그림으로 비교한 뒤 적용했다."

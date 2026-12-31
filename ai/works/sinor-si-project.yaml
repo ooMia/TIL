@@ -3,11 +3,12 @@ title: "Sinor SI 프로젝트"
 aliases:
   - "시놀"
   - "응답 캐싱 서버 / 이벤트 UI 서버"
-type: software
-fields:
-  - "web"
-  - "backend"
-  - "caching"
+form: service
+domain: [backend, web]
+tech: [spring, redis, rabbitmq, docker]
+problem: [connect]
+context: [bootcamp, team]
+role: "Redis 캐시 설계와 RabbitMQ 기반 웹소켓 통신 구현"
 period:
   start: "2023-11"
   end: "2024-04"

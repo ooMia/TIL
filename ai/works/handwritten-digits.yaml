@@ -2,11 +2,11 @@ id: handwritten-digits
 title: "공책에 쓴 숫자 알아보기"
 aliases:
   - "손글씨 숫자 분류"
-type: software
-fields:
-  - "learning"
-  - "python"
-  - "machine-learning"
+form: study
+domain: [ml]
+tech: [python, scikit-learn]
+problem: [learn, detect]
+context: [personal, solo]
 period:
   start: "2026-10"
   end: "2026-10"

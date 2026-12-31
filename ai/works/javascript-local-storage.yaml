@@ -2,9 +2,11 @@ id: javascript-local-storage
 title: "브라우저 로컬 저장소 실습"
 aliases:
   - "[JavaScript] LocalStorage Basic"
-type: problem-solving
-fields:
-  - "web"
+form: study
+domain: [web]
+tech: [javascript]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2023-07"
   end: "2023-07"

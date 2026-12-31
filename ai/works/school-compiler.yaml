@@ -3,11 +3,11 @@ title: "컴파일러 과목"
 aliases:
   - "소스 코드를 읽는 컴파일러 앞단"
   - "컴파일러 과제"
-type: software
-fields:
-  - "learning"
-  - "coursework"
-  - "c"
+form: study
+domain: [programming]
+tech: [c]
+problem: [learn]
+context: [class, solo]
 period:
   start: "2022-02"
   end: "2022-06"

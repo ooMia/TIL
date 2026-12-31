@@ -4,11 +4,10 @@ aliases:
   - "정부 혜택 조회"
   - "지원금 조회"
   - "청년 지원"
-type: problem-solving
-fields:
-  - "unsorted"
-  - "research"
-  - "benefits"
+form: guide
+domain: [daily]
+problem: [organize]
+context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"

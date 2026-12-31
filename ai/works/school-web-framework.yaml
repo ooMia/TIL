@@ -2,10 +2,11 @@ id: school-web-framework
 title: "웹 프레임워크 과목"
 aliases:
   - "Web_Framework_1"
-type: problem-solving
-fields:
-  - "learning"
-  - "coursework"
+form: study
+domain: [web]
+problem: [learn]
+context: [class]
+unverified: [team]
 period:
   start: "2022-08"
   end: "2022-10"

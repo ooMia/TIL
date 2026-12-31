@@ -2,9 +2,9 @@ id: orakle-conference
 title: "ORAKLE 2024 참가 후기"
 aliases:
   - "ORAKLE 2024 컨퍼런스 후기"
-type: problem-solving
-fields:
-  - "web3"
+form: record
+domain: [web3]
+context: [personal, solo]
 period:
   start: "2024-08"
   end: "2024-08"

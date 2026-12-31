@@ -2,9 +2,10 @@ id: flex-grid-layout
 title: "Flex와 Grid로 만든 레이아웃"
 aliases:
   - "[HTML/CSS] Flex, Grid를 활용한 레이아웃 생성"
-type: problem-solving
-fields:
-  - "web"
+form: study
+domain: [web]
+problem: [learn]
+context: [personal, solo]
 period:
   start: "2023-07"
   end: "2023-07"

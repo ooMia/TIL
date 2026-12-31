@@ -1,9 +1,10 @@
 id: media-workbench
 title: "영상 자료화와 음성 인식 비교 연구"
-type: software
-fields:
-  - "voice"
-  - "agents"
+form: experiment
+domain: [voice]
+tech: [python]
+problem: [verify]
+context: [personal, solo]
 period:
   start: "2026-11"
   end: "2026-11"

@@ -1,9 +1,10 @@
 id: gatsby
 title: "Gatsby 웹 실습"
-type: software
-fields:
-  - "web"
-  - "gatsby"
+form: study
+domain: [web]
+problem: [learn]
+context: [personal, solo]
+unverified: [period]
 summary: "웹 실습 저장소에 Gatsby 사이트의 Git 커밋 참조를 남겼다."
 related:
   - programming-practice
