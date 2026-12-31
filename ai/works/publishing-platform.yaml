@@ -17,22 +17,13 @@ related:
   - link-summary-router
   - report-publishing
   - dependency-audit
+  - experience-timeline
 records:
-  - title: "사이트 저장소"
-    kind: code
-    url: "https://github.com/ooMia/oomia.github.io"
-    private: false
-    checked: "2026-12-31"
   - title: "글 원고 저장소"
     kind: code
     url: "https://github.com/ooMia/oomia.github.io.docs"
     private: true
     checked: "2026-12-31"
-  - title: "변환 엔진 저장소"
-    kind: code
-    url: "https://github.com/ooMia/oomia.github.io.engine"
-    private: true
-    checked: null
   - title: "공통 정책 저장소"
     kind: decision
     url: "https://github.com/ooMia/oomia.github.io.knowledge"
@@ -46,5 +37,40 @@ records:
   - title: "타임라인 기록"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/publishing-platform/entry.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "빌드 캐시 PR"
+    kind: experiment
+    url: "https://github.com/ooMia/oomia.github.io/pull/111"
+    private: false
+    checked: "2026-12-31"
+  - title: "Turbo 벤치마크"
+    kind: experiment
+    url: "https://github.com/ooMia/oomia.github.io/issues/108"
+    private: false
+    checked: "2026-12-31"
+  - title: "콜론 렌더링 수정"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/pull/113"
+    private: false
+    checked: "2026-12-31"
+  - title: "web-deploy-convention 플레이북"
+    kind: document
+    url: "ai/playbooks/web-deploy-convention"
+    private: false
+    checked: "2026-12-31"
+  - title: "홈"
+    kind: document
+    url: "https://oomia.github.io/"
+    private: false
+    checked: "2026-12-31"
+  - title: "perf: Site CI에서 Turbo 빌드 캐시 효과 측정"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/pull/108"
+    private: false
+    checked: "2026-12-31"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L38"
     private: true
     checked: "2026-12-31"

@@ -1,0 +1,16 @@
+id: fde-interview-game
+title: "FDE 면접 시뮬레이션"
+type: software
+fields:
+  - "agents"
+  - "ai"
+  - "web"
+summary: "직무 설명 기반의 가상 면접 환경을 구성했다."
+related:
+  - experience-interviews
+records:
+  - title: "FDE-interview-game 저장소"
+    kind: code
+    url: "https://github.com/ooMia/FDE-interview-game"
+    private: true
+    checked: "2026-12-31"

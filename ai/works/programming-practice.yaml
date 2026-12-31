@@ -1,0 +1,18 @@
+id: programming-practice
+title: "프로그래밍 언어 실습 모음"
+aliases:
+  - "prac"
+  - "프로그래밍 연습 문제"
+type: problem-solving
+fields:
+  - "learning"
+  - "programming"
+summary: "C·Java·JavaScript·Python·SQL·웹 실습 자료를 모았다."
+related:
+  - c-practice
+records:
+  - title: "prac 저장소"
+    kind: code
+    url: "https://github.com/ooMia/prac"
+    private: true
+    checked: "2026-12-31"

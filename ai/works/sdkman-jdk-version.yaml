@@ -1,0 +1,19 @@
+id: sdkman-jdk-version
+title: "SDKMAN으로 JDK 버전 관리하기"
+aliases:
+  - "[MacOS/sdkman] JDK version 관리"
+type: problem-solving
+fields:
+  - "java"
+period:
+  start: "2023-06"
+  end: "2023-06"
+summary: "macOS에서 SDKMAN으로 JDK 버전을 관리하는 방법을 정리했다."
+related:
+  - study-notes
+records:
+  - title: "[MacOS/sdkman] JDK version 관리"
+    kind: article
+    url: "https://spems.tistory.com/entry/MAC-sdkman%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%9C-Java-version-%EA%B4%80%EB%A6%AC"
+    private: false
+    checked: "2026-12-31"

@@ -1,0 +1,19 @@
+id: hackathon-web-tips
+title: "해커톤 웹 개발 팁"
+aliases:
+  - "[해커톤] 웹 개발 팁 정리"
+type: problem-solving
+fields:
+  - "web"
+period:
+  start: "2023-04"
+  end: "2023-04"
+summary: "해커톤에서 활용할 웹 개발 팁을 정리했다."
+related:
+  - study-notes
+records:
+  - title: "[해커톤] 웹 개발 팁 정리"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EC%9B%B9-%EA%B0%9C%EB%B0%9C-%ED%8C%81-%EC%A0%95%EB%A6%AC"
+    private: false
+    checked: "2026-12-31"

@@ -22,9 +22,9 @@ records:
     kind: decision
     url: "https://github.com/redhat-developer/vscode-java/issues/4205"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "vscode-java-test 제보"
     kind: decision
     url: "https://github.com/microsoft/vscode-java-test/issues/1796"
     private: false
-    checked: null
+    checked: "2026-12-31"

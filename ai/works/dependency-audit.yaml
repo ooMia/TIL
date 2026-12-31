@@ -12,9 +12,30 @@ period:
 summary: "사이트 패키지의 취약점을 두 단계로 나눠 줄이고, 결과가 달라질 수 있는 변경은 같은 그림으로 비교한 뒤 적용했다."
 related:
   - publishing-platform
+  - agent-stop-conditions
 records:
   - title: "고위험 두 건을 남긴 이유"
     kind: article
     url: "https://oomia.github.io/articles/tech/log/dependabot-two-waves/"
+    private: false
+    checked: "2026-12-31"
+  - title: "의존성 취약점 정리 글 작성"
+    kind: note
+    url: "https://chatgpt.com/c/6b329b88-6058-83ee-afc7-ae4539668130"
+    private: true
+    checked: "2026-12-31"
+  - title: "의존성 취약점 정리 글감 조사"
+    kind: note
+    url: "https://chatgpt.com/c/6b32f75b-31c0-83ee-abae-9d3075876139"
+    private: true
+    checked: "2026-12-31"
+  - title: "의존성 정리 1단계"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/pull/104"
+    private: false
+    checked: "2026-12-31"
+  - title: "의존성 정리 2단계"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/pull/105"
     private: false
     checked: "2026-12-31"

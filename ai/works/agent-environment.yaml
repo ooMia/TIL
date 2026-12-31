@@ -14,6 +14,7 @@ summary: "기획과 구현을 맡은 에이전트를 나누고, 작업 폴더 �
 related:
   - agent-stop-conditions
   - one-gateway
+  - dependency-audit
 records:
   - title: "역할과 작업 환경을 나눈 과정"
     kind: article
@@ -33,5 +34,50 @@ records:
   - title: "타임라인 기록"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/agent-environment/entry.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "OpenBao·샌드박스 통합 및 CI"
+    kind: note
+    url: "https://chatgpt.com/c/6b326c14-9788-83ec-b5d6-fde8893bf1ad"
+    private: true
+    checked: "2026-12-31"
+  - title: "agent-collab-poc 플레이북"
+    kind: document
+    url: "ai/playbooks/agent-collab-poc"
+    private: false
+    checked: "2026-12-31"
+  - title: "docker-windows-config 플레이북"
+    kind: document
+    url: "ai/playbooks/docker-windows-config"
+    private: false
+    checked: "2026-12-31"
+  - title: "paired-script-env-alias 플레이북"
+    kind: document
+    url: "ai/playbooks/paired-script-env-alias"
+    private: false
+    checked: "2026-12-31"
+  - title: "rebuild-rehearsal 플레이북"
+    kind: document
+    url: "ai/playbooks/rebuild-rehearsal"
+    private: false
+    checked: "2026-12-31"
+  - title: "windows-cloud-bootstrap 플레이북"
+    kind: document
+    url: "ai/playbooks/windows-cloud-bootstrap"
+    private: false
+    checked: "2026-12-31"
+  - title: "ci: ops-verify에 cloud-security-plane 스택·라우터 및 IaC 테스트 추가"
+    kind: decision
+    url: "https://github.com/ooMia/ops-infra/pull/34"
+    private: true
+    checked: "2026-12-31"
+  - title: "feat(bootstrap): Linux sbx와 OpenBao 메모리 주입 통합 setup ↔ verify"
+    kind: decision
+    url: "https://github.com/ooMia/ops-infra/pull/32"
+    private: true
+    checked: "2026-12-31"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L30"
     private: true
     checked: "2026-12-31"

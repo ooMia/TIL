@@ -1,0 +1,15 @@
+id: upside-aws-assignments
+title: "업사이드 AWS 과제"
+type: problem-solving
+fields:
+  - "web3"
+  - "coursework"
+summary: "AWS 1차와 2차 과제 PDF의 이름을 확인했으나 원본은 확보되지 않았다."
+related:
+  - upside-academy
+records:
+  - title: "미확보 과제 원본 이름 목록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/sources.yaml#L30-L35"
+    private: true
+    checked: "2026-12-31"

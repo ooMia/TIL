@@ -18,6 +18,8 @@ summary: "ChatGPT 대화창에서 개발을 이어 가려고 내 PC의 파일과
 related:
   - codex-history
   - agent-environment
+  - snapshot-essays
+  - study-notes
 records:
   - title: "Utility-MCP 저장소"
     kind: code
@@ -122,5 +124,75 @@ records:
   - title: "타임라인 기록"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/local-mcp/entry.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "도구 인식 동시성"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "ASV JSONL 증거 보존"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "ast-grep-py 설치 조사"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/7"
+    private: false
+    checked: "2026-12-31"
+  - title: "Hypothesis OBS 회귀 테스트"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/9"
+    private: false
+    checked: "2026-12-31"
+  - title: "wheel 패키징 사전 점검"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/10"
+    private: false
+    checked: "2026-12-31"
+  - title: "Graphify와 Trail 비교"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/11"
+    private: false
+    checked: "2026-12-31"
+  - title: "ASV 증거 검증 리팩터링"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/12"
+    private: false
+    checked: "2026-12-31"
+  - title: "대용량 문서 및 터널 비용"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/14"
+    private: false
+    checked: "2026-12-31"
+  - title: "stdio HMR 측정"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/17"
+    private: false
+    checked: "2026-12-31"
+  - title: "클러스터와 터널 과부하"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/18"
+    private: false
+    checked: "2026-12-31"
+  - title: "HMR 회귀 측정"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/19"
+    private: false
+    checked: "2026-12-31"
+  - title: "Compose 교체 및 복구"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/20"
+    private: false
+    checked: "2026-12-31"
+  - title: "SSH 서명 커밋 검사 불일치"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/24"
+    private: false
+    checked: "2026-12-31"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L32"
     private: true
     checked: "2026-12-31"

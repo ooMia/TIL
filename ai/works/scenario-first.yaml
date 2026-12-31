@@ -23,7 +23,7 @@ records:
     kind: code
     url: "https://gist.github.com/ooMia/2ebb4f4d96b9c8bf78fa15d7086c62e4"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "프로젝트를 시작할 때 정해 두는 것"
     kind: article
     url: "https://oomia.github.io/articles/tech/log/woowa-precourse-init-project/"

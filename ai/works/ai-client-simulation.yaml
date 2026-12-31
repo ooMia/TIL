@@ -19,3 +19,8 @@ records:
     url: "ai/fde-clients/README.md"
     private: false
     checked: "2026-12-31"
+  - title: "가상 의뢰인 자료"
+    kind: document
+    url: "ai/fde-clients"
+    private: false
+    checked: "2026-12-31"

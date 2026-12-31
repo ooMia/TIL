@@ -1,0 +1,26 @@
+id: github-projects-helper
+title: "GitHub Projects Nushell 헬퍼"
+aliases:
+  - "gh project helper"
+type: software
+fields:
+  - "infra"
+  - "github"
+  - "nushell"
+summary: "Projects v2 CLI의 반복 오류를 처리하는 Nushell 모듈과 플레이북을 작업했다."
+records:
+  - title: "Projects helper 작업 대화"
+    kind: note
+    url: "https://chatgpt.com/c/6b330c85-4fe0-83ec-a11d-8e7544bd208c"
+    private: true
+    checked: "2026-12-31"
+  - title: "github-projects 플레이북"
+    kind: document
+    url: "ai/playbooks/github-projects"
+    private: false
+    checked: "2026-12-31"
+  - title: "feat(ai/playbooks): GitHub Projects v2용 Nushell 모듈과 오프라인 테스트"
+    kind: decision
+    url: "https://github.com/ooMia/TIL/pull/62"
+    private: false
+    checked: "2026-12-31"

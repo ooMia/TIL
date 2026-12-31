@@ -17,6 +17,9 @@ period:
 summary: "녹음, 품질 검사, 학습, 평가를 한 줄로 이어 한국어 문장을 내 목소리로 읽는 키트를 만들고 있다."
 related:
   - avatar-kit
+  - snapshot-essays
+  - github-pr-image-repair
+  - ui-ux-standard
 records:
   - title: "korean-tts-kit 저장소"
     kind: code
@@ -27,7 +30,7 @@ records:
     kind: code
     url: "https://github.com/ooMia/stt-lab"
     private: true
-    checked: null
+    checked: "2026-12-31"
   - title: "만들면서 고친 판단"
     kind: article
     url: "https://oomia.github.io/articles/tech/log/stt-lab-to-korean-tts-kit/"
@@ -56,5 +59,55 @@ records:
   - title: "타임라인 기록"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/korean-tts/entry.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "음성 내보내기·백엔드 비교·아바타 연동 계약"
+    kind: note
+    url: "https://chatgpt.com/c/6b3223d7-0514-83ec-90c4-50e1bd017080"
+    private: true
+    checked: "2026-12-31"
+  - title: "Qwen 비교 실험"
+    kind: experiment
+    url: "https://github.com/ooMia/korean-tts-kit/pull/36"
+    private: false
+    checked: "2026-12-31"
+  - title: "한국어 정규화"
+    kind: code
+    url: "https://github.com/ooMia/korean-tts-kit/pull/35"
+    private: false
+    checked: "2026-12-31"
+  - title: "한국어 ASR 평가 조사"
+    kind: experiment
+    url: "https://github.com/ooMia/stt-lab/issues/3"
+    private: true
+    checked: "2026-12-31"
+  - title: "tts-voice-spec 플레이북"
+    kind: document
+    url: "ai/playbooks/tts-voice-spec"
+    private: false
+    checked: "2026-12-31"
+  - title: "feat(training): Core 계약 + 엔진별 가변 options_schema 및 2뷰(작업 기록/실험) 연동"
+    kind: decision
+    url: "https://github.com/ooMia/korean-tts-kit/pull/31"
+    private: false
+    checked: "2026-12-31"
+  - title: "feat: 아바타 TTS 상업 이용 게이트와 BFF 계약 · TTFB 및 취소 지연 측정"
+    kind: decision
+    url: "https://github.com/ooMia/korean-tts-kit/pull/28"
+    private: false
+    checked: "2026-12-31"
+  - title: "feat: 독립 HTTP 스텁과 30문장 벤치마크 · 가중치 확인 및 Nushell 실기 체크리스트"
+    kind: decision
+    url: "https://github.com/ooMia/korean-tts-kit/pull/24"
+    private: false
+    checked: "2026-12-31"
+  - title: "feat: 음성 내보내기 CLI · 백엔드 계약과 비용 비교 · 실행 문서 동기화"
+    kind: decision
+    url: "https://github.com/ooMia/korean-tts-kit/pull/23"
+    private: false
+    checked: "2026-12-31"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L43"
     private: true
     checked: "2026-12-31"

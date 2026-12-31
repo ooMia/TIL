@@ -14,6 +14,7 @@ period:
 summary: "글 속 외부 링크의 세 줄 요약을 한 서비스에 묶지 않고, 한도에 걸리면 다음 무료 모델로 넘어가게 했다."
 related:
   - publishing-platform
+  - snapshot-essays
 records:
   - title: "라우터 코드와 절차"
     kind: code
@@ -23,5 +24,20 @@ records:
   - title: "한 서비스에 묶지 않은 과정"
     kind: article
     url: "https://oomia.github.io/articles/tech/log/publishing-platform-gemini-router/"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 저장소"
+    kind: code
+    url: "https://github.com/ooMia/oomia.github.io.engine"
+    private: true
+    checked: "2026-12-31"
+  - title: "외부 링크 요약 사이드바 작업"
+    kind: note
+    url: "https://chatgpt.com/c/6b33cb39-c820-83ec-b48c-ea65708ce0ac"
+    private: true
+    checked: "2026-12-31"
+  - title: "feat: 데스크톱에서 외부 링크의 생성 요약을 사이드바로 표시"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/pull/112"
     private: false
     checked: "2026-12-31"

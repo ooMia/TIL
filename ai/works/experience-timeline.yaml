@@ -12,6 +12,8 @@ summary: "지난 경험과 PDF를 세로로 넘겨 보며 관리하는 화면이
 related:
   - report-publishing
   - upside-academy
+  - canvas-board
+  - publishing-platform
 records:
   - title: "타임라인 화면 PR"
     kind: code
@@ -27,4 +29,19 @@ records:
     kind: code
     url: "https://github.com/ooMia/oomia.github.io/pull/119"
     private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 저장소"
+    kind: code
+    url: "https://github.com/ooMia/oomia.github.io"
+    private: false
+    checked: "2026-12-31"
+  - title: "타임라인"
+    kind: document
+    url: "https://oomia.github.io/timeline/"
+    private: false
     checked: null
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L41"
+    private: true
+    checked: "2026-12-31"

@@ -14,7 +14,14 @@ period:
 summary: "사람과 여러 에이전트가 따르는 규칙, 절차, 도구를 공개 저장소 하나에 모으고 처음부터 다시 세우는 순서까지 적었다."
 related:
   - agent-environment
+  - dependency-audit
+  - github-projects-helper
 records:
+  - title: "TIL 저장소"
+    kind: code
+    url: "https://github.com/ooMia/TIL"
+    private: false
+    checked: "2026-12-31"
   - title: "아키텍처 전환 기준 이슈"
     kind: decision
     url: "https://github.com/ooMia/TIL/issues/26"
@@ -43,5 +50,15 @@ records:
   - title: "PR 협업 지표"
     kind: experiment
     url: "ai/analytics/til-stats/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "verifiable-evidence 플레이북"
+    kind: document
+    url: "ai/playbooks/verifiable-evidence"
+    private: false
+    checked: "2026-12-31"
+  - title: "search-verification 스킬"
+    kind: document
+    url: "ai/skills/search-verification"
     private: false
     checked: "2026-12-31"

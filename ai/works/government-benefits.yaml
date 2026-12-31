@@ -1,42 +1,41 @@
 id: government-benefits
-title: 정부 혜택·지원금 사전 조회
+title: "정부 혜택·지원금 사전 조회"
 aliases:
-- 정부 혜택 조회
-- 지원금 조회
-- 청년 지원
+  - "정부 혜택 조회"
+  - "지원금 조회"
+  - "청년 지원"
 type: problem-solving
 fields:
-- unsorted
-- research
-- benefits
+  - "unsorted"
+  - "research"
+  - "benefits"
 period:
-  start: 2026-12
-  end: 2026-12
-summary: 거주지와 고용 상태 조건에 맞는 중앙·지방정부 혜택과 지원금을 조회해 신청 가능 항목으로 정리했다.
-related: []
+  start: "2026-12"
+  end: "2026-12"
+summary: "거주지와 고용 상태 조건에 맞는 중앙·지방정부 혜택과 지원금을 조회해 신청 가능 항목으로 정리했다."
 records:
-- title: 정부24 혜택 조회
-  kind: document
-  url: https://www.gov.kr/portal/rcvfvrSvc/
-  private: false
-  checked: '2026-12-31'
-- title: 고용24
-  kind: document
-  url: https://www.work24.go.kr/
-  private: false
-  checked: '2026-12-31'
-- title: 과천시 청년 지원
-  kind: document
-  url: https://www.gccity.go.kr/gcyouth/main.do
-  private: false
-  checked: '2026-12-31'
-- title: 경기 일자리재단
-  kind: document
-  url: https://www.gjf.or.kr
-  private: false
-  checked: '2026-12-31'
-- title: 복지로 공지
-  kind: document
-  url: https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309680_1141.html
-  private: false
-  checked: '2026-12-31'
+  - title: "정부24 혜택 조회"
+    kind: document
+    url: "https://www.gov.kr/portal/rcvfvrSvc/"
+    private: false
+    checked: "2026-12-31"
+  - title: "고용24"
+    kind: document
+    url: "https://www.work24.go.kr/"
+    private: false
+    checked: "2026-12-31"
+  - title: "과천시 청년 지원"
+    kind: document
+    url: "https://www.gccity.go.kr/gcyouth/main.do"
+    private: false
+    checked: "2026-12-31"
+  - title: "경기 일자리재단"
+    kind: document
+    url: "https://www.gjf.or.kr"
+    private: false
+    checked: "2026-12-31"
+  - title: "복지로 공지"
+    kind: document
+    url: "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309680_1141.html"
+    private: false
+    checked: "2026-12-31"

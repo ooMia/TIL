@@ -1,0 +1,19 @@
+id: java-stream-to-list
+title: "Stream을 List로 변환하기"
+aliases:
+  - "[Java] Stream to List"
+type: problem-solving
+fields:
+  - "java"
+period:
+  start: "2023-04"
+  end: "2023-04"
+summary: "Java 스트림의 결과를 리스트에 담는 방법을 정리했다."
+related:
+  - study-notes
+records:
+  - title: "[Java] Stream to List"
+    kind: article
+    url: "https://spems.tistory.com/entry/Java-Stream-to-List"
+    private: false
+    checked: "2026-12-31"

@@ -1,0 +1,19 @@
+id: eclipse-sts-setup
+title: "macOS에서 Eclipse와 STS 설정"
+aliases:
+  - "[MacOS] STS3 Spring setting with Eclipse 4.21"
+type: problem-solving
+fields:
+  - "java"
+period:
+  start: "2023-06"
+  end: "2023-06"
+summary: "Eclipse 4.21에서 STS3로 Spring 개발 환경을 구성하는 과정을 정리했다."
+related:
+  - study-notes
+records:
+  - title: "[MacOS] STS3 Spring setting with Eclipse 4.21"
+    kind: article
+    url: "https://spems.tistory.com/entry/STS3%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-Spring-%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95"
+    private: false
+    checked: "2026-12-31"

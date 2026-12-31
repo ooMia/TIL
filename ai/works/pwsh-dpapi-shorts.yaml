@@ -1,32 +1,32 @@
 id: pwsh-dpapi-shorts
-title: PowerShell DPAPI 쇼츠 영상
+title: "PowerShell DPAPI 쇼츠 영상"
 aliases:
-- pwsh-dpapi-wsl 쇼츠
-- DPAPI·WSL 쇼츠
+  - "pwsh-dpapi-wsl 쇼츠"
+  - "DPAPI·WSL 쇼츠"
 type: problem-solving
 fields:
-- security
-- windows
-- video
+  - "security"
+  - "windows"
+  - "video"
 period:
-  start: 2026-12
-  end: 2026-12
-summary: Windows PowerShell DPAPI와 WSL 환경 변수 주입을 소개하는 유튜브 쇼츠를 두 차례 제작하고 세 번째 수정 계획에서 멈췄다.
+  start: "2026-12"
+  end: "2026-12"
+summary: "Windows PowerShell DPAPI와 WSL 환경 변수 주입을 소개하는 유튜브 쇼츠를 두 차례 제작하고 세 번째 수정 계획에서 멈췄다."
 related:
-- secret-migration
+  - secret-migration
 records:
-- title: ConvertFrom-SecureString 공식 문서
-  kind: document
-  url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertfrom-securestring
-  private: false
-  checked: '2026-12-31'
-- title: ConvertTo-SecureString 공식 문서
-  kind: document
-  url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertto-securestring
-  private: false
-  checked: '2026-12-31'
-- title: Read-Host 공식 문서
-  kind: document
-  url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/read-host
-  private: false
-  checked: '2026-12-31'
+  - title: "ConvertFrom-SecureString 공식 문서"
+    kind: document
+    url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertfrom-securestring"
+    private: false
+    checked: "2026-12-31"
+  - title: "ConvertTo-SecureString 공식 문서"
+    kind: document
+    url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertto-securestring"
+    private: false
+    checked: "2026-12-31"
+  - title: "Read-Host 공식 문서"
+    kind: document
+    url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/read-host"
+    private: false
+    checked: "2026-12-31"

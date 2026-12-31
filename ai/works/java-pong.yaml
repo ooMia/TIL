@@ -11,6 +11,8 @@ period:
   start: "2025-11"
   end: "2025-11"
 summary: "강화학습을 붙이기 전에, 물리와 충돌, 점수 규칙을 게임에서 떼어 낸 Pong을 순수 Java로 만들었다."
+related:
+  - snapshot-essays
 records:
   - title: "Pong 저장소"
     kind: code
@@ -30,5 +32,10 @@ records:
   - title: "타임라인 기록"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/java-rl-sandbox/entry.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L47"
     private: true
     checked: "2026-12-31"

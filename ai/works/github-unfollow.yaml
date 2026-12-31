@@ -1,0 +1,16 @@
+id: github-unfollow
+title: "팔로워와 팔로잉 목록 비교"
+type: software
+fields:
+  - "infra"
+  - "development"
+period:
+  start: "2024-10"
+  end: "2024-10"
+summary: "맞팔로우 여부와 비활성 기간을 확인하는 스크립트를 작성했다."
+records:
+  - title: "Unfollow users who don't follow me back and have been inactive for 12 months."
+    kind: code
+    url: "https://gist.github.com/ooMia/a1b9852abfe56583b3adbf618e8c6fbc"
+    private: false
+    checked: "2026-12-31"

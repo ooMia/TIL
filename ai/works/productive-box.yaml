@@ -1,0 +1,13 @@
+id: productive-box
+title: "productive-box"
+type: software
+fields:
+  - "infra"
+  - "developer-tools"
+summary: "GitHub 프로필에 활동을 표시하는 워크플로를 구성했으며 이전 저장소는 열 수 없다."
+records:
+  - title: "기존 저장소 주소"
+    kind: code
+    url: "https://github.com/ooMia/productive-box"
+    private: true
+    checked: null

@@ -1,23 +1,23 @@
 id: bing-rewards
-title: Microsoft Bing Rewards 매일 출석
+title: "Microsoft Bing Rewards 매일 출석"
 aliases:
-- Bing Rewards
-- 자동 출석
-- P2
+  - "Bing Rewards"
+  - "자동 출석"
+  - "P2"
 type: software
 fields:
-- agents
-- automation
-- rewards
+  - "agents"
+  - "automation"
+  - "rewards"
 period:
-  start: 2026-12
-  end: 2026-12
-summary: 매일 일별 세트와 검색·읽기 적립을 대신 수행하는 예약 작업을 등록해 매일 실행했다.
+  start: "2026-12"
+  end: "2026-12"
+summary: "매일 일별 세트와 검색·읽기 적립을 대신 수행하는 예약 작업을 등록해 매일 실행했다."
 related:
-- flowmusic
+  - flowmusic
 records:
-- title: Bing Rewards
-  kind: document
-  url: https://rewards.bing.com/
-  private: false
-  checked: '2026-12-31'
+  - title: "Bing Rewards"
+    kind: document
+    url: "https://rewards.bing.com/"
+    private: false
+    checked: "2026-12-31"

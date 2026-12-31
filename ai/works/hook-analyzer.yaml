@@ -33,17 +33,17 @@ records:
     kind: document
     url: "https://gist.github.com/ooMia/baebfa0e6b1109c478cc96d89f551022"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "Flash Accounting"
     kind: article
     url: "https://velog.io/@oomia/Flash-Accounting"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "JIT Rebalancing"
     kind: article
     url: "https://velog.io/@oomia/JIT-Rebalancing"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "보안 감사 엔진 설계"
     kind: note
     url: "https://app.notion.com/p/44138a0baa3281a0ba76e1e1f7344309"
@@ -79,3 +79,8 @@ records:
     url: "https://app.notion.com/p/44238a0baa3281bea4e5eb5fbb03b3f1"
     private: true
     checked: null
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L45"
+    private: true
+    checked: "2026-12-31"

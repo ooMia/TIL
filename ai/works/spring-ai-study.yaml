@@ -1,0 +1,19 @@
+id: spring-ai-study
+title: "Spring AI 독서 기록"
+aliases:
+  - "[이것이 Spring AI다] Spring, 백엔드 프레임워크 아니었어?"
+type: problem-solving
+fields:
+  - "java"
+period:
+  start: "2026-03"
+  end: "2026-03"
+summary: "Spring AI를 다룬 책을 읽고 백엔드 프레임워크의 활용 범위를 돌아봤다."
+related:
+  - book-reviews
+records:
+  - title: "[이것이 Spring AI다] Spring, 백엔드 프레임워크 아니었어?"
+    kind: article
+    url: "https://spems.tistory.com/entry/%EC%9D%B4%EA%B2%83%EC%9D%B4-Spring-AI%EB%8B%A4-Spring-%EB%B0%B1%EC%97%94%EB%93%9C-%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC-%EC%95%84%EB%8B%88%EC%97%88%EC%96%B4"
+    private: false
+    checked: "2026-12-31"

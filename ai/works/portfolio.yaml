@@ -1,42 +1,37 @@
 id: portfolio
-title: 포트폴리오와 디자인 시스템
+title: "포트폴리오와 디자인 시스템"
 aliases:
-- Portfolio Lab
-- 포트폴리오 시안
-- evidence-card
-- 4쪽 포트폴리오
+  - "Portfolio Lab"
+  - "포트폴리오 시안"
+  - "evidence-card"
+  - "4쪽 포트폴리오"
 type: problem-solving
 fields:
-- publishing
-- portfolio
-- design
+  - "publishing"
+  - "portfolio"
+  - "design"
 period:
-  start: 2026-12
-  end: 2026-12
-summary: 작업 사례를 4쪽 A4 포트폴리오와 공개 웹 화면으로 만들고 디자인 시스템·이력서 시안을 실험했다.
+  start: "2026-12"
+  end: "2026-12"
+summary: "작업 사례를 4쪽 A4 포트폴리오와 공개 웹 화면으로 만들고 디자인 시스템·이력서 시안을 실험했다."
 related:
-- report-publishing
-- canvas-board
-- fde-profile-poc
-- ui-ux-standard
+  - report-publishing
+  - canvas-board
+  - fde-profile-poc
+  - ui-ux-standard
 records:
-- title: 공개 포트폴리오
-  kind: document
-  url: https://oomia.github.io/portfolio/
-  private: false
-  checked: '2026-12-31'
-- title: canvas-core-mcp 저장소
-  kind: code
-  url: https://github.com/ooMia/canvas-core-mcp
-  private: true
-  checked: '2026-12-31'
-- title: 근거 카드 스키마
-  kind: document
-  url: https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/docs/schemas/evidence-card-0.1.0.schema.json
-  private: true
-  checked: '2026-12-31'
-- title: 테마 컨셉 합성 스킬
-  kind: document
-  url: ai/skills/theme-concept-synthesis/SKILL.md
-  private: false
-  checked: '2026-12-31'
+  - title: "공개 포트폴리오"
+    kind: document
+    url: "https://oomia.github.io/portfolio/"
+    private: false
+    checked: "2026-12-31"
+  - title: "근거 카드 스키마"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/docs/schemas/evidence-card-0.1.0.schema.json"
+    private: true
+    checked: "2026-12-31"
+  - title: "테마 컨셉 합성 스킬"
+    kind: document
+    url: "ai/skills/theme-concept-synthesis/SKILL.md"
+    private: false
+    checked: "2026-12-31"
