@@ -9,6 +9,7 @@ fields:
 summary: "Uniswap v4 백서의 한국어 원고를 작성하고 원본 저장소에 번역을 제안했다."
 related:
   - hook-analyzer
+  - uniswap-hook-series
 records:
   - title: "백서 한국어판 LaTeX 원고"
     kind: document

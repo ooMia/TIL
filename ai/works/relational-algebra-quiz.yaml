@@ -1,0 +1,18 @@
+id: relational-algebra-quiz
+title: "관계대수 퀴즈 생성기"
+aliases:
+  - "Relational Algebra Quiz Generator"
+type: software
+fields:
+  - "web"
+  - "database"
+  - "education"
+summary: "조인·디비전 연산 등을 포함한 관계대수 문제와 오답 선지를 자동 생성하는 대화형 웹 도구를 만들었다."
+related:
+  - db-design-course
+records:
+  - title: "PR #83에 남은 작업 요약 (대화 원문 주소 없음)"
+    kind: note
+    url: "https://github.com/ooMia/TIL/blob/0c3e17c31909090155724c3dc7495870abdf4b73/ai/works/relational-algebra-quiz.yaml"
+    private: false
+    checked: "2026-12-31"

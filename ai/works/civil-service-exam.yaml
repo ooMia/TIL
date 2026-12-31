@@ -1,0 +1,23 @@
+id: civil-service-exam
+title: "2026 공무원 시험 독학 및 응시"
+aliases:
+  - "2026 국가직"
+  - "2026 서울시"
+  - "civil-service-exam-2026"
+type: problem-solving
+fields:
+  - "learning"
+  - "study"
+  - "exam"
+period:
+  start: "2026-01"
+  end: "2026-06"
+summary: "2026년 1월부터 독학해 국가직(4월)·서울시(6월) 시험에 응시했다."
+related:
+  - korean-history-exam
+records:
+  - title: "PR #83에 남은 작업 요약 (대화 원문 주소 없음)"
+    kind: note
+    url: "https://github.com/ooMia/TIL/blob/0c3e17c31909090155724c3dc7495870abdf4b73/ai/works/civil-service-exam-2026.yaml"
+    private: false
+    checked: "2026-12-31"

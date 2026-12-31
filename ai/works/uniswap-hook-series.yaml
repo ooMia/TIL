@@ -1,0 +1,50 @@
+id: uniswap-hook-series
+title: "Uniswap 훅 분석 연재"
+aliases:
+  - "Uniswap v4 Hook"
+  - "uniswap-v4-hook-series"
+type: problem-solving
+fields:
+  - "web3"
+  - "defi"
+  - "uniswap"
+period:
+  start: "2024-09"
+  end: "2024-09"
+summary: "Uniswap v3와 v4의 집중 유동성, 틱, 싱글턴 구조와 정산 방식을 Velog 연재로 정리했다."
+related:
+  - upside-academy
+  - hook-analyzer
+  - hook-permission-detector
+  - translation
+records:
+  - title: "velog 시리즈: Uniswap v4 Hook"
+    kind: article
+    url: "https://velog.io/@oomia/series/Uniswap-v4-Hook"
+    private: false
+    checked: null
+  - title: "Flash Accounting"
+    kind: article
+    url: "https://velog.io/@oomia/Flash-Accounting"
+    private: false
+    checked: "2026-12-31"
+  - title: "JIT Rebalancing"
+    kind: article
+    url: "https://velog.io/@oomia/JIT-Rebalancing"
+    private: false
+    checked: "2026-12-31"
+  - title: "Tick (v3)"
+    kind: article
+    url: "https://velog.io/@oomia/Tick"
+    private: false
+    checked: null
+  - title: "Singleton Design"
+    kind: article
+    url: "https://velog.io/@oomia/Singleton-Design"
+    private: false
+    checked: null
+  - title: "Concentrated Liquidity (v3)"
+    kind: article
+    url: "https://velog.io/@oomia/Concentrated-Liquidity"
+    private: false
+    checked: null

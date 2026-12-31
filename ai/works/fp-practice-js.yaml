@@ -1,0 +1,19 @@
+id: fp-practice-js
+title: "JavaScript 함수형 프로그래밍 연습"
+aliases:
+  - "fp_practice"
+  - "fp_practice.js"
+type: problem-solving
+fields:
+  - "learning"
+  - "javascript"
+  - "functional-programming"
+summary: "순수 함수를 사용하는 JavaScript 예제를 작성해 Gist로 공개했다."
+related:
+  - snippets
+records:
+  - title: "함수형 프로그래밍 연습 코드"
+    kind: code
+    url: "https://gist.github.com/ooMia/66c05607112fe9387fa1cb9af1be5091"
+    private: false
+    checked: "2026-12-31"
