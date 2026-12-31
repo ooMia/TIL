@@ -259,7 +259,9 @@ said "목록 없음" "목록이 작업 파일과 다르다" err
 expect "작업 기록: 목록 만들기"       0 "$py" -B "$works" build "$work_dir"
 expect "작업 기록: 새 목록"           0 "$py" -B "$works" check "$work_dir"
 said "새 목록" "경고 0개" out
-grep -qF '[도구 저장소](https://github.com/example/tool) (비공개, 확인 안 함)' "$tmp/worksroot/RECORDS.md" && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: 목록에 비공개 표시가 없다\n'; }
+grep -qF '[도구 저장소](https://github.com/example/tool) (비공개, 확인 안 함)' "$tmp/worksroot/records/web.md" && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: 분야별 목록에 비공개 표시가 없다\n'; }
+grep -qF '[records/web.md](records/web.md)' "$tmp/worksroot/RECORDS.md" && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: RECORDS.md 에 분야별 목록 링크가 없다\n'; }
+grep -qF '[도구 저장소](https://github.com/example/tool)' "$tmp/worksroot/RECORDS.md" && { fail=$((fail + 1)); printf '실패: RECORDS.md 에 기록 링크가 남아 슬림하지 않다\n'; } || pass=$((pass + 1))
 printf '%s\n' "${work_ok/id: first/id: second}" | sed 's/첫 작업/둘째 작업/' >"$work_dir/second.yaml"
 expect "작업 기록: 파일만 더한 PR은 통과" 0 "$py" -B "$works" check "$work_dir"
 said "겹치는 다른 이름" "이름이 겹친다" err
@@ -294,6 +296,253 @@ broken "이메일"               '한 문장이다.' 'someone@example.com'      
 broken "비밀값 모양"          '한 문장이다.' 'ghp_abcdefghijklmnopqrstuv'   '비밀값'
 broken "읽을 수 없는 YAML"    'title: 첫 작업' 'title: 첫: 작업'            '큰따옴표로 감싼다'
 broken "같은 키 두 번"        'type: software' 'title: 또'                  '같은 키'
+
+# --- works.py: 비공개 필터·3단 목록·질의 ---
+# has/lacks/file_has/file_lacks: $tmp/out·$tmp/err 또는 파일에 문자열이 있는지 본다.
+has() { grep -qF -- "$2" "$tmp/$3" && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: 작업 기록 "%s" 출력에 "%s" 가 없다\n' "$1" "$2"; }; }
+lacks() { grep -qF -- "$2" "$tmp/$3" && { fail=$((fail + 1)); printf '실패: 작업 기록 "%s" 출력에 "%s" 가 있으면 안 된다\n' "$1" "$2"; } || pass=$((pass + 1)); }
+file_has() { grep -qF -- "$3" "$2" && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: %s 파일에 "%s" 가 없다\n' "$1" "$3"; }; }
+file_lacks() { grep -qF -- "$3" "$2" && { fail=$((fail + 1)); printf '실패: %s 파일에 "%s" 가 있으면 안 된다\n' "$1" "$3"; } || pass=$((pass + 1)); }
+
+# 비공개 규칙(블랙리스트) 사례._url 과 _private 만 바꿔 한 작업 파일을 만든다.
+bl_dir="$tmp/blroot/works"
+bl_work() {
+  rm -rf -- "$tmp/blroot"; mkdir -p "$bl_dir" || setup_fail "비공개 규칙 사례"
+  printf '%s\n' "id: black" "title: \"비공개 규칙 시험\"" "type: software" "fields: [web]" \
+    "summary: \"규칙에 걸리는 주소를 적어 본다.\"" "records:" "  - title: \"시험 기록\"" \
+    "    kind: note" "    url: \"$1\"" "    private: $2" "    checked: 2026-01-02" >"$bl_dir/black.yaml" || setup_fail "비공개 규칙 사례 파일"
+}
+bl_work "https://chatgpt.com/c/abc" false
+expect "비공개 규칙: chatgpt 대화" 1 "$py" -B "$works" check "$bl_dir"
+said "비공개 규칙: chatgpt 대화" "비공개 URL 규칙에 걸리는데 private: false" err
+bl_work "https://app.notion.com/p/abc" false
+expect "비공개 규칙: notion 페이지" 1 "$py" -B "$works" check "$bl_dir"
+bl_work "https://www.notion.so/abc" false
+expect "비공개 규칙: notion.so" 1 "$py" -B "$works" check "$bl_dir"
+bl_work "https://github.com/users/someone/projects/3" false
+expect "비공개 규칙: github projects" 1 "$py" -B "$works" check "$bl_dir"
+bl_work "https://chatgpt.com/c/abc" true
+expect "비공개 규칙: private true 는 통과" 0 "$py" -B "$works" check "$bl_dir"
+# _visibility.json 이 있으면 기본 규칙 대신 그것을 쓴다. 잘못된 파일은 위반이다.
+bl_work "https://secret.example/doc" false
+expect "비공개 규칙: 기본 규칙 밖 주소는 통과" 0 "$py" -B "$works" check "$bl_dir"
+printf '%s\n' '{"private_url_patterns": ["^https?://secret\\.example/"]}' >"$bl_dir/_visibility.json"
+expect "비공개 규칙: _visibility.json 규칙" 1 "$py" -B "$works" check "$bl_dir"
+said "비공개 규칙: _visibility.json 규칙" "비공개 URL 규칙에 걸리는데 private: false" err
+printf '%s\n' '{"private_url_patterns": ["("]}' >"$bl_dir/_visibility.json"
+expect "비공개 규칙: 잘못된 정규식" 1 "$py" -B "$works" check "$bl_dir"
+said "비공개 규칙: 잘못된 정규식" "정규식이 아니다" err
+printf 'not json\n' >"$bl_dir/_visibility.json"
+expect "비공개 규칙: 잘못된 JSON" 1 "$py" -B "$works" check "$bl_dir"
+printf '%s\n' '{"private_url_patterns": "^https"}' >"$bl_dir/_visibility.json"
+expect "비공개 규칙: 목록이 아닌 규칙" 1 "$py" -B "$works" check "$bl_dir"
+
+# 질의·공개 목록용 사본. 작업 3개(알파 web+agents/highlight, 베타 infra, 감마 learning), 기록 8개(공개 5, 비공개 3).
+qroot="$tmp/qroot"
+qdir="$qroot/works"
+q_reset() {
+  rm -rf -- "$qroot"; mkdir -p "$qdir" || setup_fail "질의 사본 폴더"
+  cat >"$qdir/alpha-work.yaml" <<'YAML'
+id: alpha-work
+title: "알파 작업"
+aliases: ["알파별칭"]
+type: software
+fields: [web, agents]
+summary: "검색용 요약 알파이다."
+highlight: true
+records:
+  - title: "공개 코드"
+    kind: code
+    url: "https://github.com/example/alpha"
+    private: false
+    checked: "2026-01-02"
+  - title: "ChatGPT 대화"
+    kind: note
+    url: "https://chatgpt.com/c/1234-abcd"
+    private: true
+    checked: "2026-01-02"
+  - title: "비공개 저장소 코드"
+    kind: code
+    url: "https://github.com/ExampleOrg/secret-tool/tree/abc"
+    private: false
+    checked: "2026-01-02"
+  - title: "로컬 캐시 저장소 코드"
+    kind: code
+    url: "https://github.com/ExampleOrg/secret-one/tree/abc"
+    private: false
+    checked: "2026-01-02"
+YAML
+  cat >"$qdir/beta-work.yaml" <<'YAML'
+id: beta-work
+title: "베타 문제 해결"
+aliases: ["beta"]
+type: problem-solving
+fields: [infra]
+summary: "인프라 문제를 풀었다."
+records:
+  - title: "공개 결정 글"
+    kind: decision
+    url: "https://example.org/beta-decision"
+    private: false
+    checked: null
+  - title: "비공개 메모"
+    kind: note
+    url: "https://example.org/private-note"
+    private: true
+    checked: "2026-01-03"
+YAML
+  cat >"$qdir/gamma-work.yaml" <<'YAML'
+id: gamma-work
+title: "감마 문서"
+type: software
+fields: [learning]
+summary: "학습 문서를 만들었다."
+records:
+  - title: "감마 기록 제목"
+    kind: article
+    url: "https://example.org/gamma-article"
+    private: false
+    checked: "2026-01-03"
+  - title: "공개 아닌 문서"
+    kind: document
+    url: "https://example.org/private-doc"
+    private: true
+    checked: "2026-01-03"
+YAML
+  [ -f "$qdir/gamma-work.yaml" ] || setup_fail "질의 사본 파일"
+}
+q_reset
+expect "분야별 목록: 없으면 경고" 0 "$py" -B "$works" check "$qdir"
+said "분야별 목록: 없으면 경고" "records/web.md" err
+expect "분야별 목록: 만들기" 0 "$py" -B "$works" build "$qdir"
+expect "분야별 목록: 다시 검사" 0 "$py" -B "$works" check "$qdir"
+said "분야별 목록: 다시 검사" "경고 0개" out
+expect "분야별 목록: RECORDS.md" 0 test -f "$qroot/RECORDS.md"
+expect "분야별 목록: records/web.md" 0 test -f "$qroot/records/web.md"
+expect "분야별 목록: records/infra.md" 0 test -f "$qroot/records/infra.md"
+expect "분야별 목록: records/learning.md" 0 test -f "$qroot/records/learning.md"
+expect "색인: build 가 만든다" 0 test -f "$qdir/works.index.json"
+file_has "메인 뷰: 요약 수치" "$qroot/RECORDS.md" "작업 3개, 기록 8개 (공개 5개, 비공개 3개)"
+file_has "메인 뷰: web 링크" "$qroot/RECORDS.md" "[records/web.md](records/web.md)"
+file_has "메인 뷰: infra 링크" "$qroot/RECORDS.md" "| 인프라 | 1 | 2 | 1 | 1 | [records/infra.md](records/infra.md) |"
+file_has "메인 뷰: 대표 작업" "$qroot/RECORDS.md" "**알파 작업**"
+file_lacks "메인 뷰: 슬림" "$qroot/RECORDS.md" "https://example.org/beta-decision"
+[ "$(wc -l <"$qroot/RECORDS.md")" -lt 30 ] && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: RECORDS.md 가 슬림하지 않다 (%s줄)\n' "$(wc -l <"$qroot/RECORDS.md")"; }
+file_has "분야 뷰 web: 작업 행" "$qroot/records/web.md" "**알파 작업**<br>[alpha-work](../works/alpha-work.yaml)"
+file_has "분야 뷰 web: 공개 링크" "$qroot/records/web.md" "[공개 코드](https://github.com/example/alpha)"
+file_has "분야 뷰 web: 비공개 표시" "$qroot/records/web.md" "[ChatGPT 대화](https://chatgpt.com/c/1234-abcd) (비공개)"
+file_has "분야 뷰 infra" "$qroot/records/infra.md" "**베타 문제 해결**"
+file_has "분야 뷰 learning" "$qroot/records/learning.md" "**감마 문서**"
+file_lacks "분야 뷰 web: 다른 분야 없음" "$qroot/records/web.md" "**베타 문제 해결**"
+printf 'x\n' >>"$qroot/records/web.md"
+expect "분야별 목록: 어긋나면 경고" 0 "$py" -B "$works" check "$qdir"
+said "분야별 목록: 어긋남" "분야별 목록이 작업 파일과 다르다" err
+expect "분야별 목록: 다시 만들기" 0 "$py" -B "$works" build "$qdir"
+
+# query: 필터·조합·통계·출력 형식
+expect "질의: 전체 json" 0 "$py" -B "$works" query "$qdir" --format json
+has "질의: 전체 작업 3" '"works": 3' out
+has "질의: 전체 기록 8" '"records": 8' out
+expect "질의: --public" 0 "$py" -B "$works" query "$qdir" --public --format json
+has "질의: --public 기록 5" '"records": 5' out
+lacks "질의: --public 비공개 기록" 'ChatGPT 대화' out
+lacks "질의: --public 비공개 메모" '비공개 메모' out
+lacks "질의: --public 비공개 문서" '공개 아닌 문서' out
+has "질의: --public 공개는 남는다" '공개 코드' out
+expect "질의: --field web" 0 "$py" -B "$works" query "$qdir" --field web --format json
+has "질의: --field web 작업 1" '"works": 1' out
+has "질의: --field web alpha" 'alpha-work' out
+lacks "질의: --field web beta 없음" 'beta-work' out
+expect "질의: --field 보여 줄 이름" 0 "$py" -B "$works" query "$qdir" --field "AI 에이전트" --format json
+has "질의: --field 보여 줄 이름 alpha" 'alpha-work' out
+lacks "질의: --field 보여 줄 이름 beta 없음" 'beta-work' out
+expect "질의: --type problem-solving" 0 "$py" -B "$works" query "$qdir" --type problem-solving --format json
+has "질의: --type beta" 'beta-work' out
+lacks "질의: --type alpha 없음" 'alpha-work' out
+expect "질의: --kind code" 0 "$py" -B "$works" query "$qdir" --kind code --format json
+has "질의: --kind code 작업 1" '"works": 1' out
+has "질의: --kind code 기록 3" '"records": 3' out
+lacks "질의: --kind code 다른 종류 없음" 'ChatGPT 대화' out
+expect "질의: --highlight" 0 "$py" -B "$works" query "$qdir" --highlight --format json
+has "질의: --highlight alpha" 'alpha-work' out
+lacks "질의: --highlight beta 없음" 'beta-work' out
+expect "질의: --search 다른 이름" 0 "$py" -B "$works" query "$qdir" --search "알파별칭" --format json
+has "질의: --search 다른 이름 alpha" '"records": 4' out
+expect "질의: --search 기록 제목" 0 "$py" -B "$works" query "$qdir" --search "감마 기록 제목" --format json
+has "질의: --search 기록 제목 1개" '"records": 1' out
+has "질의: --search 기록 제목 gamma" 'gamma-work' out
+lacks "질의: --search 기록 제목 다른 기록 없음" '공개 아닌 문서' out
+expect "질의: 조합" 0 "$py" -B "$works" query "$qdir" --public --field web --type software --kind code --search "알파" --format json
+has "질의: 조합 기록 3" '"records": 3' out
+tab="$(printf '\t')"
+expect "질의: --stats table" 0 "$py" -B "$works" query "$qdir" --stats
+has "질의: 통계 작업 3" "작업${tab}3" out
+has "질의: 통계 기록 8" "기록${tab}8" out
+has "질의: 통계 공개 5" "공개${tab}5" out
+has "질의: 통계 비공개 3" "비공개${tab}3" out
+has "질의: 통계 분야 웹" "웹${tab}1${tab}4" out
+expect "질의: --stats json" 0 "$py" -B "$works" query "$qdir" --stats --format json
+has "질의: 통계 json 작업" '"works": 3' out
+has "질의: 통계 json 비공개" '"private": 3' out
+expect "질의: --stats md" 0 "$py" -B "$works" query "$qdir" --stats --format md
+has "질의: 통계 md 웹" '| 웹 | 1 | 4 | 3 | 1 |' out
+expect "질의: --stats --public" 0 "$py" -B "$works" query "$qdir" --stats --public --format json
+has "질의: 통계 --public 공개 5" '"public": 5' out
+has "질의: 통계 --public 비공개 0" '"private": 0' out
+expect "질의: --format md" 0 "$py" -B "$works" query "$qdir" --search "알파" --format md
+has "질의: md 작업 행" '| **알파 작업**<br>[alpha-work](ai/works/alpha-work.yaml) |' out
+has "질의: md 공개 링크" '[공개 코드](https://github.com/example/alpha)' out
+has "질의: md 비공개 표시" '[ChatGPT 대화](https://chatgpt.com/c/1234-abcd) (비공개)' out
+expect "질의: --format table" 0 "$py" -B "$works" query "$qdir" --format table
+has "질의: table 머리" "id${tab}제목${tab}분야${tab}유형${tab}기록" out
+has "질의: table 행" "alpha-work${tab}알파 작업" out
+has "질의: table 링크" '[코드] 공개 코드 https://github.com/example/alpha' out
+expect "질의: 없는 type 은 사용법 오류" 2 "$py" -B "$works" query "$qdir" --type app
+expect "질의: 없는 kind 는 사용법 오류" 2 "$py" -B "$works" query "$qdir" --kind pdf
+expect "질의: 없는 format 은 사용법 오류" 2 "$py" -B "$works" query "$qdir" --format xml
+expect "질의: 없는 폴더" 3 "$py" -B "$works" query "$tmp/missing"
+# 로컬 캐시(.private-repos.local.json)에 있는 비공개 저장소는 private: false 여도 --public·--public-only 가 거른다.
+printf '%s\n' '{"owner": "ExampleOrg", "private_repos": ["secret-tool"]}' >"$qdir/.private-repos.local.json"
+expect "로컬 캐시: check 는 경고" 0 "$py" -B "$works" check "$qdir"
+said "로컬 캐시: check 경고" "로컬 캐시의 비공개 저장소 주소인데 private: false 다" err
+expect "로컬 캐시: --public" 0 "$py" -B "$works" query "$qdir" --public --format json
+has "로컬 캐시: --public 기록 4" '"records": 4' out
+lacks "로컬 캐시: 비공개 저장소 코드 제거" '비공개 저장소 코드' out
+has "로컬 캐시: 목록에 없는 저장소는 남는다" '로컬 캐시 저장소 코드' out
+expect "공개 목록: --out" 0 "$py" -B "$works" build "$qdir" --public-only --out "$tmp/public/manual.md"
+file_has "공개 목록: 공개 링크" "$tmp/public/manual.md" '[공개 코드](https://github.com/example/alpha)'
+file_lacks "공개 목록: 비공개 저장소 제거" "$tmp/public/manual.md" 'github.com/ExampleOrg/secret-tool'
+file_lacks "공개 목록: 비공개 표시 없음" "$tmp/public/manual.md" '(비공개'
+file_lacks "공개 목록: 비공개 기록 제거" "$tmp/public/manual.md" 'ChatGPT 대화'
+expect "공개 목록: 기본 경로" 0 "$py" -B "$works" build "$qdir" --public-only
+expect "공개 목록: 기본 파일" 0 test -f "$qroot/RECORDS.public.md"
+file_has "공개 목록: 기본 경로 상대 링크" "$qroot/RECORDS.public.md" '(works/alpha-work.yaml)'
+file_lacks "공개 목록: 기본 파일 비공개 저장소 제거" "$qroot/RECORDS.public.md" 'github.com/ExampleOrg/secret-tool'
+# sync-visibility: gh 출력을 파일로 받아 로컬 캐시에 쓴다. 저장소 이름은 출력하지 않는다.
+printf '%s\n' '[{"name":"Open-Repo","isPrivate":false},{"name":"Secret-One","isPrivate":true},{"name":"Another","isPrivate":true}]' >"$tmp/gh.json"
+expect "비공개 캐시: 파일에서 갱신" 0 "$py" -B "$works" sync-visibility "$qdir" --from "$tmp/gh.json" --owner ExampleOrg
+lacks "비공개 캐시: 이름 미출력" 'secret-one' out
+has "비공개 캐시: 개수 출력" '비공개 저장소 2개, 전체 3개' out
+file_has "비공개 캐시: owner" "$qdir/.private-repos.local.json" '"owner": "ExampleOrg"'
+file_has "비공개 캐시: secret-one" "$qdir/.private-repos.local.json" '"secret-one"'
+file_has "비공개 캐시: another" "$qdir/.private-repos.local.json" '"another"'
+file_lacks "비공개 캐시: 공개 저장소 제외" "$qdir/.private-repos.local.json" 'open-repo'
+expect "비공개 캐시: 갱신 뒤 --public" 0 "$py" -B "$works" query "$qdir" --public --format json
+has "비공개 캐시: 갱신 뒤 기록 4" '"records": 4' out
+lacks "비공개 캐시: 갱신된 저장소 제거" '로컬 캐시 저장소 코드' out
+has "비공개 캐시: 목록 밖 저장소는 남는다" '비공개 저장소 코드' out
+expect "비공개 캐시: 없는 파일" 3 "$py" -B "$works" sync-visibility "$qdir" --from "$tmp/missing.json"
+printf 'not json\n' >"$tmp/bad-gh.json"
+expect "비공개 캐시: 잘못된 JSON" 3 "$py" -B "$works" sync-visibility "$qdir" --from "$tmp/bad-gh.json"
+printf '%s\n' '[{"name":"a"}]' >"$tmp/bad-gh.json"
+expect "비공개 캐시: 필드 없음" 3 "$py" -B "$works" sync-visibility "$qdir" --from "$tmp/bad-gh.json"
+
+# 이 저장소의 실제 파일: 메인 뷰는 슬림하고 분야별 파일이 있다.
+expect "실제 기록: RECORDS.md" 0 test -f "$root/RECORDS.md"
+grep -qF '(records/' "$root/RECORDS.md" && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: 실제 RECORDS.md 에 분야별 파일 링크가 없다\n'; }
+[ "$(wc -l <"$root/RECORDS.md")" -lt 120 ] && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: 실제 RECORDS.md 가 슬림하지 않다\n'; }
+[ -d "$root/records" ] && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: 실제 ai/records 폴더가 없다\n'; }
+head -1 "$root/records/web.md" 2>/dev/null | grep -qF 'ai/records/web' && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: 실제 ai/records/web.md 머리말이 없다\n'; }
 
 # --- ai/skills/replay_verifier.py (python3 가 있을 때만) ---
 if command -v python3 >/dev/null 2>&1; then
