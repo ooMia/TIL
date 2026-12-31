@@ -23,3 +23,8 @@ records:
     url: "https://github.com/ooMia/slither-detector/blob/96906b47435184ebc1082202535642542fff4a9f/README.md"
     private: false
     checked: "2026-12-31"
+  - title: "Solidity 소스 분석 · modifier 추출 요구와 예외 사례"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281c9be7bd37a059798a9"
+    private: true
+    checked: null

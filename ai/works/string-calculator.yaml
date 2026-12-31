@@ -105,3 +105,18 @@ records:
     url: "https://github.com/woowacourse-precourse/java-calculator-8/pull/644"
     private: false
     checked: "2026-12-31"
+  - title: "Java 실습 커밋 타임라인 · 계산기·자동차·로또"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328106b0ccccf265162b17"
+    private: true
+    checked: null
+  - title: "Java 계산기 JUnit · 일반 테스트와 파라미터 테스트 구분"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328159af97d7fbc86ba49e"
+    private: true
+    checked: null
+  - title: "Java 정규식 · 구분자 캡처와 문자 그대로의 n"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281a28e0edc9066e18c60"
+    private: true
+    checked: null

@@ -26,3 +26,8 @@ records:
     url: "https://github.com/ooMia/TIL/blob/0c3e17c31909090155724c3dc7495870abdf4b73/ai/works/fde-portfolio-standard.yaml"
     private: false
     checked: "2026-12-31"
+  - title: "fde-portfolio-standard 스킬 개선"
+    kind: note
+    url: "https://app.notion.com/p/42138a0baa3280749afec3cd85f30ce4"
+    private: true
+    checked: "2026-12-31"

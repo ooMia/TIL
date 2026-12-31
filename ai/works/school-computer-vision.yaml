@@ -6,6 +6,9 @@ type: problem-solving
 fields:
   - "learning"
   - "coursework"
+period:
+  start: "2022-08"
+  end: "2022-09"
 summary: "컴퓨터 비전 수업 자료와 주차별 실습 변경 내역을 모았다."
 related:
   - db-design-course

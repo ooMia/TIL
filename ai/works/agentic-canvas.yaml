@@ -4,6 +4,9 @@ type: software
 fields:
   - "web"
   - "visualization"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "캔버스에서 시각 자료를 제작하는 앱과 여러 버전의 실험을 진행했다."
 related:
   - canvas-board
@@ -19,3 +22,13 @@ records:
     url: "https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/apps/lab"
     private: true
     checked: "2026-12-31"
+  - title: "Agentic Slide 폴더"
+    kind: code
+    url: "https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/apps/agentic-slide"
+    private: true
+    checked: "2026-12-31"
+  - title: "AgenticCanvas 테스트 결과 · 외부 자산 재사용"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa328151809dc44a7f58e9bd"
+    private: true
+    checked: null

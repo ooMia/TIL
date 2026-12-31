@@ -3,6 +3,9 @@ title: "Windows와 Nushell에서 GCP IAP로 접속하기"
 type: problem-solving
 fields:
   - "infra"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "Windows와 Nushell에서 GCP IAP로 접속하기에 필요한 설정과 확인 절차를 문서화했다."
 related:
   - one-gateway

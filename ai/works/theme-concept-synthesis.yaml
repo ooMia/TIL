@@ -3,6 +3,9 @@ title: "테마와 화면 구성 결합"
 type: problem-solving
 fields:
   - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "콘셉트 이미지와 와이어프레임을 바탕으로 화면 테마를 설계하는 절차를 정리했다."
 related:
   - ui-ux-standard

@@ -5,6 +5,9 @@ fields:
   - "agents"
   - "mcp"
   - "performance"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "도구 목록을 실행 중에 교체할 때의 호출 비용과 제품 적용 조건을 조사했다."
 related:
   - local-mcp
@@ -35,3 +38,18 @@ records:
     url: "https://github.com/ooMia/utility-mcp/issues/16"
     private: false
     checked: "2026-12-31"
+  - title: "[UMCP-NATIVE] Native 도구 이관 · HMR 검증과 정책"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281338c81d3b3517da712"
+    private: true
+    checked: null
+  - title: "자가 개선 점검 · HMR 연속 편집과 파일 생성"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32817b8a30e33b78b1d3f3"
+    private: true
+    checked: null
+  - title: "자가 개선 점검 · 서명 참조와 HMR 복구 설계"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281f69b69da1460746aff"
+    private: true
+    checked: null

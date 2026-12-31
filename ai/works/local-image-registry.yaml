@@ -1,0 +1,24 @@
+id: local-image-registry
+title: "PC마다 다시 받지 않는 이미지 보관소"
+type: problem-solving
+fields:
+  - infra
+summary: "컨테이너 이미지를 PC마다 새로 받지 않도록 외장 드라이브에 두고 다시 쓰는 방법을 실험했다."
+related:
+  - home-network
+records:
+  - title: "Podman 레지스트리 구축 안내 · 이미지 재사용 검증"
+    kind: note
+    url: https://app.notion.com/p/43938a0baa3281c6b3a9dc907ee0d1af
+    private: true
+    checked: null
+  - title: "Podman 레지스트리 분기 · 기기별 태그 재사용 가이드"
+    kind: note
+    url: https://app.notion.com/p/43938a0baa328182848fe7abf720cfa8
+    private: true
+    checked: null
+  - title: "두 노트북의 Gradle 의존성 · 오프라인 개발 캐시 범위"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa328118af0fc29e9534b07c
+    private: true
+    checked: null

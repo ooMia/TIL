@@ -7,6 +7,9 @@ aliases:
 type: software
 fields:
   - "mobile"
+period:
+  start: "2022-06"
+  end: "2022-06"
 summary: "스마트워치로 길을 안내하는 대학 캡스톤디자인 팀 프로젝트다."
 records:
   - title: "안내와 팀 저장소 주소"

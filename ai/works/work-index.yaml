@@ -8,6 +8,9 @@ fields:
   - "publishing"
   - "documentation"
   - "automation"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "작업별로 코드와 글, 결정 기록을 찾는 색인과 형식 검사 도구를 정리했다."
 related:
   - til-rules

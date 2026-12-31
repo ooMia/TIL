@@ -7,6 +7,9 @@ fields:
   - "agents"
   - "mcp"
   - "search"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "Google AI Mode 결과와 인용 URL 추출 CLI 및 MCP를 작업했다."
 records:
   - title: "mcp-ai-search 저장소"

@@ -126,3 +126,8 @@ records:
     url: "https://github.com/ooMia/avatar-kit/issues/1"
     private: false
     checked: "2026-12-31"
+  - title: "라이브 아바타 SVG · 투명 간격과 링 두께"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281cd9429ee6d5fa7db79"
+    private: true
+    checked: null

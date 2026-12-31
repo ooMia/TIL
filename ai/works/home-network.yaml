@@ -86,3 +86,38 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L37"
     private: true
     checked: "2026-12-31"
+  - title: "Windows 네트워크 진단 · WUDFHost의 루프백 연결"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281ac9ceed1ac24221a2f"
+    private: true
+    checked: null
+  - title: "Windows 네트워크 계측 · 방송 앱과 NIC의 측정 범위"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32811a9309c03b4f7d9193"
+    private: true
+    checked: null
+  - title: "macOS 개발 서버 · localhost와 LAN 접속을 분리한 진단"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281d8bd8ef5bb1e5937a3"
+    private: true
+    checked: null
+  - title: "macOS 네트워크 진단 · taskpolicy QoS 옵션 거부"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281928b19d755550833c2"
+    private: true
+    checked: null
+  - title: "Android VPN · Windows ICS와 하위 라우터의 연결 경계"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281f98c9cfca6a41d20f6"
+    private: true
+    checked: null
+  - title: "Android SOCKS 실험 · 자체 연결과 노트북 포트 거부"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32814a8925e314ac44d00d"
+    private: true
+    checked: null
+  - title: "로컬 유선망 · 직접 배선 성공과 두 공유기의 서브넷"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281e29452ca53775edbb8"
+    private: true
+    checked: null

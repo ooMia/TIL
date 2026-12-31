@@ -7,6 +7,9 @@ aliases:
 type: problem-solving
 fields:
   - "learning"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "지난 대화를 주제별 페이지로 옮겨 둔 보관함이다."
 records:
   - title: "채팅 아카이브"

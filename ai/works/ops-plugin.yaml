@@ -5,6 +5,9 @@ fields:
   - "infra"
   - "rust"
   - "nushell"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "여러 운영체제에서 비밀값을 관리하는 Nushell 플러그인을 개발했다."
 related:
   - ops-infra

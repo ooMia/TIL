@@ -5,6 +5,9 @@ fields:
   - "publishing"
   - "design"
   - "career"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "개선 전 이력서 화면 시안을 보존했다."
 related:
   - report-publishing

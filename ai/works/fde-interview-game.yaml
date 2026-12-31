@@ -5,6 +5,9 @@ fields:
   - "agents"
   - "ai"
   - "web"
+period:
+  start: "2026-11"
+  end: "2026-11"
 summary: "직무 설명 기반의 가상 면접 환경을 구성했다."
 related:
   - experience-interviews
@@ -52,5 +55,80 @@ records:
   - title: "conversation poc acceptance 2026 11 09 문서"
     kind: document
     url: "https://github.com/ooMia/FDE-interview-game/blob/448594ffaea9349609d22c7717990fc5272311b0/docs/conversation-poc-acceptance-2026-11-09.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "[FDE-SIM-MIGRATE] Jerver 전환과 커밋 검증"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281ec9124e6718d661950"
+    private: true
+    checked: null
+  - title: "[FDE-SIM-DESIGN] 면접 평가 기준과 후속 질문"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32819499eed4f5ed82078a"
+    private: true
+    checked: null
+  - title: "FDE 면접 진행 · 첫 질문과 재시작 검증 경계"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32813aa693d447c609e9d3"
+    private: true
+    checked: null
+  - title: "프로젝트 현황 브리핑 · FDE 면접 엔진 분리 커밋"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281f6a721ec38eb47a96d"
+    private: true
+    checked: null
+  - title: "FDE 점검 명령 확인 · 단일 주소와 단계별 검증"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa328172bbdee04ba8be73c5"
+    private: true
+    checked: null
+  - title: "프로젝트 진행도 요약 · 면접 API 구현 전 기준선"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281a584e3e109430bd596"
+    private: true
+    checked: null
+  - title: "면접 서버의 상대 import · 분리 커밋과 검사 경계"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa328187bd25fdd59c5adc81"
+    private: true
+    checked: null
+  - title: "면접 PoC 단계별 구현 · 사용자 가치 기준과 실행 경로"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281b8ad87e301a3f0f4a5"
+    private: true
+    checked: null
+  - title: "FDE 프로필 패키지 · py.typed와 배포 파일 검증"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32814fbff8dbbffadbd1b5"
+    private: true
+    checked: null
+  - title: "FDE 인터뷰 시뮬레이터"
+    kind: document
+    url: "https://app.notion.com/p/41638a0baa3280a98e56e778c840092e"
+    private: true
+    checked: "2026-12-31"
+  - title: "MVP 개발 계획"
+    kind: document
+    url: "https://app.notion.com/p/a7d38a0baa3283c4846d81898a85c5cd"
+    private: true
+    checked: "2026-12-31"
+  - title: "초기 가설에 대한 검토와 문제 재정의 과정"
+    kind: document
+    url: "https://app.notion.com/p/ce538a0baa32826ab019018235dc1e15"
+    private: true
+    checked: "2026-12-31"
+  - title: "화면 V1, V2 의사 결정"
+    kind: decision
+    url: "https://app.notion.com/p/41638a0baa3280e2bfb0d5756427df12"
+    private: true
+    checked: "2026-12-31"
+  - title: "적응형 면접의 측정·검증 계약"
+    kind: document
+    url: "https://app.notion.com/p/93538a0baa3282d2a9e30141a86e7714"
+    private: true
+    checked: "2026-12-31"
+  - title: "개발 평가 계약 v0.2"
+    kind: document
+    url: "https://app.notion.com/p/ffb38a0baa3283f1809501e127170471"
     private: true
     checked: "2026-12-31"

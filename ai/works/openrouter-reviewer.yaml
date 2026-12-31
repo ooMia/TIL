@@ -3,6 +3,9 @@ title: "OpenRouter 리뷰어"
 type: software
 fields:
   - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "GitHub 웹훅으로 실행하는 OpenRouter 리뷰어의 구성과 배포 방법을 정리했다."
 related:
   - pr-verification-policy

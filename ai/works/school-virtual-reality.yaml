@@ -6,6 +6,9 @@ type: problem-solving
 fields:
   - "learning"
   - "coursework"
+period:
+  start: "2022-08"
+  end: "2022-10"
 summary: "가상현실 수업에서 배운 내용을 강의 노트로 정리했다."
 related:
   - java-tutoring

@@ -58,3 +58,13 @@ records:
     url: "https://gist.github.com/ooMia?page=2"
     private: false
     checked: "2026-12-31"
+  - title: "커밋 되돌리기 명령"
+    kind: code
+    url: "https://gist.github.com/ooMia/67ef91cd37f36a2dac73a2c38f24f505"
+    private: false
+    checked: "2026-12-31"
+  - title: "맞팔이 아닌 휴면 계정 찾기"
+    kind: code
+    url: "https://gist.github.com/ooMia/a1b9852abfe56583b3adbf618e8c6fbc"
+    private: false
+    checked: "2026-12-31"

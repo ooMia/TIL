@@ -6,6 +6,9 @@ type: problem-solving
 fields:
   - "learning"
   - "coursework"
+period:
+  start: "2022-08"
+  end: "2022-10"
 summary: "웹 프레임워크 수업에서 레시피 앱을 실습하고 팀 프로젝트 자료를 모았다."
 related:
   - school-scheduler

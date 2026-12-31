@@ -3,6 +3,9 @@ title: "리뷰 인계 절차"
 type: problem-solving
 fields:
   - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "리뷰가 중복되거나 누락됐을 때 근거를 확인하고 인계하는 방법을 정리했다."
 related:
   - pr-verification-policy

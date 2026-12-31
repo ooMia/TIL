@@ -3,6 +3,9 @@ title: "합성 음성 사양"
 type: problem-solving
 fields:
   - "voice"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "음성 학습 데이터의 녹음 사양과 전처리 기준을 정리했다."
 related:
   - korean-tts

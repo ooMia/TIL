@@ -3,6 +3,9 @@ title: "셸별 스크립트와 환경 변수 별칭 관리"
 type: problem-solving
 fields:
   - "infra"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "셸이 달라도 같은 환경 변수 별칭을 쓰기 위한 스크립트 작성 규칙을 정리했다."
 related:
   - agent-environment

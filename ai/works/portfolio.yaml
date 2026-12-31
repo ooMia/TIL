@@ -31,3 +31,38 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/docs/schemas/evidence-card-0.1.0.schema.json"
     private: true
     checked: "2026-12-31"
+  - title: "[PF-DESIGN] 포트폴리오 레이아웃과 색상 기준"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281a382e9cfe18ff82b6d"
+    private: true
+    checked: null
+  - title: "[PF-PLAN] 포트폴리오 입증 기준과 전체 구성"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32817d8a76edc4317a09ac"
+    private: true
+    checked: null
+  - title: "[PF-PLAN] Canvas v5 · 공간 합성과 포인터 검증"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32813db4e6ccd4ba284abe"
+    private: true
+    checked: null
+  - title: "브랜치 · AgenticCanvas 테스트 결과 · 소개 시안 선택"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa328118a852db690896d588"
+    private: true
+    checked: null
+  - title: "프로젝트별 서사와 근거 v0.3"
+    kind: document
+    url: "https://app.notion.com/p/41a38a0baa32819e8adad1f80cc7318b"
+    private: true
+    checked: "2026-12-31"
+  - title: "FDE 포트폴리오 초안"
+    kind: document
+    url: "https://app.notion.com/p/42238a0baa3281cc8d64c9189b63db3a"
+    private: true
+    checked: "2026-12-31"
+  - title: "2차 FDE 포트폴리오 자체 수정 및 점검"
+    kind: document
+    url: "https://app.notion.com/p/42238a0baa32811cb44ac4ca91863719"
+    private: true
+    checked: "2026-12-31"

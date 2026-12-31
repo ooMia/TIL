@@ -1,0 +1,100 @@
+id: blog-submodules
+title: "하위 저장소로 나눈 이전 블로그"
+aliases:
+  - "game.engine"
+  - "이전 블로그 저장소"
+type: software
+fields:
+  - publishing
+period:
+  start: "2025-09"
+  end: "2026-09"
+summary: "화면을 만드는 저장소를 하위 저장소로 따로 두고, 상위 저장소가 판을 골라 배포하는 블로그 구조를 시험했다."
+related:
+  - publishing-platform
+records:
+  - title: "game.engine 저장소"
+    kind: code
+    url: https://github.com/ooMia/game.engine
+    private: true
+    checked: "2026-12-31"
+  - title: "Astro 템플릿 리팩토링 · 값과 태그의 규칙 분리"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa3281d8a3cccf32fac495d6
+    private: true
+    checked: null
+  - title: "GitHub Pages 배포 거부 · PR 검증과 게시 권한 분리"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa328175b2c6c9317cf1ccef
+    private: true
+    checked: null
+  - title: "Turborepo Devtools · 파일 감시 시작 실패 로그"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa3281fb81f3da2af8aa2198
+    private: true
+    checked: null
+  - title: "Astro 모노레포 UI 패키지 · shadcn 초기화 실패"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa328154995cd3ae339d3741
+    private: true
+    checked: null
+  - title: "Astro 빌드 아티팩트 · Windows 경로 확장 실패"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa328133ba40efdc1c0db52e
+    private: true
+    checked: null
+  - title: "웹 엔진 서브모듈 전환 · CI 작업 간 준비 분리"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa328179969dfb4c337aae43
+    private: true
+    checked: null
+  - title: "웹 엔진 Git 진단 · 원격 주소와 develop 추적 실패"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa3281399f28ee08915a7c95
+    private: true
+    checked: null
+  - title: "media-loader · favicon 직렬화에서 미디어 부분 응답까지"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa32816da375cffb0766c1df
+    private: true
+    checked: null
+  - title: "Astro GitHub Actions · 로컬 통과와 CI 타입 오류"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa32813383c4f64f2a4d44fb
+    private: true
+    checked: null
+  - title: "Astro Windows 재시작 · 포트 점유와 Git Bash 인수 변환"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa328124acadf4786fe39501
+    private: true
+    checked: null
+  - title: "웹 엔진 빌드 로그 · Bun 줄 단위 경로 추출 실패"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa3281209079c5c816ae895f
+    private: true
+    checked: null
+  - title: "웹 엔진 CI 브랜치 · 의존성 변경 후보와 미완료 병합"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa3281c9a25ff8fd6a1a5de2
+    private: true
+    checked: null
+  - title: "Prettier 로그 · 변경 출력과 종료 상태 분리"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa3281ea9f4fee391c7d513f
+    private: true
+    checked: null
+  - title: "웹 템플릿 Git 정리 · 커밋 보존과 원격 미전파 조건"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa3281afb6c5ee3cdf141a50
+    private: true
+    checked: null
+  - title: "웹 빌더 Bun 테스트 · 작업 경로 체인이 빠진 모의 객체"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa3281399e57f2a6476daf8f
+    private: true
+    checked: null
+  - title: "Windows Turborepo · 플랫폼 선택과 네이티브 로그인 멈춤"
+    kind: note
+    url: https://app.notion.com/p/43a38a0baa32818bbb3bd17fd4daf616
+    private: true
+    checked: null

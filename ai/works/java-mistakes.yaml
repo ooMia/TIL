@@ -88,3 +88,13 @@ records:
     url: "https://github.com/ooMia/100_java_mistakes/pull/1"
     private: false
     checked: "2026-12-31"
+  - title: "Java 컨테이너 · 한 번만 소비하는 상태 전이"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328174b47bce1280ab9a82"
+    private: true
+    checked: null
+  - title: "Java 컨테이너 초안 · 가변 Builder와 읽기 전용 결과 분리"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328130944acedbf5c99d9e"
+    private: true
+    checked: null

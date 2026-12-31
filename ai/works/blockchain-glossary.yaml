@@ -180,3 +180,8 @@ records:
     url: "https://github.com/Blog-chain/.giscus"
     private: false
     checked: "2026-12-31"
+  - title: "Quartz 학습자료 사이트 · 그래프 탐색과 기여 진입장벽"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281f18eebe4cfa51055ee"
+    private: true
+    checked: null

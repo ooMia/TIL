@@ -3,6 +3,9 @@ title: "Windows Docker 설정"
 type: problem-solving
 fields:
   - "infra"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "Windows에서 Docker를 사용할 때 필요한 설정을 정리했다."
 related:
   - agent-environment

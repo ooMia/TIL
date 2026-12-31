@@ -1,0 +1,24 @@
+id: linux-namespaces
+title: "격리된 프로세스 공간 만들어 보기"
+aliases:
+  - "Binary Hacks Rebooted 4.37 실습"
+type: problem-solving
+fields:
+  - infra
+period:
+  start: "2025-11"
+  end: "2025-11"
+summary: "리눅스 네임스페이스로 프로세스 목록이 따로 보이는 공간을 만들고, 과정을 재현할 환경과 함께 남겼다."
+related:
+  - book-reviews
+records:
+  - title: "실습 설명과 실행 환경"
+    kind: code
+    url: https://gist.github.com/ooMia/8a402c5ec621c96ff40c6262610069d8
+    private: false
+    checked: "2026-12-31"
+  - title: "[서평] 0과 1 사이 (원제: Binary Hacks Rebooted)"
+    kind: article
+    url: https://spems.tistory.com/entry/%EC%84%9C%ED%8F%89-0%EA%B3%BC-1-%EC%82%AC%EC%9D%B4-%EC%9B%90%EC%A0%9C-Binary-Hacks-Rebooted
+    private: false
+    checked: "2026-12-31"

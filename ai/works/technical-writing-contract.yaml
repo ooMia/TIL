@@ -8,6 +8,9 @@ fields:
   - "publishing"
   - "writing"
   - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "독자용 글의 원칙과 에이전트 검증 계약을 분리하는 기술 글 작성 기준을 정리했다."
 related:
   - snapshot-essays

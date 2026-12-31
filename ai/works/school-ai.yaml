@@ -6,6 +6,9 @@ type: problem-solving
 fields:
   - "learning"
   - "coursework"
+period:
+  start: "2022-08"
+  end: "2022-08"
 summary: "인공지능 수업 자료를 주차별로 모았다."
 records:
   - title: "과목 자료 폴더"

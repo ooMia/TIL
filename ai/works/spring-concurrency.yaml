@@ -1,0 +1,17 @@
+id: spring-concurrency
+title: "스레드 수에 따른 카운터 속도 비교"
+aliases:
+  - "spring-templates"
+  - "카운터 동시성 실험"
+type: problem-solving
+fields:
+  - java
+summary: "같은 수까지 세는 카운터를 여러 방식으로 만들고 스레드 수를 바꿔 가며 속도와 메모리를 재었다."
+related:
+  - java-map-order
+records:
+  - title: "측정 저장소와 결과 표"
+    kind: experiment
+    url: https://github.com/spring-templates/spring-concurrency-thread
+    private: true
+    checked: "2026-12-31"

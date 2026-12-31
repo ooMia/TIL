@@ -48,3 +48,13 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L33"
     private: true
     checked: "2026-12-31"
+  - title: "[CODEX-HIST-COMMIT] 여러 Codex 홈 조회 지원"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281178566d990cf1e90aa"
+    private: true
+    checked: null
+  - title: "Windows SQLite 조회 · 잠금과 읽기 전용 옵션 구분"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281d3b851e4210264e464"
+    private: true
+    checked: null

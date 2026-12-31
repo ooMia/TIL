@@ -45,3 +45,38 @@ records:
     url: "https://github.com/ooMia/crypto_assignments/pull/1"
     private: false
     checked: "2026-12-31"
+  - title: "비트코인 머클트리 해싱 · 길이 확장 공격과 구조 비교"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa32812a801ec08ab1fe0274"
+    private: true
+    checked: null
+  - title: "일차합동 방정식 해결 · SymPy 실행 실패"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281ef84b7d3023f98e9fd"
+    private: true
+    checked: null
+  - title: "정수 좌표 교선 찾기 · 베주 항등식과 연립 정수해 구상"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281d58c35de68dc6f4348"
+    private: true
+    checked: null
+  - title: "Solve Linear Modular Equations · 수치 예시와 정수 연립식 문제 정의"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281ec8c94fc5e9fb52dd3"
+    private: true
+    checked: null
+  - title: "Calculate Scalar Product G2 · blspy 연산 오류와 교선 계산 시도"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa328117b46eeb46ff4de764"
+    private: true
+    checked: null
+  - title: "Resolve ENS Registry Issue · ENS 오류와 2자 서명 구현 초안"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281289d0dc5ab7b3b20d4"
+    private: true
+    checked: null
+  - title: "Complete Implementation of c2 · Lindell17 실습의 타입 오류 진단"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa32817b90a3ec94f54c0acd"
+    private: true
+    checked: null

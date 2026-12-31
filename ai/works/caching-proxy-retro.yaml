@@ -29,3 +29,8 @@ records:
     url: "https://github.com/ooMia/sinor-si-project/tree/8eaa24bb667f76447f417ad1497ad524b38e9900/proxy"
     private: true
     checked: "2026-12-31"
+  - title: "sinor-si-project 저장소"
+    kind: code
+    url: "https://github.com/ooMia/sinor-si-project"
+    private: true
+    checked: "2026-12-31"

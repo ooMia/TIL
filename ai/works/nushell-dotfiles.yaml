@@ -7,6 +7,9 @@ fields:
   - "infra"
   - "developer-tools"
   - "nushell"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "Windows·WSL·macOS 개발 환경 설정을 모았다."
 records:
   - title: "dotfiles 저장소"

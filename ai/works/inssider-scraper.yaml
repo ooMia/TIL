@@ -38,3 +38,8 @@ records:
     url: "https://github.com/ooMia/inssider-scraper/pull/1"
     private: false
     checked: "2026-12-31"
+  - title: "SNS 크롤링 저작권 문제 · Meta 자동 수집 약관 원문 검토"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa32812a9827c2f7e54c6e68"
+    private: true
+    checked: null

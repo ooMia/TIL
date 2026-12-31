@@ -3,6 +3,9 @@ title: "협업 검증 실험"
 type: problem-solving
 fields:
   - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "Pickle과 Claude가 로컬과 원격에서 초안 PR을 주고받는 절차를 실험했다."
 related:
   - agent-environment

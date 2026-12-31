@@ -6,6 +6,9 @@ type: problem-solving
 fields:
   - "web3"
   - "writing"
+period:
+  start: "2025-10"
+  end: "2025-10"
 summary: "Uniswap v4 백서의 한국어 원고를 작성하고 원본 저장소에 번역을 제안했다."
 related:
   - hook-analyzer
@@ -20,4 +23,9 @@ records:
     kind: document
     url: "https://github.com/Uniswap/v4-core/pull/987"
     private: false
+    checked: "2026-12-31"
+  - title: "번역 판단 기록"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281bea4e5eb5fbb03b3f1"
+    private: true
     checked: "2026-12-31"

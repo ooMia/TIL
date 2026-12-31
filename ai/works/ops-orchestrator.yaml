@@ -5,6 +5,9 @@ fields:
   - "infra"
   - "devops"
   - "python"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "서비스 선언을 실행하고 실제 상태와 대조하는 도구를 개발했다."
 related:
   - ops-infra

@@ -3,6 +3,9 @@ title: "조사와 검증 스킬"
 type: problem-solving
 fields:
   - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "가설과 대안을 조사하고 확인한 근거를 보고하는 절차를 정리했다."
 related:
   - til-rules

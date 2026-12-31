@@ -7,6 +7,9 @@ fields:
   - "infra"
   - "github"
   - "nushell"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "Projects v2 CLI의 반복 오류를 처리하는 Nushell 모듈과 플레이북을 작업했다."
 related:
   - work-os

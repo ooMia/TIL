@@ -5,6 +5,9 @@ fields:
   - "infra"
   - "devops"
   - "automation"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "GCP 환경에서 압축 파일을 전달하는 도구와 사용법을 정리했다."
 related:
   - ops-infra

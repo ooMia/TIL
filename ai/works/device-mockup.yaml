@@ -5,6 +5,9 @@ fields:
   - "publishing"
   - "design"
   - "web"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "웹 화면을 입체 기기 목업에 표시하는 작업을 진행했다."
 related:
   - canvas-board

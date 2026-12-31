@@ -1605,3 +1605,13 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L38"
     private: true
     checked: "2026-12-31"
+  - title: "웹 퍼블리싱 DNS · Route 53 등록과 Cloudflare 운영 분리"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32813baadfc1d1d61611e1"
+    private: true
+    checked: null
+  - title: "GitHub Markdown · 워크플로우 문서의 인라인 정렬 문제"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328157ad62d8289a98107b"
+    private: true
+    checked: null

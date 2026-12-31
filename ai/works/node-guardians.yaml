@@ -1,0 +1,21 @@
+id: node-guardians
+title: "스마트 컨트랙트 퀘스트 풀이"
+aliases:
+  - "ng-questplay"
+  - "Node Guardians"
+type: software
+fields:
+  - web3
+  - learning
+period:
+  start: "2024-08"
+  end: "2024-08"
+summary: "온라인 퀘스트를 따라 ERC-20 토큰과 묶음 호출을 구현하고 저수준 언어 Yul의 기초를 익혔다."
+related:
+  - upside-academy
+records:
+  - title: "ng-questplay 저장소"
+    kind: code
+    url: https://github.com/ooMia/ng-questplay
+    private: true
+    checked: "2026-12-31"

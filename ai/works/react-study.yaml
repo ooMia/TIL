@@ -79,3 +79,8 @@ records:
     url: "https://github.com/ooMia/fluent-react/pull/1"
     private: false
     checked: "2026-12-31"
+  - title: "React SSR Node 예시 · 브라우저 마운트와 Astro 선택"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281ff9dedd691ad9574ba"
+    private: true
+    checked: null

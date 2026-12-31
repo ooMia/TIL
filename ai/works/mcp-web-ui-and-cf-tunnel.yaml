@@ -3,6 +3,9 @@ title: "MCP 웹 화면과 Cloudflare 터널 연결"
 type: problem-solving
 fields:
   - "infra"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "MCP 웹 화면과 Cloudflare 터널 연결에 필요한 설정과 확인 절차를 문서화했다."
 related:
   - one-gateway

@@ -1,0 +1,18 @@
+id: readray-video-story
+title: "영상 여덟 개로 만든 이야기 글"
+type: problem-solving
+fields:
+  - publishing
+  - voice
+period:
+  start: "2026-10"
+  end: "2026-10"
+summary: "짧은 영상 여덟 개의 말을 글로 옮긴 뒤 하나의 이야기로 엮고, 화자 구분이 틀리는 경우를 정리했다."
+related:
+  - readray-ambassador
+records:
+  - title: "STT 스토리텔링 컨텐츠 제작"
+    kind: note
+    url: https://app.notion.com/p/40738a0baa32813bb63acb800ccabdf9
+    private: true
+    checked: "2026-12-31"

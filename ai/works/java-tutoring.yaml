@@ -6,6 +6,9 @@ type: problem-solving
 fields:
   - "learning"
   - "coursework"
+period:
+  start: "2022-09"
+  end: "2022-10"
 summary: "Java 튜터링의 첫 주차 자료와 가위바위보 예제를 정리했다."
 related:
   - school-virtual-reality

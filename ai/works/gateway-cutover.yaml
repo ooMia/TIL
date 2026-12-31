@@ -5,6 +5,9 @@ fields:
   - "infra"
   - "devops"
   - "networking"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "두 Cloudflare 터널 사이의 전환과 확인 절차를 만들었다."
 related:
   - one-gateway

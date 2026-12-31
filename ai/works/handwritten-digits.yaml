@@ -1,0 +1,19 @@
+id: handwritten-digits
+title: "공책에 쓴 숫자 알아보기"
+aliases:
+  - "손글씨 숫자 분류"
+type: software
+fields:
+  - learning
+period:
+  start: "2026-10"
+  end: "2026-10"
+summary: "내 공책 사진에서 숫자를 잘라 표본을 만들고, 어떤 숫자인지 맞히는 모델을 학습시켰다."
+related:
+  - book-reviews
+records:
+  - title: "[핸즈온 머신러닝 with 사이킷런, 파이토치] 내가 직접 쓴 숫자 구분하기"
+    kind: article
+    url: https://spems.tistory.com/entry/%ED%95%B8%EC%A6%88%EC%98%A8-%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D-with-%EC%82%AC%EC%9D%B4%ED%82%B7%EB%9F%B0-%ED%8C%8C%EC%9D%B4%ED%86%A0%EC%B9%98-%EB%82%B4%EA%B0%80-%EC%A7%81%EC%A0%91-%EC%93%B4-%EC%88%AB%EC%9E%90-%EA%B5%AC%EB%B6%84%ED%95%98%EA%B8%B0
+    private: false
+    checked: "2026-12-31"

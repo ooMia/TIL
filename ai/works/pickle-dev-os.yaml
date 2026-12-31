@@ -7,6 +7,9 @@ fields:
   - "agents"
   - "flask"
   - "sqlite"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "작업 큐의 이벤트 증분 동기화와 에이전트 핸드오프 표시를 구현하고 검증했다."
 related:
   - bus-connection

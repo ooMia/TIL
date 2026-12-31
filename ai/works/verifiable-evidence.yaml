@@ -3,6 +3,9 @@ title: "검증 가능한 근거 작성법"
 type: problem-solving
 fields:
   - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "실행 결과를 검증하고 근거를 남기는 절차를 정리했다."
 related:
   - til-rules

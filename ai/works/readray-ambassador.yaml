@@ -27,3 +27,13 @@ records:
     url: "https://spems.tistory.com/tag/Readray"
     private: false
     checked: "2026-12-31"
+  - title: "내용 요약 기반 LinkCard 컴포넌트"
+    kind: note
+    url: "https://app.notion.com/p/40738a0baa3281039c57ec577f1b89a8"
+    private: true
+    checked: "2026-12-31"
+  - title: "Readray 소개 및 사용 후기"
+    kind: note
+    url: "https://app.notion.com/p/38e38a0baa3283b8943381e58df5d323"
+    private: true
+    checked: "2026-12-31"

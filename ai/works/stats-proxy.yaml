@@ -18,3 +18,8 @@ records:
     url: "https://github.com/ooMia/TIL/blob/0c3e17c31909090155724c3dc7495870abdf4b73/ai/works/stats-proxy.yaml"
     private: false
     checked: "2026-12-31"
+  - title: "stats-proxy · 테스트 러너 시작 실패와 KV·라우팅 실패 구분"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32813d8886c4ac341f769f"
+    private: true
+    checked: null

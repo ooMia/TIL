@@ -6,6 +6,9 @@ type: problem-solving
 fields:
   - "learning"
   - "coursework"
+period:
+  start: "2022-08"
+  end: "2022-10"
 summary: "Windows와 Java 환경에서 네트워크 프로그래밍을 실습했다."
 related:
   - school-computer-vision

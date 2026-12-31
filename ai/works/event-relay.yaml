@@ -3,6 +3,9 @@ title: "이슈와 PR 댓글 전달 자동화"
 type: software
 fields:
   - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "관련 댓글을 묶어 요약하고 에이전트에 전달하는 도구를 만들었다."
 related:
   - bus-connection

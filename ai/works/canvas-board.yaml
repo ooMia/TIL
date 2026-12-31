@@ -239,3 +239,8 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L39"
     private: true
     checked: "2026-12-31"
+  - title: "인터랙티브 서비스 기획 · 차트 편집과 내보내기"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281feaccbc0baee93df39"
+    private: true
+    checked: null

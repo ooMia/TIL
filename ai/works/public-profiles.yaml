@@ -62,3 +62,13 @@ records:
     url: "https://github.com/ooMia/ooMia/issues/5"
     private: false
     checked: "2026-12-31"
+  - title: "프로필 검색 등록 · URL 생성에 필요한 계정 ID API 요구"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281da9d4dc40f1c80e9c8"
+    private: true
+    checked: null
+  - title: "GitHub 프로필 정리 · 원본 README와 시각적 구획 피드백"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa328133ac50c5cfad08e664"
+    private: true
+    checked: null

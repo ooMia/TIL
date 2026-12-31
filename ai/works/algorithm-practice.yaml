@@ -155,3 +155,13 @@ records:
     url: "https://github.com/ooMia/algo-ps-java/blob/2991bc67802c8bc96fe576aeab95a4f437ce4c32/temp.py"
     private: false
     checked: "2026-12-31"
+  - title: "Java 직교 판정 · 통과한 반례로 벡터 방향 가설 수정"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32811a8772c137f3a445ac"
+    private: true
+    checked: null
+  - title: "Java 원형 리스트 · 풍선 삭제 후 이동 인덱스"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281a9b7a3d4d0867988a3"
+    private: true
+    checked: null

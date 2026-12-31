@@ -5,6 +5,9 @@ fields:
   - "publishing"
   - "portfolio"
   - "web"
+period:
+  start: "2026-11"
+  end: "2026-11"
 summary: "프로필, 산출물 생성 파이프라인과 어댑터 프로토타입을 작업했다."
 related:
   - experience-interviews
@@ -19,3 +22,13 @@ records:
     url: "https://github.com/ooMia/fde-profile-poc/tree/3bef987acf8b12fb81258b56891ca7ae6ce7ffeb/apps/portfolio"
     private: true
     checked: "2026-12-31"
+  - title: "FDE Python 서버 · 상대 import와 검사 실행 위치"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281c99bb7fd6a6e61b82a"
+    private: true
+    checked: null
+  - title: "FDE 커밋 분리 · 프로필 패키지 선행과 검증 출처"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281ee9ff8f7a7a6639b03"
+    private: true
+    checked: null

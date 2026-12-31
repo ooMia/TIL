@@ -102,3 +102,8 @@ records:
     url: "https://github.com/KDT-BokJob/project-please-back/pull/1"
     private: false
     checked: "2026-12-31"
+  - title: "팀 백엔드 저장소"
+    kind: code
+    url: "https://github.com/KDT-BokJob/project-please-back"
+    private: false
+    checked: "2026-12-31"

@@ -5,6 +5,9 @@ fields:
   - "web"
   - "backend"
   - "caching"
+period:
+  start: "2024-01"
+  end: "2024-04"
 summary: "인증과 캐시 및 서비스 경계의 설계와 미완성 작업을 기록했다."
 related:
   - websocket-server-retro

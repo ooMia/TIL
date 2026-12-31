@@ -6,6 +6,9 @@ type: problem-solving
 fields:
   - "java"
   - "learning"
+period:
+  start: "2022-10"
+  end: "2023-03"
 summary: "Java 교재의 연습문제 풀이를 저장했다."
 records:
   - title: "ISBN-9788970509471-solutions 저장소"

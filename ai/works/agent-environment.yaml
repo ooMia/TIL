@@ -157,3 +157,13 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L30"
     private: true
     checked: "2026-12-31"
+  - title: "[DOC-AGENT] 에이전트용 문서 도구 외부 조사"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa32812a9d01debccd4da2a1"
+    private: true
+    checked: null
+  - title: "Claude Code 스킬 이식 · Chat·Work·Codex의 동작 검증"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281cdaf12c3f375c3b5c2"
+    private: true
+    checked: null

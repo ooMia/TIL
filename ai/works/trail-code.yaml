@@ -19,3 +19,13 @@ records:
     url: "https://github.com/ooMia/TIL/blob/0c3e17c31909090155724c3dc7495870abdf4b73/ai/works/trail-code.yaml"
     private: false
     checked: "2026-12-31"
+  - title: "Trail 업그레이드 오류 · 설치 권한과 그래프 합성 실패"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281989f9ac8ab836c9a81"
+    private: true
+    checked: null
+  - title: "Trail 실행 설정 · 로컬 Ollama 우선과 Groq 대체 주소"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281fd9ed8f430739b2414"
+    private: true
+    checked: null

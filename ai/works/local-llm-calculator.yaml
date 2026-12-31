@@ -51,3 +51,63 @@ records:
     url: "https://spems.tistory.com/category/Project/%EB%A1%9C%EC%BB%AC%20LLM"
     private: false
     checked: "2026-12-31"
+  - title: "Ollama 계산기 에이전트 · 숫자 파싱과 도구 인자 검증"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281ccb135c6a8bcacc917"
+    private: true
+    checked: null
+  - title: "로컬 모델 A/B · 음수 파싱 반례와 판단 근거 스키마"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328147a4e3fde9d61542c9"
+    private: true
+    checked: null
+  - title: "로컬 계산기 프롬프트 · 문법 표기와 구조 변경 금지"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281dda5bed40f06ea632a"
+    private: true
+    checked: null
+  - title: "로컬 계산기 · Hypothesis 기대값과 fixture 실패"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32810a91a9ea2be899dbd9"
+    private: true
+    checked: null
+  - title: "계산기 에이전트 · 파일 직접 실행과 패키지 임포트 오류"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281868af5c2a7b31cfed6"
+    private: true
+    checked: null
+  - title: "계산기 Hypothesis · 오버플로우 None 정책과 사례별 시간 기준"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328151a1c2d51f3bce3560"
+    private: true
+    checked: null
+  - title: "계산기 에이전트 · 짧은 프롬프트와 실제 회귀 사례"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa328197a6fec4d52a6502f3"
+    private: true
+    checked: null
+  - title: "계산기 에이전트 · 모델 전환 뒤에도 남은 연산 오분류"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32810ba260cd6e7b74597c"
+    private: true
+    checked: null
+  - title: "Windows Ollama 프록시 · Caddy 설정 파싱 실패"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32810da0c2c70c5db6b0d5"
+    private: true
+    checked: null
+  - title: "로컬 Ollama 실험 · 모델 10종 인벤토리와 경량 후보"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281659c46cf0dc4bf8d24"
+    private: true
+    checked: null
+  - title: "하이브리드 LLM 비교 · 정확도와 시간의 기준선"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281669a5ac779d3427c28"
+    private: true
+    checked: null
+  - title: "테스트 느린 문제 해결 · Hypothesis shrink 중단과 LLM 검증 경계"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa328100a58ed57b3a2d38d7"
+    private: true
+    checked: null

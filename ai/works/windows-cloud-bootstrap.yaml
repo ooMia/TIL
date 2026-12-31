@@ -3,6 +3,9 @@ title: "Windows 클라우드 환경 준비"
 type: problem-solving
 fields:
   - "infra"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "Windows 클라우드 환경 준비에 필요한 설정과 확인 절차를 문서화했다."
 related:
   - agent-environment

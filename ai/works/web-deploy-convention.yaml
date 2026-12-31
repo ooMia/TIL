@@ -3,6 +3,9 @@ title: "웹 배포 규칙"
 type: problem-solving
 fields:
   - "infra"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "웹 애플리케이션을 배포할 때 따를 규칙을 정리했다."
 related:
   - publishing-platform

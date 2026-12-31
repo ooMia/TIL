@@ -1,0 +1,16 @@
+id: dreamhack-start
+title: "Dreamhack 입문"
+type: problem-solving
+fields:
+  - security
+  - learning
+period:
+  start: "2024-05"
+  end: "2024-05"
+summary: "해킹 공부를 시작하며 Dreamhack을 소개하는 글을 썼다."
+records:
+  - title: "Introduction to Dreamhack"
+    kind: article
+    url: https://velog.io/@oomia/Introduction-to-Dreamhack
+    private: false
+    checked: "2026-12-31"

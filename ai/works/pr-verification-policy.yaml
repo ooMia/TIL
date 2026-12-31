@@ -9,6 +9,9 @@ fields:
   - "agents"
   - "testing"
   - "ci"
+period:
+  start: "2026-12"
+  end: "2026-12"
 summary: "PR 검증에서 핵심 계약의 실패 증거와 경고용 변이 테스트의 정책을 비교하고 검토했다."
 related:
   - avatar-kit

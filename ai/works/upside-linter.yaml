@@ -13,3 +13,8 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/sources.yaml#L36-L38"
     private: true
     checked: "2026-12-31"
+  - title: "Linter 제목 제안 · 실전 규칙을 직접 구현하는 기술 기고"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281ef8345f9c167c3b19b"
+    private: true
+    checked: null

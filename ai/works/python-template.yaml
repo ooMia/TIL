@@ -7,6 +7,9 @@ fields:
   - "learning"
   - "python"
   - "developer-tools"
+period:
+  start: "2026-10"
+  end: "2026-10"
 summary: "uv 기반 빌드·테스트·포맷 환경을 구성했다."
 records:
   - title: "py-template 저장소"
