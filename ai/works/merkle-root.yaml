@@ -1,0 +1,22 @@
+id: merkle-root
+title: "머클 루트 계산과 암호 실습"
+aliases:
+  - "암호학 과제"
+  - "crypto_assignments"
+  - "머클 트리"
+type: software
+fields:
+  - "web3"
+  - "security"
+period:
+  start: "2024-07"
+  end: "2024-08"
+summary: "블록에 담긴 거래 해시로 머클 루트를 직접 계산하고, 군과 서명을 다루는 문제를 Python으로 풀었다."
+related:
+  - upside-academy
+records:
+  - title: "암호 실습 저장소"
+    kind: code
+    url: "https://github.com/ooMia/crypto_assignments"
+    private: false
+    checked: "2026-12-31"

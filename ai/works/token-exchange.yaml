@@ -1,0 +1,25 @@
+id: token-exchange
+title: "두 토큰을 바꾸는 거래소 컨트랙트"
+aliases:
+  - "DEX 과제"
+  - "CPMM"
+type: software
+fields:
+  - "web3"
+period:
+  start: "2024-08"
+  end: "2024-08"
+summary: "두 토큰의 수량 곱을 일정하게 유지하는 방식으로 교환 비율을 정하는 거래소를 Solidity로 구현했다."
+related:
+  - upside-academy
+records:
+  - title: "거래소 컨트랙트 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_DEX_solidity"
+    private: false
+    checked: "2026-12-31"
+  - title: "Uniswap V2 실습 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Practice_UniswapV2"
+    private: false
+    checked: "2026-12-31"

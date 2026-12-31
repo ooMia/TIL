@@ -1,0 +1,42 @@
+id: bus-connection
+title: "요청이 섞이던 연결 오류"
+aliases:
+  - "agent-bus"
+  - "bus-mcp"
+  - "에이전트 메시지 버스"
+  - "요청 밀반입"
+type: problem-solving
+fields:
+  - "infra"
+  - "security"
+period:
+  start: "2026-12"
+summary: "한 사람의 요청을 거절한 뒤 다른 사람의 요청까지 실패하던 원인을 찾아 서버와 프록시를 함께 고쳤다."
+related:
+  - one-gateway
+records:
+  - title: "메시지 버스 코드와 절차"
+    kind: code
+    url: "ai/playbooks/agent-bus/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "거절한 요청이 섞인 이유"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/agent-bus-request-smuggling/"
+    private: false
+    checked: "2026-12-31"
+  - title: "요청이 섞이는 결함을 고친 PR"
+    kind: decision
+    url: "https://github.com/ooMia/TIL/pull/7"
+    private: false
+    checked: "2026-12-31"
+  - title: "메시지 버스 실측"
+    kind: experiment
+    url: "ai/playbooks/agent-bus/MEASUREMENTS.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "운영 배치 사본"
+    kind: code
+    url: "https://github.com/ooMia/ops-infra/tree/8117391856be36a60ebf219bcb478e091be3209d/agent-bus"
+    private: true
+    checked: "2026-12-31"

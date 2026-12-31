@@ -1,0 +1,27 @@
+id: link-summary-router
+title: "링크 요약을 나눠 맡기는 체인"
+aliases:
+  - "gemini-free-router"
+  - "무료 모델 체인"
+  - "LilysAI"
+  - "Readray 요약"
+type: software
+fields:
+  - "publishing"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "글 속 외부 링크의 세 줄 요약을 한 서비스에 묶지 않고, 한도에 걸리면 다음 무료 모델로 넘어가게 했다."
+related:
+  - publishing-platform
+records:
+  - title: "라우터 코드와 절차"
+    kind: code
+    url: "ai/playbooks/gemini-free-router/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "한 서비스에 묶지 않은 과정"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/publishing-platform-gemini-router/"
+    private: false
+    checked: "2026-12-31"

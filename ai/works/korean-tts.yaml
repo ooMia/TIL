@@ -1,0 +1,60 @@
+id: korean-tts
+title: "내 목소리로 읽는 한국어 음성 합성"
+aliases:
+  - "TTS"
+  - "korean-tts-kit"
+  - "stt-lab"
+  - "받아쓰기"
+  - "보이스 클로닝"
+  - "내 목소리"
+  - "GPT-SoVITS"
+type: software
+fields:
+  - "voice"
+period:
+  start: "2026-11"
+  end: "2026-12"
+summary: "녹음, 품질 검사, 학습, 평가를 한 줄로 이어 한국어 문장을 내 목소리로 읽는 키트를 만들고 있다."
+related:
+  - avatar-kit
+records:
+  - title: "korean-tts-kit 저장소"
+    kind: code
+    url: "https://github.com/ooMia/korean-tts-kit"
+    private: false
+    checked: "2026-12-31"
+  - title: "받아쓰기 실험 저장소"
+    kind: code
+    url: "https://github.com/ooMia/stt-lab"
+    private: true
+    checked: null
+  - title: "만들면서 고친 판단"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/stt-lab-to-korean-tts-kit/"
+    private: false
+    checked: "2026-12-31"
+  - title: "음성 실험 모음"
+    kind: experiment
+    url: "https://github.com/ooMia/korean-tts-kit/tree/eab97f980007b406664802bbda1409e1465b50d5/research"
+    private: false
+    checked: "2026-12-31"
+  - title: "데이터와 평가 절차"
+    kind: document
+    url: "ai/playbooks/tts-vc-pipeline/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "녹음 화면 절차"
+    kind: document
+    url: "ai/playbooks/tts-vc-recorder/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "외부 공개 단계"
+    kind: document
+    url: "ai/playbooks/tts-edge-rollout/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/korean-tts/entry.yaml"
+    private: true
+    checked: "2026-12-31"

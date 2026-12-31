@@ -1,0 +1,21 @@
+id: cookie-land
+title: "가위바위보 게임 컨트랙트"
+aliases:
+  - "쿠키랜드"
+  - "Upside_Cookie_Land"
+  - "가위바위보 카지노"
+type: software
+fields:
+  - "web3"
+period:
+  start: "2024-09"
+  end: "2024-09"
+summary: "전용 토큰으로 참가하고, 몇 블록 뒤의 값으로 승패를 정하는 가위바위보 게임을 만들었다."
+related:
+  - upside-academy
+records:
+  - title: "Cookie Land 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Cookie_Land"
+    private: false
+    checked: "2026-12-31"

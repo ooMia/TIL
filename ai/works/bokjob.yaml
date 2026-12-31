@@ -1,0 +1,14 @@
+id: bokjob
+title: "BokJob 팀 프로젝트"
+aliases:
+  - "Flask와 Spring 카운터"
+type: software
+fields:
+  - "web"
+summary: "데이터와 Flask, Spring을 함께 쓴 팀 프로젝트의 회고다."
+records:
+  - title: "팀 프로젝트 회고"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281edbc36c5bd7060cd4e"
+    private: true
+    checked: null

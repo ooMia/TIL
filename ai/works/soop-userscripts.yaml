@@ -1,0 +1,45 @@
+id: soop-userscripts
+title: "방송 화면 유저스크립트"
+aliases:
+  - "방송 도구"
+  - "SOOP"
+  - "sooplive"
+  - "유저스크립트"
+type: software
+fields:
+  - "web"
+period:
+  start: "2025-06"
+  end: "2026-08"
+summary: "방송 사이트에서 시청자 목록을 모으고 채팅을 붙여넣고 영상을 다루는 브라우저 스크립트다."
+records:
+  - title: "시청자 목록 모으기"
+    kind: code
+    url: "https://gist.github.com/ooMia/2c7b2c09c345eef9ddbffd1079a7817d"
+    private: false
+    checked: null
+  - title: "채팅 붙여넣기"
+    kind: code
+    url: "https://gist.github.com/ooMia/2e6c5806f5ec0f5a44543a4d769bf136"
+    private: false
+    checked: null
+  - title: "영상 재생"
+    kind: code
+    url: "https://gist.github.com/ooMia/a8f966e3a515c9ef6fd5a0b925587915"
+    private: false
+    checked: null
+  - title: "방송 도구 경험 인터뷰"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281108c7dd4c3f52263e4"
+    private: true
+    checked: null
+  - title: "가상 목록과 화면 상태 진단"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281fd9511e87934253c73"
+    private: true
+    checked: null
+  - title: "방송 백엔드 준비"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa328111ae52df9d5aeb5d32"
+    private: true
+    checked: null

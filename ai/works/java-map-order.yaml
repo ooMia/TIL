@@ -1,0 +1,30 @@
+id: java-map-order
+title: "넣은 순서를 지키는 Map 찾기"
+aliases:
+  - "SortedMap"
+  - "동등성"
+  - "Pattern"
+  - "ParameterizedTest"
+type: problem-solving
+fields:
+  - "java"
+period:
+  start: "2025-12"
+  end: "2025-12"
+summary: "Map의 키를 넣은 순서대로 돌리려다 실패한 까닭을 동등성에서 찾고, 학습 테스트로 확인한 글과 함께 남겼다."
+records:
+  - title: "SortedMap과 객체의 동등성"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/java/map/"
+    private: false
+    checked: "2026-12-31"
+  - title: "Pattern 클래스 살펴보기"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/java/pattern/"
+    private: false
+    checked: "2026-12-31"
+  - title: "ParameterizedTest"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/java/parameterized-test/"
+    private: false
+    checked: "2026-12-31"

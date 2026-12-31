@@ -1,0 +1,18 @@
+id: korean-history-exam
+title: "한국사능력검정시험 준비"
+aliases:
+  - "한능검"
+  - "채점 자동화"
+type: problem-solving
+fields:
+  - "learning"
+period:
+  start: "2026-06"
+  end: "2026-06"
+summary: "채점을 자동으로 하고 풀이의 확신도를 기록하며 시험을 준비한 방법을 남긴 글이다."
+records:
+  - title: "78회 한국사능력검정시험 1급 합격 후기"
+    kind: article
+    url: "https://spems.tistory.com/entry/78%ED%9A%8C-%ED%95%9C%EA%B5%AD%EC%82%AC%EB%8A%A5%EB%A0%A5%EA%B2%80%EC%A0%95%EC%8B%9C%ED%97%98-1%EA%B8%89-%ED%95%A9%EA%B2%A9-%ED%9B%84%EA%B8%B0"
+    private: false
+    checked: null

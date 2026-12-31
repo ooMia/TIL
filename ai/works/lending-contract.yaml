@@ -1,0 +1,25 @@
+id: lending-contract
+title: "예치와 대출 컨트랙트"
+aliases:
+  - "Lending 과제"
+  - "Upside_Lending"
+type: software
+fields:
+  - "web3"
+period:
+  start: "2024-09"
+  end: "2024-09"
+summary: "교육 과제로 만든 예치와 대출 컨트랙트이고, 이자 계산은 구현하지 않은 상태로 남았다."
+related:
+  - upside-academy
+records:
+  - title: "대출 컨트랙트 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Lending_solidity"
+    private: false
+    checked: "2026-12-31"
+  - title: "대출 컨트랙트 감사 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Lending_Audit"
+    private: true
+    checked: null

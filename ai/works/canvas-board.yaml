@@ -1,0 +1,43 @@
+id: canvas-board
+title: "보드 하나로 만드는 발표 자료"
+aliases:
+  - "canvas-board-to-slides"
+  - "캔버스 MCP"
+  - "canvas-core-mcp"
+  - "Excalidraw"
+  - "슬라이드"
+type: software
+fields:
+  - "publishing"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "자유롭게 그린 그림 하나를 고치면 슬라이드, PDF, 발표용 웹 문서가 같은 원본에서 나오게 했다."
+related:
+  - report-publishing
+records:
+  - title: "canvas-core-mcp 저장소"
+    kind: code
+    url: "https://github.com/ooMia/canvas-core-mcp"
+    private: true
+    checked: "2026-12-31"
+  - title: "보드 하나에서 발표 자료까지"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/canvas-core-mcp-board-to-slides/"
+    private: false
+    checked: "2026-12-31"
+  - title: "캔버스 서버 설계 결정"
+    kind: decision
+    url: "https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/docs/ADR-canvas-core-mcp.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "캔버스 절차"
+    kind: document
+    url: "ai/playbooks/canvas-core-mcp/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/canvas-board-to-slides/entry.yaml"
+    private: true
+    checked: "2026-12-31"
