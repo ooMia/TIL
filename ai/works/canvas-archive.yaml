@@ -1,43 +1,46 @@
-id: "canvas-archive"
+id: canvas-archive
 title: "캔버스 구성 요소 보관소"
-aliases: []
-type: "software"
-fields: ["design", "web"]
+type: software
+fields:
+  - "publishing"
+  - "design"
+  - "web"
 summary: "검증한 시각화 부품과 조합을 공유하는 보관소를 만들었다."
-related: ["canvas-board"]
+related:
+  - canvas-board
 records:
-  - title: "curated archive 문서"
-    kind: "document"
-    url: "https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/docs/curated-archive.md"
-    private: true
-    checked: "2026-12-31"
   - title: "canvas-core-mcp PR #38 · 아카이브 3D 블록을 스튜디오와 발표 덱에 연결"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/canvas-core-mcp/pull/38"
     private: true
     checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #32 · Swiss Archival 데이터 시각화 컴포넌트 8종과 조합 2종을 승격"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/32"
+    private: true
+    checked: "2026-12-31"
+  - title: "curated archive 문서"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/docs/curated-archive.md"
+    private: true
+    checked: "2026-12-31"
   - title: "canvas-core-mcp PR #36 · agent-bus 실측 표기 정정과 3D 모듈 아카이브 승격"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/canvas-core-mcp/pull/36"
     private: true
     checked: "2026-12-31"
   - title: "canvas-core-mcp PR #35 · 기존 3D 엔진과 최근 디자인 언어를 연결한 인터랙티브 시안 추가"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/canvas-core-mcp/pull/35"
     private: true
     checked: "2026-12-31"
-  - title: "canvas-core-mcp PR #32 · Swiss Archival 데이터 시각화 컴포넌트 8종과 조합 2종을 승격"
-    kind: "document"
-    url: "https://github.com/ooMia/canvas-core-mcp/pull/32"
-    private: true
-    checked: "2026-12-31"
   - title: "canvas-core-mcp PR #30 · Swiss Archival 컴포넌트 12종과 조합 4종을 아카이브에 승격"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/canvas-core-mcp/pull/30"
     private: true
     checked: "2026-12-31"
   - title: "canvas-core-mcp PR #29 · 검증한 부품·조합·완성본을 Git으로 공유하는 큐레이션 아카이브 추가"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/canvas-core-mcp/pull/29"
     private: true
     checked: "2026-12-31"

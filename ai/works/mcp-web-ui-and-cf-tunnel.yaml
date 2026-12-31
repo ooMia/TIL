@@ -1,13 +1,14 @@
-id: "mcp-web-ui-and-cf-tunnel"
+id: mcp-web-ui-and-cf-tunnel
 title: "MCP 웹 화면과 Cloudflare 터널 연결"
-aliases: ["mcp-web-ui-and-cf-tunnel"]
-type: "problem-solving"
-fields: ["infra"]
+type: problem-solving
+fields:
+  - "infra"
 summary: "MCP 웹 화면과 Cloudflare 터널 연결에 필요한 설정과 확인 절차를 문서화했다."
-related: []
+related:
+  - one-gateway
 records:
   - title: "구성 및 실행 가이드"
-    kind: "document"
+    kind: document
     url: "ai/playbooks/mcp-web-ui-and-cf-tunnel/README.md"
     private: false
     checked: "2026-12-31"

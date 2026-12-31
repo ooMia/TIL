@@ -22,19 +22,19 @@ records:
     kind: code
     url: "https://github.com/ooMia/Upside_Lending_Audit"
     private: true
-    checked: null
+    checked: "2026-12-31"
   - title: "Upside_Lending_Audit 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/Upside_Lending_Audit/blob/c03c5eafce7fa6e7aefe105b34a3b8c9901bbc83/README.md"
     private: true
     checked: "2026-12-31"
   - title: "Upside_Lending_solidity 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/Upside_Lending_solidity/blob/007dc981e014114337115f10f5032aedb0ca06c2/README.md"
     private: false
     checked: "2026-12-31"
   - title: "Upside_Lending_solidity PR #1 · [21/28] 구현 중단"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/Upside_Lending_solidity/pull/1"
     private: false
     checked: "2026-12-31"

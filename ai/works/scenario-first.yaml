@@ -19,198 +19,188 @@ records:
     url: "https://github.com/ooMia/java-woowa-practice"
     private: false
     checked: "2026-12-31"
-  - title: "시나리오 문제 틀"
-    kind: code
-    url: "https://gist.github.com/ooMia/2ebb4f4d96b9c8bf78fa15d7086c62e4"
-    private: false
-    checked: null
-  - title: "프로젝트를 시작할 때 정해 두는 것"
-    kind: article
-    url: "https://oomia.github.io/articles/tech/log/woowa-precourse-init-project/"
-    private: false
-    checked: "2026-12-31"
   - title: "TDD 개발 흐름"
     kind: article
     url: "https://oomia.github.io/articles/tech/log/tdd-dev-flow/"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/blob/764248188315849ad739f52b92fc94d522ad6e01/README.md"
     private: false
     checked: "2026-12-31"
   - title: "TDD 개발 흐름 원고"
-    kind: "article"
+    kind: article
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/TDD-dev-flow.md"
     private: true
     checked: "2026-12-31"
   - title: "프로젝트를 시작할 때 정해 두는 것 원고"
-    kind: "article"
+    kind: article
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/woowa-precourse-init-project.mdx"
     private: true
     checked: "2026-12-31"
   - title: "java-baseball-6 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-baseball-6"
     private: false
     checked: "2026-12-31"
   - title: "java-baseball-precourse 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-baseball-precourse"
     private: false
     checked: "2026-12-31"
   - title: "java-calculator-8 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-calculator-8"
     private: false
     checked: "2026-12-31"
   - title: "java-christmas-6 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-christmas-6"
     private: false
     checked: "2026-12-31"
   - title: "java-convenience-store-7 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-convenience-store-7"
     private: false
     checked: "2026-12-31"
   - title: "java-lotto-6 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-lotto-6"
     private: false
     checked: "2026-12-31"
   - title: "java-oncall-6 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-oncall-6"
     private: false
     checked: "2026-12-31"
   - title: "java-pairmatching-precourse 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-pairmatching-precourse"
     private: false
     checked: "2026-12-31"
   - title: "java-racingcar-6 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-racingcar-6"
     private: false
     checked: "2026-12-31"
   - title: "java-racingcar-8 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-racingcar-8"
     private: false
     checked: "2026-12-31"
   - title: "java-racingcar-precourse 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-racingcar-precourse"
     private: false
     checked: "2026-12-31"
   - title: "java-subway-map-precourse 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-subway-map-precourse"
     private: false
     checked: "2026-12-31"
   - title: "java-subway-path-precourse 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-subway-path-precourse"
     private: false
     checked: "2026-12-31"
   - title: "java-vendingmachine-precourse 풀이"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/java-woowa-practice/tree/764248188315849ad739f52b92fc94d522ad6e01/java-vendingmachine-precourse"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #16 · feature/subway-map"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/16"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #15 · Feature/vending machine"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/15"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #14 · feature/vending-machine"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/14"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #13 · feature/calculator"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/13"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #12 · feature/vending machine"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/12"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #11 · apply changes"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/11"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #10 · feature/racingcar"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/10"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #9 · feature/baseball"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/9"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #8 · feature/oncall"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/8"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #7 · feature/christmas"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/7"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #6 · apply changes"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/6"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #5 · feature/racingcar"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/5"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #4 · feature/lotto"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/4"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #3 · feature/baseball"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/3"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #2 · 1st production"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/2"
     private: false
     checked: "2026-12-31"
   - title: "java-woowa-practice PR #1 · Redis CRUD API"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/java-woowa-practice/pull/1"
     private: false
     checked: "2026-12-31"
   - title: "java-lotto-6 PR #885 · 미션 제출"
-    kind: "document"
+    kind: document
     url: "https://github.com/woowacourse-precourse/java-lotto-6/pull/885"
     private: false
     checked: "2026-12-31"
   - title: "java-racingcar-6 PR #139 · 미션 제출"
-    kind: "document"
+    kind: document
     url: "https://github.com/woowacourse-precourse/java-racingcar-6/pull/139"
     private: false
     checked: "2026-12-31"
   - title: "java-baseball-6 PR #642 · 미션 제출"
-    kind: "document"
+    kind: document
     url: "https://github.com/woowacourse-precourse/java-baseball-6/pull/642"
     private: false
     checked: "2026-12-31"

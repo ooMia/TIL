@@ -1,0 +1,22 @@
+id: flowmusic
+title: "Google Flow Music 매일 로그인 보너스"
+aliases:
+  - "P3"
+  - "일일 로그인 보너스"
+type: problem-solving
+fields:
+  - "agents"
+  - "automation"
+  - "credits"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "매일 로그인만으로 지급되는 Flow Music 무료 크레딧을 자동 확인하는 예약 작업을 운영하고 적립 추이를 기록했다."
+related:
+  - bing-rewards
+records:
+  - title: "Flow Music"
+    kind: document
+    url: "https://www.flowmusic.app/"
+    private: false
+    checked: "2026-12-31"

@@ -16,14 +16,14 @@ records:
     kind: article
     url: "https://spems.tistory.com/entry/Readray-%EC%86%8C%EA%B0%9C"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "Readray Focus 2026"
     kind: article
     url: "https://spems.tistory.com/entry/Readray-Focus-2026"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "Readray 관련 글 목록"
-    kind: "document"
+    kind: document
     url: "https://spems.tistory.com/tag/Readray"
     private: false
     checked: "2026-12-31"

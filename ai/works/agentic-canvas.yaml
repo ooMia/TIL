@@ -1,18 +1,21 @@
-id: "agentic-canvas"
+id: agentic-canvas
 title: "Agentic Canvas"
-aliases: []
-type: "software"
-fields: ["web", "visualization"]
+type: software
+fields:
+  - "web"
+  - "visualization"
 summary: "캔버스에서 시각 자료를 제작하는 앱과 여러 버전의 실험을 진행했다."
-related: ["canvas-board", "agentic-slide"]
+related:
+  - canvas-board
+  - agentic-slide
 records:
   - title: "캔버스 앱"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/apps/agentic-canvas"
     private: true
     checked: "2026-12-31"
   - title: "캔버스 버전별 실험"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/apps/lab"
     private: true
     checked: "2026-12-31"

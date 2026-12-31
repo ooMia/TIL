@@ -20,32 +20,32 @@ records:
     private: false
     checked: "2026-12-31"
   - title: "Upside_Cookie_Land 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/Upside_Cookie_Land/blob/bed414d901b59d0aecf8137f9aff5bb0c1d70ef7/README.md"
     private: false
     checked: "2026-12-31"
   - title: "Upside_Cookie_Land PR #6 · v2.0.0"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/Upside_Cookie_Land/pull/6"
     private: false
     checked: "2026-12-31"
   - title: "Upside_Cookie_Land PR #5 · v2 base"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/Upside_Cookie_Land/pull/5"
     private: false
     checked: "2026-12-31"
   - title: "Upside_Cookie_Land PR #4 · v1.0.0"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/Upside_Cookie_Land/pull/4"
     private: false
     checked: "2026-12-31"
   - title: "Upside_Cookie_Land PR #3 · Oracle & GameProxy"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/Upside_Cookie_Land/pull/3"
     private: false
     checked: "2026-12-31"
   - title: "Upside_Cookie_Land PR #1 · 🚧 WIP"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/Upside_Cookie_Land/pull/1"
     private: false
     checked: "2026-12-31"

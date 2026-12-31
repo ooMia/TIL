@@ -16,12 +16,12 @@ records:
     private: false
     checked: "2026-12-31"
   - title: "응답 수집기와 테스트"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/astro-template/tree/27e0effc7b6d9a03ee73df0dbfbd117a34e8e689/back"
     private: false
     checked: "2026-12-31"
   - title: "Astro 화면 구성"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/astro-template/tree/27e0effc7b6d9a03ee73df0dbfbd117a34e8e689/front"
     private: false
     checked: "2026-12-31"

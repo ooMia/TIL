@@ -1,18 +1,20 @@
-id: "school-teaching-assistant"
+id: school-teaching-assistant
 title: "수업 조교 기록"
-aliases: ["TA"]
-type: "problem-solving"
-fields: ["coursework"]
-summary: "수업 조교 기록 관련 자료와 실습을 기록했다."
-related: []
+aliases:
+  - "TA"
+type: problem-solving
+fields:
+  - "learning"
+  - "coursework"
+summary: "수업 조교로 참여하며 프로젝트 자료를 남겼다."
 records:
   - title: "과목 자료 폴더"
-    kind: "document"
-    url: "https://github.com/ooMia/2022-2/tree/main/TA"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/TA"
     private: true
     checked: "2026-12-31"
   - title: "첫 번째 프로젝트"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/TA/Project1"
     private: true
     checked: "2026-12-31"

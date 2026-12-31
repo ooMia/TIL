@@ -21,27 +21,27 @@ records:
     private: false
     checked: "2026-12-31"
   - title: "crypto_assignments PR #5 · solve crypto-batch"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/crypto_assignments/pull/5"
     private: false
     checked: "2026-12-31"
   - title: "crypto_assignments PR #4 · ✨ Feat : make reusable"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/crypto_assignments/pull/4"
     private: false
     checked: "2026-12-31"
   - title: "crypto_assignments PR #3 · update: cryptography assignments"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/crypto_assignments/pull/3"
     private: false
     checked: "2026-12-31"
   - title: "crypto_assignments PR #2 · sync"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/crypto_assignments/pull/2"
     private: false
     checked: "2026-12-31"
   - title: "crypto_assignments PR #1 · 07/14 all solved"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/crypto_assignments/pull/1"
     private: false
     checked: "2026-12-31"

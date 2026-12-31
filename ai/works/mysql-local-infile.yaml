@@ -1,0 +1,19 @@
+id: mysql-local-infile
+title: "MySQL Workbench 파일 불러오기 오류"
+aliases:
+  - "[MySQL] Workbench LOAD DATA LOCAL INFILE ERROR"
+type: problem-solving
+fields:
+  - "learning"
+period:
+  start: "2023-05"
+  end: "2023-05"
+summary: "LOAD DATA LOCAL INFILE 실행 중 발생한 오류를 기록했다."
+related:
+  - study-notes
+records:
+  - title: "[MySQL] Workbench LOAD DATA LOCAL INFILE ERROR"
+    kind: article
+    url: "https://spems.tistory.com/entry/MySQL-Workbench-LOAD-DATA-LOCAL-INFILE-ERROR"
+    private: false
+    checked: "2026-12-31"

@@ -17,7 +17,7 @@ records:
     private: false
     checked: "2026-12-31"
   - title: "media 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/media/blob/04deeb2fa7add036d71c7ef062e3e4a4cbd6370d/README.md"
     private: false
     checked: "2026-12-31"

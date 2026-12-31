@@ -1,18 +1,19 @@
-id: "search-verification"
+id: search-verification
 title: "조사와 검증 스킬"
-aliases: ["search-verification"]
-type: "problem-solving"
-fields: ["agents"]
+type: problem-solving
+fields:
+  - "agents"
 summary: "가설과 대안을 조사하고 확인한 근거를 보고하는 절차를 정리했다."
-related: []
+related:
+  - til-rules
 records:
   - title: "실행 절차와 적용 기준"
-    kind: "document"
+    kind: document
     url: "ai/skills/search-verification/SKILL.md"
     private: false
     checked: "2026-12-31"
   - title: "TIL PR #77 · docs(ai/skills): 조사·검증 스킬 — 가설 검증·선택지 비교·가시성 게이트·Template A/B/C"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/pull/77"
     private: false
     checked: "2026-12-31"

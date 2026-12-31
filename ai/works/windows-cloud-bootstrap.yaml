@@ -1,13 +1,14 @@
-id: "windows-cloud-bootstrap"
+id: windows-cloud-bootstrap
 title: "Windows 클라우드 환경 준비"
-aliases: ["windows-cloud-bootstrap"]
-type: "problem-solving"
-fields: ["infra"]
+type: problem-solving
+fields:
+  - "infra"
 summary: "Windows 클라우드 환경 준비에 필요한 설정과 확인 절차를 문서화했다."
-related: []
+related:
+  - agent-environment
 records:
   - title: "구성 및 실행 가이드"
-    kind: "document"
+    kind: document
     url: "ai/playbooks/windows-cloud-bootstrap/README.md"
     private: false
     checked: "2026-12-31"

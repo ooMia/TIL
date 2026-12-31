@@ -1,33 +1,37 @@
-id: "hmr"
+id: hmr
 title: "MCP 도구 교체 실험"
-aliases: []
-type: "problem-solving"
-fields: ["mcp", "performance"]
+type: problem-solving
+fields:
+  - "agents"
+  - "mcp"
+  - "performance"
 summary: "도구 목록을 실행 중에 교체할 때의 호출 비용과 제품 적용 조건을 조사했다."
-related: ["local-mcp", "mcp-measure"]
+related:
+  - local-mcp
+  - mcp-measure
 records:
-  - title: "utility-mcp PR #21 · 제품 서버에 개발용 HMR과 로컬 터널을 연결하고 격리 배포 CLI 통합"
-    kind: "document"
-    url: "https://github.com/ooMia/utility-mcp/pull/21"
-    private: false
-    checked: "2026-12-31"
-  - title: "utility-mcp 이슈 #19 · [HMR-DEV] 저장 직후 첫 호출 비용과 연속 편집·장기 세션의 회귀를 검증한다"
-    kind: "decision"
-    url: "https://github.com/ooMia/utility-mcp/issues/19"
-    private: false
-    checked: "2026-12-31"
-  - title: "utility-mcp 이슈 #18 · [P5-L2] R3·H0 확증 표본의 군집 효과와 터널 과부하 시 응답 귀속 검증"
-    kind: "decision"
-    url: "https://github.com/ooMia/utility-mcp/issues/18"
-    private: false
-    checked: "2026-12-31"
   - title: "utility-mcp 이슈 #17 · [P5-HMR] stdio 카탈로그 교체 실측 결과와 제품 적용 전 과제 — 세대 전환·오류 복구·검증 피드백"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/utility-mcp/issues/17"
     private: false
     checked: "2026-12-31"
+  - title: "utility-mcp 이슈 #18 · [P5-L2] R3·H0 확증 표본의 군집 효과와 터널 과부하 시 응답 귀속 검증"
+    kind: decision
+    url: "https://github.com/ooMia/utility-mcp/issues/18"
+    private: false
+    checked: "2026-12-31"
+  - title: "utility-mcp 이슈 #19 · [HMR-DEV] 저장 직후 첫 호출 비용과 연속 편집·장기 세션의 회귀를 검증한다"
+    kind: decision
+    url: "https://github.com/ooMia/utility-mcp/issues/19"
+    private: false
+    checked: "2026-12-31"
+  - title: "utility-mcp PR #21 · 제품 서버에 개발용 HMR과 로컬 터널을 연결하고 격리 배포 CLI 통합"
+    kind: document
+    url: "https://github.com/ooMia/utility-mcp/pull/21"
+    private: false
+    checked: "2026-12-31"
   - title: "utility-mcp 이슈 #16 · [DEPLOY-HMR-01][Backlog] HMR PoC 결과에 따른 운영 실행·배포 경계 재검토"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/utility-mcp/issues/16"
     private: false
     checked: "2026-12-31"

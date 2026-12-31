@@ -1,19 +1,21 @@
-id: "git-undo"
-title: "[git custom command] git-undo"
-aliases: []
-type: "software"
-fields: ["development"]
-summary: "[git custom command] git-undo 관련 자료를 Gist로 공개했다."
-related: []
-period: {start: "2025-03", end: "2025-03"}
+id: git-undo
+title: "Git 사용자 명령 git-undo"
+type: software
+fields:
+  - "infra"
+  - "development"
+period:
+  start: "2025-03"
+  end: "2025-03"
+summary: "Git 작업을 되돌리는 사용자 명령과 사용법을 공개했다."
 records:
   - title: "[git custom command] git-undo"
-    kind: "code"
+    kind: code
     url: "https://gist.github.com/ooMia/67ef91cd37f36a2dac73a2c38f24f505"
     private: false
     checked: "2026-12-31"
   - title: "처음 공개한 스크립트 판본"
-    kind: "code"
+    kind: code
     url: "https://gist.github.com/ooMia/67ef91cd37f36a2dac73a2c38f24f505/325b18582825fa2e0d687f672dc6db7b19a3c9ac"
     private: false
     checked: "2026-12-31"

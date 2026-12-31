@@ -1,23 +1,27 @@
-id: "transfer"
+id: transfer
 title: "GCP 압축 파일 전송 도구"
-aliases: []
-type: "software"
-fields: ["devops", "automation"]
+type: software
+fields:
+  - "infra"
+  - "devops"
+  - "automation"
 summary: "GCP 환경에서 압축 파일을 전달하는 도구와 사용법을 정리했다."
-related: ["ops-infra", "one-gateway"]
+related:
+  - ops-infra
+  - one-gateway
 records:
   - title: "gcp-zip-transfer 코드"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/ops-infra/tree/8117391856be36a60ebf219bcb478e091be3209d/tools/gcp-zip-transfer"
     private: true
     checked: "2026-12-31"
   - title: "ops-infra PR #22 · GCP 압축 파일 전송 도구 변경 기록"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/ops-infra/pull/22"
     private: true
     checked: "2026-12-31"
   - title: "전송 대상 목록 생성"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/ops-infra/blob/8117391856be36a60ebf219bcb478e091be3209d/scripts/gcp_pull_manifest.py"
     private: true
     checked: "2026-12-31"

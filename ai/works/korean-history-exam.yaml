@@ -15,9 +15,9 @@ records:
     kind: article
     url: "https://spems.tistory.com/entry/78%ED%9A%8C-%ED%95%9C%EA%B5%AD%EC%82%AC%EB%8A%A5%EB%A0%A5%EA%B2%80%EC%A0%95%EC%8B%9C%ED%97%98-1%EA%B8%89-%ED%95%A9%EA%B2%A9-%ED%9B%84%EA%B8%B0"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "한국사능력검정시험 글 목록"
-    kind: "document"
+    kind: document
     url: "https://spems.tistory.com/tag/%ED%95%9C%EA%B5%AD%EC%82%AC%EB%8A%A5%EB%A0%A5%EA%B2%80%EC%A0%95%EC%8B%9C%ED%97%98"
     private: false
     checked: "2026-12-31"

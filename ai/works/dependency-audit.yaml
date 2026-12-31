@@ -12,29 +12,35 @@ period:
 summary: "사이트 패키지의 취약점을 두 단계로 나눠 줄이고, 결과가 달라질 수 있는 변경은 같은 그림으로 비교한 뒤 적용했다."
 related:
   - publishing-platform
+  - agent-stop-conditions
 records:
   - title: "고위험 두 건을 남긴 이유"
     kind: article
     url: "https://oomia.github.io/articles/tech/log/dependabot-two-waves/"
     private: false
     checked: "2026-12-31"
-  - title: "고위험 두 건을 남긴 이유 원고"
-    kind: "article"
-    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/dependabot-two-waves.md"
-    private: true
-    checked: "2026-12-31"
-  - title: "oomia.github.io.docs PR #75 · content: Dependabot 정리와 요청 밀반입 방어, 에이전트 중단 조건 세 편"
-    kind: "document"
-    url: "https://github.com/ooMia/oomia.github.io.docs/pull/75"
+  - title: "의존성 취약점 정리 글 작성"
+    kind: note
+    url: "https://chatgpt.com/c/6b329b88-6058-83ee-afc7-ae4539668130"
     private: true
     checked: "2026-12-31"
   - title: "의존성 취약점 정리 글감 조사"
-    kind: "note"
+    kind: note
     url: "https://chatgpt.com/c/6b32f75b-31c0-83ee-abae-9d3075876139"
     private: true
-    checked: null
-  - title: "의존성 취약점 정리 글 작성"
-    kind: "note"
-    url: "https://chatgpt.com/c/6b329b88-6058-83ee-afc7-ae4539668130"
+    checked: "2026-12-31"
+  - title: "의존성 정리 1단계"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/pull/104"
+    private: false
+    checked: "2026-12-31"
+  - title: "의존성 정리 2단계"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/pull/105"
+    private: false
+    checked: "2026-12-31"
+  - title: "고위험 두 건을 남긴 이유 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/dependabot-two-waves.md"
     private: true
-    checked: null
+    checked: "2026-12-31"

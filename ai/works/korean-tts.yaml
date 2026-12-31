@@ -17,6 +17,10 @@ period:
 summary: "녹음, 품질 검사, 학습, 평가를 한 줄로 이어 한국어 문장을 내 목소리로 읽는 키트를 만들고 있다."
 related:
   - avatar-kit
+  - snapshot-essays
+  - github-pr-image-repair
+  - ui-ux-standard
+  - tts-voice-spec
 records:
   - title: "korean-tts-kit 저장소"
     kind: code
@@ -27,7 +31,7 @@ records:
     kind: code
     url: "https://github.com/ooMia/stt-lab"
     private: true
-    checked: null
+    checked: "2026-12-31"
   - title: "만들면서 고친 판단"
     kind: article
     url: "https://oomia.github.io/articles/tech/log/stt-lab-to-korean-tts-kit/"
@@ -58,268 +62,268 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/korean-tts/entry.yaml"
     private: true
     checked: "2026-12-31"
+  - title: "음성 내보내기·백엔드 비교·아바타 연동 계약"
+    kind: note
+    url: "https://chatgpt.com/c/6b3223d7-0514-83ec-90c4-50e1bd017080"
+    private: true
+    checked: "2026-12-31"
+  - title: "Qwen 비교 실험"
+    kind: experiment
+    url: "https://github.com/ooMia/korean-tts-kit/pull/36"
+    private: false
+    checked: "2026-12-31"
+  - title: "한국어 정규화"
+    kind: code
+    url: "https://github.com/ooMia/korean-tts-kit/pull/35"
+    private: false
+    checked: "2026-12-31"
+  - title: "한국어 ASR 평가 조사"
+    kind: experiment
+    url: "https://github.com/ooMia/stt-lab/issues/3"
+    private: true
+    checked: "2026-12-31"
+  - title: "tts-voice-spec 플레이북"
+    kind: document
+    url: "ai/playbooks/tts-voice-spec"
+    private: false
+    checked: "2026-12-31"
+  - title: "feat(training): Core 계약 + 엔진별 가변 options_schema 및 2뷰(작업 기록/실험) 연동"
+    kind: decision
+    url: "https://github.com/ooMia/korean-tts-kit/pull/31"
+    private: false
+    checked: "2026-12-31"
+  - title: "feat: 아바타 TTS 상업 이용 게이트와 BFF 계약 · TTFB 및 취소 지연 측정"
+    kind: decision
+    url: "https://github.com/ooMia/korean-tts-kit/pull/28"
+    private: false
+    checked: "2026-12-31"
+  - title: "feat: 독립 HTTP 스텁과 30문장 벤치마크 · 가중치 확인 및 Nushell 실기 체크리스트"
+    kind: decision
+    url: "https://github.com/ooMia/korean-tts-kit/pull/24"
+    private: false
+    checked: "2026-12-31"
+  - title: "feat: 음성 내보내기 CLI · 백엔드 계약과 비용 비교 · 실행 문서 동기화"
+    kind: decision
+    url: "https://github.com/ooMia/korean-tts-kit/pull/23"
+    private: false
+    checked: "2026-12-31"
   - title: "korean-tts-kit 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/blob/eab97f980007b406664802bbda1409e1465b50d5/README.md"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit 문서 모음"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/tree/eab97f980007b406664802bbda1409e1465b50d5/docs"
     private: false
     checked: "2026-12-31"
   - title: "stt-lab 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/stt-lab/blob/f8a911f8dcef44e734b1cdea29069f0d84f4a429/README.md"
     private: true
     checked: "2026-12-31"
   - title: "stt-lab 문서 모음"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/stt-lab/tree/f8a911f8dcef44e734b1cdea29069f0d84f4a429/docs"
     private: true
     checked: "2026-12-31"
   - title: "만들면서 고친 판단 원고"
-    kind: "article"
+    kind: article
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/stt-lab-to-korean-tts-kit.md"
     private: true
     checked: "2026-12-31"
   - title: "tts-vc-recorder 전체 자료"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/tree/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/playbooks/tts-vc-recorder"
     private: false
     checked: "2026-12-31"
   - title: "tts-vc-pipeline 전체 자료"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/tree/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/playbooks/tts-vc-pipeline"
     private: false
     checked: "2026-12-31"
   - title: "tts-edge-rollout 전체 자료"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/tree/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/playbooks/tts-edge-rollout"
     private: false
     checked: "2026-12-31"
   - title: "oomia.github.io.docs PR #65 · content: add historical snapshot article H3 — stt-lab과 korean-tts-kit 스냅샷"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/pull/65"
     private: true
     checked: "2026-12-31"
-  - title: "korean-tts-kit PR #36 · feat: 학습 없이 같은 조건으로 비교하는 Qwen3-TTS 워커"
-    kind: "document"
-    url: "https://github.com/ooMia/korean-tts-kit/pull/36"
-    private: false
-    checked: "2026-12-31"
-  - title: "korean-tts-kit PR #35 · feat: 합성 직전에 숫자와 영어를 한글 읽기로 바꾼다"
-    kind: "document"
-    url: "https://github.com/ooMia/korean-tts-kit/pull/35"
-    private: false
-    checked: "2026-12-31"
   - title: "korean-tts-kit PR #34 · feat: 학습 설정 스키마와 근거 있는 프리셋, 통합 워크벤치"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/34"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #33 · 이슈 #8: 참조 음성 재검사와 선택, 학습 전 요약, 대본 대조, 본인 녹음 비교"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/33"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #32 · feat: 엔진별 학습 옵션 스키마와 작업 기록·실험 2뷰 화면"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/32"
     private: false
     checked: "2026-12-31"
-  - title: "korean-tts-kit PR #31 · feat(training): Core 계약 + 엔진별 가변 options_schema 및 2뷰(작업 기록/실험) 연동"
-    kind: "document"
-    url: "https://github.com/ooMia/korean-tts-kit/pull/31"
-    private: false
-    checked: "2026-12-31"
-  - title: "korean-tts-kit PR #30 · 심화 워크벤치 UX 시안과 스킬 조항별 검증"
-    kind: "document"
-    url: "https://github.com/ooMia/korean-tts-kit/pull/30"
-    private: false
-    checked: "2026-12-31"
   - title: "korean-tts-kit PR #29 · 말투 에포크 비교와 학습 뒤 평가 상태·다음 할 일 안내"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/29"
     private: false
     checked: "2026-12-31"
-  - title: "korean-tts-kit PR #28 · feat: 아바타 TTS 상업 이용 게이트와 BFF 계약 · TTFB 및 취소 지연 측정"
-    kind: "document"
-    url: "https://github.com/ooMia/korean-tts-kit/pull/28"
-    private: false
-    checked: "2026-12-31"
   - title: "korean-tts-kit PR #27 · feat: 엔진마다 Dockerfile 을 나누고 Compose profiles 로 고르기"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/27"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #26 · feat: 학습·점검을 백엔드 계약 뒤로 옮기고 사용자 출력에서 내부 엔진명 제거"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/26"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #25 · feat: 학습 전 점검 ready_check — GPU 환경 프로브와 더미 음성 드라이런"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/25"
     private: false
     checked: "2026-12-31"
-  - title: "korean-tts-kit PR #24 · feat: 독립 HTTP 스텁과 30문장 벤치마크 · 가중치 확인 및 Nushell 실기 체크리스트"
-    kind: "document"
-    url: "https://github.com/ooMia/korean-tts-kit/pull/24"
-    private: false
-    checked: "2026-12-31"
-  - title: "korean-tts-kit PR #23 · feat: 음성 내보내기 CLI · 백엔드 계약과 비용 비교 · 실행 문서 동기화"
-    kind: "document"
-    url: "https://github.com/ooMia/korean-tts-kit/pull/23"
-    private: false
-    checked: "2026-12-31"
   - title: "korean-tts-kit PR #22 · 🧩 독립 UI 모드·범용 HTTP 벤더 어댑터 — TTS_BACKEND(mock/http-vendor) · compose.standalone.yaml"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/22"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #21 · chore: v5 Zero-Shot 전용 후속 정리 — 남은 파인튜닝·실험적 표현 제거"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/21"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #20 · fix: resampy==0.4.3 추가 + v5 Zero-Shot 전용 정리"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/20"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #19 · feat(docker): GPT-SoVITS V5를 고를 때만 넣는 이미지 추가"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/19"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #18 · feat: GPT-SoVITS v5 코드 오버레이와 gsv-v5-pretrained 읽기 전용 마운트"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/18"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #17 · 🎛️ v2↔v5 사전 학습 모델 선택 — 프로필 레지스트리·어댑터 격리 (Zero-Shot · 실험적 파인튜닝)"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/17"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #16 · feat: 모델 버전 고르기 — v2ProPlus(기본) · V5(v5turbo)"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/16"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #15 · feat: ② take 이력 실패 중심 요약·품질 라벨 툴팁·측면 재녹음 패널"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/15"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #14 · feat: 실패 회귀 상태 그래프 Phase B — 1클릭 GPU 프로브 · 체크포인트 되감기 (#13)"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/14"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit 이슈 #13 · 🧪 실패 회귀 상태 그래프 Phase B — P1_BASE_REPRO 1클릭 GPU 프로브 · N3_CKPT 체크포인트 되감기 · ④/③ 탭 연결"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/korean-tts-kit/issues/13"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #12 · 🎛️ P0 base_muffled 분기 — 고역 비율 기준 재사용 · 참조 교체 라우팅 (Refs #8)"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/12"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #11 · feat: 실패 회귀 상태 그래프 Phase A — failure_codes v2 · P0 프로브 · ④ 라우터 배너"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/11"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #10 · feat: quality_gate_v2 핵심 1차 — 참조 해시 경로 캐시 버스팅·먹먹함 검사 11항목·실제 마이크 설정 표시"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/10"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #9 · feat: 2-플로우 Phase 2 — Workbench 3탭·번들 API·M6 해소"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/9"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit 이슈 #8 · 녹음 품질 하한 만들기: 먹먹한 참조 음성이 검사를 통과하는 문제와 TTS 학습 조사"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/korean-tts-kit/issues/8"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #7 · fix: PR #5 핵심 3건 분리 이관 — Enter 저장·재생 정지·평가 문장 반영"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/7"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #6 · feat: 2-플로우 Phase 1 — 9880 1포트 임베드·SSOT 계약·모드 스위치·Engine Console"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/6"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #5 · 녹음을 잃거나 소리가 섞이는 문제와 리뷰 잔여 고치기"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/5"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #4 · PR #3 보충: 녹음기 한 화면 연속 녹음·진행 배지·take 반영 선택·상태 유지"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/4"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #3 · 녹음부터 합성까지 이미지 하나로 묶기"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/3"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #2 · TTS 엔진 3계층 경계와 GPT-SoVITS 어댑터 추가"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/2"
     private: false
     checked: "2026-12-31"
   - title: "korean-tts-kit PR #1 · pipeline: 기본 이미지를 latest-cu128-lite + api_v2.py로 전환하고 starlette 주의 보강"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/korean-tts-kit/pull/1"
     private: false
     checked: "2026-12-31"
-  - title: "stt-lab 이슈 #3 · [POC-STT-JIWER-01][후순위·실험] JiWER 기반 한국어 기술 음성 전사 품질 평가"
-    kind: "decision"
-    url: "https://github.com/ooMia/stt-lab/issues/3"
-    private: true
-    checked: "2026-12-31"
   - title: "stt-lab PR #2 · feat(stt): enable local faster-whisper transcription"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/stt-lab/pull/2"
     private: true
     checked: "2026-12-31"
   - title: "stt-lab PR #1 · docs(research): preserve ASR evaluation research"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/stt-lab/pull/1"
     private: true
     checked: "2026-12-31"
   - title: "이전 TIL 음성 연구 토론 사본 #69"
-    kind: "note"
+    kind: note
     url: "https://github.com/ooMia/korean-tts-kit/blob/eab97f980007b406664802bbda1409e1465b50d5/research/discussions/til-pr-69.md"
     private: false
     checked: "2026-12-31"
   - title: "이전 TIL 음성 연구 토론 사본 #77"
-    kind: "note"
+    kind: note
     url: "https://github.com/ooMia/korean-tts-kit/blob/eab97f980007b406664802bbda1409e1465b50d5/research/discussions/til-pr-77.md"
     private: false
     checked: "2026-12-31"
   - title: "이전 TIL 음성 연구 토론 사본 #78"
-    kind: "note"
+    kind: note
     url: "https://github.com/ooMia/korean-tts-kit/blob/eab97f980007b406664802bbda1409e1465b50d5/research/discussions/til-pr-78.md"
     private: false
     checked: "2026-12-31"
-  - title: "음성 내보내기·백엔드 비교·아바타 연동 계약"
-    kind: "note"
-    url: "https://chatgpt.com/c/6b3223d7-0514-83ec-90c4-50e1bd017080"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L43"
     private: true
-    checked: null
-  - title: "가변 학습 옵션·작업 기록/실험 화면"
-    kind: "note"
-    url: "https://chatgpt.com/c/6b33f015-f26c-83e8-95d4-7032c1cd1106"
-    private: true
-    checked: null
+    checked: "2026-12-31"

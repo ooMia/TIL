@@ -24,17 +24,17 @@ records:
     private: false
     checked: "2026-12-31"
   - title: "Upside_DEX_solidity 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/Upside_DEX_solidity/blob/3dc4e1869aa0e942963de705450de1ee9d25f70a/README.md"
     private: false
     checked: "2026-12-31"
   - title: "Upside_Practice_UniswapV2 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/Upside_Practice_UniswapV2/blob/ab49a31b921cac409ae0ba39e61ff495ccea511e/README.md"
     private: false
     checked: "2026-12-31"
   - title: "Upside_DEX_solidity PR #1 · 🛠️ Chore : ready for testing"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/Upside_DEX_solidity/pull/1"
     private: false
     checked: "2026-12-31"

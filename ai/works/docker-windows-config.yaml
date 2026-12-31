@@ -1,13 +1,14 @@
-id: "docker-windows-config"
+id: docker-windows-config
 title: "Windows Docker 설정"
-aliases: ["docker-windows-config"]
-type: "problem-solving"
-fields: ["infra"]
+type: problem-solving
+fields:
+  - "infra"
 summary: "Windows에서 Docker를 사용할 때 필요한 설정을 정리했다."
-related: []
+related:
+  - agent-environment
 records:
   - title: "구성 및 실행 가이드"
-    kind: "document"
+    kind: document
     url: "ai/playbooks/docker-windows-config/README.md"
     private: false
     checked: "2026-12-31"

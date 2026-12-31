@@ -14,6 +14,13 @@ summary: "기획과 구현을 맡은 에이전트를 나누고, 작업 폴더 �
 related:
   - agent-stop-conditions
   - one-gateway
+  - dependency-audit
+  - secret-migration
+  - agent-collab-poc
+  - docker-windows-config
+  - paired-script-env-alias
+  - rebuild-rehearsal
+  - windows-cloud-bootstrap
 records:
   - title: "역할과 작업 환경을 나눈 과정"
     kind: article
@@ -35,83 +42,118 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/agent-environment/entry.yaml"
     private: true
     checked: "2026-12-31"
+  - title: "OpenBao·샌드박스 통합 및 CI"
+    kind: note
+    url: "https://chatgpt.com/c/6b326c14-9788-83ec-b5d6-fde8893bf1ad"
+    private: true
+    checked: "2026-12-31"
+  - title: "agent-collab-poc 플레이북"
+    kind: document
+    url: "ai/playbooks/agent-collab-poc"
+    private: false
+    checked: "2026-12-31"
+  - title: "docker-windows-config 플레이북"
+    kind: document
+    url: "ai/playbooks/docker-windows-config"
+    private: false
+    checked: "2026-12-31"
+  - title: "paired-script-env-alias 플레이북"
+    kind: document
+    url: "ai/playbooks/paired-script-env-alias"
+    private: false
+    checked: "2026-12-31"
+  - title: "rebuild-rehearsal 플레이북"
+    kind: document
+    url: "ai/playbooks/rebuild-rehearsal"
+    private: false
+    checked: "2026-12-31"
+  - title: "windows-cloud-bootstrap 플레이북"
+    kind: document
+    url: "ai/playbooks/windows-cloud-bootstrap"
+    private: false
+    checked: "2026-12-31"
+  - title: "ci: ops-verify에 cloud-security-plane 스택·라우터 및 IaC 테스트 추가"
+    kind: decision
+    url: "https://github.com/ooMia/ops-infra/pull/34"
+    private: true
+    checked: "2026-12-31"
+  - title: "feat(bootstrap): Linux sbx와 OpenBao 메모리 주입 통합 setup ↔ verify"
+    kind: decision
+    url: "https://github.com/ooMia/ops-infra/pull/32"
+    private: true
+    checked: "2026-12-31"
   - title: "역할과 작업 환경을 나눈 과정 원고"
-    kind: "article"
+    kind: article
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/agent-environment-orchestration.md"
     private: true
     checked: "2026-12-31"
   - title: "bootstrap 코드"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/ops-infra/tree/8117391856be36a60ebf219bcb478e091be3209d/tools/bootstrap"
     private: true
     checked: "2026-12-31"
   - title: "sbx-tailscale-kit 코드"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/ops-infra/tree/8117391856be36a60ebf219bcb478e091be3209d/tools/sbx-tailscale-kit"
     private: true
     checked: "2026-12-31"
   - title: "local-sandbox-validation 전체 자료"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/tree/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/playbooks/local-sandbox-validation"
     private: false
     checked: "2026-12-31"
   - title: "TIL PR #50 · docs(ai): 로컬 샌드박스 플레이북 보강 — sbx microVM·Tailscale OAuth Auth Key·Nu 0.118 함정 6선"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/pull/50"
     private: false
     checked: "2026-12-31"
   - title: "TIL PR #49 · docs(ai): 로컬 한정 샌드박스 검증·Nushell 0.118 실측 함정 플레이북 환류"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/pull/49"
     private: false
     checked: "2026-12-31"
   - title: "TIL PR #46 · docs(ai): 개발 환경 경계·배치 순서·PoC 분리 원칙 반영 (PR-B, Refs #44)"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/pull/46"
     private: false
     checked: "2026-12-31"
   - title: "TIL PR #42 · docs(ai/agents): Claude 사용량 줄이는 규칙과 실측 근거"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/pull/42"
     private: false
     checked: "2026-12-31"
   - title: "TIL PR #41 · feat(ai): 옵션 B OS 가드 6묶음 적용, 계약 테스트 예상 실패 21건 해소 (#40)"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/pull/41"
     private: false
     checked: "2026-12-31"
   - title: "TIL 이슈 #40 · 에이전트 작업 환경 변경 기록"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/TIL/issues/40"
     private: false
     checked: "2026-12-31"
   - title: "TIL 이슈 #28 · [메타 계획/T1] OS 의존성 감사 (18개 묶음 전수)"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/TIL/issues/28"
     private: false
     checked: "2026-12-31"
   - title: "oomia.github.io.docs PR #61 · content: add deep-dive article 1 — 직접 구현에서 환경 설계자로: 멀티 LLM 분업 구조"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/pull/61"
     private: true
     checked: "2026-12-31"
   - title: "ops-infra PR #20 · 에이전트 작업 환경 변경 기록"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/ops-infra/pull/20"
     private: true
     checked: "2026-12-31"
   - title: "ops-infra PR #19 · feat(sbx-tailscale-kit): Windows sbx + 순수 Nushell Tailscale OAuth/SSH 키트(success-or-reset-on-failure) …"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/ops-infra/pull/19"
     private: true
     checked: "2026-12-31"
-  - title: "OpenBao·샌드박스 통합 및 CI"
-    kind: "note"
-    url: "https://chatgpt.com/c/6b326c14-9788-83ec-b5d6-fde8893bf1ad"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L30"
     private: true
-    checked: null
-  - title: "중단 조건과 복구 검증 글 작업"
-    kind: "note"
-    url: "https://chatgpt.com/c/6b329b88-6058-83ee-afc7-ae4539668130"
-    private: true
-    checked: null
+    checked: "2026-12-31"

@@ -1,0 +1,19 @@
+id: intersection-observer
+title: "화면 진입에 따른 이벤트 처리"
+aliases:
+  - "[JavaScript] IntersectionObserver API 활용 이벤트 처리"
+type: problem-solving
+fields:
+  - "web"
+period:
+  start: "2023-07"
+  end: "2023-07"
+summary: "IntersectionObserver로 요소가 화면에 들어올 때 이벤트를 처리하는 방법을 정리했다."
+related:
+  - study-notes
+records:
+  - title: "[JavaScript] IntersectionObserver API 활용 이벤트 처리"
+    kind: article
+    url: "https://spems.tistory.com/entry/JavaScript-IntersectionObserver-API-%ED%99%9C%EC%9A%A9-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%B2%98%EB%A6%AC"
+    private: false
+    checked: "2026-12-31"

@@ -1,13 +1,16 @@
-id: "resume-design"
+id: resume-design
 title: "이력서 시안"
-aliases: []
-type: "problem-solving"
-fields: ["design", "career"]
+type: problem-solving
+fields:
+  - "publishing"
+  - "design"
+  - "career"
 summary: "개선 전 이력서 화면 시안을 보존했다."
-related: ["report-publishing"]
+related:
+  - report-publishing
 records:
   - title: "canvas-core-mcp PR #42 · clean-resume-v2 이력서 시안 보존 (개선 전 초안)"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/canvas-core-mcp/pull/42"
     private: true
     checked: "2026-12-31"

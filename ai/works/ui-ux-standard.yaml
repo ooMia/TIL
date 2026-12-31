@@ -9,6 +9,9 @@ fields:
 period:
   start: "2026-12"
 summary: "설정이 흩어진 화면을 고치기 전에 공식 디자인 문서에서 기준을 뽑고, 기준 없이 만든 시안과 비교했다."
+related:
+  - github-pr-image-repair
+  - theme-concept-synthesis
 records:
   - title: "기준을 만들기 전에 잰 한계"
     kind: article
@@ -30,23 +33,38 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/ui-ux-standard/entry.yaml"
     private: true
     checked: "2026-12-31"
-  - title: "기준을 만들기 전에 잰 한계 원고"
-    kind: "article"
-    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/ui-ux-skill-part1-limits-without-skill.md"
+  - title: "UI/UX 기준 실제 HTML 시안 검증"
+    kind: note
+    url: "https://chatgpt.com/c/6b33f015-f26c-83e8-95d4-7032c1cd1106"
     private: true
     checked: "2026-12-31"
-  - title: "TIL PR #69 · docs(ai/skills): UI/UX 아키텍처 스킬 — NN/g·Apple HIG·M3 3기둥·설정 분류·검증 체크리스트"
-    kind: "document"
+  - title: "UI/UX 스킬"
+    kind: decision
     url: "https://github.com/ooMia/TIL/pull/69"
     private: false
     checked: "2026-12-31"
-  - title: "oomia.github.io.docs PR #79 · content: UI/UX 스킬을 만들기 전에, 스킬 없는 시안의 한계를 먼저 쟀다"
-    kind: "document"
+  - title: "UI/UX 진단 글 원고"
+    kind: article
     url: "https://github.com/ooMia/oomia.github.io.docs/pull/79"
     private: true
     checked: "2026-12-31"
-  - title: "UI/UX 기준 실제 HTML 시안 검증"
-    kind: "note"
-    url: "https://chatgpt.com/c/6b33f015-f26c-83e8-95d4-7032c1cd1106"
+  - title: "theme-concept-synthesis 스킬"
+    kind: document
+    url: "ai/skills/theme-concept-synthesis"
+    private: false
+    checked: "2026-12-31"
+  - title: "ui-ux-architecture 스킬"
+    kind: document
+    url: "ai/skills/ui-ux-architecture"
+    private: false
+    checked: "2026-12-31"
+  - title: "기준을 만들기 전에 잰 한계 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/ui-ux-skill-part1-limits-without-skill.md"
     private: true
-    checked: null
+    checked: "2026-12-31"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L42"
+    private: true
+    checked: "2026-12-31"

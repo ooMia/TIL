@@ -1,18 +1,21 @@
-id: "python-template"
+id: python-template
 title: "Python 프로젝트 템플릿"
-aliases: ["py-template"]
-type: "software"
-fields: ["python", "developer-tools"]
+aliases:
+  - "py-template"
+type: software
+fields:
+  - "learning"
+  - "python"
+  - "developer-tools"
 summary: "uv 기반 빌드·테스트·포맷 환경을 구성했다."
-related: []
 records:
   - title: "py-template 저장소"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/py-template"
     private: true
     checked: "2026-12-31"
   - title: "py-template 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/py-template/blob/264e39cc8bd9ac88e53df058c11a3496061eb3ee/README.md"
     private: true
     checked: "2026-12-31"

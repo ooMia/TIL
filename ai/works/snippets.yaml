@@ -20,44 +20,44 @@ records:
     kind: code
     url: "https://gist.github.com/ooMia/555e629375a3e937cf1fefafcac83fde"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "AWS 스왑 메모리 설정"
     kind: code
     url: "https://gist.github.com/ooMia/9a0cfd5f7f9a618baa62542633d457b8"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "GitHub 아바타 받기, 셸"
     kind: code
     url: "https://gist.github.com/ooMia/afbae4f3249609e0bf17e4b6c7baa696"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "GitHub 아바타 받기, PowerShell"
     kind: code
     url: "https://gist.github.com/ooMia/d44748600e94b0366ec65398125b9c45"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "ERDCloud 화면 넓히기"
     kind: code
     url: "https://gist.github.com/ooMia/99b011f6f108aecefc753d087b7ece83"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "Rust 이중 연결 리스트"
     kind: code
     url: "https://gist.github.com/ooMia/8d5674b7a576cced4a083ef1beb1552e"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "함수형 연습"
     kind: code
     url: "https://gist.github.com/ooMia/66c05607112fe9387fa1cb9af1be5091"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "커밋 메시지 틀"
     kind: code
     url: "https://gist.github.com/ooMia/aa3c6cf8dde59d1b32cf7786d893ac3c"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "GitHub Gist 두 번째 페이지"
-    kind: "document"
+    kind: document
     url: "https://gist.github.com/ooMia?page=2"
     private: false
     checked: "2026-12-31"

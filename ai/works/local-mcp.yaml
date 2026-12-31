@@ -18,6 +18,10 @@ summary: "ChatGPT 대화창에서 개발을 이어 가려고 내 PC의 파일과
 related:
   - codex-history
   - agent-environment
+  - snapshot-essays
+  - study-notes
+  - mcp-measure
+  - hmr
 records:
   - title: "Utility-MCP 저장소"
     kind: code
@@ -114,468 +118,473 @@ records:
     url: "https://app.notion.com/p/43938a0baa328159a004e4cda4f9ee32"
     private: true
     checked: null
-  - title: "MCP 재등록 실패 해결 기록"
-    kind: note
-    url: "https://app.notion.com/p/41a38a0baa3281e19601d10c0c85966b"
-    private: true
-    checked: null
   - title: "타임라인 기록"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/local-mcp/entry.yaml"
     private: true
     checked: "2026-12-31"
+  - title: "도구 인식 동시성"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "ast-grep-py 설치 조사"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/7"
+    private: false
+    checked: "2026-12-31"
+  - title: "Hypothesis OBS 회귀 테스트"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/9"
+    private: false
+    checked: "2026-12-31"
+  - title: "wheel 패키징 사전 점검"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/10"
+    private: false
+    checked: "2026-12-31"
+  - title: "Graphify와 Trail 비교"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/11"
+    private: false
+    checked: "2026-12-31"
+  - title: "대용량 문서 및 터널 비용"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/14"
+    private: false
+    checked: "2026-12-31"
+  - title: "Compose 교체 및 복구"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/20"
+    private: false
+    checked: "2026-12-31"
+  - title: "SSH 서명 커밋 검사 불일치"
+    kind: experiment
+    url: "https://github.com/ooMia/utility-mcp/issues/24"
+    private: false
+    checked: "2026-12-31"
   - title: "local-dev-mcp 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/blob/c6df92b82b1ea589ca68ff0b50caaad72be70712/README.md"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 문서 모음"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/tree/c6df92b82b1ea589ca68ff0b50caaad72be70712/docs"
     private: true
     checked: "2026-12-31"
   - title: "LoDev 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/LoDev/blob/98a3cd99eca70bd621b2376c288025993fe85281/README.md"
     private: true
     checked: "2026-12-31"
   - title: "LoDev 문서 모음"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/LoDev/tree/98a3cd99eca70bd621b2376c288025993fe85281/docs"
     private: true
     checked: "2026-12-31"
   - title: "utility-mcp 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/utility-mcp/blob/901add84361c691e3a3e512202c49aa3e5c6f973/README.md"
     private: false
     checked: "2026-12-31"
   - title: "utility-mcp 문서 모음"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/utility-mcp/tree/901add84361c691e3a3e512202c49aa3e5c6f973/docs"
     private: false
     checked: "2026-12-31"
   - title: "Utility-MCP — Draft"
-    kind: "note"
+    kind: note
     url: "https://github.com/ooMia/ooMia/discussions/12"
     private: false
     checked: "2026-12-31"
   - title: "LOCAL-DEV-MCP - QnA"
-    kind: "note"
+    kind: note
     url: "https://github.com/ooMia/ooMia/discussions/9"
     private: false
     checked: "2026-12-31"
   - title: "LOCAL-DEV-MCP — Draft"
-    kind: "note"
+    kind: note
     url: "https://github.com/ooMia/ooMia/discussions/8"
     private: false
     checked: "2026-12-31"
   - title: "3편. 접은 이유 원고"
-    kind: "article"
+    kind: article
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/chatgpt-policy-shift-and-local-mcp-retro.md"
     private: true
     checked: "2026-12-31"
   - title: "1편. 첫 도구가 쓰이기까지 원고"
-    kind: "article"
+    kind: article
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/developing-from-chatgpt-chat.md"
     private: true
     checked: "2026-12-31"
   - title: "2편. 큰 설계 대신 작은 도구로 원고"
-    kind: "article"
+    kind: article
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/local-mcp-lineage-lodev-to-utility.md"
     private: true
     checked: "2026-12-31"
   - title: "로컬 도구 기술 문답과 검토 기록"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/experience/qna/p3/2026-12-02-1157"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #59 · feat(git): support SSH signing through Unix and Windows agents"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/59"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #58 · [LoDev] 비개발 지식 작업에 대한 Capability 재사용 가능성"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/58"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #57 · [LoDev] 자기 적용과 데이터 기반 제품 환류의 검증"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/57"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #56 · [LoDev] 검증 신뢰성과 개발 피드백 시간의 개선"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/56"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #55 · [LoDev] 컴포넌트 청사진·요구사항·핵심 검증 계약의 안정적 관리"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/55"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #54 · [LoDev] Harness 독립성·환경 간 방법론 전이 가능성"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/54"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #53 · [LoDev] 실제 실행·검증 대상의 일치 및 환경별 실패 진단"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/53"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #52 · [LoDev] 복수 프로젝트·작업 공간·세션의 대상 및 설정 관리"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/52"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #51 · [LoDev] 작업 유형별 규칙 적용과 반복 Mention 감소"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/51"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #50 · [LoDev] 분산된 작업 기록과 문서의 맥락 연속성"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/50"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #49 · [LoDev] 외부 기술·서비스 지식의 버전 적합성과 활용 정확도"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/49"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #48 · [LoDev] 프로젝트 구조·기능·심볼 정보의 적합성 및 최신성"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/48"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #47 · [LoDev] 전체 문제 해결 비용과 응답·처리량 최적화 효과 검증"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/47"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #46 · [LoDev] 통계량·지표 정의와 재현 가능한 Measurement"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/46"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #45 · [LoDev] 도구 호출 데이터 수집·모니터링의 신뢰성"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/45"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #44 · [LoDev] 보호할 작업 환경의 경계와 실행 자율성"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/44"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #43 · [LoDev] 작업 환경의 파일 접근 및 변경 결과를 신뢰할 수 있는 계약"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/43"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #41 · feat(observations)!: record incoming tool calls as JSONL receipts"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/41"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #40 · feat: Trail 구조 인덱스 기반 심볼 메타데이터 조회"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/40"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #39 · 등록된 Linked Worktree의 파일 편집 차단: 원본 Gitignore와 대상 Workspace Context의 충돌"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/39"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #38 · perf: 다계층 Telemetry 수집·통계 분석·성능 가설 검증"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/38"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #37 · perf(tunnel): 작은 진단 응답을 위한 요청 처리량 조정 및 동시성 안전 검증"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/37"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #36 · refactor(gh): retire experimental webhook and durable delivery"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/36"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #35 · WSL Git 커밋 실패 진단: OpenPGP 서명과 저장소 경로 분리"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/35"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #34 · test(git): isolate fixture subprocesses from host signing configuration"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/34"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #33 · fix(mcp): include required policy permissions in startup readiness"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/33"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #32 · test(platform): add explicit 71-tool WSL preflight and evidence boundary"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/32"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #31 · test(index): verify explicit-root Trail skeleton and callers isolation"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/31"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #30 · ci(index): run bounded native Windows M4 regression checks"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/30"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #29 · fix(index): serialize Trail Worktree indexing across MCP processes"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/29"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #28 · test(index): cover Trail Worktree timeout and recovery paths"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/28"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #27 · feat(index): add guarded Trail index APIs for Git worktrees"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/27"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #26 · feat(index): validate isolated Trail worktree targets and safe remote fetch"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/26"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #25 · feat(index): fix Trail freshness and enable guarded Worktrunk publication"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/25"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #24 · feat(index): manage Trail structural graph for configured workspace"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/24"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #23 · docs(trail): clarify multi-repo routing diagnostics"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/23"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #22 · feat(quality): measure Trail Code context costs with verified pairs"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/22"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #21 · fix(git): verify GitHub PR URLs across repository casing"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/21"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #20 · feat(git): publish verified release PRs"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/20"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #19 · chore(release): prepare v0.2.0"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/19"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #18 · feat: add opt-in Worktrunk workflows with guarded cleanup"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/18"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #17 · docs(policy): index current decisions and one-time exceptions"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/17"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #16 · test(docs): validate repository links and ADR index coverage"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/16"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #15 · feat(worktree): finalize verified merged topics without force"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/15"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #14 · feat(git): add read-only policy preflight for main integration"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/14"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #13 · chore(graft): keep local cache searchable without Git tracking"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/13"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #12 · feat(tasks): support monorepo recipes and guarded Git workflows"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/12"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #11 · feat: 단일 MCP 연결에서 복수 Workspace 등록·명시적 선택 및 정책 격리"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/11"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #10 · feat(tasks): support monorepo recipe working directories (#8)"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/10"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp 이슈 #9 · filesystem 권한 설정의 알 수 없는 키를 시작 오류로 처리"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/local-dev-mcp/issues/9"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #7 · feat(workflow): complete chat-operated PR lifecycle"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/7"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #6 · feat(workflow): verify deterministic PR squash results"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/6"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #5 · ci(workflow): prepare reviewed baseline and unit-only Actions"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/5"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #4 · feat(runtime): establish policy-checked MCP and signed local Git operations"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/4"
     private: true
     checked: "2026-12-31"
   - title: "local-dev-mcp PR #3 · feat/modulize-customization"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/local-dev-mcp/pull/3"
     private: true
     checked: "2026-12-31"
   - title: "LoDev 이슈 #2 · 새 세션에서 다음 작업과 보류 사유를 복원하기 어렵다"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/LoDev/issues/2"
     private: true
     checked: "2026-12-31"
   - title: "LoDev PR #1 · docs: 청사진 변경 관리 흐름 정의"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/LoDev/pull/1"
     private: true
     checked: "2026-12-31"
-  - title: "utility-mcp 이슈 #24 · [GIT-MIGRATION][Backlog] SSH 서명 커밋 성공과 로컬 검증 판정 불일치"
-    kind: "decision"
-    url: "https://github.com/ooMia/utility-mcp/issues/24"
-    private: false
-    checked: "2026-12-31"
   - title: "utility-mcp PR #23 · 제품 재편 · 첫 실행 자동화와 v3 호출 기록, 실험 코드 분리"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/utility-mcp/pull/23"
     private: false
     checked: "2026-12-31"
   - title: "utility-mcp 이슈 #22 · [제품 재편] 현재 기능과 호환성을 유지하고 재현 실험을 독립시킨다"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/utility-mcp/issues/22"
     private: false
     checked: "2026-12-31"
-  - title: "utility-mcp 이슈 #20 · [DEPLOY] 격리 Compose의 실제 교체 실패와 백업 복원 경로를 임시 볼륨에서 검증한다"
-    kind: "decision"
-    url: "https://github.com/ooMia/utility-mcp/issues/20"
-    private: false
-    checked: "2026-12-31"
   - title: "utility-mcp 이슈 #15 · [OBS-CAPTURE-01][Backlog] 에이전트 요청 원문 보존 확대 — 캡처 정책과 가용성·자원 예산 재평가"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/utility-mcp/issues/15"
     private: false
     checked: "2026-12-31"
-  - title: "utility-mcp 이슈 #14 · [POC-TRANSPORT-01][후순위·실험] 대용량 문서 읽기와 MCP 터널 호출 비용 검증 — 응답 예산·압축·전송 방식 분리"
-    kind: "decision"
-    url: "https://github.com/ooMia/utility-mcp/issues/14"
-    private: false
-    checked: "2026-12-31"
   - title: "utility-mcp PR #13 · feat: consolidate Git operations, ASV validation contracts, and observation reporting"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/utility-mcp/pull/13"
     private: false
     checked: "2026-12-31"
-  - title: "utility-mcp 이슈 #11 · [POC-TRAIL-GRAPH-01][후순위·실험] Graphify와 Trail-docs의 근거 기반 문서 탐색 비교"
-    kind: "decision"
-    url: "https://github.com/ooMia/utility-mcp/issues/11"
-    private: false
-    checked: "2026-12-31"
-  - title: "utility-mcp 이슈 #10 · [POC-ENV-PACK-01][후순위·실험] packaging 기반 WSL Python 3.15t wheel 호환성 사전 진단"
-    kind: "decision"
-    url: "https://github.com/ooMia/utility-mcp/issues/10"
-    private: false
-    checked: "2026-12-31"
-  - title: "utility-mcp 이슈 #9 · [POC-OBS-HYP-01][후순위·실험] Hypothesis를 이용한 OBS v3 배치 트랜잭션 상태 전이 회귀 검증"
-    kind: "decision"
-    url: "https://github.com/ooMia/utility-mcp/issues/9"
-    private: false
-    checked: "2026-12-31"
   - title: "utility-mcp 이슈 #8 · [G05.7] Lab 전체 Ruff 검사 및 통합 후보 품질 Gate 확보"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/utility-mcp/issues/8"
     private: false
     checked: "2026-12-31"
-  - title: "utility-mcp 이슈 #7 · [INT-06.1.3] ast-grep-py 0.51.3 WSL Python 3.15t 신규 환경 설치 검증"
-    kind: "decision"
-    url: "https://github.com/ooMia/utility-mcp/issues/7"
-    private: false
-    checked: "2026-12-31"
   - title: "oomia.github.io.docs PR #83 · content: LoDev에서 Utility-MCP로 글을 수치 중심으로 고치고 HMR 범위를 바로잡음"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/pull/83"
     private: true
     checked: "2026-12-31"
   - title: "oomia.github.io.docs PR #81 · content: LoDev에서 Utility-MCP로 이어진 이야기를 로컬 MCP 글에 합침"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/pull/81"
     private: true
     checked: "2026-12-31"
   - title: "oomia.github.io.docs PR #80 · content: ChatGPT 대화창으로 개발하려고 local-dev-mcp를 만든 기록"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/pull/80"
     private: true
     checked: "2026-12-31"
   - title: "oomia.github.io.docs PR #77 · content: 세 번 만든 로컬 MCP를 접은 회고 글 추가"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/pull/77"
     private: true
     checked: "2026-12-31"
   - title: "oomia.github.io.docs PR #63 · content: add historical snapshot article H5 — 로컬 MCP 계보 LoDev·Utility-MCP·mcp-ai-search"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/pull/63"
     private: true
     checked: "2026-12-31"
   - title: "FDE-ready PR #5 · docs(profile): Utility-MCP 경험 추가"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/FDE-ready/pull/5"
     private: true
     checked: "2026-12-31"
   - title: "ops-infra PR #17 · feat(local-mcp): 데이터 볼륨 경로를 표준 Alias ${LOCAL_DATA_ROOT} 로 통일"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/ops-infra/pull/17"
     private: true
     checked: "2026-12-31"
   - title: "ops-infra PR #13 · feat(local-mcp): Wave 1-Local — 로컬 PC MCP Compose 템플릿 · 홈 LAN 차단 · 백업 스크립트"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/ops-infra/pull/13"
     private: true
     checked: "2026-12-31"
   - title: "ops-infra 이슈 #11 · [Wave 1-Local] 로컬 PC MCP Docker Compose 스택 템플릿 (전원 로컬 볼륨 마운트 · CF Named Tunnel · 홈 LAN SSRF 차단 · 백업 스크립트)"
-    kind: "decision"
+    kind: decision
     url: "https://github.com/ooMia/ops-infra/issues/11"
+    private: true
+    checked: "2026-12-31"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L32"
     private: true
     checked: "2026-12-31"

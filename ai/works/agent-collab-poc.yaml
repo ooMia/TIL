@@ -1,18 +1,19 @@
-id: "agent-collab-poc"
+id: agent-collab-poc
 title: "협업 검증 실험"
-aliases: ["agent-collab-poc"]
-type: "problem-solving"
-fields: ["agents"]
+type: problem-solving
+fields:
+  - "agents"
 summary: "Pickle과 Claude가 로컬과 원격에서 초안 PR을 주고받는 절차를 실험했다."
-related: []
+related:
+  - agent-environment
 records:
   - title: "구성 및 실행 가이드"
-    kind: "document"
+    kind: document
     url: "ai/playbooks/agent-collab-poc/README.md"
     private: false
     checked: "2026-12-31"
   - title: "TIL PR #12 · docs(ai): Duet 전화 전달 게임 해소 직통 패턴(§6.1)·VAULT CI 시크릿 표준명"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/pull/12"
     private: false
     checked: "2026-12-31"

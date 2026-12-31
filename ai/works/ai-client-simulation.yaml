@@ -19,18 +19,23 @@ records:
     url: "ai/fde-clients/README.md"
     private: false
     checked: "2026-12-31"
+  - title: "가상 의뢰인 자료"
+    kind: document
+    url: "ai/fde-clients"
+    private: false
+    checked: "2026-12-31"
   - title: "의뢰인 사례"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/tree/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/fde-clients/clients"
     private: false
     checked: "2026-12-31"
   - title: "서비스별 시나리오"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/tree/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/fde-clients/services"
     private: false
     checked: "2026-12-31"
   - title: "시뮬레이션 예시 데이터"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/TIL/tree/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/fde-clients/fixtures"
     private: false
     checked: "2026-12-31"

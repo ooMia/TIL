@@ -3,6 +3,12 @@ title: "자격증 준비 기록"
 aliases:
   - "정보처리기사"
   - "빅데이터분석기사"
+  - "big-data-certification"
+  - "제6회 빅데이터분석기사 필기/실기 합격 후기"
+  - "big-data-practical-example"
+  - "[Python/pandas/scikit-learn] 빅데이터 분석기사 실기 유형2 풀이 샘플"
+  - "information-processing-exam"
+  - "2025년 1회 정보처리기사 합격 후기"
 type: problem-solving
 fields:
   - "learning"
@@ -15,29 +21,29 @@ records:
     kind: article
     url: "https://spems.tistory.com/entry/%EC%A0%9C6%ED%9A%8C-%EB%B9%85%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%84%EC%84%9D%EA%B8%B0%EC%82%AC-%ED%95%84%EA%B8%B0"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "[Python/pandas/scikit-learn] 빅데이터 분석기사 실기 유형2 풀이 샘플"
     kind: article
     url: "https://spems.tistory.com/entry/%EB%B9%85%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%B6%84%EC%84%9D%EA%B8%B0%EC%82%AC-%EC%8B%A4%EA%B8%B0-%EC%9C%A0%ED%98%952-%ED%92%80%EC%9D%B4-%EC%83%98%ED%94%8C-%EC%BD%94%EB%93%9C"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "2025년 1회 정보처리기사 합격 후기"
     kind: article
     url: "https://spems.tistory.com/entry/2025%EB%85%84-1%ED%9A%8C-%EC%A0%95%EB%B3%B4%EC%B2%98%EB%A6%AC%EA%B8%B0%EC%82%AC-%EC%B5%9C%EC%A2%85-%ED%95%A9%EA%B2%A9-%ED%9B%84%EA%B8%B0"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "Programming"
-    kind: "article"
+    kind: article
     url: "https://velog.io/@oomia/eip-Programming"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "Database"
-    kind: "article"
+    kind: article
     url: "https://velog.io/@oomia/eip-Database"
     private: false
-    checked: null
+    checked: "2026-12-31"
   - title: "Scheduling"
-    kind: "article"
+    kind: article
     url: "https://velog.io/@oomia/eip-Scheduling"
     private: false
-    checked: null
+    checked: "2026-12-31"

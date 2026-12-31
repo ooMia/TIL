@@ -1,13 +1,14 @@
-id: "verifiable-evidence"
+id: verifiable-evidence
 title: "검증 가능한 근거 작성법"
-aliases: ["verifiable-evidence"]
-type: "problem-solving"
-fields: ["agents"]
+type: problem-solving
+fields:
+  - "agents"
 summary: "실행 결과를 검증하고 근거를 남기는 절차를 정리했다."
-related: []
+related:
+  - til-rules
 records:
   - title: "구성 및 실행 가이드"
-    kind: "document"
+    kind: document
     url: "ai/playbooks/verifiable-evidence/README.md"
     private: false
     checked: "2026-12-31"

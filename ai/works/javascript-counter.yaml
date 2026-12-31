@@ -1,19 +1,25 @@
-id: "javascript-counter"
-title: "[JavaScript] simple Counter"
-aliases: []
-type: "problem-solving"
-fields: ["technical-writing"]
-summary: "[JavaScript] simple Counter에 관한 글을 작성했다."
-related: []
-period: {start: "2023-07", end: "2023-07"}
+id: javascript-counter
+title: "JavaScript 카운터 실습"
+aliases:
+  - "[JavaScript] simple Counter"
+type: problem-solving
+fields:
+  - "publishing"
+  - "technical-writing"
+period:
+  start: "2023-07"
+  end: "2023-07"
+summary: "웹에서 카운터를 구현한 과정을 정리했다."
+related:
+  - study-notes
 records:
   - title: "[JavaScript] simple Counter"
-    kind: "article"
+    kind: article
     url: "https://spems.tistory.com/entry/JavaScript-simpleCounter"
     private: false
     checked: "2026-12-31"
   - title: "카운터 HTML 예제"
-    kind: "code"
+    kind: code
     url: "https://github.com/ooMia/prac/blob/709e9bb75cd610c53f4f9dacf9cd22d401006389/jsPrac/counter.html"
     private: true
     checked: "2026-12-31"

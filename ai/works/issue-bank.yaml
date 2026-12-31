@@ -1,13 +1,16 @@
-id: "issue-bank"
+id: issue-bank
 title: "면접 질문 은행"
-aliases: []
-type: "problem-solving"
-fields: ["career", "education"]
+type: problem-solving
+fields:
+  - "learning"
+  - "career"
+  - "education"
 summary: "면접 질문과 피드백을 평가 기준에 반영하는 절차를 정리했다."
-related: ["fde-interview-game"]
+related:
+  - fde-interview-game
 records:
   - title: "FDE-ready PR #3 · feat(career): 면접 질문 은행과 피드백→기준 진화 루프 추가"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/FDE-ready/pull/3"
     private: true
     checked: "2026-12-31"

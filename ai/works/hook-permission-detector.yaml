@@ -19,7 +19,7 @@ records:
     private: false
     checked: "2026-12-31"
   - title: "slither-detector 안내서"
-    kind: "document"
+    kind: document
     url: "https://github.com/ooMia/slither-detector/blob/96906b47435184ebc1082202535642542fff4a9f/README.md"
     private: false
     checked: "2026-12-31"
