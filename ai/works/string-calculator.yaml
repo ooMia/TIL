@@ -1,0 +1,107 @@
+id: string-calculator
+title: "문자열 계산기"
+aliases:
+  - "우테코 계산기"
+  - "java-calculator-8"
+  - "프리코스 1주차"
+type: software
+fields:
+  - "java"
+period:
+  start: "2025-10"
+  end: "2025-10"
+summary: "우아한테크코스 프리코스 과제로, 문자열에서 구분자를 찾아 숫자를 더하는 계산기를 Java로 만들었다."
+related:
+  - woowa-precourse
+  - junit-discovery
+records:
+  - title: "계산기 저장소"
+    kind: code
+    url: "https://github.com/ooMia/java-calculator-8"
+    private: false
+    checked: "2026-12-31"
+  - title: "구분자 파서를 테스트로 확인하기"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/woowa-precourse-parameterized-test/"
+    private: false
+    checked: "2026-12-31"
+  - title: "유틸리티 클래스를 만든 경험"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/woowa-precourse-utility/"
+    private: false
+    checked: "2026-12-31"
+  - title: "여섯 번 다시 풀며 바꾼 기준"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32815ba1e2d4e14d2b21cc"
+    private: true
+    checked: null
+  - title: "커스텀 구분자 커밋의 순서"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa3281deb560db2372b51fb1"
+    private: true
+    checked: null
+  - title: "java-calculator-8 안내서"
+    kind: document
+    url: "https://github.com/ooMia/java-calculator-8/blob/ee837e3c35044b250974a0e0f50d4191df011d59/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-calculator-8 문서 모음"
+    kind: document
+    url: "https://github.com/ooMia/java-calculator-8/tree/ee837e3c35044b250974a0e0f50d4191df011d59/docs"
+    private: false
+    checked: "2026-12-31"
+  - title: "구분자 파서를 테스트로 확인하기 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/woowa-precourse-parameterized-test.mdx"
+    private: true
+    checked: "2026-12-31"
+  - title: "유틸리티 클래스를 만든 경험 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/woowa-precourse-utility.mdx"
+    private: true
+    checked: "2026-12-31"
+  - title: "java-calculator-8 README"
+    kind: document
+    url: "https://github.com/ooMia/java-calculator-8/blob/ee837e3c35044b250974a0e0f50d4191df011d59/docs/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-calculator-8 TODO"
+    kind: document
+    url: "https://github.com/ooMia/java-calculator-8/blob/ee837e3c35044b250974a0e0f50d4191df011d59/docs/TODO.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-calculator-8 PR #6 · ready for submission"
+    kind: document
+    url: "https://github.com/ooMia/java-calculator-8/pull/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-calculator-8 PR #5 · Trial/fifth (실패)"
+    kind: document
+    url: "https://github.com/ooMia/java-calculator-8/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-calculator-8 PR #4 · Trial/fourth"
+    kind: document
+    url: "https://github.com/ooMia/java-calculator-8/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-calculator-8 PR #3 · Trial/third"
+    kind: document
+    url: "https://github.com/ooMia/java-calculator-8/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-calculator-8 PR #2 · Trial/second (실패)"
+    kind: document
+    url: "https://github.com/ooMia/java-calculator-8/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-calculator-8 PR #1 · Trial/first"
+    kind: document
+    url: "https://github.com/ooMia/java-calculator-8/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-calculator-8 PR #644 · 미션 제출"
+    kind: document
+    url: "https://github.com/woowacourse-precourse/java-calculator-8/pull/644"
+    private: false
+    checked: "2026-12-31"

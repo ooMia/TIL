@@ -1,14 +1,24 @@
 id: user-profiling-resume
-title: 사용자 프로파일링 JSON 통합 및 2026-11 이력서 초안
-aliases: [user_profile.json, 2026-11 이력서 초안]
+title: "사용자 프로파일링 JSON 통합 및 2026-11 이력서 초안"
+aliases:
+  - "user_profile.json"
+  - "2026-11 이력서 초안"
 type: problem-solving
-fields: [career, documentation]
-period: { start: 2026-11, end: 2026-11 }
-summary: 이력서 초안, 연대기, 운영 사이트, 대화·메모리 기록을 중복 없이 user_profile.json으로 통합했다.
-related: [fde-portfolio-standard, fde-profile-poc, resume-writing-notes]
+fields:
+  - "publishing"
+  - "career"
+  - "documentation"
+period:
+  start: "2026-11"
+  end: "2026-11"
+summary: "이력서 초안, 연대기, 운영 사이트, 대화·메모리 기록을 중복 없이 user_profile.json으로 통합했다."
+related:
+  - fde-portfolio-standard
+  - fde-profile-poc
+  - resume-writing-notes
 records:
-  - title: 사용자 프로파일링 및 이력서 최적화 대화 기록 (Gemini)
-    kind: document
-    url: null
-    private: true
-    checked: 2026-12-31
+  - title: "PR #83에 남은 작업 요약 (대화 원문 주소 없음)"
+    kind: note
+    url: "https://github.com/ooMia/TIL/blob/0c3e17c31909090155724c3dc7495870abdf4b73/ai/works/user-profiling-resume.yaml"
+    private: false
+    checked: "2026-12-31"

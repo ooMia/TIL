@@ -1,0 +1,15 @@
+id: mongo-backup
+title: "컨테이너 백업 스크립트"
+aliases:
+  - "stop_and_backup.sh"
+type: software
+fields:
+  - "infra"
+  - "shell"
+summary: "셸 환경별 경로 차이를 처리하는 MongoDB 백업 스크립트를 작성했다."
+records:
+  - title: "중지 및 백업 스크립트"
+    kind: code
+    url: "https://github.com/ooMia/java-rl-sandbox/blob/c51b5c58c0dbbce4b1eb7fb57f135b2b06ddd764/scripts/stop_and_backup.sh"
+    private: false
+    checked: "2026-12-31"

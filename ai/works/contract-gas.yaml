@@ -1,0 +1,62 @@
+id: contract-gas
+title: "퀴즈 컨트랙트의 비용 줄이기"
+aliases:
+  - "QuizGame"
+  - "Lottery 과제"
+  - "ERC20 과제"
+  - "가스 비용"
+type: problem-solving
+fields:
+  - "web3"
+period:
+  start: "2024-08"
+  end: "2024-08"
+summary: "교육 과제로 만든 퀴즈 게임 컨트랙트를 고쳐 쓰고, 같은 테스트로 배포와 실행 비용을 비교했다."
+related:
+  - upside-academy
+records:
+  - title: "QuizGame 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Practice_QuizGame"
+    private: false
+    checked: "2026-12-31"
+  - title: "ERC20 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Practice_ERC20"
+    private: false
+    checked: "2026-12-31"
+  - title: "Lottery 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Practice_Lottery"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Practice_ERC20 안내서"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Practice_ERC20/blob/4a52115c956d9ae169fb3f915e4267db9e890964/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Practice_Lottery 안내서"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Practice_Lottery/blob/2c38a86a4472048769f6500018b633c229c846d9/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Practice_QuizGame 안내서"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Practice_QuizGame/blob/6ea28d0538daf50fc32bc79a708d0541e70ef69a/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Practice_ERC20 PR #1 · Solve"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Practice_ERC20/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Practice_Lottery PR #1 · v1"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Practice_Lottery/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Practice_QuizGame PR #1 · ✨ Feat : v2"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Practice_QuizGame/pull/1"
+    private: false
+    checked: "2026-12-31"

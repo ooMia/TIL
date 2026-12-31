@@ -120,36 +120,48 @@ blender -b input.blend -P tools/blender/build.py -- output.vrm
 상업 전환에서 사고가 나는 지점은 **베이스 모델(VRoid Studio) + BOOTH 의상·헤어·텍스처 + `.vrma` 모션 + HANA Tool v5 약관**이 섞일 때다. 아바타 저장소 루트에 `assets/licenses.manifest.json`을 두고, 에셋을 추가·교체할 때마다 이 파일을 갱신하도록 PR 체크로 강제한다(설계 기준, 미실측).
 
 ```json
-{
-  "asset_id": "avatar-base-v1",
-  "source_tool": "VRoid Studio",
-  "vrm_spec": "1.0",
-  "commercial_use": "allow",
-  "modification": "allow",
-  "redistribution": "disallow",
-  "credit_required": false,
-  "license_evidence_ref": "<PRIVATE_TERMS_CHECK_ID>",
-  "vrm_meta_fields": {
-    "name": "<MODEL_NAME>",
-    "authors": ["<OWNER>"],
-    "licenseUrl": "https://vrm.dev/licenses/1.0/",
-    "commercialUsage": "corporation",
-    "allowRedistribution": false,
-    "modification": "allowModification"
-  },
-  "third_party_parts": [
-    {
-      "name": "<PART_NAME>",
-      "source_url": "<STORE_URL>",
-      "credit_required": false,
-      "license_evidence_ref": "<PRIVATE_RECEIPT_ID>",
-      "commercial_use": "allow",
-      "r18_or_violent_use": "disallow"
-    }
-  ]
-}
+[
+  {
+    "asset_id": "avatar-base-v1",
+    "file": "<MODEL_FILE>.vrm",
+    "sha256": "<FILE_SHA256>",
+    "source_tool": "VRoid Studio",
+    "vrm_spec": "1.0",
+    "commercial_use": "allow",
+    "modification": "allow",
+    "redistribution": "disallow",
+    "modifications": [],
+    "credit_required": false,
+    "license_evidence_ref": "<PRIVATE_TERMS_CHECK_ID>",
+    "vrm_meta_fields": {
+      "name": "<MODEL_NAME>",
+      "authors": ["<OWNER>"],
+      "licenseUrl": "https://vrm.dev/licenses/1.0/",
+      "avatarPermission": "everyone",
+      "commercialUsage": "corporation",
+      "creditNotation": "unnecessary",
+      "allowRedistribution": false,
+      "modification": "allowModification"
+    },
+    "third_party_parts": [
+      {
+        "name": "<PART_NAME>",
+        "source_url": "<STORE_URL>",
+        "commercial_use": "allow",
+        "modification": "allow",
+        "redistribution": "disallow",
+        "modifications": [],
+        "credit_required": false,
+        "license_evidence_ref": "<PRIVATE_RECEIPT_ID>",
+        "r18_or_violent_use": "disallow"
+      }
+    ]
+  }
+]
 ```
 
+- **형식의 기준은 아바타 저장소의 검사기다.** 칸별 뜻은 [`avatar-kit`의 README](https://github.com/ooMia/avatar-kit/blob/3a1b54b4dfed4e46ab5cc53e4108adcb5f24fdcc/README.md#에셋을-추가하는-방법)에, 판정은 [`manifest.ts`](https://github.com/ooMia/avatar-kit/blob/3a1b54b4dfed4e46ab5cc53e4108adcb5f24fdcc/src/licenses/manifest.ts)와 [`vrm.ts`](https://github.com/ooMia/avatar-kit/blob/3a1b54b4dfed4e46ab5cc53e4108adcb5f24fdcc/src/licenses/vrm.ts)에 있다. 위 예시는 이 검사기로 확인했다(2026-12-30). 매니페스트는 에셋 하나가 아니라 **목록**이고, `modifications`는 `credit` 안이 아니라 에셋과 부품마다 바로 아래에 적는다. 바꾸지 않았으면 `[]`다. `vrm_spec`·`vrm_meta_fields`·`r18_or_violent_use`는 검사기가 읽지 않는다. 앞으로 만들 Phase 1 주입에 쓸 설계다.
+- **별도 약관이 있는 모델**: 모델 안에 `otherLicenseUrl`이 있으면 에셋에 `other_license`(`url`·`checked_on`·`restrictions`)를 더한다. `url`은 모델에 적힌 주소와 같아야 하고, `restrictions`에는 약관이 금지한 일을 문장으로 적는다.
 - **매니페스트 필드와 VRM 1.0 메타는 다른 스펙이다.** 매니페스트의 `commercial_use`는 빌드 게이트용 2값(`allow`/`disallow`), `modification`·`redistribution`도 `allow`/`disallow`다. 반면 VRM 1.0 `VRMC_vrm.meta.commercialUsage`는 3값 enum `personalNonProfit`(기본값) / `personalProfit` / `corporation`이고 법인 사용자는 `corporation`이어야 한다. `meta.modification`도 `prohibited`(기본값) / `allowModification` / `allowModificationRedistribution` 3값이며, `allowRedistribution` 기본값은 `false`, `creditNotation`은 `required`(기본값) / `unnecessary`, `licenseUrl`은 `https://vrm.dev/licenses/1.0/` 필수다(VRM 1.0 스펙 `VRMC_vrm-1.0/meta.md` 확인, 2026-12-29).
 - **크레딧 분기**: 에셋 본체와 `third_party_parts[]` 항목마다 `credit_required`를 불리언으로 적는다. `false`면 약관을 확인한 기록을 가리키는 `license_evidence_ref`가, `true`면 `credit` 객체가 필수이고, 값이 없으면 빌드를 실패시킨다. 위 JSON의 `false`는 예시값이며 약관에서 표기가 필요 없다고 확인하기 전에는 쓰지 않는다. `credit` 서식과 앱용 크레딧 산출물은 [Control Core 7절](control-core.md#cc-by)이 기준이다(설계 기준, 미실측).
 - **매핑**: 상업 서비스 빌드는 `commercial_use: "allow"` → `vrm_meta_fields.commercialUsage: "corporation"`으로 기록한다. `r18_or_violent_use`는 VRM meta의 `allowExcessivelySexualUsage`·`allowExcessivelyViolentUsage`(둘 다 기본값 `false`)에 대응한다.

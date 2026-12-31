@@ -1,0 +1,32 @@
+id: school-scheduler
+title: "학교 스케줄러"
+type: software
+fields:
+  - "learning"
+  - "coursework"
+summary: "학교 일정 관리 앱의 소스 코드와 팀 발표 자료를 정리했다."
+related:
+  - school-web-framework
+  - db-design-course
+  - school-compiler
+records:
+  - title: "학교 일정 관리 앱 소스 코드"
+    kind: document
+    url: "https://github.com/ooMia/school-projects/tree/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%9B%B9%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC1/hansung-scheduler-main"
+    private: true
+    checked: "2026-12-31"
+  - title: "발표 자료와 일정 관리 코드"
+    kind: document
+    url: "https://github.com/ooMia/school-projects/tree/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%9B%B9%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC1"
+    private: true
+    checked: "2026-12-31"
+  - title: "과목별 자료 저장소"
+    kind: document
+    url: "https://github.com/ooMia/school-projects"
+    private: true
+    checked: "2026-12-31"
+  - title: "hansung-scheduler PR #2 · 1차 제출 소스 코드"
+    kind: document
+    url: "https://github.com/2022-Hansung-WebFramework1/hansung-scheduler/pull/2"
+    private: false
+    checked: "2026-12-31"

@@ -1,0 +1,19 @@
+id: flex-grid-layout
+title: "Flex와 Grid로 만든 레이아웃"
+aliases:
+  - "[HTML/CSS] Flex, Grid를 활용한 레이아웃 생성"
+type: problem-solving
+fields:
+  - "web"
+period:
+  start: "2023-07"
+  end: "2023-07"
+summary: "CSS Flex와 Grid로 페이지를 배치하는 방법을 정리했다."
+related:
+  - study-notes
+records:
+  - title: "[HTML/CSS] Flex, Grid를 활용한 레이아웃 생성"
+    kind: article
+    url: "https://spems.tistory.com/entry/HTMLCSS-Flex-Grid%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83-%EC%83%9D%EC%84%B1"
+    private: false
+    checked: "2026-12-31"

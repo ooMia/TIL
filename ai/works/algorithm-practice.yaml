@@ -1,0 +1,157 @@
+id: algorithm-practice
+title: "알고리즘 문제 풀이"
+aliases:
+  - "백준"
+  - "BOJ"
+  - "코딩 테스트"
+  - "세그먼트 트리"
+type: software
+fields:
+  - "java"
+period:
+  start: "2022-11"
+  end: "2026-07"
+summary: "나눠 쓴 풀이 코드를 제출용 파일 하나로 합치는 도구를 만들고, 푼 문제를 저장소에 쌓았다."
+related:
+  - coding-test-graph
+records:
+  - title: "풀이 합치기 도구 저장소"
+    kind: code
+    url: "https://github.com/ooMia/algo-ps-java"
+    private: false
+    checked: "2026-12-31"
+  - title: "백준 풀이 저장소"
+    kind: code
+    url: "https://github.com/ooMia/BOJ"
+    private: false
+    checked: "2026-12-31"
+  - title: "부분 합 구하기"
+    kind: article
+    url: "https://velog.io/@oomia/%EB%B6%80%EB%B6%84-%ED%95%A9-%EA%B5%AC%ED%95%98%EA%B8%B0-w.-Fenwick-Tree"
+    private: false
+    checked: "2026-12-31"
+  - title: "배열 회전 풀이"
+    kind: article
+    url: "https://velog.io/@oomia/%ED%92%8D%EC%84%A0-%ED%84%B0%EB%9C%A8%EB%A6%AC%EA%B8%B0-%EB%B0%B0%EC%97%B4-%ED%9A%8C%EC%A0%84"
+    private: false
+    checked: "2026-12-31"
+  - title: "[Python] BOJ 10815번: 숫자 카드"
+    kind: article
+    url: "https://spems.tistory.com/entry/Python-BOJ-10815%EB%B2%88-%EC%88%AB%EC%9E%90-%EC%B9%B4%EB%93%9C"
+    private: false
+    checked: "2026-12-31"
+  - title: "[Python] BOJ 1874번: 스택 수열"
+    kind: article
+    url: "https://spems.tistory.com/entry/Python-BOJ-1874%EB%B2%88-%EC%8A%A4%ED%83%9D-%EC%88%98%EC%97%B4"
+    private: false
+    checked: "2026-12-31"
+  - title: "[Python] BOJ 18258번: 큐 2"
+    kind: article
+    url: "https://spems.tistory.com/entry/Python-BOJ-18258%EB%B2%88-%ED%81%90-2"
+    private: false
+    checked: "2026-12-31"
+  - title: "BOJ 안내서"
+    kind: document
+    url: "https://github.com/ooMia/BOJ/blob/59ebf8d2f10150f1bd750cb3a52c13ed71bd5361/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "유사 칸토어 비트열"
+    kind: article
+    url: "https://velog.io/@oomia/%EC%9C%A0%EC%82%AC-%EC%B9%B8%ED%86%A0%EC%96%B4-%EB%B9%84%ED%8A%B8%EC%97%B4"
+    private: false
+    checked: null
+  - title: "가장 먼 노드"
+    kind: article
+    url: "https://velog.io/@oomia/%EA%B0%80%EC%9E%A5-%EB%A8%BC-%EB%85%B8%EB%93%9C"
+    private: false
+    checked: null
+  - title: "PS Overview: 코드 가독성"
+    kind: article
+    url: "https://velog.io/@oomia/PS-Overview"
+    private: false
+    checked: null
+  - title: "옹알이: 문자열 검색 w.Trie"
+    kind: article
+    url: "https://velog.io/@oomia/%EC%98%B9%EC%95%8C%EC%9D%B4"
+    private: false
+    checked: null
+  - title: "금과 은 운반하기: 이분 탐색"
+    kind: article
+    url: "https://velog.io/@oomia/%EA%B8%88%EA%B3%BC-%EC%9D%80-%EC%9A%B4%EB%B0%98%ED%95%98%EA%B8%B0"
+    private: false
+    checked: null
+  - title: "백준 풀이 모음"
+    kind: code
+    url: "https://github.com/ooMia/BOJ/tree/59ebf8d2f10150f1bd750cb3a52c13ed71bd5361/%EB%B0%B1%EC%A4%80"
+    private: false
+    checked: "2026-12-31"
+  - title: "프로그래머스 풀이 모음"
+    kind: code
+    url: "https://github.com/ooMia/BOJ/tree/59ebf8d2f10150f1bd750cb3a52c13ed71bd5361/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4"
+    private: false
+    checked: "2026-12-31"
+  - title: "SWEA 풀이 모음"
+    kind: code
+    url: "https://github.com/ooMia/BOJ/tree/59ebf8d2f10150f1bd750cb3a52c13ed71bd5361/SWEA"
+    private: false
+    checked: "2026-12-31"
+  - title: "Java 풀이 모음"
+    kind: code
+    url: "https://github.com/ooMia/BOJ/tree/59ebf8d2f10150f1bd750cb3a52c13ed71bd5361/Java"
+    private: false
+    checked: "2026-12-31"
+  - title: "C11 풀이 모음"
+    kind: code
+    url: "https://github.com/ooMia/BOJ/tree/59ebf8d2f10150f1bd750cb3a52c13ed71bd5361/C11"
+    private: false
+    checked: "2026-12-31"
+  - title: "C99 풀이 모음"
+    kind: code
+    url: "https://github.com/ooMia/BOJ/tree/59ebf8d2f10150f1bd750cb3a52c13ed71bd5361/C99"
+    private: false
+    checked: "2026-12-31"
+  - title: "PyPy3 풀이 모음"
+    kind: code
+    url: "https://github.com/ooMia/BOJ/tree/59ebf8d2f10150f1bd750cb3a52c13ed71bd5361/PyPy3"
+    private: false
+    checked: "2026-12-31"
+  - title: "Text 풀이 모음"
+    kind: code
+    url: "https://github.com/ooMia/BOJ/tree/59ebf8d2f10150f1bd750cb3a52c13ed71bd5361/Text"
+    private: false
+    checked: "2026-12-31"
+  - title: "BOJ PR #2 · Create README.md"
+    kind: document
+    url: "https://github.com/ooMia/BOJ/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "BOJ PR #1 · Create README.md"
+    kind: document
+    url: "https://github.com/ooMia/BOJ/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "algorithm PR #2 · Java Algorithm Team A Week2"
+    kind: document
+    url: "https://github.com/Hansung-include/algorithm/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "algorithm PR #1 · Java-A Q1-8 업로드"
+    kind: document
+    url: "https://github.com/Hansung-include/algorithm/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "백준 Python 연습 파일"
+    kind: code
+    url: "https://github.com/ooMia/prac/blob/709e9bb75cd610c53f4f9dacf9cd22d401006389/pyPrac/BOJ.py"
+    private: true
+    checked: "2026-12-31"
+  - title: "Gradle 소스 병합 작업"
+    kind: code
+    url: "https://github.com/ooMia/algo-ps-java/blob/2991bc67802c8bc96fe576aeab95a4f437ce4c32/merge-sources.gradle.kts"
+    private: false
+    checked: "2026-12-31"
+  - title: "입력 문자에 따라 출력을 고르는 Python 풀이"
+    kind: code
+    url: "https://github.com/ooMia/algo-ps-java/blob/2991bc67802c8bc96fe576aeab95a4f437ce4c32/temp.py"
+    private: false
+    checked: "2026-12-31"

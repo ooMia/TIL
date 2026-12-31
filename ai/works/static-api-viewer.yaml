@@ -1,0 +1,27 @@
+id: static-api-viewer
+title: "서버 없이 보는 API 응답"
+aliases:
+  - "astro-template"
+type: software
+fields:
+  - "web"
+period:
+  start: "2025-06"
+  end: "2025-06"
+summary: "배포할 때 API를 한 번씩 불러 응답을 파일로 저장하고, 정적 화면에서 보여 주는 틀을 만들었다."
+records:
+  - title: "Astro 틀 저장소"
+    kind: code
+    url: "https://github.com/ooMia/astro-template"
+    private: false
+    checked: "2026-12-31"
+  - title: "응답 수집기와 테스트"
+    kind: code
+    url: "https://github.com/ooMia/astro-template/tree/27e0effc7b6d9a03ee73df0dbfbd117a34e8e689/back"
+    private: false
+    checked: "2026-12-31"
+  - title: "Astro 화면 구성"
+    kind: code
+    url: "https://github.com/ooMia/astro-template/tree/27e0effc7b6d9a03ee73df0dbfbd117a34e8e689/front"
+    private: false
+    checked: "2026-12-31"

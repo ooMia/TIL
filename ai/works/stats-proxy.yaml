@@ -1,13 +1,20 @@
 id: stats-proxy
-title: stats-proxy
-aliases: [Cloudflare Workers SVG 캐싱 프록시]
+title: "stats-proxy"
+aliases:
+  - "Cloudflare Workers SVG 캐싱 프록시"
 type: software
-fields: [cloudflare, caching, serverless]
-summary: Edge Cache와 KV stale fallback으로 GitHub 프로필 배지 SVG를 캐싱하는 Cloudflare Workers 프록시를 구현했다.
-related: [caching-proxy-retro, public-profiles]
+fields:
+  - "infra"
+  - "cloudflare"
+  - "caching"
+  - "serverless"
+summary: "Edge Cache와 KV stale fallback으로 GitHub 프로필 배지 SVG를 캐싱하는 Cloudflare Workers 프록시를 구현했다."
+related:
+  - caching-proxy-retro
+  - public-profiles
 records:
-  - title: Gemini 개인화 메모리 요약
+  - title: "PR #83에 남은 작업 요약 (대화 원문 주소 없음)"
     kind: note
-    url: null
-    private: true
-    checked: 2026-12-31
+    url: "https://github.com/ooMia/TIL/blob/0c3e17c31909090155724c3dc7495870abdf4b73/ai/works/stats-proxy.yaml"
+    private: false
+    checked: "2026-12-31"

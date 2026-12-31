@@ -1,0 +1,51 @@
+id: cookie-land
+title: "가위바위보 게임 컨트랙트"
+aliases:
+  - "쿠키랜드"
+  - "Upside_Cookie_Land"
+  - "가위바위보 카지노"
+type: software
+fields:
+  - "web3"
+period:
+  start: "2024-09"
+  end: "2024-09"
+summary: "전용 토큰으로 참가하고, 몇 블록 뒤의 값으로 승패를 정하는 가위바위보 게임을 만들었다."
+related:
+  - upside-academy
+records:
+  - title: "Cookie Land 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Cookie_Land"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Cookie_Land 안내서"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Cookie_Land/blob/bed414d901b59d0aecf8137f9aff5bb0c1d70ef7/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Cookie_Land PR #6 · v2.0.0"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Cookie_Land/pull/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Cookie_Land PR #5 · v2 base"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Cookie_Land/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Cookie_Land PR #4 · v1.0.0"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Cookie_Land/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Cookie_Land PR #3 · Oracle & GameProxy"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Cookie_Land/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Cookie_Land PR #1 · 🚧 WIP"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Cookie_Land/pull/1"
+    private: false
+    checked: "2026-12-31"

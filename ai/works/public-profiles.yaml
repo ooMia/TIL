@@ -1,0 +1,64 @@
+id: public-profiles
+title: "공개 프로필"
+aliases:
+  - "Gravatar"
+  - "프로필 저장소"
+  - "공개 링크 모음"
+type: problem-solving
+fields:
+  - "publishing"
+summary: "밖에 공개한 프로필과 블로그의 주소가 모여 있는 곳이다."
+related:
+  - productive-box
+  - chess-box
+records:
+  - title: "Gravatar 프로필"
+    kind: document
+    url: "https://gravatar.com/oomia6"
+    private: false
+    checked: "2026-12-31"
+  - title: "GitHub 프로필 저장소"
+    kind: document
+    url: "https://github.com/ooMia/ooMia"
+    private: false
+    checked: "2026-12-31"
+  - title: "프로필 저장소의 토론 글"
+    kind: article
+    url: "https://github.com/ooMia/ooMia/discussions"
+    private: false
+    checked: "2026-12-31"
+  - title: "GitHub 프로필"
+    kind: document
+    url: "https://github.com/ooMia"
+    private: false
+    checked: "2026-12-31"
+  - title: "LinkedIn 프로필"
+    kind: document
+    url: "https://www.linkedin.com/in/%EA%B9%80%ED%98%84%ED%95%99"
+    private: false
+    checked: null
+  - title: "ooMia 안내서"
+    kind: document
+    url: "https://github.com/ooMia/ooMia/blob/55bf53ed408f19e28fd56977a443c59d6e96b895/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "ooMia/ooMia"
+    kind: note
+    url: "https://github.com/ooMia/ooMia/discussions/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "ooMia PR #14 · chore: refresh profile README links, skills and remove broken badges"
+    kind: document
+    url: "https://github.com/ooMia/ooMia/pull/14"
+    private: false
+    checked: "2026-12-31"
+  - title: "ooMia PR #13 · chore: 이관한 경험 양식을 지우고 프로필만 남김 (TIL #63 머지 후)"
+    kind: document
+    url: "https://github.com/ooMia/ooMia/pull/13"
+    private: false
+    checked: "2026-12-31"
+  - title: "ooMia 이슈 #5 · ooMia/ooMia"
+    kind: decision
+    url: "https://github.com/ooMia/ooMia/issues/5"
+    private: false
+    checked: "2026-12-31"

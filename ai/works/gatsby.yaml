@@ -1,0 +1,15 @@
+id: gatsby
+title: "Gatsby 웹 실습"
+type: software
+fields:
+  - "web"
+  - "gatsby"
+summary: "웹 실습 저장소에 Gatsby 사이트의 Git 커밋 참조를 남겼다."
+related:
+  - programming-practice
+records:
+  - title: "Gatsby 프로젝트 참조가 있는 폴더"
+    kind: code
+    url: "https://github.com/ooMia/prac/tree/709e9bb75cd610c53f4f9dacf9cd22d401006389/webPrac"
+    private: true
+    checked: "2026-12-31"

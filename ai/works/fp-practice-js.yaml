@@ -1,13 +1,19 @@
 id: fp-practice-js
-title: fp_practice.js
-aliases: [fp_practice]
+title: "JavaScript 함수형 프로그래밍 연습"
+aliases:
+  - "fp_practice"
+  - "fp_practice.js"
 type: problem-solving
-fields: [javascript, functional-programming]
-summary: 순수 함수 기반 함수형 프로그래밍 패턴을 연습하는 JavaScript Gist를 작성했다.
-related: [snippets]
+fields:
+  - "learning"
+  - "javascript"
+  - "functional-programming"
+summary: "순수 함수를 사용하는 JavaScript 예제를 작성해 Gist로 공개했다."
+related:
+  - snippets
 records:
-  - title: GitHub Gist 목록(fp_practice.js)
+  - title: "함수형 프로그래밍 연습 코드"
     kind: code
-    url: https://gist.github.com/ooMia
+    url: "https://gist.github.com/ooMia/66c05607112fe9387fa1cb9af1be5091"
     private: false
-    checked: 2026-12-31
+    checked: "2026-12-31"

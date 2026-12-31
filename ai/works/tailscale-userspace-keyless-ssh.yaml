@@ -1,0 +1,14 @@
+id: tailscale-userspace-keyless-ssh
+title: "Tailscale 사용자 공간 SSH 연결"
+type: problem-solving
+fields:
+  - "infra"
+summary: "Tailscale 사용자 공간 SSH 연결에 필요한 설정과 확인 절차를 문서화했다."
+related:
+  - one-gateway
+records:
+  - title: "구성 및 실행 가이드"
+    kind: document
+    url: "ai/playbooks/tailscale-userspace-keyless-ssh/README.md"
+    private: false
+    checked: "2026-12-31"

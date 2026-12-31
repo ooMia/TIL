@@ -1,0 +1,20 @@
+id: kosa
+title: "2026 KOSA (청년미래플러스)"
+aliases:
+  - "KOSA 청년미래플러스"
+  - "KOSA Activity"
+  - "kosa-2026"
+type: problem-solving
+fields:
+  - "learning"
+  - "career"
+  - "activity"
+period:
+  start: "2026-10"
+summary: "2026년 10월 KOSA 청년미래플러스 활동을 시작했다는 기록이 있으며 세부 내용은 확인하지 못했다."
+records:
+  - title: "Notion: KOSA Activity (조회 당시 항목 없음)"
+    kind: note
+    url: "https://app.notion.com/p/00mia/40538a0baa328006aa4be2e70f35de72?v=40538a0baa328069aa4f000c2cabb34d"
+    private: true
+    checked: null

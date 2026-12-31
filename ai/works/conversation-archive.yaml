@@ -1,0 +1,21 @@
+id: conversation-archive
+title: "지난 대화 보관함"
+aliases:
+  - "채팅 아카이브"
+  - "대화 내보내기"
+  - "Notion"
+type: problem-solving
+fields:
+  - "learning"
+summary: "지난 대화를 주제별 페이지로 옮겨 둔 보관함이다."
+records:
+  - title: "채팅 아카이브"
+    kind: note
+    url: "https://app.notion.com/p/43938a0baa3281b3a0e0cbc36ea83b09"
+    private: true
+    checked: null
+  - title: "이전 대화와 도구별 접근 범위 조사"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/80"
+    private: false
+    checked: "2026-12-31"

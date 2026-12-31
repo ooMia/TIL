@@ -1,0 +1,58 @@
+id: pickle-dev-os
+title: "Pickle 미니앱 작업 큐"
+aliases:
+  - "에이전트 핸드오프"
+type: software
+fields:
+  - "agents"
+  - "flask"
+  - "sqlite"
+summary: "작업 큐의 이벤트 증분 동기화와 에이전트 핸드오프 표시를 구현하고 검증했다."
+related:
+  - bus-connection
+records:
+  - title: "미니앱 제약·동기화 작업 대화"
+    kind: note
+    url: "https://chatgpt.com/c/6b342eb8-d6ac-83ec-a4a2-1ac4afab9127"
+    private: true
+    checked: "2026-12-31"
+  - title: "pickle-dev-os 저장소"
+    kind: code
+    url: "https://github.com/ooMia/pickle-dev-os"
+    private: true
+    checked: "2026-12-31"
+  - title: "Flask 읽기 전용 버스 동기화와 에이전트 핸드오프 배지"
+    kind: decision
+    url: "https://github.com/ooMia/pickle-dev-os/pull/2"
+    private: true
+    checked: "2026-12-31"
+  - title: "Pickle 런타임 정책 고정 및 이벤트 커서 기반 PR·Issue 동기화"
+    kind: decision
+    url: "https://github.com/ooMia/pickle-dev-os/pull/1"
+    private: true
+    checked: "2026-12-31"
+  - title: "pickle-dev-os 안내서"
+    kind: document
+    url: "https://github.com/ooMia/pickle-dev-os/blob/ca8d4c64f40dbd33b68e62987d13d5a5accd64fe/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "pickle-dev-os 문서 모음"
+    kind: document
+    url: "https://github.com/ooMia/pickle-dev-os/tree/ca8d4c64f40dbd33b68e62987d13d5a5accd64fe/docs"
+    private: true
+    checked: "2026-12-31"
+  - title: "pickle-dev-os PR #5 · 멀티 에이전트 메시징 프로토콜 v1 스키마·검증·issue_comment allowlist"
+    kind: document
+    url: "https://github.com/ooMia/pickle-dev-os/pull/5"
+    private: true
+    checked: "2026-12-31"
+  - title: "pickle-dev-os PR #4 · 번호 기반 정확한 PR·Issue 링크와 v4 버전 적용"
+    kind: document
+    url: "https://github.com/ooMia/pickle-dev-os/pull/4"
+    private: true
+    checked: "2026-12-31"
+  - title: "pickle-dev-os 이슈 #3 · 멀티 에이전트 메시징 프로토콜 정의 (Codex · Claude · Pickle · agent-bus 공용 계약)"
+    kind: decision
+    url: "https://github.com/ooMia/pickle-dev-os/issues/3"
+    private: true
+    checked: "2026-12-31"

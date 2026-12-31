@@ -1,0 +1,40 @@
+id: inssider-scraper
+title: "유행 영상 수집기"
+aliases:
+  - "인싸이더 수집기"
+  - "유튜브 수집"
+type: software
+fields:
+  - "web"
+period:
+  start: "2025-04"
+  end: "2025-05"
+summary: "해시태그로 유튜브 영상을 찾아 필요한 것만 추려 저장하고 API로 내주는 수집기를 만들었다."
+related:
+  - inssider-backend
+records:
+  - title: "수집기 저장소"
+    kind: code
+    url: "https://github.com/ooMia/inssider-scraper"
+    private: false
+    checked: "2026-12-31"
+  - title: "inssider-scraper 안내서"
+    kind: document
+    url: "https://github.com/ooMia/inssider-scraper/blob/372faed0da1a771a5e4cc809ef2262508a379a2b/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "inssider-scraper PR #3 · 🐛 Fix : ERD MVP 1.0.0"
+    kind: document
+    url: "https://github.com/ooMia/inssider-scraper/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "inssider-scraper PR #2 · DB modeling"
+    kind: document
+    url: "https://github.com/ooMia/inssider-scraper/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "inssider-scraper PR #1 · Develop"
+    kind: document
+    url: "https://github.com/ooMia/inssider-scraper/pull/1"
+    private: false
+    checked: "2026-12-31"

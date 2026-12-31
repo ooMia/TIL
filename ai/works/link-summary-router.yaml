@@ -1,0 +1,433 @@
+id: link-summary-router
+title: "링크 요약을 나눠 맡기는 체인"
+aliases:
+  - "gemini-free-router"
+  - "무료 모델 체인"
+  - "LilysAI"
+  - "Readray 요약"
+type: software
+fields:
+  - "publishing"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "글 속 외부 링크의 세 줄 요약을 한 서비스에 묶지 않고, 한도에 걸리면 다음 무료 모델로 넘어가게 했다."
+related:
+  - publishing-platform
+  - snapshot-essays
+records:
+  - title: "라우터 코드와 절차"
+    kind: code
+    url: "ai/playbooks/gemini-free-router/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "한 서비스에 묶지 않은 과정"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/publishing-platform-gemini-router/"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 저장소"
+    kind: code
+    url: "https://github.com/ooMia/oomia.github.io.engine"
+    private: true
+    checked: "2026-12-31"
+  - title: "외부 링크 요약 사이드바 작업"
+    kind: note
+    url: "https://chatgpt.com/c/6b33cb39-c820-83ec-b48c-ea65708ce0ac"
+    private: true
+    checked: "2026-12-31"
+  - title: "feat: 데스크톱에서 외부 링크의 생성 요약을 사이드바로 표시"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/pull/112"
+    private: false
+    checked: "2026-12-31"
+  - title: "한 서비스에 묶지 않은 과정 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/publishing-platform-gemini-router.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #98 · docs: LilysAI·Ollama 잔존 설명과 테스트 fixture 정리"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io/pull/98"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #74 · docs: connect Site policy entry points and scope LinkCard calibration evidence"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io/pull/74"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #73 · docs: connect Site policy entry points and scope LinkCard calibration evidence"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/issues/73"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #64 · fix: preserve full LinkCard preview image content"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/issues/64"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #62 · feat: recalibrate responsive LinkCard summary density"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io/pull/62"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #61 · draft: recalibrate LinkCard summary density across responsive layouts"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/issues/61"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #60 · feat: render standard standalone MDX links as rich LinkCards"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io/pull/60"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #59 · experiment: prove Markdown component rendering and separate LinkCard ownership"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io/pull/59"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #54 · draft: show external-link detail sidebar on desktop hover/focus"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/issues/54"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #53 · draft: render rich LinkCards with ordered three-line summaries"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/issues/53"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #51 · fix: prevent stale LinkCard rendering from Astro cache"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io/pull/51"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #50 · fix: prevent stale LinkCard rendering from restored Astro cache"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/issues/50"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #49 · feat: resolve LinkCard metadata from Docs manifest"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io/pull/49"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #46 · feat: resolve LinkCard metadata from Docs derived manifest"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/issues/46"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io 이슈 #25 · feat: render metadata-backed LinkCard for standalone external links"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io/issues/25"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #66 · content: add historical snapshot article H7 — gemini-free-router 전환 스냅샷 (2026-12-26)"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/66"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #47 · feat: 외부 링크 계약 v1·v2를 모두 받도록 Docs 소비자 확장"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/47"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #43 · feat: LilysAI ID 없는 외부 링크 레코드 허용 및 gemini-free-router 설정 전달"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/43"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #36 · feat: select the Gemma enrichment profile"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/36"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #35 · feat: switch enrichment to Gemma 4 E4B"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/35"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #28 · fix: wire LinkCard inference runtime and scope presentation refresh (#27)"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/28"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #27 · fix: wire LinkCard inference runtime and scope presentation refresh"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/27"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #26 · content: recover four LilysAI records and skip blocked URL (#24)"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/26"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #25 · fix: atomically recover external-link records (#24)"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/25"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #24 · fix: atomically recover deleted LilysAI external-link records"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/24"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #22 · feat: persist unavailable LinkCard presentation and explicit retry (#21)"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/22"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #21 · feat: persist unavailable LinkCard presentation attempts and explicit retry"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/21"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #19 · maint: recalibrate LinkCard presentation budget to 24"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/19"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #18 · maint: regenerate LinkCard presentations at 24-code-point budget"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/18"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #17 · feat: persist verified LinkCard v2 records"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/17"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #16 · feat: persist LinkCard enrichment v2 records"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/16"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #15 · chore: remove external-link integration harness"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/15"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #14 · test: verify external-link preparation on self-hosted runner"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/14"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #13 · feat: persist external-link derived metadata"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/13"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs 이슈 #12 · feat: persist and prepare external-link derived metadata"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.docs/issues/12"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #6 · docs: sync enrichment workflow launcher contract"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/6"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #5 · chore: use platform default shell for enrichment"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/5"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #4 · refactor: make enrichment orchestration portable"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/4"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #3 · refactor: consume verified Engine artifact for enrichment"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/3"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #2 · fix: run Windows enrichment steps with execution-policy bypass"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/2"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #1 · feat: add trusted model-assisted content enrichment workflow"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/1"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #138 · feat: 외부 링크 요약 경계 — YouTube 기본 제외·폴백 상한·사이드바 계약"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/138"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #137 · fix: LinkCard 요약이 다른 CJK 언어로 나오면 거르기"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/137"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #136 · refactor: 외부 링크 추출·요약·3줄 체인 — Search/Crawl MCP·Readray opt-in·prompt-JSON+OpenRouter (P2+P3+P4)"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/136"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #135 · [Readray 리팩토링 Wave 2] P2+P3+P4 — Search/Crawl MCP 추출 폴백(SSRF 가드) · Readray opt-in Primary · prompt-JSO…"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/135"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #134 · refactor: 외부 링크 계약 v2와 추출·모델 포트 골격 (P0+P1)"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/134"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #133 · fix: 끊긴 LinkCard 요약 거르기와 GraphQL 실패 분류·읽기 재시도 가드"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/133"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #131 · feat!: LilysAI MCP를 gemini-free-router로 교체하고 self-hosted CI 제거"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/131"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #130 · feat: lilysAI MCP 완전 제거 → gemini-free-router 교체 및 self-hosted CI 제거"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/130"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #127 · feat: support thinking-off enrichment profiles"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/127"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #126 · fix: generate complete localized LinkCard summaries"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/126"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #117 · feat: preserve external-link partial success and candidate fallback (#116)"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/117"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #116 · feat: isolate external-link candidate provider failures and preserve partial success"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/116"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #115 · fix: fit LilysAI recovery names within provider limit (#113)"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/115"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #114 · fix: recover deleted LilysAI semantic provenance (#113)"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/114"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #113 · fix: recover deleted LilysAI semantic provenance safely"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/113"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #108 · feat: pipeline external links and persist presentation failures (#107)"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/108"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #107 · feat: pipeline external-link enrichment with concurrent semantic materialization"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/107"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #105 · fix: skip LilysAI-owned external-link sources"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/105"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #104 · fix: skip LilysAI-owned URLs during external-link preparation"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/104"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #103 · investigate: validate live Ollama structured LinkCard presentation behavior"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/103"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #102 · feat: backfill external-link preview and ordered presentation"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/102"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #79 · feat: enrich external-link records with preview metadata and ordered three-line presentation"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/79"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #78 · promote: external-link preparation to main"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/78"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #77 · feat: prepare external links for derived LinkCard metadata"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/77"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #76 · feat: prepare standalone external links for derived LinkCard metadata"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/76"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #64 · fix: reuse LilysAI OAuth session without browser reauthorization"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/64"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #43 · feat: add external URL summary flow with LilysAI MCP"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/43"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #42 · feat: generate editable external URL summaries with LilysAI MCP"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/42"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine PR #30 · feat: add model-assisted frontmatter metadata enrichment"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.engine/pull/30"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #24 · draft: feat: add opt-in MCP-assisted metadata enrichment"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/24"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #23 · feat: add model-assisted frontmatter metadata enrichment"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/23"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.engine 이슈 #16 · draft: experiment: enrich external link previews with agent context"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.engine/issues/16"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge PR #74 · docs: self-hosted·LilysAI 전제 설명 현행화"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/pull/74"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #42 · feat: enrich LinkCard previews with page metadata and ordered three-line summaries"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/42"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #41 · draft: investigate LilysAI Chrome extension as richer ingestion path"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/41"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.knowledge 이슈 #40 · feat: connect external-link preparation to deterministic LinkCard rendering"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.knowledge/issues/40"
+    private: false
+    checked: "2026-12-31"

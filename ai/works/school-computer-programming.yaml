@@ -1,0 +1,20 @@
+id: school-computer-programming
+title: "컴퓨터 프로그래밍 과목"
+aliases:
+  - "Computer_Programming"
+type: problem-solving
+fields:
+  - "learning"
+  - "coursework"
+summary: "컴퓨터 프로그래밍 수업의 문제와 답안을 정리했다."
+records:
+  - title: "과목 자료 폴더"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Computer_Programming"
+    private: true
+    checked: "2026-12-31"
+  - title: "프로그래밍 문제 답안"
+    kind: code
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Computer_Programming/answer"
+    private: true
+    checked: "2026-12-31"

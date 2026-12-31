@@ -1,13 +1,21 @@
 id: trail-code
-title: Trail-Code 연동 및 로컬 멀티 에이전트 실험
-aliases: [Trail-Code]
+title: "Trail-Code 연동 및 로컬 멀티 에이전트 실험"
+aliases:
+  - "Trail-Code"
 type: problem-solving
-fields: [ai, llm, agent, local-llm]
-summary: LangGraph·Pydantic·Ollama 로컬 모델(qwen3.5, gemma4)로 자가 교정 루프와 저장소 개념 그래프 인덱싱을 탐색했다.
-related: [local-mcp, local-llm-calculator]
+fields:
+  - "agents"
+  - "ai"
+  - "llm"
+  - "agent"
+  - "local-llm"
+summary: "LangGraph·Pydantic·Ollama 로컬 모델(qwen3.5, gemma4)로 자가 교정 루프와 저장소 개념 그래프 인덱싱을 탐색했다."
+related:
+  - local-mcp
+  - local-llm-calculator
 records:
-  - title: Gemini 개인화 메모리 요약
-    kind: experiment
-    url: null
-    private: true
-    checked: 2026-12-31
+  - title: "PR #83에 남은 작업 요약 (대화 원문 주소 없음)"
+    kind: note
+    url: "https://github.com/ooMia/TIL/blob/0c3e17c31909090155724c3dc7495870abdf4b73/ai/works/trail-code.yaml"
+    private: false
+    checked: "2026-12-31"

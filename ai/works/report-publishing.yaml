@@ -1,0 +1,159 @@
+id: report-publishing
+title: "틀린 보고서를 바로잡은 배포"
+aliases:
+  - "year-end-report"
+  - "연말 보고서"
+  - "포트폴리오"
+  - "크리스마스 에디션"
+  - "christmas-edition"
+type: problem-solving
+fields:
+  - "publishing"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "공개한 연말 보고서의 틀린 그래프를 새 판으로 고치고, 새 판이 배포되지 않던 조건까지 바로잡았다."
+related:
+  - publishing-platform
+  - canvas-board
+  - experience-timeline
+  - portfolio
+  - experience-interviews
+  - dependency-audit
+  - resume-design
+records:
+  - title: "2026 연말 보고서"
+    kind: document
+    url: "https://oomia.github.io/reports/2026/"
+    private: false
+    checked: "2026-12-31"
+  - title: "틀린 그래프를 고치고 배포하기까지"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/verified-report-publishing/"
+    private: false
+    checked: "2026-12-31"
+  - title: "보고서와 포트폴리오 보관본"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/tree/0aef311ac374ab5319a5dd2acc902c6c2be10409/archive/works"
+    private: true
+    checked: "2026-12-31"
+  - title: "보고서 정정 근거 카드"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/evidence-cards/verified-report-publishing.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "웹 포트폴리오 첫 시안"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32810d80bade2b6938f7c6"
+    private: true
+    checked: null
+  - title: "프로젝트별 서사와 근거"
+    kind: note
+    url: "https://app.notion.com/p/41a38a0baa32819e8adad1f80cc7318b"
+    private: true
+    checked: null
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/year-end-report/entry.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #31 · Pine Overprint 컴포넌트 10종과 2026 연말 결산 에디션을 아카이브에 승격"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/31"
+    private: true
+    checked: "2026-12-31"
+  - title: "연말 보고서 보관본"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/tree/0aef311ac374ab5319a5dd2acc902c6c2be10409/archive/works/christmas-edition@1.0.3"
+    private: true
+    checked: "2026-12-31"
+  - title: "포트폴리오 시안"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/tree/0aef311ac374ab5319a5dd2acc902c6c2be10409/mockups/portfolio"
+    private: true
+    checked: "2026-12-31"
+  - title: "content: 보고서 원본 대조와 수치 정정, 배포 조건 수정"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/71"
+    private: true
+    checked: "2026-12-31"
+  - title: "틀린 그래프를 고치고 배포하기까지 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/verified-report-publishing.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "포트폴리오 산출물 기록"
+    kind: document
+    url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/docs/portfolio-artifact-registry.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #107 · feat: 포트폴리오를 /portfolio/에 공개하고 홈에서 연결"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io/pull/107"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #106 · ci: 보고서만 바뀌어도 사이트를 다시 배포"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io/pull/106"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io PR #103 · 홈 활동 통계와 Gravatar 테마를 정리하고 2026 연말 보고서 연결"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io/pull/103"
+    private: false
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #78 · feat: 포트폴리오 근거 카드와 공개 내보내기 추가 (evidence-card 0.1.0)"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/78"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #74 · content: 공개 보고서 해시 확인과 JUnit 인자 공급 이름 수정"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/74"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #44 · 포트폴리오 1.0.2: 사이트에서 고른 밝기로 열기"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/44"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #41 · 포트폴리오 1.0.1: 글꼴, AI/i 배지, 밀도 연표, 검은 배경 방어"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/41"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #40 · 대표 사례 3개로 읽는 포트폴리오 화면"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/40"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #39 · 연말 보고서 1.0.3: dist 크기 통일과 비공개 저장소 링크 정리"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/39"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #34 · 잔디형 Cadence 히트맵과 모바일 Timeline 가로 스크롤"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/34"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #33 · 2026 Christmas Edition 연말 보고서와 네 갈래 연표를 읽기 전용 아카이브로 승격"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/33"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp 이슈 #28 · [Portfolio Lab] Baseline → 발산 → 선별 반복 추적"
+    kind: decision
+    url: "https://github.com/ooMia/canvas-core-mcp/issues/28"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #27 · PR-B · 역할과 검증 범위를 분리한 W-11 v3 청사진 포트폴리오"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/27"
+    private: true
+    checked: "2026-12-31"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L40"
+    private: true
+    checked: "2026-12-31"

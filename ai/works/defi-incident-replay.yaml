@@ -1,0 +1,33 @@
+id: defi-incident-replay
+title: "DeFi 사고 재현"
+aliases:
+  - "Harvest Finance"
+  - "Rari"
+  - "Uranium"
+  - "Upside_Template_Project"
+type: problem-solving
+fields:
+  - "web3"
+  - "security"
+period:
+  start: "2024-08"
+  end: "2024-09"
+summary: "지난 DeFi 사고를 테스트 환경에서 재현한 실습이다."
+related:
+  - upside-academy
+records:
+  - title: "사고 재현 저장소"
+    kind: code
+    url: "https://github.com/ooMia/Upside_Template_Project"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Template_Project PR #2 · 🛠️ Chore : project setting"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Template_Project/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Template_Project PR #1 · Init Forge Project"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Template_Project/pull/1"
+    private: false
+    checked: "2026-12-31"

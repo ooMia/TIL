@@ -1,0 +1,22 @@
+id: school-design-patterns
+title: "디자인 패턴 과목"
+aliases:
+  - "Design_Patterns"
+type: problem-solving
+fields:
+  - "learning"
+  - "coursework"
+summary: "수업에서 다룬 디자인 패턴을 예제 코드로 구현했다."
+related:
+  - school-computer-vision
+records:
+  - title: "과목 자료 폴더"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Design_Patterns"
+    private: true
+    checked: "2026-12-31"
+  - title: "패턴별 실습 코드"
+    kind: code
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Design_Patterns/src"
+    private: true
+    checked: "2026-12-31"

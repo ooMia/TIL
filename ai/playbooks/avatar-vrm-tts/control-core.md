@@ -222,7 +222,7 @@ export function stepControlCore(
 <a id="cc-by"></a>
 ## 7. CC BY 4.0 상업 표기 템플릿 확장 — `assets/licenses.manifest.json`
 
-매니페스트 전체 예시는 로드맵의 [에셋 라이선스 SBOM 절](README.md#license-sbom)에 있다. 이 절은 `assets/licenses.manifest.json`의 `credit_required` 값에 따른 필수 필드, 빌드 게이트, 앱에 싣는 크레딧 산출물을 제안한다(설계 기준, 미실측).
+매니페스트 전체 예시는 로드맵의 [에셋 라이선스 SBOM 절](README.md#license-sbom)에 있다. 이 절은 `assets/licenses.manifest.json`의 `credit_required` 값에 따른 필수 필드, 빌드 게이트, 앱에 싣는 크레딧 산출물을 정한다. 실제 판정은 아바타 저장소의 [검사기](https://github.com/ooMia/avatar-kit/blob/3a1b54b4dfed4e46ab5cc53e4108adcb5f24fdcc/src/licenses/manifest.ts)가 하고, 아래 두 예시는 그 검사기로 확인했다(2026-12-30).
 
 | `credit_required` | 해당하는 에셋 | 필수 필드 | 공개 크레딧 산출물 |
 | --- | --- | --- | --- |
@@ -236,7 +236,11 @@ export function stepControlCore(
 ```json
 {
   "name": "<PART_NAME>",
+  "source_url": "<STORE_URL>",
   "commercial_use": "allow",
+  "modification": "allow",
+  "redistribution": "disallow",
+  "modifications": [],
   "credit_required": false,
   "license_evidence_ref": "<PRIVATE_RECEIPT_ID>"
 }
@@ -249,13 +253,18 @@ export function stepControlCore(
 > Critter character and rig © Blender Studio / Blender Foundation, from the open movie Singularity (studio.blender.org/characters/critter), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Changes were made. This project is not affiliated with or endorsed by Blender Studio.
 
 - **TASL 대응**: Title(작품명·영화명) · Author(© Blender Studio / Blender Foundation) · Source(원본 URL) · License(CC BY 4.0 + 라이선스 링크). Creative Commons 권장 표기(TASL)와 일치한다. Critter 캐릭터 페이지도 `License: CC-BY`로 CC BY 4.0 딜을 가리킨다.
-- **변경 표시**: CC BY 4.0은 변경 여부·내용을 밝히도록 요구하므로 "Changes were made."와 `modifications` 목록을 함께 남긴다.
+- **변경 표시**: CC BY 4.0은 변경 여부·내용을 밝히도록 요구하므로 "Changes were made."와 `modifications` 목록을 함께 남긴다. `modifications`는 `credit` 밖에 두고 저작자 표시가 필요 없는 에셋에도 적는다. 수정이나 수정본 재배포가 금지된 에셋을 바꿨는지 확인하는 데도 쓰기 때문이다.
+- **원저작자의 고지**: 원저작자가 준 저작권 고지와 면책 고지를 `copyright_notice`·`disclaimer_notice`에 옮긴다. 주지 않았으면 칸을 빼지 말고 `null`로 적어 "없음"과 "빠뜨림"을 구분한다.
 - **비제휴 문구**: "not affiliated with or endorsed by …"는 CC BY 4.0의 법적 조항이 아니라 상표·보증 오인을 막는 관행이다. 선례를 따라 `non_affiliation: true`로 명시한다.
 
 ```json
 {
   "name": "<PART_NAME>",
+  "source_url": "<SOURCE_URL>",
   "commercial_use": "allow",
+  "modification": "allow",
+  "redistribution": "allow",
+  "modifications": ["<WHAT_CHANGED>"],
   "credit_required": true,
   "credit": {
     "title": "<WORK_TITLE>",
@@ -263,21 +272,22 @@ export function stepControlCore(
     "source_url": "<SOURCE_URL>",
     "license": "CC-BY-4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": ["<WHAT_CHANGED>"],
     "attribution_text": "<WORK_TITLE> © <COPYRIGHT_HOLDER>, from <SOURCE_URL>, licensed under CC BY 4.0 (<LICENSE_URL>). Changes were made. Not affiliated with or endorsed by <COPYRIGHT_HOLDER>.",
+    "copyright_notice": "<COPYRIGHT_NOTICE>",
+    "disclaimer_notice": null,
     "non_affiliation": true
   }
 }
 ```
 
 - **채움 예 (Critter 선례)**: `title` `Critter` · `author` `Blender Studio / Blender Foundation` · `source_url` `https://studio.blender.org/characters/critter/` · `license` `CC-BY-4.0` · `license_url` `https://creativecommons.org/licenses/by/4.0/` · `modifications`(우리 리깅 변형을 사실대로) · `non_affiliation` `true`. Critter 모델 자체를 재배포하는 것이 아니라 표기 서식만 선례로 쓴다.
-- **Phase 1 빌드 게이트 제안**: 다음 중 하나라도 해당하면 빌드를 실패시킨다. ① `credit_required`가 불리언이 아니거나 없다. ② `true`인데 `credit.title`·`author`·`source_url`·`license_url`·`attribution_text` 중 하나라도 비었다. ③ `false`인데 `license_evidence_ref`가 비었다.
+- **빌드 게이트**: 다음 중 하나라도 해당하면 빌드를 실패시킨다. ① `credit_required`가 불리언이 아니거나 없다. ② `true`인데 `credit.title`·`author`·`source_url`·`license`·`license_url`·`attribution_text` 중 하나라도 비었거나, `copyright_notice`·`disclaimer_notice`·`non_affiliation`을 적지 않았다. ③ `false`인데 `license_evidence_ref`가 비었다. ④ `modification`·`redistribution`이 `allow`나 `disallow`가 아니거나, `modifications`가 목록이 아니다.
 - **출력 산출물 경로**: 게이트를 통과하면 같은 빌드가 `credit_required === true`인 항목만 추려 아바타 저장소에 두 파일을 자동 생성한다. 앱은 이 파일을 함께 배포하고, 크레딧 화면은 `credits.json`만 읽는다. README에도 같은 `attribution_text`를 그대로 싣는다.
 
 | 산출물 | 내용 |
 | --- | --- |
-| `public/licenses/NOTICE.txt` | 항목별 `attribution_text`를 매니페스트 순서대로 이어 붙인 배포용 고지문 |
-| `public/licenses/credits.json` | 항목별 `credit` 객체 배열(매니페스트 순서). 앱 크레딧 화면의 입력 |
+| `public/licenses/NOTICE.txt` | 항목별 `attribution_text`와 저작자·원본·라이선스·변경 내역을 매니페스트 순서대로 이어 붙인 배포용 고지문 |
+| `public/licenses/credits.json` | 항목별 `credit`의 칸에 `modifications`를 합친 객체의 배열(매니페스트 순서). 앱 크레딧 화면의 입력 |
 
 - **산출물 규칙**: 두 파일은 손으로 고치지 않고 매니페스트에서 다시 만든다. `true` 항목이 0개여도 빈 `NOTICE.txt`와 `[]`를 만들어 "표기할 것 없음"과 "생성 누락"을 구분한다. `false` 항목과 `license_evidence_ref`는 두 파일에 넣지 않는다.
 - 이 확장은 PR #65의 기존 필드 뜻을 바꾸지 않는다. `credit` 객체를 더하고, `credit_required`를 `third_party_parts[]` 항목에도, `license_evidence_ref`를 에셋 본체에도 두게 한다. 로드맵의 [예시 매니페스트](README.md#license-sbom)는 이 계약에 맞춰져 있다.
@@ -315,7 +325,7 @@ export function stepControlCore(
 - 6채널 머리 포즈를 humanoid `head → neck → upperChest`에 분배하는 방식과 `.vrma` 아이들 모션과의 합성.
 - `emotionTag` → `expressions.emotion` 매핑과 렌더러의 `expressionManager` 결선.
 - `YXZ` 회전 규약과 쿼터니언 합성의 실제 `.vrm` 결선, 선택 옵션인 `fixedDt = 1/120` 서브스텝, `vowels`의 `1e-4` 0-스냅 임계값.
-- `credit_required` 분기, CC BY 4.0 `credit` 객체 스키마, Phase 1 빌드 게이트, `public/licenses/` 산출물 생성.
+- `credit_required` 분기, `credit` 객체 스키마, `public/licenses/` 산출물 생성은 [`avatar-kit` PR](https://github.com/ooMia/avatar-kit/pull/12)에서 구현하고 시험했다(2026-12-30). Blender 빌드에서 VRM 메타를 주입하는 단계는 아직 없다.
 - Phase 2 선택 설계인 500ms 선점 추론·취소/확정 상태 기계.
 
 **다음 검증 순서**: ① `control-core.ts`와 Mock 신호 게이트 T1–T6 작성 → green ② Phase 0 `.vrm` 1장 + WebAudio 5모음 관통(PR #65 Phase 0) ③ 실측값으로 이 문서의 "설계 기준"을 "확인"으로 갱신.

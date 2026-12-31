@@ -1,0 +1,241 @@
+id: canvas-board
+title: "보드 하나로 만드는 발표 자료"
+aliases:
+  - "canvas-board-to-slides"
+  - "캔버스 MCP"
+  - "canvas-core-mcp"
+  - "Excalidraw"
+  - "슬라이드"
+type: software
+fields:
+  - "publishing"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "자유롭게 그린 그림 하나를 고치면 슬라이드, PDF, 발표용 웹 문서가 같은 원본에서 나오게 했다."
+related:
+  - report-publishing
+  - snapshot-essays
+  - device-mockup
+  - canvas-archive
+records:
+  - title: "canvas-core-mcp 저장소"
+    kind: code
+    url: "https://github.com/ooMia/canvas-core-mcp"
+    private: true
+    checked: "2026-12-31"
+  - title: "보드 하나에서 발표 자료까지"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/canvas-core-mcp-board-to-slides/"
+    private: false
+    checked: "2026-12-31"
+  - title: "캔버스 서버 설계 결정"
+    kind: decision
+    url: "https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/docs/ADR-canvas-core-mcp.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "캔버스 절차"
+    kind: document
+    url: "ai/playbooks/canvas-core-mcp/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/canvas-board-to-slides/entry.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "Canvas 클라우드 개발 환경 설정 기록"
+    kind: note
+    url: "https://chatgpt.com/c/6b32221a-abe8-83ec-92a9-79a62ec2d088"
+    private: true
+    checked: "2026-12-31"
+  - title: "발표 자료 출판 문서"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/docs/deck-publishing.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "Excalidraw 링크 문서"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/docs/excalidraw-links.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp 안내서"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp 문서 모음"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/tree/0aef311ac374ab5319a5dd2acc902c6c2be10409/docs"
+    private: true
+    checked: "2026-12-31"
+  - title: "보드 하나에서 발표 자료까지 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/canvas-core-mcp-board-to-slides.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "export pipeline 문서"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/docs/export-pipeline.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "web publishing 문서"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/docs/web-publishing.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "w11 문서"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/docs/w11.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #69 · content: add historical snapshot article H8 — canvas-core-mcp 보드→슬라이드·게시 스냅샷 (2026-12-27)"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/69"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #26 · PR-A · 발표 덱에 3개 테마, 보드 탐색과 원형 SVG 재생목록 배지 적용"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/26"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #25 · 독립 디자인 시스템 시안 · 3개 테마와 인터랙티브 컴포넌트 10종"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/25"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #24 · W-11 BGM에 GitHub Pages 재생목록, (AI) 배지와 출처·이용 조건 추가"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/24"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #23 · PR-C · TIL과 병합 기록을 바탕으로 만든 W-11 v2 아키텍처 맵과 6개 사례"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/23"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #22 · PR-B · 실행별 산출물 보존, 선택 BGM, 비공개 서버와 Pages 배포 가드"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/22"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #21 · PR-A · Excalidraw 도형·텍스트 링크와 PDF 내부 이동"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/21"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #20 · Phase 6 · 게시물 접근 제어와 /p/ 서버 라우트"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/20"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #19 · Phase 5 · PDF와 HTML 단일 게시 번들 및 정적 공개 사이트"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/19"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #18 · Phase 4 · W-11 인터랙티브 샘플과 Chromium E2E"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/18"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #17 · Phase 3 · 덱 오디오 검증과 export-deck CLI"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/17"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #16 · Phase 2 · 해시 CSP를 적용한 별도 HTML 덱 렌더러"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/16"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #15 · Phase 1 · 선언형 presentation 스펙과 레이어 검증"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/15"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #14 · [Track 4] 검증한 SVG·PNG·PDF와 OG 이미지를 원자적으로 내보내는 CLI"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/14"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #13 · [Track 1] W-11 네 사례를 Frame 기반 A4 포트폴리오로 조립"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/13"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #12 · [Track 3] SQLite 잠금·저널 선택과 비공개 GHCR 이미지 빌드"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/12"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #11 · [Track 2] Studio 초기 JS와 오프라인 폰트 축소 및 React 19 peer 정리"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/11"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #10 · Excalidraw 보드의 Frame을 슬라이드로 단방향 투영하고 Studio 편집기 통합"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/10"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #9 · Excalidraw v2 도식 가져오기 · MCP 왕복, Studio 미리보기와 W-11 슬롯 교체"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/9"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #8 · W-11 v0.3 · Excalidraw 정적 브리지와 포트폴리오 4사례"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/8"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #7 · feat: 페이지 아키타입 4종(applyArchetype)과 HTML 넘침·그리드 드리프트 검사 추가"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/7"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp 이슈 #6 · 🧱 v0.3 고표현력 아키타입 템플릿 4종(applyArchetype) + canvas_validate HTML 넘침·그리드 드리프트 검사 보강"
+    kind: decision
+    url: "https://github.com/ooMia/canvas-core-mcp/issues/6"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #5 · docs: 고품질 제품 목업 제작 방법 조사 보고서와 근거 노트 추가"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/5"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #4 · feat: 데이터를 넣으면 그려지는 chart 레이어 추가"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/4"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #3 · feat: 3D 이동·회전(transform)과 기기 목업(mockup) 레이어 추가"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/3"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #2 · feat: canvas_export 단기 서명 다운로드 URL (HMAC-SHA256)"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/2"
+    private: true
+    checked: "2026-12-31"
+  - title: "canvas-core-mcp PR #1 · feat: canvas_export 파일을 MCP 응답으로 받기 (inline:true)"
+    kind: document
+    url: "https://github.com/ooMia/canvas-core-mcp/pull/1"
+    private: true
+    checked: "2026-12-31"
+  - title: "덱 내보내기"
+    kind: code
+    url: "https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/scripts/export-deck.mjs"
+    private: true
+    checked: "2026-12-31"
+  - title: "발행 번들 생성"
+    kind: code
+    url: "https://github.com/ooMia/canvas-core-mcp/blob/0aef311ac374ab5319a5dd2acc902c6c2be10409/scripts/publish-bundle.mjs"
+    private: true
+    checked: "2026-12-31"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L39"
+    private: true
+    checked: "2026-12-31"

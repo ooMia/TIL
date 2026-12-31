@@ -1,0 +1,18 @@
+id: chess-box
+title: "체스 활동 표시 워크플로"
+aliases:
+  - "chess-com-box"
+type: software
+fields:
+  - "agents"
+  - "automation"
+  - "profile"
+summary: "GitHub 프로필 저장소에 체스 활동을 표시하는 워크플로를 추가했다."
+related:
+  - public-profiles
+records:
+  - title: "ooMia PR #3 · Create chess-com-box.yml"
+    kind: document
+    url: "https://github.com/ooMia/ooMia/pull/3"
+    private: false
+    checked: "2026-12-31"

@@ -1,0 +1,35 @@
+id: junit-discovery
+title: "편집기에 보이지 않던 테스트"
+aliases:
+  - "VS Code JUnit"
+  - "테스트 탐색"
+type: problem-solving
+fields:
+  - "java"
+period:
+  start: "2025-10"
+  end: "2025-10"
+summary: "터미널에서는 통과한 테스트가 편집기에 나타나지 않는 원인을 찾아 관련 저장소 두 곳에 제보했다."
+related:
+  - string-calculator
+records:
+  - title: "테스트가 보이지 않던 이유"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/troubleshoot/vscode-junit-test-discovery/"
+    private: false
+    checked: "2026-12-31"
+  - title: "vscode-java 제보"
+    kind: decision
+    url: "https://github.com/redhat-developer/vscode-java/issues/4205"
+    private: false
+    checked: "2026-12-31"
+  - title: "vscode-java-test 제보"
+    kind: decision
+    url: "https://github.com/microsoft/vscode-java-test/issues/1796"
+    private: false
+    checked: "2026-12-31"
+  - title: "테스트가 보이지 않던 이유 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/troubleshoot/vscode-junit-test-discovery.md"
+    private: true
+    checked: "2026-12-31"

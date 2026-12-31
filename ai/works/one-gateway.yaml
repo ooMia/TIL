@@ -1,0 +1,184 @@
+id: one-gateway
+title: "AI 도구 서버의 입구 하나"
+aliases:
+  - "1-Gateway"
+  - "mcp-web-stack"
+  - "게이트웨이 VM"
+  - "검색·크롤링 MCP"
+type: software
+fields:
+  - "infra"
+  - "agents"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "검색, 크롤링, 인용 검증, 캔버스 서버를 고정된 주소 하나와 토큰 하나로 부르게 했다."
+related:
+  - bus-connection
+  - system-map
+  - secret-migration
+  - snapshot-essays
+  - gcp-iap-ssh-windows-nushell
+  - mcp-web-ui-and-cf-tunnel
+  - tailscale-userspace-keyless-ssh
+records:
+  - title: "mcp-web-stack 저장소"
+    kind: code
+    url: "https://github.com/ooMia/mcp-web-stack"
+    private: true
+    checked: "2026-12-31"
+  - title: "서버 배치 코드"
+    kind: code
+    url: "https://github.com/ooMia/ops-infra/tree/8117391856be36a60ebf219bcb478e091be3209d/deploy/one-gateway"
+    private: true
+    checked: "2026-12-31"
+  - title: "작은 서버 한 대에 모은 과정"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/mcp-web-stack-and-one-gateway/"
+    private: false
+    checked: "2026-12-31"
+  - title: "입구 구조 결정"
+    kind: decision
+    url: "https://github.com/ooMia/ops-infra/blob/8117391856be36a60ebf219bcb478e091be3209d/docs/CENTRAL-GATEWAY-V3.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "서버 복구 절차"
+    kind: document
+    url: "ai/playbooks/one-gateway-recovery/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "배포 절차"
+    kind: document
+    url: "ai/playbooks/mcp-web-stack/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "비용 점검 절차"
+    kind: document
+    url: "ai/playbooks/gcp-finops/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/one-gateway/entry.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "MCP 웹 스택 클라우드 환경 준비"
+    kind: note
+    url: "https://chatgpt.com/c/6b33761e-fab8-83ec-8ab7-87f5894500b6"
+    private: true
+    checked: "2026-12-31"
+  - title: "gcp-finops 플레이북"
+    kind: document
+    url: "ai/playbooks/gcp-finops"
+    private: false
+    checked: "2026-12-31"
+  - title: "gcp-iap-ssh-windows-nushell 플레이북"
+    kind: document
+    url: "ai/playbooks/gcp-iap-ssh-windows-nushell"
+    private: false
+    checked: "2026-12-31"
+  - title: "mcp-web-ui-and-cf-tunnel 플레이북"
+    kind: document
+    url: "ai/playbooks/mcp-web-ui-and-cf-tunnel"
+    private: false
+    checked: "2026-12-31"
+  - title: "tailscale-userspace-keyless-ssh 플레이북"
+    kind: document
+    url: "ai/playbooks/tailscale-userspace-keyless-ssh"
+    private: false
+    checked: "2026-12-31"
+  - title: "게이트웨이 인프라"
+    kind: document
+    url: "https://github.com/ooMia/ops-infra/tree/8117391856be36a60ebf219bcb478e091be3209d/infra/one-gateway-v3"
+    private: true
+    checked: "2026-12-31"
+  - title: "mcp-web-stack 안내서"
+    kind: document
+    url: "https://github.com/ooMia/mcp-web-stack/blob/97b9907ddee74a516bce50fad3e4e4bdc8b7bbdb/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "mcp-web-stack 문서 모음"
+    kind: document
+    url: "https://github.com/ooMia/mcp-web-stack/tree/97b9907ddee74a516bce50fad3e4e4bdc8b7bbdb/docs"
+    private: true
+    checked: "2026-12-31"
+  - title: "작은 서버 한 대에 모은 과정 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/mcp-web-stack-and-one-gateway.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "TIL PR #15 · docs(ai): 디스크 확장·백업 리허설·TTS 실측 절차 환류"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/15"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #11 · feat(mcp-web-stack): deploy.yaml 분리 CI 배포 스크립트 4개 추가"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/11"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #9 · feat(one-gateway-recovery): 같은 존 사설 Worker VM 확장 템플릿 (외부 IP 없음·Spot·FinOps)"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/9"
+    private: false
+    checked: "2026-12-31"
+  - title: "mcp-web-stack PR #4 · AI 도구 서버의 입구 하나 변경 기록"
+    kind: document
+    url: "https://github.com/ooMia/mcp-web-stack/pull/4"
+    private: true
+    checked: "2026-12-31"
+  - title: "mcp-web-stack PR #3 · feat(gw): one-gateway 통합 브랜치를 main에 반영"
+    kind: document
+    url: "https://github.com/ooMia/mcp-web-stack/pull/3"
+    private: true
+    checked: "2026-12-31"
+  - title: "mcp-web-stack PR #2 · docs(gw): web/llms.txt·README에 /canvas/output/* 서명 URL 인증 안내 반영"
+    kind: document
+    url: "https://github.com/ooMia/mcp-web-stack/pull/2"
+    private: true
+    checked: "2026-12-31"
+  - title: "mcp-web-stack PR #1 · feat(gw): /canvas/output/* 서명 다운로드 게이트웨이 Bearer 예외 + 접근 로그 스킵"
+    kind: document
+    url: "https://github.com/ooMia/mcp-web-stack/pull/1"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #67 · content: add historical snapshot article H6 — mcp-web-stack·one-gateway 이관 스냅샷"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/67"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra PR #15 · 🏛️ feat(one-gateway-v3): 중앙 게이트웨이 v3.0 파라미터화 IaC·무삭제 이관·ops CLI"
+    kind: document
+    url: "https://github.com/ooMia/ops-infra/pull/15"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra PR #12 · feat(one-gateway): Wave 1 — 서비스·라우트 선언 회수, 터널 네트워크·mem_limit desired, node_sync 골격"
+    kind: document
+    url: "https://github.com/ooMia/ops-infra/pull/12"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra 이슈 #10 · [Wave 1] GCP 선언 회수 + cloudflared 네트워크 고정 + mem_limit + node sync 골격"
+    kind: decision
+    url: "https://github.com/ooMia/ops-infra/issues/10"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra PR #7 · chore(live): one-gateway Caddyfile을 실배포 92191c8(서명 URL /canvas/output/*) 기준으로 갱신"
+    kind: document
+    url: "https://github.com/ooMia/ops-infra/pull/7"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra PR #3 · chore(live): one-gateway 비비밀 운영 설정 스냅샷 (2026-12-24)"
+    kind: document
+    url: "https://github.com/ooMia/ops-infra/pull/3"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra PR #2 · fix(one-gateway): COMPOSE_DIR 경로 드리프트 정리 (ops-infra 기준 경로 + 검증기)"
+    kind: document
+    url: "https://github.com/ooMia/ops-infra/pull/2"
+    private: true
+    checked: "2026-12-31"
+  - title: "비공개 기록 위치와 관련 자료"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L34"
+    private: true
+    checked: "2026-12-31"

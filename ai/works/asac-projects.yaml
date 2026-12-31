@@ -1,0 +1,66 @@
+id: asac-projects
+title: "ASAC 웹 풀스택 과정 프로젝트"
+aliases:
+  - "ASAC"
+  - "웹소켓 통신 서버"
+  - "캐싱 프록시 서버"
+  - "asac-productivity-tools"
+  - "[ASAC] 팀 프로젝트 대비 생산성 도구 정리"
+  - "asac-web-stack-admission"
+  - "ASAC 웹풀스택 교육 3기 합격"
+type: software
+fields:
+  - "web"
+period:
+  start: "2023-07"
+  end: "2024-01"
+summary: "ASAC 웹 풀스택 3기 과정에서 한 스타트업 연계 프로젝트와 과정 기록이다."
+related:
+  - websocket-server-retro
+  - caching-proxy-retro
+records:
+  - title: "ASAC 웹풀스택 교육 3기 합격"
+    kind: article
+    url: "https://spems.tistory.com/entry/ASAC-%EC%9B%B9%ED%92%80%EC%8A%A4%ED%83%9D-%EA%B5%90%EC%9C%A1-3%EA%B8%B0-%ED%95%A9%EA%B2%A9"
+    private: false
+    checked: "2026-12-31"
+  - title: "[ASAC] 팀 프로젝트 대비 생산성 도구 정리"
+    kind: article
+    url: "https://spems.tistory.com/entry/ASAC-%ED%8C%80-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8C%80%EB%B9%84-%EC%83%9D%EC%82%B0%EC%84%B1-%EB%8F%84%EA%B5%AC-%EC%A0%95%EB%A6%AC"
+    private: false
+    checked: "2026-12-31"
+  - title: "spring-cat-tutorial PR #2 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/spring-cat-tutorial/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "next-react-tutorial PR #12 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/next-react-tutorial/pull/12"
+    private: false
+    checked: "2026-12-31"
+  - title: "next-react-tutorial PR #10 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/next-react-tutorial/pull/10"
+    private: false
+    checked: "2026-12-31"
+  - title: "next-react-tutorial PR #6 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/next-react-tutorial/pull/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "next-react-tutorial PR #5 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/next-react-tutorial/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "next-react-tutorial PR #4 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/next-react-tutorial/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "next-react-tutorial PR #2 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/next-react-tutorial/pull/2"
+    private: false
+    checked: "2026-12-31"

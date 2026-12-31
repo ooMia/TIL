@@ -1,0 +1,23 @@
+id: translation
+title: "Uniswap v4 백서 한국어 번역"
+aliases:
+  - "Uniswap v4 Core whitepaper translation"
+type: problem-solving
+fields:
+  - "web3"
+  - "writing"
+summary: "Uniswap v4 백서의 한국어 원고를 작성하고 원본 저장소에 번역을 제안했다."
+related:
+  - hook-analyzer
+  - uniswap-hook-series
+records:
+  - title: "백서 한국어판 LaTeX 원고"
+    kind: document
+    url: "https://gist.github.com/ooMia/baebfa0e6b1109c478cc96d89f551022"
+    private: false
+    checked: "2026-12-31"
+  - title: "v4-core PR #987 · docs: add Korean version of the whitepaper"
+    kind: document
+    url: "https://github.com/Uniswap/v4-core/pull/987"
+    private: false
+    checked: "2026-12-31"

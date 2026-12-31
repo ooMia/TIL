@@ -1,0 +1,19 @@
+id: review-feedback-calibration
+title: "리뷰 피드백 비교"
+type: problem-solving
+fields:
+  - "agents"
+summary: "여러 리뷰의 독립성과 의견 차이를 평가하는 기준을 정리했다."
+related:
+  - pr-verification-policy
+records:
+  - title: "실행 절차와 적용 기준"
+    kind: document
+    url: "ai/skills/review-feedback-calibration/SKILL.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #2 · ai/skills: 리뷰 스킬 문서와 replay_verifier 이전 (oomia-dev/TIL#47)"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/2"
+    private: false
+    checked: "2026-12-31"
