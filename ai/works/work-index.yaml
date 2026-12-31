@@ -1,0 +1,25 @@
+id: work-index
+title: "작업 기록 색인"
+aliases:
+  - "ai/works"
+  - "RECORDS.md"
+type: problem-solving
+fields:
+  - "publishing"
+  - "documentation"
+  - "automation"
+summary: "작업별로 코드와 글, 결정 기록을 찾는 색인과 형식 검사 도구를 정리했다."
+related:
+  - til-rules
+  - conversation-archive
+records:
+  - title: "비공개 기록 위치 조사"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/86"
+    private: true
+    checked: "2026-12-31"
+  - title: "작업 색인과 형식 검사 제안"
+    kind: decision
+    url: "https://github.com/ooMia/TIL/pull/79"
+    private: false
+    checked: "2026-12-31"

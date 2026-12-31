@@ -1,0 +1,14 @@
+id: evidence-led-review-handoff
+title: "리뷰 인계 절차"
+type: problem-solving
+fields:
+  - "agents"
+summary: "리뷰가 중복되거나 누락됐을 때 근거를 확인하고 인계하는 방법을 정리했다."
+related:
+  - pr-verification-policy
+records:
+  - title: "실행 절차와 적용 기준"
+    kind: document
+    url: "ai/skills/evidence-led-review-handoff/SKILL.md"
+    private: false
+    checked: "2026-12-31"

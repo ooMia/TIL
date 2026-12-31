@@ -23,3 +23,68 @@ records:
     url: "https://spems.tistory.com/entry/%EC%84%9C%ED%8F%89-%EC%9E%90%EB%B0%94-%EC%BD%94%EB%93%9C%EC%9D%98-%ED%92%88%EC%A7%88%EC%9D%84-%EB%86%92%EC%9D%B4%EB%8A%94-100%EA%B0%80%EC%A7%80-%EB%B0%A9%EB%B2%95"
     private: false
     checked: "2026-12-31"
+  - title: "100_java_mistakes 안내서"
+    kind: document
+    url: "https://github.com/ooMia/100_java_mistakes/blob/6a4a5b32fcb4dfbbea1a532b23e383191cf7cbf2/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "100_java_mistakes PR #12 · v0.1.0"
+    kind: document
+    url: "https://github.com/ooMia/100_java_mistakes/pull/12"
+    private: false
+    checked: "2026-12-31"
+  - title: "100_java_mistakes PR #11 · Layout renewal"
+    kind: document
+    url: "https://github.com/ooMia/100_java_mistakes/pull/11"
+    private: false
+    checked: "2026-12-31"
+  - title: "100_java_mistakes PR #10 · Feature/chapter 2 expression"
+    kind: document
+    url: "https://github.com/ooMia/100_java_mistakes/pull/10"
+    private: false
+    checked: "2026-12-31"
+  - title: "100_java_mistakes PR #9 · Revert \"Feature/chapter-2-expression\""
+    kind: document
+    url: "https://github.com/ooMia/100_java_mistakes/pull/9"
+    private: false
+    checked: "2026-12-31"
+  - title: "100_java_mistakes PR #8 · Feature/chapter-2-expression"
+    kind: document
+    url: "https://github.com/ooMia/100_java_mistakes/pull/8"
+    private: false
+    checked: "2026-12-31"
+  - title: "100_java_mistakes 이슈 #7 · PageHandler Style: `Prev 1 2 ... 9 10 Next`"
+    kind: decision
+    url: "https://github.com/ooMia/100_java_mistakes/issues/7"
+    private: false
+    checked: "2026-12-31"
+  - title: "100_java_mistakes 이슈 #6 · list of nav as chapter name: i.g. expression, structure"
+    kind: decision
+    url: "https://github.com/ooMia/100_java_mistakes/issues/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "100_java_mistakes PR #5 · project base"
+    kind: document
+    url: "https://github.com/ooMia/100_java_mistakes/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "100_java_mistakes PR #4 · Backend Base"
+    kind: document
+    url: "https://github.com/ooMia/100_java_mistakes/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "100_java_mistakes PR #3 · hello-ssg"
+    kind: document
+    url: "https://github.com/ooMia/100_java_mistakes/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "100_java_mistakes PR #2 · hello-ssg"
+    kind: document
+    url: "https://github.com/ooMia/100_java_mistakes/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "100_java_mistakes PR #1 · gh-pages"
+    kind: document
+    url: "https://github.com/ooMia/100_java_mistakes/pull/1"
+    private: false
+    checked: "2026-12-31"

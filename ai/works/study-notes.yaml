@@ -38,7 +38,14 @@ related:
   - modulo-operation
   - resume-writing-notes
   - encapsulation-notes
+  - woowa-precourse
+  - programming-practice
 records:
+  - title: "MCP 재등록 실패"
+    kind: note
+    url: "https://app.notion.com/p/41a38a0baa3281e19601d10c0c85966b"
+    private: true
+    checked: null
   - title: "Velog 글 전체"
     kind: article
     url: "https://velog.io/@oomia"
@@ -94,6 +101,36 @@ records:
     url: "https://velog.io/@oomia/tmp"
     private: false
     checked: "2026-12-31"
+  - title: "RFC 문서를 통해 이해해보는 OAuth 2.0"
+    kind: article
+    url: "https://velog.io/@oomia/RFC-%EB%AC%B8%EC%84%9C%EB%A5%BC-%ED%86%B5%ED%95%B4-%EC%9D%B4%ED%95%B4%ED%95%B4%EB%B3%B4%EB%8A%94-OAuth-2.0"
+    private: false
+    checked: null
+  - title: "AWS VPC & Subnet 설정"
+    kind: article
+    url: "https://velog.io/@oomia/AWS-VPC-%EC%83%9D%EC%84%B1"
+    private: false
+    checked: null
+  - title: "Declaration & Initialization String in C"
+    kind: article
+    url: "https://velog.io/@oomia/Declaration-Initialization-String-in-C"
+    private: false
+    checked: null
+  - title: "Hoisting, Scope Chaining"
+    kind: article
+    url: "https://velog.io/@oomia/Hoisting"
+    private: false
+    checked: null
+  - title: "Next.js Routing Concepts"
+    kind: article
+    url: "https://velog.io/@oomia/Terminology"
+    private: false
+    checked: null
+  - title: "Solidity Notes"
+    kind: article
+    url: "https://velog.io/@oomia/Solidity-Notes"
+    private: false
+    checked: null
   - title: "비공개 기록 위치와 관련 자료"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L49"

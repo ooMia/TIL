@@ -14,3 +14,8 @@ records:
     url: "https://github.com/ooMia/mcp-ai-search"
     private: true
     checked: "2026-12-31"
+  - title: "mcp-ai-search 안내서"
+    kind: document
+    url: "https://github.com/ooMia/mcp-ai-search/blob/a04f14dfc4841051d0a26c4fb57a2cf346404577/README.md"
+    private: true
+    checked: "2026-12-31"

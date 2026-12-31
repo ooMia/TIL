@@ -11,6 +11,7 @@ summary: "기존 PR 이미지 파일 및 링크를 확인해 본문 링크를 �
 related:
   - korean-tts
   - ui-ux-standard
+  - conversation-archive
 records:
   - title: "이미지 복구 요청"
     kind: note

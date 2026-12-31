@@ -117,6 +117,11 @@ records:
     url: "https://app.notion.com/p/44238a0baa3281fd9981d3c1882ed14b"
     private: true
     checked: null
+  - title: "ng-questplay 안내서"
+    kind: document
+    url: "https://github.com/ooMia/ng-questplay/blob/f34f61bebc820028488725f31f9c009eb25d1d46/README.md"
+    private: true
+    checked: "2026-12-31"
   - title: "비공개 기록 위치와 관련 자료"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L44"

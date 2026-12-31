@@ -14,3 +14,8 @@ records:
     url: "https://github.com/ooMia/fde-profile-poc"
     private: true
     checked: "2026-12-31"
+  - title: "포트폴리오 앱"
+    kind: code
+    url: "https://github.com/ooMia/fde-profile-poc/tree/3bef987acf8b12fb81258b56891ca7ae6ce7ffeb/apps/portfolio"
+    private: true
+    checked: "2026-12-31"

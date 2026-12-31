@@ -6,10 +6,65 @@ type: problem-solving
 fields:
   - "learning"
   - "coursework"
-summary: "인공지능 과목 관련 자료와 실습을 기록했다."
+summary: "인공지능 수업 자료를 주차별로 모았다."
 records:
   - title: "과목 자료 폴더"
     kind: document
     url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Artificial_Intelligence"
+    private: true
+    checked: "2026-12-31"
+  - title: "02 수업 자료"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Artificial_Intelligence/02"
+    private: true
+    checked: "2026-12-31"
+  - title: "03 수업 자료"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Artificial_Intelligence/03"
+    private: true
+    checked: "2026-12-31"
+  - title: "04 수업 자료"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Artificial_Intelligence/04"
+    private: true
+    checked: "2026-12-31"
+  - title: "05 수업 자료"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Artificial_Intelligence/05"
+    private: true
+    checked: "2026-12-31"
+  - title: "06 수업 자료"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Artificial_Intelligence/06"
+    private: true
+    checked: "2026-12-31"
+  - title: "09 수업 자료"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Artificial_Intelligence/09"
+    private: true
+    checked: "2026-12-31"
+  - title: "10 수업 자료"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Artificial_Intelligence/10"
+    private: true
+    checked: "2026-12-31"
+  - title: "11 수업 자료"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Artificial_Intelligence/11"
+    private: true
+    checked: "2026-12-31"
+  - title: "12 수업 자료"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Artificial_Intelligence/12"
+    private: true
+    checked: "2026-12-31"
+  - title: "13 수업 자료"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Artificial_Intelligence/13"
+    private: true
+    checked: "2026-12-31"
+  - title: "14 수업 자료"
+    kind: document
+    url: "https://github.com/ooMia/2022-2/tree/42c089104f17e910a2fde53dd4ec2bc48a267763/Artificial_Intelligence/14"
     private: true
     checked: "2026-12-31"

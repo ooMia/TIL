@@ -31,3 +31,28 @@ records:
     url: "https://github.com/ooMia/pickle-dev-os/pull/1"
     private: true
     checked: "2026-12-31"
+  - title: "pickle-dev-os 안내서"
+    kind: document
+    url: "https://github.com/ooMia/pickle-dev-os/blob/ca8d4c64f40dbd33b68e62987d13d5a5accd64fe/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "pickle-dev-os 문서 모음"
+    kind: document
+    url: "https://github.com/ooMia/pickle-dev-os/tree/ca8d4c64f40dbd33b68e62987d13d5a5accd64fe/docs"
+    private: true
+    checked: "2026-12-31"
+  - title: "pickle-dev-os PR #5 · 멀티 에이전트 메시징 프로토콜 v1 스키마·검증·issue_comment allowlist"
+    kind: document
+    url: "https://github.com/ooMia/pickle-dev-os/pull/5"
+    private: true
+    checked: "2026-12-31"
+  - title: "pickle-dev-os PR #4 · 번호 기반 정확한 PR·Issue 링크와 v4 버전 적용"
+    kind: document
+    url: "https://github.com/ooMia/pickle-dev-os/pull/4"
+    private: true
+    checked: "2026-12-31"
+  - title: "pickle-dev-os 이슈 #3 · 멀티 에이전트 메시징 프로토콜 정의 (Codex · Claude · Pickle · agent-bus 공용 계약)"
+    kind: decision
+    url: "https://github.com/ooMia/pickle-dev-os/issues/3"
+    private: true
+    checked: "2026-12-31"

@@ -4,10 +4,32 @@ type: problem-solving
 fields:
   - "learning"
   - "coursework"
-summary: "컴파일러 과목 관련 프로젝트 자료를 기록했다."
+summary: "DFA와 어휘 분석기, 하향식 및 상향식 파서 과제를 정리했다."
+related:
+  - school-scheduler
 records:
   - title: "프로젝트 자료"
     kind: document
     url: "https://github.com/ooMia/school-projects/tree/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%BB%B4%ED%8C%8C%EC%9D%BC%EB%9F%AC"
+    private: true
+    checked: "2026-12-31"
+  - title: "HW1 - DFA"
+    kind: document
+    url: "https://github.com/ooMia/school-projects/blob/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%BB%B4%ED%8C%8C%EC%9D%BC%EB%9F%AC/HW1%20-%20DFA.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "HW2 - lexical analyzer"
+    kind: document
+    url: "https://github.com/ooMia/school-projects/blob/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%BB%B4%ED%8C%8C%EC%9D%BC%EB%9F%AC/HW2%20-%20lexical%20analyzer.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "HW3 - predictive parser"
+    kind: document
+    url: "https://github.com/ooMia/school-projects/blob/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%BB%B4%ED%8C%8C%EC%9D%BC%EB%9F%AC/HW3%20-%20predictive%20parser.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "HW4 - bottom up parser"
+    kind: document
+    url: "https://github.com/ooMia/school-projects/blob/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%BB%B4%ED%8C%8C%EC%9D%BC%EB%9F%AC/HW4%20-%20bottom%20up%20parser.md"
     private: true
     checked: "2026-12-31"

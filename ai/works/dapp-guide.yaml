@@ -72,3 +72,48 @@ records:
     url: "https://spems.tistory.com/entry/9-%EC%8B%A4%EC%A0%84-%EB%B0%B0%ED%8F%AC%ED%95%98%EA%B8%B0-%EB%A7%88%EC%A7%80%EB%A7%89-%EA%B0%80%EC%9D%B4%EB%93%9C"
     private: false
     checked: "2026-12-31"
+  - title: "hands-on-dapp 안내서"
+    kind: document
+    url: "https://github.com/ooMia/hands-on-dapp/blob/64c1f1b9a5eaaef0116ea7ab9894871e7c88313f/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "hands-on-dapp PR #11 · Tests and deployment failed"
+    kind: document
+    url: "https://github.com/ooMia/hands-on-dapp/pull/11"
+    private: false
+    checked: "2026-12-31"
+  - title: "hands-on-dapp PR #9 · Case6 logger bot"
+    kind: document
+    url: "https://github.com/ooMia/hands-on-dapp/pull/9"
+    private: false
+    checked: "2026-12-31"
+  - title: "hands-on-dapp PR #8 · Case5 onchain sepolia"
+    kind: document
+    url: "https://github.com/ooMia/hands-on-dapp/pull/8"
+    private: false
+    checked: "2026-12-31"
+  - title: "hands-on-dapp PR #7 · minor configuration changes"
+    kind: document
+    url: "https://github.com/ooMia/hands-on-dapp/pull/7"
+    private: false
+    checked: "2026-12-31"
+  - title: "hands-on-dapp PR #5 · Hotfix/next-deploy"
+    kind: document
+    url: "https://github.com/ooMia/hands-on-dapp/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "hands-on-dapp 이슈 #4 · DApp 만들기 안내서 변경 기록"
+    kind: decision
+    url: "https://github.com/ooMia/hands-on-dapp/issues/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "hands-on-dapp 이슈 #3 · use env to set the URL to separate dev/prod"
+    kind: decision
+    url: "https://github.com/ooMia/hands-on-dapp/issues/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "hands-on-dapp PR #2 · v0.1.0"
+    kind: document
+    url: "https://github.com/ooMia/hands-on-dapp/pull/2"
+    private: false
+    checked: "2026-12-31"

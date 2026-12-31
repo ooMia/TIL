@@ -53,3 +53,13 @@ records:
     url: "https://gist.github.com/ooMia/b6016ea95e01d27b8d88e3ded8143378"
     private: false
     checked: "2026-12-31"
+  - title: "브라우저 유저스크립트 개발 및 장기 유지보수 — Draft"
+    kind: note
+    url: "https://github.com/ooMia/ooMia/discussions/11"
+    private: false
+    checked: "2026-12-31"
+  - title: "브라우저 유저스크립트 회고 초안"
+    kind: document
+    url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/experience/drafts/E02-experience-draft.md"
+    private: true
+    checked: "2026-12-31"

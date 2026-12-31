@@ -1,0 +1,14 @@
+id: tts-voice-spec
+title: "합성 음성 사양"
+type: problem-solving
+fields:
+  - "voice"
+summary: "음성 학습 데이터의 녹음 사양과 전처리 기준을 정리했다."
+related:
+  - korean-tts
+records:
+  - title: "구성 및 실행 가이드"
+    kind: document
+    url: "ai/playbooks/tts-voice-spec/README.md"
+    private: false
+    checked: "2026-12-31"

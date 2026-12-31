@@ -13,3 +13,8 @@ records:
     url: "https://github.com/ooMia/ISBN-9788970509471-solutions"
     private: true
     checked: "2026-12-31"
+  - title: "ISBN-9788970509471-solutions 안내서"
+    kind: document
+    url: "https://github.com/ooMia/ISBN-9788970509471-solutions/blob/82c8186b1387a61ee5ceb9a7a2676e4599fa78cd/README.md"
+    private: true
+    checked: "2026-12-31"

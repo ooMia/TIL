@@ -14,3 +14,8 @@ records:
     url: "https://github.com/ooMia/dotfiles"
     private: true
     checked: "2026-12-31"
+  - title: "dotfiles 안내서"
+    kind: document
+    url: "https://github.com/ooMia/dotfiles/blob/a5325c6c9e76c38bb234a3af9f86b529433148316242f5ad0a3787ce5e07b9ab/README.md"
+    private: true
+    checked: "2026-12-31"

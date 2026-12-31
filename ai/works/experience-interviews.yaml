@@ -37,6 +37,11 @@ records:
     url: "https://app.notion.com/p/43938a0baa3281538756fbc355ca5c32"
     private: true
     checked: null
+  - title: "FDE-ready 문서 모음"
+    kind: document
+    url: "https://github.com/ooMia/FDE-ready/tree/ea880a951a70c7201c2c56da1658dda755cf7848/docs"
+    private: true
+    checked: "2026-12-31"
   - title: "FDE 준비 및 적합성 검토 대화"
     kind: note
     url: "https://chatgpt.com/c/6b35302a-8778-83ec-ae2d-bfcc9d107087"
@@ -51,4 +56,24 @@ records:
     kind: document
     url: "ai/playbooks/fde-experience-sync"
     private: false
+    checked: "2026-12-31"
+  - title: "FDE-ready 안내서"
+    kind: document
+    url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "기술 문답 공개 과정"
+    kind: document
+    url: "https://github.com/ooMia/FDE-ready/blob/ea880a951a70c7201c2c56da1658dda755cf7848/docs/discussion-workflow.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "TIL PR #63 · docs(ai/playbooks): 프로필 저장소의 경험 양식 2편을 fde-experience-sync로 이관"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/63"
+    private: false
+    checked: "2026-12-31"
+  - title: "FDE-ready PR #4 · refactor: 경험 데이터를 Pkl에서 YAML로 전환"
+    kind: document
+    url: "https://github.com/ooMia/FDE-ready/pull/4"
+    private: true
     checked: "2026-12-31"

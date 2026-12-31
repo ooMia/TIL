@@ -19,6 +19,7 @@ related:
   - canvas-board
   - fde-profile-poc
   - ui-ux-standard
+  - theme-concept-synthesis
 records:
   - title: "공개 포트폴리오"
     kind: document
@@ -29,9 +30,4 @@ records:
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/docs/schemas/evidence-card-0.1.0.schema.json"
     private: true
-    checked: "2026-12-31"
-  - title: "테마 컨셉 합성 스킬"
-    kind: document
-    url: "ai/skills/theme-concept-synthesis/SKILL.md"
-    private: false
     checked: "2026-12-31"

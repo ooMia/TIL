@@ -17,13 +17,13 @@ related:
   - publishing-platform
   - canvas-board
 records:
-  - title: "문서 정합성 점검 PR #52"
-    kind: document
-    url: "https://github.com/ooMia/TIL/pull/52"
-    private: false
-    checked: "2026-12-31"
   - title: "문서 정합성 점검 PR #54"
     kind: document
     url: "https://github.com/ooMia/TIL/pull/54"
+    private: false
+    checked: "2026-12-31"
+  - title: "문서 정합성 점검 PR #52"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/52"
     private: false
     checked: "2026-12-31"

@@ -14,12 +14,12 @@ records:
     url: "https://github.com/ooMia/WearOS-Navi"
     private: false
     checked: "2026-12-31"
-  - title: "팀 프로젝트 저장소"
+  - title: "워치 앱 저장소"
     kind: code
     url: "https://github.com/zbti84/wearosnavi"
     private: true
     checked: null
-  - title: "팀 프로젝트 저장소"
+  - title: "MQTT 모니터링 저장소"
     kind: code
     url: "https://github.com/zbti84/mqtt"
     private: true
@@ -28,4 +28,9 @@ records:
     kind: document
     url: "https://github.com/ooMia/school-projects/tree/7bf3b07b5fd6b9c538a83617abf4b632d197921c/%EC%BA%A1%EC%8A%A4%ED%86%A4%EB%94%94%EC%9E%90%EC%9D%B8"
     private: true
+    checked: "2026-12-31"
+  - title: "WearOS-Navi 안내서"
+    kind: document
+    url: "https://github.com/ooMia/WearOS-Navi/blob/01cbded6c4e0ced6e665502ef3aa5afd49739fa6/README.md"
+    private: false
     checked: "2026-12-31"

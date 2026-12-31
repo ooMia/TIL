@@ -29,3 +29,38 @@ records:
     url: "https://spems.tistory.com/entry/ASAC-%ED%8C%80-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8C%80%EB%B9%84-%EC%83%9D%EC%82%B0%EC%84%B1-%EB%8F%84%EA%B5%AC-%EC%A0%95%EB%A6%AC"
     private: false
     checked: "2026-12-31"
+  - title: "spring-cat-tutorial PR #2 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/spring-cat-tutorial/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "next-react-tutorial PR #12 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/next-react-tutorial/pull/12"
+    private: false
+    checked: "2026-12-31"
+  - title: "next-react-tutorial PR #10 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/next-react-tutorial/pull/10"
+    private: false
+    checked: "2026-12-31"
+  - title: "next-react-tutorial PR #6 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/next-react-tutorial/pull/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "next-react-tutorial PR #5 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/next-react-tutorial/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "next-react-tutorial PR #4 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/next-react-tutorial/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "next-react-tutorial PR #2 · 팀 튜토리얼 실습"
+    kind: document
+    url: "https://github.com/3rd-asac/next-react-tutorial/pull/2"
+    private: false
+    checked: "2026-12-31"

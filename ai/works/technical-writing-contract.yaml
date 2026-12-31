@@ -10,6 +10,7 @@ fields:
   - "agents"
 summary: "독자용 글의 원칙과 에이전트 검증 계약을 분리하는 기술 글 작성 기준을 정리했다."
 related:
+  - snapshot-essays
   - github-projects-helper
 records:
   - title: "snapshot-essay-writer 스킬"
@@ -25,5 +26,30 @@ records:
   - title: "docs(ai/skills): 기술 글 계층 3 — 글 카드·근거 4등급·PR 전 검사"
     kind: decision
     url: "https://github.com/ooMia/TIL/pull/61"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #53 · docs(ai/skills): 해시 고정 스냅샷 에세이 쓰기 스킬 추가"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/53"
+    private: false
+    checked: "2026-12-31"
+  - title: "기술 글 작성 절차와 적용 기준"
+    kind: document
+    url: "ai/skills/technical-writing/SKILL.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #60 · docs(ai/skills): 기술 글 작성 2계층 스킬 — 일반 글쓰기·논증 기준과 oomia.github.io 렌더링 프로파일"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/60"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #59 · docs(ai): 글·포트폴리오의 준비와 결과물 기준을 나누고 독자용 근거 기준 정리"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/59"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #58 · docs(ai/skills): 포트폴리오 합격 판정 기준 추가"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/58"
     private: false
     checked: "2026-12-31"

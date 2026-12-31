@@ -10,9 +10,36 @@ fields:
 summary: "C·Java·JavaScript·Python·SQL·웹 실습 자료를 모았다."
 related:
   - c-practice
+  - gatsby
+  - study-notes
 records:
   - title: "prac 저장소"
     kind: code
     url: "https://github.com/ooMia/prac"
+    private: true
+    checked: "2026-12-31"
+  - title: "prac 안내서"
+    kind: document
+    url: "https://github.com/ooMia/prac/blob/709e9bb75cd610c53f4f9dacf9cd22d401006389/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "SQL 연습 코드"
+    kind: code
+    url: "https://github.com/ooMia/prac/tree/709e9bb75cd610c53f4f9dacf9cd22d401006389/sqlPrac"
+    private: true
+    checked: "2026-12-31"
+  - title: "C 프로젝트 모음"
+    kind: code
+    url: "https://github.com/ooMia/prac/tree/709e9bb75cd610c53f4f9dacf9cd22d401006389/cPrac"
+    private: true
+    checked: "2026-12-31"
+  - title: "Java 실습 모음"
+    kind: code
+    url: "https://github.com/ooMia/prac/tree/709e9bb75cd610c53f4f9dacf9cd22d401006389/javaPrac"
+    private: true
+    checked: "2026-12-31"
+  - title: "자바스크립트 실습 모음"
+    kind: code
+    url: "https://github.com/ooMia/prac/tree/709e9bb75cd610c53f4f9dacf9cd22d401006389/jsPrac"
     private: true
     checked: "2026-12-31"

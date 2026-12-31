@@ -14,6 +14,9 @@ period:
   start: "2022-09"
   end: "2022-09"
 summary: "데이터베이스 설계 수업에서 주제를 선정하고 ERD와 설계 문서, 최종 보고서를 작성했다."
+related:
+  - school-scheduler
+  - school-computer-vision
 records:
   - title: "DB설계 - [Week1] 주제 및 ERD 조사"
     kind: article

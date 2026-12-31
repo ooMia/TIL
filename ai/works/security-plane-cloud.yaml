@@ -14,6 +14,7 @@ period:
 summary: "GCP VM 한 대에 OpenBao·Pocket ID·Caddy·cloudflared·llm-router·agent-bus를 올려 공개 HTTPS 4개 도메인으로 개통했다."
 related:
   - secret-migration
+  - ops-infra
   - bus-connection
 records:
   - title: "클라우드 개통 플레이북"
@@ -30,9 +31,4 @@ records:
     kind: document
     url: "ai/playbooks/security-plane/webhook-e2e-and-token-split.md"
     private: false
-    checked: "2026-12-31"
-  - title: "ops-infra 저장소"
-    kind: code
-    url: "https://github.com/ooMia/ops-infra"
-    private: true
     checked: "2026-12-31"

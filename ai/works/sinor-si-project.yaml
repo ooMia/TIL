@@ -15,3 +15,13 @@ records:
     url: "https://github.com/ooMia/sinor-si-project"
     private: true
     checked: "2026-12-31"
+  - title: "sinor-si-project 안내서"
+    kind: document
+    url: "https://github.com/ooMia/sinor-si-project/blob/8eaa24bb667f76447f417ad1497ad524b38e9900/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "인증 서버 코드"
+    kind: code
+    url: "https://github.com/ooMia/sinor-si-project/tree/8eaa24bb667f76447f417ad1497ad524b38e9900/auth"
+    private: true
+    checked: "2026-12-31"

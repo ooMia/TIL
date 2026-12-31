@@ -14,3 +14,43 @@ records:
     url: "https://github.com/ooMia/FDE-interview-game"
     private: true
     checked: "2026-12-31"
+  - title: "FDE-interview-game 안내서"
+    kind: document
+    url: "https://github.com/ooMia/FDE-interview-game/blob/448594ffaea9349609d22c7717990fc5272311b0/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "FDE-interview-game 문서 모음"
+    kind: document
+    url: "https://github.com/ooMia/FDE-interview-game/tree/448594ffaea9349609d22c7717990fc5272311b0/docs"
+    private: true
+    checked: "2026-12-31"
+  - title: "FDE-interview-game PR #1 · feat(jerver): Spring Boot 면접 백엔드 마이그레이션 기반 추가"
+    kind: document
+    url: "https://github.com/ooMia/FDE-interview-game/pull/1"
+    private: true
+    checked: "2026-12-31"
+  - title: "architecture 문서"
+    kind: document
+    url: "https://github.com/ooMia/FDE-interview-game/blob/448594ffaea9349609d22c7717990fc5272311b0/docs/architecture.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "live experiments 문서"
+    kind: document
+    url: "https://github.com/ooMia/FDE-interview-game/blob/448594ffaea9349609d22c7717990fc5272311b0/docs/live-experiments.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "evaluation 문서"
+    kind: document
+    url: "https://github.com/ooMia/FDE-interview-game/blob/448594ffaea9349609d22c7717990fc5272311b0/docs/evaluation.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "workflow 문서"
+    kind: document
+    url: "https://github.com/ooMia/FDE-interview-game/blob/448594ffaea9349609d22c7717990fc5272311b0/docs/workflow.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "conversation poc acceptance 2026 11 09 문서"
+    kind: document
+    url: "https://github.com/ooMia/FDE-interview-game/blob/448594ffaea9349609d22c7717990fc5272311b0/docs/conversation-poc-acceptance-2026-11-09.md"
+    private: true
+    checked: "2026-12-31"

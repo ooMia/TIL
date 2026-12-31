@@ -61,3 +61,8 @@ records:
     url: "https://spems.tistory.com/entry/%ED%8C%A8%EC%8A%A4%ED%8A%B8%EC%BA%A0%ED%8D%BC%EC%8A%A4-JavaSpring-%EC%9B%B9-%EA%B0%9C%EB%B0%9C-Week-4-Spring-MVC"
     private: false
     checked: "2026-12-31"
+  - title: "강의 실습 소스"
+    kind: code
+    url: "https://github.com/ooMia/prac/tree/709e9bb75cd610c53f4f9dacf9cd22d401006389/javaPrac/fastcampus"
+    private: true
+    checked: "2026-12-31"

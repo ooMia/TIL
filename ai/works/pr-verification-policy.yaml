@@ -12,7 +12,15 @@ fields:
 summary: "PR 검증에서 핵심 계약의 실패 증거와 경고용 변이 테스트의 정책을 비교하고 검토했다."
 related:
   - avatar-kit
+  - review-feedback-calibration
+  - openrouter-reviewer
+  - evidence-led-review-handoff
 records:
+  - title: "PR 검증 정책 및 구현 검토 대화"
+    kind: note
+    url: "https://chatgpt.com/c/6b348cc0-5280-83ec-bb22-b0742e3820b9"
+    private: true
+    checked: "2026-12-31"
   - title: "PR 검증 정책 결정"
     kind: decision
     url: "https://github.com/ooMia/avatar-kit/issues/9"

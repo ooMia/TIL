@@ -1,0 +1,31 @@
+id: application-prep
+title: "개발 직무 지원 자료"
+type: problem-solving
+fields:
+  - "learning"
+  - "career"
+  - "writing"
+summary: "채용 공고별로 지원 기준과 제출 자료를 정리했다."
+related:
+  - experience-interviews
+records:
+  - title: "FDE-ready PR #7 · 주니어 직무 제출 자료"
+    kind: document
+    url: "https://github.com/ooMia/FDE-ready/pull/7"
+    private: true
+    checked: "2026-12-31"
+  - title: "FDE-ready 이슈 #6 · 주니어 직무 지원 준비"
+    kind: decision
+    url: "https://github.com/ooMia/FDE-ready/issues/6"
+    private: true
+    checked: "2026-12-31"
+  - title: "FDE-ready 이슈 #2 · FDE 직무 지원 준비"
+    kind: decision
+    url: "https://github.com/ooMia/FDE-ready/issues/2"
+    private: true
+    checked: "2026-12-31"
+  - title: "FDE-ready PR #1 · FDE 직무 지원 기준과 준비 자료"
+    kind: document
+    url: "https://github.com/ooMia/FDE-ready/pull/1"
+    private: true
+    checked: "2026-12-31"

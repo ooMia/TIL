@@ -21,3 +21,13 @@ records:
     url: "https://github.com/ooMia/Upside_Template_Project"
     private: false
     checked: "2026-12-31"
+  - title: "Upside_Template_Project PR #2 · 🛠️ Chore : project setting"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Template_Project/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "Upside_Template_Project PR #1 · Init Forge Project"
+    kind: document
+    url: "https://github.com/ooMia/Upside_Template_Project/pull/1"
+    private: false
+    checked: "2026-12-31"

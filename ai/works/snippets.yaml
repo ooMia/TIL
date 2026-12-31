@@ -56,3 +56,8 @@ records:
     url: "https://gist.github.com/ooMia/aa3c6cf8dde59d1b32cf7786d893ac3c"
     private: false
     checked: "2026-12-31"
+  - title: "GitHub Gist 두 번째 페이지"
+    kind: document
+    url: "https://gist.github.com/ooMia?page=2"
+    private: false
+    checked: "2026-12-31"

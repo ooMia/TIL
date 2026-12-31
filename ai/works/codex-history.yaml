@@ -28,6 +28,21 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/codex-history/entry.yaml"
     private: true
     checked: "2026-12-31"
+  - title: "codex-history-sql 안내서"
+    kind: document
+    url: "https://github.com/ooMia/codex-history-sql/blob/41d685bd89a96e9fb384737497c677672aeaefb4/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "원본을 두고 찾아보기 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/codex-history-sql-mcp.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #62 · content: add H4 snapshot essay — codex-history-sql 읽기 전용 MCP 스냅샷"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/62"
+    private: true
+    checked: "2026-12-31"
   - title: "비공개 기록 위치와 관련 자료"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L33"

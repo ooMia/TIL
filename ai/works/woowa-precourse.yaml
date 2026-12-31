@@ -13,7 +13,18 @@ summary: "우아한테크코스 프리코스의 주차별 Java 과제와 그때 
 related:
   - string-calculator
   - scenario-first
+  - study-notes
 records:
+  - title: "우테코 프리코스 문제 템플릿"
+    kind: code
+    url: "https://gist.github.com/ooMia/2ebb4f4d96b9c8bf78fa15d7086c62e4"
+    private: false
+    checked: "2026-12-31"
+  - title: "프로젝트 초기화"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/woowa-precourse-init-project/"
+    private: false
+    checked: "2026-12-31"
   - title: "자동차 경주 저장소"
     kind: code
     url: "https://github.com/ooMia/java-racingcar-8"
@@ -67,6 +78,101 @@ records:
   - title: "스타일 통일"
     kind: article
     url: "https://velog.io/@oomia/team-conventions"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-lotto-8 안내서"
+    kind: document
+    url: "https://github.com/ooMia/java-lotto-8/blob/a068ffc93dfc1f0901cd471aaba1ff6264a13e1d/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-lotto-8 문서 모음"
+    kind: document
+    url: "https://github.com/ooMia/java-lotto-8/tree/a068ffc93dfc1f0901cd471aaba1ff6264a13e1d/docs"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-racingcar-8 안내서"
+    kind: document
+    url: "https://github.com/ooMia/java-racingcar-8/blob/b4d935ffc38abd4db8ecb1e8fbb4c3bc6b3d2082/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-racingcar-8 문서 모음"
+    kind: document
+    url: "https://github.com/ooMia/java-racingcar-8/tree/b4d935ffc38abd4db8ecb1e8fbb4c3bc6b3d2082/docs"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-racingcar-8 feedback"
+    kind: document
+    url: "https://github.com/ooMia/java-racingcar-8/blob/b4d935ffc38abd4db8ecb1e8fbb4c3bc6b3d2082/docs/feedback.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-racingcar-8 requirements"
+    kind: document
+    url: "https://github.com/ooMia/java-racingcar-8/blob/b4d935ffc38abd4db8ecb1e8fbb4c3bc6b3d2082/docs/requirements.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-lotto-8 feedback"
+    kind: document
+    url: "https://github.com/ooMia/java-lotto-8/blob/a068ffc93dfc1f0901cd471aaba1ff6264a13e1d/docs/feedback.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-lotto-8 requirements"
+    kind: document
+    url: "https://github.com/ooMia/java-lotto-8/blob/a068ffc93dfc1f0901cd471aaba1ff6264a13e1d/docs/requirements.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-lotto-8 PR #3 · Trial/day 3"
+    kind: document
+    url: "https://github.com/ooMia/java-lotto-8/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-lotto-8 PR #2 · Trial/day 2"
+    kind: document
+    url: "https://github.com/ooMia/java-lotto-8/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-lotto-8 PR #1 · Trial/day 1"
+    kind: document
+    url: "https://github.com/ooMia/java-lotto-8/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-racingcar-8 PR #6 · feat: renewal"
+    kind: document
+    url: "https://github.com/ooMia/java-racingcar-8/pull/6"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-racingcar-8 PR #5 · Trial/day 3"
+    kind: document
+    url: "https://github.com/ooMia/java-racingcar-8/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-racingcar-8 PR #4 · Trial/day-3"
+    kind: document
+    url: "https://github.com/ooMia/java-racingcar-8/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-racingcar-8 PR #3 · Develop"
+    kind: document
+    url: "https://github.com/ooMia/java-racingcar-8/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-racingcar-8 PR #2 · Trial/day-2"
+    kind: document
+    url: "https://github.com/ooMia/java-racingcar-8/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-racingcar-8 PR #1 · Trial/day-1"
+    kind: document
+    url: "https://github.com/ooMia/java-racingcar-8/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-lotto-8 PR #565 · 미션 제출"
+    kind: document
+    url: "https://github.com/woowacourse-precourse/java-lotto-8/pull/565"
+    private: false
+    checked: "2026-12-31"
+  - title: "java-racingcar-8 PR #680 · 미션 제출"
+    kind: document
+    url: "https://github.com/woowacourse-precourse/java-racingcar-8/pull/680"
     private: false
     checked: "2026-12-31"
   - title: "비공개 기록 위치와 관련 자료"

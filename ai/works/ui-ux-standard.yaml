@@ -11,6 +11,7 @@ period:
 summary: "설정이 흩어진 화면을 고치기 전에 공식 디자인 문서에서 기준을 뽑고, 기준 없이 만든 시안과 비교했다."
 related:
   - github-pr-image-repair
+  - theme-concept-synthesis
 records:
   - title: "기준을 만들기 전에 잰 한계"
     kind: article
@@ -56,6 +57,11 @@ records:
     kind: document
     url: "ai/skills/ui-ux-architecture"
     private: false
+    checked: "2026-12-31"
+  - title: "기준을 만들기 전에 잰 한계 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/ui-ux-skill-part1-limits-without-skill.md"
+    private: true
     checked: "2026-12-31"
   - title: "비공개 기록 위치와 관련 자료"
     kind: document

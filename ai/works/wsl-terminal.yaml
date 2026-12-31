@@ -17,3 +17,8 @@ records:
     url: "https://oomia.github.io/articles/tech/troubleshoot/vscode-invalid-wsl-distribution/"
     private: false
     checked: "2026-12-31"
+  - title: "WSL 배포판 오류 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/troubleshoot/vscode-invalid-wsl-distribution.md"
+    private: true
+    checked: "2026-12-31"

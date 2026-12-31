@@ -18,3 +18,23 @@ records:
     url: "https://github.com/ooMia/inssider-scraper"
     private: false
     checked: "2026-12-31"
+  - title: "inssider-scraper 안내서"
+    kind: document
+    url: "https://github.com/ooMia/inssider-scraper/blob/372faed0da1a771a5e4cc809ef2262508a379a2b/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "inssider-scraper PR #3 · 🐛 Fix : ERD MVP 1.0.0"
+    kind: document
+    url: "https://github.com/ooMia/inssider-scraper/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "inssider-scraper PR #2 · DB modeling"
+    kind: document
+    url: "https://github.com/ooMia/inssider-scraper/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "inssider-scraper PR #1 · Develop"
+    kind: document
+    url: "https://github.com/ooMia/inssider-scraper/pull/1"
+    private: false
+    checked: "2026-12-31"

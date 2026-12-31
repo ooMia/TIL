@@ -14,8 +14,12 @@ period:
 summary: "사람과 여러 에이전트가 따르는 규칙, 절차, 도구를 공개 저장소 하나에 모으고 처음부터 다시 세우는 순서까지 적었다."
 related:
   - agent-environment
+  - check-cmd
   - dependency-audit
   - github-projects-helper
+  - til-docs-consistency
+  - verifiable-evidence
+  - search-verification
 records:
   - title: "TIL 저장소"
     kind: code
@@ -60,5 +64,175 @@ records:
   - title: "search-verification 스킬"
     kind: document
     url: "ai/skills/search-verification"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL 안내서"
+    kind: document
+    url: "https://github.com/ooMia/TIL/blob/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "저장소 관리 정책"
+    kind: document
+    url: "ai/MAINTENANCE.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "협업 용어집"
+    kind: document
+    url: "ai/GLOSSARY.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "신규 참여 안내"
+    kind: document
+    url: "ai/ONBOARDING.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "최초 합류 순서"
+    kind: document
+    url: "ai/BOOTSTRAP.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "환경 변수 이름 규칙"
+    kind: document
+    url: "ai/VAULT_NAMING.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #72 · docs(ai/playbooks): GCP IAP SSH(Windows+Nushell) + Tailscale userspace 무키 SSH 플레이북 — 함정 5+3선"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/72"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #71 · docs(ai/rules): 에이전트 공통 운영 규칙 공개 기준선 — AUTONOMY·SECURITY·COLLAB_TIL·CLI_GUIDE·TEMPLATES·CHANGELOG"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/71"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #70 · fix(ai): md frontmatter YAML 오류 수정과 재발 차단 검사 추가"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/70"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #51 · docs(analytics): legacy 보관 재검토 시점(2027-01-09 이후) 기록 — 이슈 #44 결정 1 (Refs #44)"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/51"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #47 · feat(analytics): churn baseline 기준선 스크립트와 Hot 1차 분리 (PR-C, Refs #44)"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/47"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #45 · docs(ai): 컨텍스트 진입점 GLOSSARY 신설, 비공개 레포 링크·PR 파일 수 규칙 정비 (PR-A, Refs #44)"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/45"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #43 · docs(ai): 2026-12-26 확정 통찰 7건 문서 정합성 환류 (1회차)"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/43"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #38 · 🧪 T4(#31) 오프라인 계약 테스트 — 6계약×18묶음 75검사·옵션 B 28검사"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/38"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #35 · 정책 수립 및 문서 정합성 정리 (#27, T2 #29)"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/35"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #34 · docs(ai): v1 과거 링크 삭제·ooMia 기준 링크 정리 (T2 #29)"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/34"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #33 · docs(ai): 저장소 관리 정책 추가 — 대규모 개편의 예방과 초기 계획"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/33"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL 이슈 #31 · [메타 계획/T4] 오프라인 계약 테스트 설계 (CI 검증 구조)"
+    kind: decision
+    url: "https://github.com/ooMia/TIL/issues/31"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL 이슈 #29 · [메타 계획/T2] 정책 및 문서 정합성"
+    kind: decision
+    url: "https://github.com/ooMia/TIL/issues/29"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL 이슈 #27 · [정책 계획] 대규모 개편의 재발 방지와 초기 계획 기준을 레포 관리 정책에 반영"
+    kind: decision
+    url: "https://github.com/ooMia/TIL/issues/27"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #23 · chore(ai/skills): 에이전트 표기 정리와 재현기 자체 시험 추가"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/23"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #21 · 에이전트와 함께 쓰는 규칙 저장소 변경 기록"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/21"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #20 · docs(ai): 허용 수정 경로 ai/ + .github/ 확장 — 스크립트·테스트 6건·CHARTER/COLLABORATION 안전장치"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/20"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #19 · docs(playbooks): 나머지 12개 플레이북 정합성·링크·C-07 정리 (PR D)"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/19"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #18 · docs(ai): PR A — CHARTER 3자 합의 v1·머지 위임 회수·v1 링크 충돌 정리"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/18"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #17 · fix(ai): PR B — agent-bus·one-gateway-recovery 시크릿 표준명·IAP 경고·C-07 수정"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/17"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #16 · docs(ai): mcp·finops·web-deploy 플레이북 시크릿 표준명·C-07 정합성 정리"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/16"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #13 · docs(ai): ai/INDEX.md 작업→플레이북 직링크 지도 추가"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/13"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #10 · chore(ci): deploy.yml 정리 (moduai 제거 · 스코프 명시 시크릿)"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/10"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #3 · ai/macos-dispatch: macOS 수동 검증 승인 SHA 후보 이전 (oomia-dev/TIL#53)"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "TIL PR #1 · ai: COLLABORATION.md 소소한 작업 묶음 처리 정책 (oomia-dev/TIL#86 이전)"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "에이전트 표기 검사"
+    kind: code
+    url: "https://github.com/ooMia/TIL/blob/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/scripts/check-agent-header.sh"
+    private: false
+    checked: "2026-12-31"
+  - title: "변경 경로 검사"
+    kind: code
+    url: "https://github.com/ooMia/TIL/blob/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/scripts/check-allowed-paths.sh"
+    private: false
+    checked: "2026-12-31"
+  - title: "문서 머리말 검사"
+    kind: code
+    url: "https://github.com/ooMia/TIL/blob/1c3d76de56b4591d62a1483a3b4d980a8ed85b0b/ai/scripts/check-frontmatter.py"
     private: false
     checked: "2026-12-31"

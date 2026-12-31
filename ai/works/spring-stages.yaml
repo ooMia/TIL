@@ -30,3 +30,13 @@ records:
     url: "https://spems.tistory.com/entry/%EC%84%9C%ED%8F%89-%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8-%EA%B0%9C%EB%B0%9C%EC%9E%90-%EC%98%A8%EB%B3%B4%EB%94%A9-%EA%B0%80%EC%9D%B4%EB%93%9C"
     private: false
     checked: "2026-12-31"
+  - title: "spring-template 안내서"
+    kind: document
+    url: "https://github.com/ooMia/spring-template/blob/a78cf481811d9bb764bce1e21b818c7c47bd72ec/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "컨테이너 개발 환경 문제 해결 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/troubleshoot/intellij-spring-container.md"
+    private: true
+    checked: "2026-12-31"

@@ -11,6 +11,7 @@ fields:
 summary: "저장소의 Issue와 PR 본문 및 댓글에서 실제 Markdown 취소선으로 해석된 범위 표기를 조사했다."
 related:
   - til-rules
+  - conversation-archive
 records:
   - title: "취소선 조사 요청"
     kind: note

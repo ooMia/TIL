@@ -14,3 +14,8 @@ records:
     url: "https://app.notion.com/p/43938a0baa3281b3a0e0cbc36ea83b09"
     private: true
     checked: null
+  - title: "이전 대화와 도구별 접근 범위 조사"
+    kind: document
+    url: "https://github.com/ooMia/TIL/pull/80"
+    private: false
+    checked: "2026-12-31"

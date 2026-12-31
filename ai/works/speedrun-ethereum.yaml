@@ -35,3 +35,28 @@ records:
     url: "https://spems.tistory.com/entry/Web3-%EC%9E%85%EB%AC%B8-Speed-Run-Ethereum"
     private: false
     checked: "2026-12-31"
+  - title: "Dice Game"
+    kind: article
+    url: "https://velog.io/@oomia/Dice-Game"
+    private: false
+    checked: null
+  - title: "Token Vendor"
+    kind: article
+    url: "https://velog.io/@oomia/Token-Vendor"
+    private: false
+    checked: null
+  - title: "Decentralized Staking App"
+    kind: article
+    url: "https://velog.io/@oomia/Decentralized-Staking-App"
+    private: false
+    checked: null
+  - title: "Simple NFT Example (2)"
+    kind: article
+    url: "https://velog.io/@oomia/Simple-NFT-Example-2"
+    private: false
+    checked: null
+  - title: "Simple NFT Example (1)"
+    kind: article
+    url: "https://velog.io/@oomia/Simple-NFT-Example"
+    private: false
+    checked: null

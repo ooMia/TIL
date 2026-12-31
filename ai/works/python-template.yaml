@@ -14,3 +14,8 @@ records:
     url: "https://github.com/ooMia/py-template"
     private: true
     checked: "2026-12-31"
+  - title: "py-template 안내서"
+    kind: document
+    url: "https://github.com/ooMia/py-template/blob/264e39cc8bd9ac88e53df058c11a3496061eb3ee/README.md"
+    private: true
+    checked: "2026-12-31"

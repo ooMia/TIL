@@ -30,6 +30,21 @@ records:
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/system-architecture/entry.yaml"
     private: true
     checked: "2026-12-31"
+  - title: "구성도를 영역별로 읽기 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/system-architecture-security-plane-map.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "oomia.github.io.docs PR #82 · content: 현재 시스템 전체 구조 글과 구성도 추가 — 보안 평면 하나, 세 개의 작업 영역"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/82"
+    private: true
+    checked: "2026-12-31"
+  - title: "ops-infra PR #25 · 🎨 diagrams: 정적 Read-Only Excalidraw 도식 2종 + 무서버 뷰어 (one-gateway v3.0 · sbx-tailscale, 웹서버 0 · $0)"
+    kind: document
+    url: "https://github.com/ooMia/ops-infra/pull/25"
+    private: true
+    checked: "2026-12-31"
   - title: "비공개 기록 위치와 관련 자료"
     kind: document
     url: "https://github.com/ooMia/oomia.github.io.docs/blob/db36008953fdfaca83fe4be1bae913c0891a34e3/docs/work-records.md#L36"

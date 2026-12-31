@@ -45,3 +45,138 @@ records:
     url: "https://github.com/Blog-chain/blogc/commit/068f1f21026b5e39c143a3cd92bf6823f56536e7"
     private: false
     checked: "2026-12-31"
+  - title: "v1 안내서"
+    kind: document
+    url: "https://github.com/Blog-chain/v1/blob/440459d6309286e556b4e3408ae63792a808403f/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "v2 안내서"
+    kind: document
+    url: "https://github.com/Blog-chain/v2/blob/9ee0c407700f15b274013733e41ce75aa59a777c/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "blogc 안내서"
+    kind: document
+    url: "https://github.com/Blog-chain/blogc/blob/32d6d0ea4a68486803b7aac6df74aeb516d8769c/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "blogc 문서 모음"
+    kind: document
+    url: "https://github.com/Blog-chain/blogc/tree/32d6d0ea4a68486803b7aac6df74aeb516d8769c/docs"
+    private: false
+    checked: "2026-12-31"
+  - title: "Blog-chain/.github 저장소"
+    kind: document
+    url: "https://github.com/Blog-chain/.github"
+    private: false
+    checked: "2026-12-31"
+  - title: "v1 PR #9 · [Deploy] Nullorm - PoS"
+    kind: document
+    url: "https://github.com/Blog-chain/v1/pull/9"
+    private: false
+    checked: "2026-12-31"
+  - title: "v1 PR #8 · Mia - work on sync"
+    kind: document
+    url: "https://github.com/Blog-chain/v1/pull/8"
+    private: false
+    checked: "2026-12-31"
+  - title: "v1 PR #5 · [Deploy] 7월 전체 작업 반영"
+    kind: document
+    url: "https://github.com/Blog-chain/v1/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "v1 PR #3 · Update issue templates"
+    kind: document
+    url: "https://github.com/Blog-chain/v1/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "v1 PR #1 · Mia's work"
+    kind: document
+    url: "https://github.com/Blog-chain/v1/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "v2 PR #12 · Develop"
+    kind: document
+    url: "https://github.com/Blog-chain/v2/pull/12"
+    private: false
+    checked: "2026-12-31"
+  - title: "v2 PR #11 · 🐛 Fix : img path"
+    kind: document
+    url: "https://github.com/Blog-chain/v2/pull/11"
+    private: false
+    checked: "2026-12-31"
+  - title: "v2 PR #9 · Develop"
+    kind: document
+    url: "https://github.com/Blog-chain/v2/pull/9"
+    private: false
+    checked: "2026-12-31"
+  - title: "v2 PR #8 · Fbase"
+    kind: document
+    url: "https://github.com/Blog-chain/v2/pull/8"
+    private: false
+    checked: "2026-12-31"
+  - title: "v2 이슈 #7 · OpenZepplin/solidity/5.x"
+    kind: decision
+    url: "https://github.com/Blog-chain/v2/issues/7"
+    private: false
+    checked: "2026-12-31"
+  - title: "v2 PR #5 · Style Metadata"
+    kind: document
+    url: "https://github.com/Blog-chain/v2/pull/5"
+    private: false
+    checked: "2026-12-31"
+  - title: "v2 PR #4 · 팀 문서 변경"
+    kind: document
+    url: "https://github.com/Blog-chain/v2/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "v2 PR #3 · 형식 수정"
+    kind: document
+    url: "https://github.com/Blog-chain/v2/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "v2 이슈 #2 · Ethereum (1) - Foundry"
+    kind: decision
+    url: "https://github.com/Blog-chain/v2/issues/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "v2 이슈 #1 · Ethereum (1) - Gasper"
+    kind: decision
+    url: "https://github.com/Blog-chain/v2/issues/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "blogc PR #4 · Giscus with v2"
+    kind: document
+    url: "https://github.com/Blog-chain/blogc/pull/4"
+    private: false
+    checked: "2026-12-31"
+  - title: "blogc PR #3 · Giscus with v2"
+    kind: document
+    url: "https://github.com/Blog-chain/blogc/pull/3"
+    private: false
+    checked: "2026-12-31"
+  - title: "blogc PR #2 · Deploy"
+    kind: document
+    url: "https://github.com/Blog-chain/blogc/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: "blogc PR #1 · 🛠️ Chore : github deploy actions"
+    kind: document
+    url: "https://github.com/Blog-chain/blogc/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: ".github PR #2 · Update profile"
+    kind: document
+    url: "https://github.com/Blog-chain/.github/pull/2"
+    private: false
+    checked: "2026-12-31"
+  - title: ".github PR #1 · README.md"
+    kind: document
+    url: "https://github.com/Blog-chain/.github/pull/1"
+    private: false
+    checked: "2026-12-31"
+  - title: "Giscus 댓글용 임시 저장소"
+    kind: document
+    url: "https://github.com/Blog-chain/.giscus"
+    private: false
+    checked: "2026-12-31"

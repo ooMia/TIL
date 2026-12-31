@@ -14,3 +14,8 @@ records:
     url: "https://gist.github.com/ooMia/67ef91cd37f36a2dac73a2c38f24f505"
     private: false
     checked: "2026-12-31"
+  - title: "처음 공개한 스크립트 판본"
+    kind: code
+    url: "https://gist.github.com/ooMia/67ef91cd37f36a2dac73a2c38f24f505/325b18582825fa2e0d687f672dc6db7b19a3c9ac"
+    private: false
+    checked: "2026-12-31"

@@ -18,3 +18,8 @@ records:
     url: "https://spems.tistory.com/entry/JavaScript-simpleCounter"
     private: false
     checked: "2026-12-31"
+  - title: "카운터 HTML 예제"
+    kind: code
+    url: "https://github.com/ooMia/prac/blob/709e9bb75cd610c53f4f9dacf9cd22d401006389/jsPrac/counter.html"
+    private: true
+    checked: "2026-12-31"

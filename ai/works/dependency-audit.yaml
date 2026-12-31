@@ -39,3 +39,8 @@ records:
     url: "https://github.com/ooMia/oomia.github.io/pull/105"
     private: false
     checked: "2026-12-31"
+  - title: "고위험 두 건을 남긴 이유 원고"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/c128f9ebb30cdd145c6033d1268999fa83f07359/content/articles/tech/log/dependabot-two-waves.md"
+    private: true
+    checked: "2026-12-31"

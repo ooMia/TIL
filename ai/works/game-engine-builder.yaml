@@ -13,3 +13,28 @@ records:
     url: "https://github.com/ooMia/game.engine"
     private: true
     checked: "2026-12-31"
+  - title: "game.engine 안내서"
+    kind: document
+    url: "https://github.com/ooMia/game.engine/blob/cb4b6d97832bdc5982939c6ff6aee4460a50523a/README.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "game.engine PR #10 · feat: update"
+    kind: document
+    url: "https://github.com/ooMia/game.engine/pull/10"
+    private: true
+    checked: "2026-12-31"
+  - title: "game.engine PR #9 · integration"
+    kind: document
+    url: "https://github.com/ooMia/game.engine/pull/9"
+    private: true
+    checked: "2026-12-31"
+  - title: "game.engine PR #8 · feature/initial-integration (#7)"
+    kind: document
+    url: "https://github.com/ooMia/game.engine/pull/8"
+    private: true
+    checked: "2026-12-31"
+  - title: "game.engine PR #7 · Hotfix/ci"
+    kind: document
+    url: "https://github.com/ooMia/game.engine/pull/7"
+    private: true
+    checked: "2026-12-31"

@@ -46,3 +46,8 @@ records:
     url: "https://spems.tistory.com/entry/%EA%B3%84%EC%82%B0-%EC%A0%95%ED%99%95%EB%8F%84-%EA%B0%9C%EC%84%A0"
     private: false
     checked: "2026-12-31"
+  - title: "로컬 LLM 프로젝트 연재"
+    kind: document
+    url: "https://spems.tistory.com/category/Project/%EB%A1%9C%EC%BB%AC%20LLM"
+    private: false
+    checked: "2026-12-31"
