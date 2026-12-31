@@ -22,6 +22,7 @@
 | [public-visibility-gate.md](_shared/public-visibility-gate.md) | 공개/비공개 경계, 비공개 출처 인라인 요약 4요소, 비밀값·토큰·이메일·UUID·내부 IP·비공개 URL·파일명 0건(`S-03`·`S-06`), PR·발행 전 위생 검사 | search-verification · snapshot-essay-writer · interview · technical-writing · theme-concept-synthesis · evidence-led-review-handoff · review-feedback-calibration · ui-ux-architecture |
 | [ownership-separation.md](_shared/ownership-separation.md) | ① 사용자 정의·결정 / ② 에이전트 수행·제안(수용) / ③ 미확인·기억 안 남 구분, append-only 리비전·충돌 보존, 에이전트 작업을 사용자의 공으로 쓰지 않기(`OWNER_PROFILE §5.5`) | interview · technical-writing · snapshot-essay-writer · theme-concept-synthesis · evidence-led-review-handoff |
 | [guided-conversation.md](_shared/guided-conversation.md) | 대화 공통 규칙 — **1턴 1질문 심층형**(학습 확인·기술 Q&A·초안 가이드) vs **4–5건 배치 회상형**(독립 맥락 다건·기억/역할/소유권 경계) 결정표, 대화 진행·근거와 공백·기록과 공개 경계 | interview · guided-draft · guided-qa |
+| [prompt-language.md](_shared/prompt-language.md) | 외부 검색·에이전트 위임 프롬프트는 영어로 쓰고, 출력 제약 한 줄 `Respond to the user in Korean.`로 최종 응답만 한국어. 한국어 원문 인용·UI 라벨·한국어 산출물은 인용 데이터로 보존, 최소 3줄 골격(`[Task]`/`[Constraints]`/`Output:`) | search-verification · 위임·리뷰 프롬프트 전반 |
 
 ## 빠른 탐색 규칙
 

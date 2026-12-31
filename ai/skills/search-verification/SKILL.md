@@ -8,7 +8,7 @@ description: >-
 
 **결정에 필요한 조사는 질문을 고정하고, 출처의 가시성을 가르고, 반증을 먼저 찾고, 근거 등급을 분리해 판정한다.** 이 스킬은 두 가지 조사 모양을 다룬다: **가설 검증형**("이 방법이 기술적으로·실무적으로 가능한가?")과 **선택지 비교형**("A와 B 중 어느 쪽인가?"). 결과는 외부 Search/에이전트에 그대로 붙여 넣을 수 있는 위임 프롬프트나, 결정에 바로 쓰는 표·판정으로 낸다.
 
-**경계:** 글의 문장·논증 품질은 [기술 글 작성](../technical-writing/SKILL.md), UI/UX 결정 축은 [UI/UX 아키텍처](../ui-ux-architecture/SKILL.md), 실행 근거 영수증(CI Run URL·`verified_tier`)은 [검증·증빙 표준](../../playbooks/verifiable-evidence/README.md)이 정한다. 근거 등급·출처 고정은 [근거 등급·출처 고정](../_shared/evidence-and-sources.md), 공개/비공개 가시성·위생은 [공개 가시성 게이트](../_shared/public-visibility-gate.md)가 정한다. 이 스킬은 **조사 질문 설계 → 근거 수집 → 반증 → 판정**을 맡는다. 채워진 예시 골격은 [작업 예시](references/worked-examples.md)에 둔다.
+**경계:** 글의 문장·논증 품질은 [기술 글 작성](../technical-writing/SKILL.md), UI/UX 결정 축은 [UI/UX 아키텍처](../ui-ux-architecture/SKILL.md), 실행 근거 영수증(CI Run URL·`verified_tier`)은 [검증·증빙 표준](../../playbooks/verifiable-evidence/README.md)이 정한다. 근거 등급·출처 고정은 [근거 등급·출처 고정](../_shared/evidence-and-sources.md), 공개/비공개 가시성·위생은 [공개 가시성 게이트](../_shared/public-visibility-gate.md), 프롬프트 언어(영어로 쓰고 최종 응답만 한국어)는 [프롬프트 언어](../_shared/prompt-language.md)가 정한다. 이 스킬은 **조사 질문 설계 → 근거 수집 → 반증 → 판정**을 맡는다. 채워진 예시 골격은 [작업 예시](references/worked-examples.md)에 둔다.
 
 ## 0. 최소 체크리스트 (착수 전에 복사해 둔다)
 
