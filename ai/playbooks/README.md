@@ -37,6 +37,7 @@
 | [`verifiable-evidence`](verifiable-evidence/README.md) | 검증·증빙 표준과 안전한 코드 실행 |
 | [`web-deploy-convention`](web-deploy-convention/README.md) | 에이전트·검색 친화 웹 배포 컨벤션(`robots.txt`·`llms.txt`·SPA fallback) |
 | [`windows-cloud-bootstrap`](windows-cloud-bootstrap/README.md) | Windows GCP·SSH 배포 부트스트랩(gcloud + OpenSSH + GitHub Actions Secrets) |
+| [`zero-token-gate`](zero-token-gate/README.md) | 결정적 엣지 사전 필터링(Zero-Token Gate) — 유휴 AI 호출 0을 위한 3층 구조(수집기 → 불변 스냅샷·게이트 → 온디맨드 판단)·교차 호스트 전송 계약·비신뢰 데이터 정제기(부정 테스트 14개) |
 
 > `canvas-core-mcp`·`gemini-free-router`·`verifiable-evidence`·`web-deploy-convention`·`tts-edge-rollout` 5종은 강제 철수 시점에 열린 PR 브랜치에만 남아 있던 로컬 생존본을 함께 복구한 것이다.
 
