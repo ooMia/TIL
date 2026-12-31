@@ -16,7 +16,7 @@ context: [personal, solo]
 period:
   start: "2026-11"
   end: "2026-12"
-summary: "녹음, 품질 검사, 학습, 평가를 한 줄로 이어 한국어 문장을 내 목소리로 읽는 키트를 만들고 있다."
+summary: "합성음을 원래 녹음과 비교해 저음이 두드러지고 발음이 끊기는 느낌을 발견하고 학습 전 검사 강화와 실패 사례별 설정을 요청했다."
 related:
   - avatar-kit
   - snapshot-essays

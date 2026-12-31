@@ -10,7 +10,7 @@ problem: [verify]
 context: [personal, solo]
 period:
   start: "2026-12"
-summary: "사이트 패키지의 취약점을 두 단계로 나눠 줄이고, 결과가 달라질 수 있는 변경은 같은 그림으로 비교한 뒤 적용했다."
+summary: "의존성 경고 처리를 요청하고 사이트 패키지 변경과 화면 비교 과정을 기록으로 남겼다."
 related:
   - publishing-platform
   - agent-stop-conditions

@@ -13,7 +13,7 @@ problem: [diagnose, organize]
 context: [personal, solo]
 period:
   start: "2026-07"
-summary: "네 겹으로 겹친 홈 네트워크가 정상인 날의 상태를 남겨, 끊겼을 때 비교할 기준을 만들었다."
+summary: "유선 인터넷 장애 때 모바일 데이터로 우회한 경험과 네트워크가 정상일 때의 비교 기준을 정리했다."
 related:
   - wsl-terminal
   - snapshot-essays

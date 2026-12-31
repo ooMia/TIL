@@ -17,7 +17,7 @@ context: [personal, solo]
 period:
   start: "2026-10"
   end: "2026-12"
-summary: "ChatGPT 대화창에서 개발을 이어 가려고 내 PC의 파일과 Git을 다루는 도구를 세 번에 걸쳐 만들었다."
+summary: "대화창에서 로컬 파일과 Git을 다루는 도구를 세 차례 실험하고 외부 플랫폼의 정책 변화로 개발을 지속할 이유가 줄어든 과정을 정리했다."
 related:
   - codex-history
   - agent-environment

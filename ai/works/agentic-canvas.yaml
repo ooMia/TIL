@@ -10,7 +10,7 @@ context: [personal, solo]
 period:
   start: "2026-12"
   end: "2026-12"
-summary: "사람과 에이전트가 같은 문서를 브라우저와 도구로 함께 편집하고 슬라이드와 포트폴리오를 내보내는 앱을 만들었다."
+summary: "수정 요청을 반복해도 원하는 결과를 얻기 어려워 에이전트가 독립적인 HTML 부품을 만들고 사람이 배치를 조정하는 편집 방식을 제안했다."
 related:
   - canvas-board
   - agentic-slide

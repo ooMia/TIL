@@ -12,7 +12,7 @@ problem: [learn]
 context: [personal, solo]
 period:
   start: "2024-04"
-summary: "책을 읽고 직접 해 본 실습과 함께 남긴 서평 모음이다."
+summary: "기술 서적을 읽고 컨테이너의 CPU 제한이 자바의 메모리 관리 방식에 미치는 영향과 로봇이 언어 지시를 행동으로 옮기는 과정을 정리했다."
 related:
   - local-llm-calculator
   - java-mistakes

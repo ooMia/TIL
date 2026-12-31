@@ -12,11 +12,11 @@ domain: [web3, security]
 tech: [python, solidity, static-analysis]
 problem: [detect]
 context: [bootcamp, team]
-role: "정적 분석기와 결과 화면"
+role: "정적 분석기와 결과 화면, 분석 방법 검토"
 period:
   start: "2024-10"
   end: "2025-10"
-summary: "업사이드 아카데미 팀 프로젝트에서 배포된 훅 컨트랙트의 소스 코드를 규칙별로 검사하는 정적 분석기와 결과 화면을 맡았다."
+summary: "복잡한 코드 구조를 패턴으로 표현하기 어려워 Uniswap v4 훅 검사에 구문 트리를 활용하는 방법을 검토하고 분석기와 결과 화면을 개발했다."
 related:
   - hook-permission-detector
   - upside-academy
