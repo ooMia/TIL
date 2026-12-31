@@ -1,0 +1,19 @@
+id: uniswap-v4-hook-series
+title: Uniswap v4 Hook 분석 시리즈 및 백서 번역
+aliases: [Uniswap v4 Core whitepaper translation, Uniswap v4 Hook]
+type: problem-solving
+fields: [web3, defi, uniswap, translation]
+period: { start: 2024-09, end: 2024-09 }
+summary: Uniswap v3/v4의 Concentrated Liquidity·Singleton·Tick·JIT Rebalancing·Flash Accounting을 velog 시리즈로 정리하고 v4 Core 백서를 LaTeX로 번역했다.
+related: [upside-academy, hook-analyzer, hook-permission-detector]
+records:
+  - title: velog 시리즈: Uniswap v4 Hook
+    kind: article
+    url: https://velog.io/@oomia/series/Uniswap-v4-Hook
+    private: false
+    checked: null
+  - title: Gist: main-kr.tex (Uniswap v4 Core whitepaper translation)
+    kind: document
+    url: https://gist.github.com/ooMia
+    private: false
+    checked: 2026-12-31
