@@ -596,7 +596,7 @@ docker run --rm --network none -v <named-volume>:/src/data:ro alpine:3.20 \
 | --- | --- | --- |
 | 1 | `plugin add ./target/release/<plugin>.exe` → `nu::shell::io::broken_pipe` | `plugin add ($env.PWD \| path join "target" "release" "<plugin>.exe")` |
 | 2 | REPL에서 줄 바꿈 뒤의 `\|`가 앞 줄과 이어지지 않음(비밀값 stdout 노출 사고 위험) | 항상 **한 줄 `(...)`** 또는 **`.nu` 스크립트 파일** |
-| 3 | `$"..."` 안에 PowerShell 괄호 `(...)`를 직접 보간하면 외부 명령 실패 | `EXAMPLE_NAME=$name ^pwsh -Command '... $env:EXAMPLE_NAME ...'` |
+| 3 | `$"..."` 안에 PowerShell 괄호 `(...)`를 직접 보간하면 외부 명령 실패, 작은따옴표·보간이 겹치면 파서 오류 | `EXAMPLE_NAME=$name ^pwsh -Command '... $env:EXAMPLE_NAME ...'` 또는 `with-env { _CUR: $cur } { ^pwsh -Command '... $env._CUR ...' }`([§5.3](#nushell-trap-3)) |
 | 4 | 문자열 경로가 `ls`에서 glob으로 확장되지 않음 | `ls (($dir \| path join "*.ext") \| into glob)` |
 | 5 | `try { ... } catch { false }`가 원인을 삼킴 | `catch {\|e\| $e.msg }` + 비밀값이 에러 메시지에 없게 설계 |
 | 6 | `where { not $it.ok }` → `nu::shell::variable_not_found` | `where { not $in.ok }` 또는 `where ok == false` |
@@ -657,6 +657,18 @@ EXAMPLE_NAME=$name ^pwsh -NoProfile -NonInteractive -Command '[Console]::Out.Wri
 ```
 
 - **확인**: 성공 기준 — 파이프라인 전체가 `OK`(또는 `true`)로 끝나고 비밀값은 화면에 없다. 실패하면 값이 아닌 **에러 문구만** 받는다([§5.5](#nushell-trap-5)).
+
+- **증상 B (2027-01-01, Windows Native Nushell 0.118.0):** `$"..."` 안에 PowerShell 작은따옴표 `'...'`와 보간 `($cur);($bin_dir)`가 섞이면 `[External command failed]`가 아니라 실행 전 **파서 단계**에서 멈춘다 — `Error: nu::parser::extra_token_after_closing_delimiter × Invalid characters after closing delimiter`. `if` 블록 안에서 PATH를 바꾸려던 명령이었다.
+
+```nu
+# 실패 — $"..." 안의 PowerShell 괄호·작은따옴표·세미콜론이 Nushell 파서와 충돌한다 (실행 전 파서 오류)
+if not ($cur | str contains $bin_dir) { ^pwsh -NoProfile -Command $"([Environment]::SetEnvironmentVariable('Path', '($cur);($bin_dir)', 'User'))" }
+
+# 성공 — 값은 with-env로 넘기고, -Command는 작은따옴표 리터럴로 둔다
+if not ($cur | str contains $bin_dir) { with-env { _CUR: $cur, _BIN: $bin_dir } { ^pwsh -NoProfile -Command '[Environment]::SetEnvironmentVariable("Path", ($env._CUR + ";" + $env._BIN), "User")' } }
+```
+
+- **확인 (2027-01-01, Linux x64 Nushell 0.118.0):** 실패 스니펫은 `--ide-check 100`에서 `Invalid characters after closing delimiter`·`Unclosed delimiter` 진단이 나왔고, 고친 스니펫은 오류 진단 0건으로 파싱돼 `pwsh` 실행 지점까지 갔다. `with-env`의 `_CUR`·`_BIN`이 자식 프로세스 환경변수로 전달되는 것도 확인했다. Windows Native에서의 원 보고 오류는 `nu::parser::extra_token_after_closing_delimiter`, `pwsh` 실행 성공은 이 샌드박스에 `pwsh`가 없어 **확인 안 함**.
 
 <a id="nushell-trap-4"></a>
 ### 5.4 문자열 경로는 `ls`에서 glob으로 확장되지 않음 → `into glob`
@@ -731,7 +743,7 @@ du '<dir>' | first | select apparent physical
 du '<dir>' | first | get apparent | into int
 ```
 
-- **사전 검증 규칙:** Nushell 스니펫을 안내하기 전에 로컬 `nu`로 먼저 거른다. `nu --no-config-file --ide-check 0 <file.nu>`는 **파서 오류**를, `nu -c '<한 줄>'`은 **실행 오류**(없는 컬럼·타입 불일치 등)를 잡는다. 실측(Linux x64 0.118.0): `--ide-check 0`은 `du ... | select apparent files` 같은 없는 컬럼을 잡지 못하고(힌트만 출력, 종료 코드 0), `nu -c`는 `column_not_found`로 멈춘다. PowerShell 보간·작은따옴표가 섞인 스니펫도 이 단계에서 걸러진다.
+- **사전 검증 규칙:** Nushell 스니펫을 안내하기 전에 로컬 `nu`로 먼저 거른다. `nu --no-config-file --ide-check 100 <file.nu>`는 **파서 진단**을 JSON 줄로 출력하고, `nu -c '<한 줄>'`은 **실행 오류**(없는 컬럼·타입 불일치 등)를 잡는다. 실측(Linux x64 0.118.0, 2027-01-01 재확인): `--ide-check`의 인자는 출력할 진단 수 상한이라 `0`을 주면 오류가 있어도 진단을 한 건도 내지 않고, 진단이 있어도 종료 코드는 0이다 — `1` 이상을 주고 출력에 `"severity":"Error"`가 있는지로 판정한다. `du ... | select apparent files` 같은 없는 컬럼은 `--ide-check`에서 잡히지 않고(힌트·종류 정보만 출력), `nu -c`는 `column_not_found`로 멈춘다. PowerShell 보간·작은따옴표가 섞인 스니펫은 `--ide-check` 단계에서 `Invalid characters after closing delimiter` 같은 오류로 걸러진다([§5.3](#nushell-trap-3) 증상 B).
 
 <a id="windows-native-fs-snippets"></a>
 ### 5.8 Windows Native 파일·문자열 스니펫 — `open --raw` + `str replace -a` · `robocopy /L`
@@ -1015,6 +1027,7 @@ try { ("roundtrip-check" | ops-secret encrypt --context EXAMPLE_KEY | ops-secret
 
 - 실측 함정 6선은 **Nushell 0.118.0 · Windows Native** 한 환경에서 2026-12-26에 확인한 것이다. 다른 Nushell 버전·OS에서는 문법·동작이 다를 수 있다. 특히 `where { ... }` 클로저의 `$it`는 이 환경에서 `variable_not_found`였고, 다른 버전·문맥에서의 지원 여부는 확인하지 않았다([§5.6](#nushell-trap-6)).
 - §5.7~5.8 보강은 2026-12-27 Windows Native Nushell 0.118.0 실측이다. `du`의 3열 컬럼과 `--ide-check`/`-c` 사전 검증 동작은 Linux x64 0.118.0에서도 확인했고, `robocopy /L`·`open --raw` 치환은 Windows Native에서만 확인했다.
+- §5.3 증상 B는 2027-01-01 Windows Native Nushell 0.118.0에서 난 `nu::parser::extra_token_after_closing_delimiter`를 Linux x64 0.118.0 `--ide-check 100`으로 재현·검증했다. 실패 스니펫은 `Invalid characters after closing delimiter`·`Unclosed delimiter` 진단이 나왔고, 고친 스니펫은 오류 진단 0건으로 파싱돼 `pwsh` 실행 지점까지 갔다. `with-env`의 환경변수 전달은 `sh`로 대신 확인했고 Windows `pwsh` 실행 자체는 확인 안 함이다. 같은 날 `--ide-check 0`이 진단을 0건으로 제한하고 종료 코드가 항상 0임을 확인해 §5.7 문장을 고쳤다.
 - `<plugin>`은 예시 이름이고, `ops-secret`은 비공개 `ooMia/ops-infra`의 `nu_plugin_ops_secret` 실제 명령 접두다. 암호문 형식·실제 경로의 정본도 `ooMia/ops-infra`에 둔다.
 - `sbx` 실측은 `v0.57.0` · Windows 11 호스트 · `shell` 킷 한 환경의 결과다. 버전에 따라 CLI 옵션·정책 이름·기본 이미지가 바뀔 수 있으니 `sbx --version`과 공식 문서를 다시 확인한다.
 - VM 안 Tailscale 설치 명령(`apt-get update`/`install` + `tailscale tailscale-archive-keyring`)은 2026-12-27 VM 셸에서 실제 성공한 명령을 옮긴 것이다. 사전에 필요했던 `/etc/apt/sources.list.d/tailscale.list`를 만든 경로는 확인 안 했다. `sbx-ts-install`을 비롯한 `sandbox-ctl.nu` 함수는 문서 예제로만 작성했고 Windows `nu`에서 실행하지 않았다.
