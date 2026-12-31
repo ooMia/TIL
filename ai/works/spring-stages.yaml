@@ -1,0 +1,26 @@
+id: spring-stages
+title: "단계로 나눈 Spring 예제"
+aliases:
+  - "spring-template"
+  - "스프링 부트 온보딩 가이드"
+type: problem-solving
+fields:
+  - "Java"
+  - "웹"
+period:
+  start: "2025-11"
+  end: "2025-12"
+summary: "책의 예제를 새 버전의 Java와 Spring Boot로 옮기고, 기능을 더하는 순서대로 하위 프로젝트 여섯 개로 나눴다."
+related:
+  - inssider-backend
+records:
+  - title: "Spring 예제 저장소"
+    kind: code
+    url: "https://github.com/ooMia/spring-template"
+    private: false
+    checked: "2026-12-31"
+  - title: "컨테이너 개발 환경 문제 해결"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/troubleshoot/intellij-spring-container/"
+    private: false
+    checked: "2026-12-31"

@@ -1,0 +1,36 @@
+id: react-study
+title: "장마다 화면으로 옮긴 React 공부"
+aliases:
+  - "fluent-react"
+  - "전문가를 위한 리액트"
+  - "Next.js 틀"
+type: problem-solving
+fields:
+  - "웹"
+period:
+  start: "2025-02"
+  end: "2025-03"
+summary: "전문가를 위한 리액트를 읽으며 장마다 예제 화면과 테스트를 만들고 웹에 배포했다."
+related:
+  - book-reviews
+records:
+  - title: "React 공부 저장소"
+    kind: code
+    url: "https://github.com/ooMia/fluent-react"
+    private: false
+    checked: "2026-12-31"
+  - title: "Next.js 틀 저장소"
+    kind: code
+    url: "https://github.com/ooMia/next-template"
+    private: false
+    checked: "2026-12-31"
+  - title: "리액트 공부 계획"
+    kind: article
+    url: "https://velog.io/@oomia/%EC%A0%84%EB%AC%B8%EA%B0%80%EB%A5%BC-%EC%9C%84%ED%95%9C-%EB%A6%AC%EC%95%A1%ED%8A%B8-%EA%B3%84%ED%9A%8D"
+    private: false
+    checked: null
+  - title: "리액트 심화 학습과 서평"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281019edeef57443406e2"
+    private: true
+    checked: null

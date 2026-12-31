@@ -1,0 +1,65 @@
+id: upside-academy
+title: "업사이드 아카데미 1기"
+aliases:
+  - "Upside Academy"
+  - "업사이드"
+  - "Solidity 과제"
+  - "Web3 과제"
+type: problem-solving
+fields:
+  - "Web3"
+  - "보안"
+period:
+  start: "2024-07"
+  end: "2024-10"
+summary: "블록체인 교육 과정에서 푼 과제와 그 PDF, 실습 저장소를 모은 묶음이다."
+related:
+  - token-exchange
+  - contract-gas
+  - cookie-land
+  - merkle-root
+  - lending-contract
+  - defi-incident-replay
+  - blockchain-glossary
+  - hook-analyzer
+records:
+  - title: "과제 1 PDF. 블록체인과 DeFi 용어 정리"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/assignment-1.pdf"
+    private: true
+    checked: "2026-12-31"
+  - title: "과제 2 PDF. 군과 정수론, RSA"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/assignment-2.pdf"
+    private: true
+    checked: "2026-12-31"
+  - title: "과제 3 PDF. 머클 트리와 온체인 조회, HD 지갑"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/assignment-3.pdf"
+    private: true
+    checked: "2026-12-31"
+  - title: "과제 4 PDF. Solidity 문제 풀이와 바이트코드 분석"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/assignment-4.pdf"
+    private: true
+    checked: "2026-12-31"
+  - title: "아직 받지 않은 PDF의 이름 목록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/sources.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/upside-academy/entry.yaml"
+    private: true
+    checked: "2026-12-31"
+  - title: "업사이드 아카데미 태그 글"
+    kind: article
+    url: "https://spems.tistory.com/tag/%EC%97%85%EC%82%AC%EC%9D%B4%EB%93%9C%20%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8"
+    private: false
+    checked: null
+  - title: "ng-questplay 저장소"
+    kind: code
+    url: "https://github.com/ooMia/ng-questplay"
+    private: true
+    checked: null

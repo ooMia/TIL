@@ -1,0 +1,58 @@
+id: snippets
+title: "조각 코드 모음"
+aliases:
+  - "gist"
+  - "스왑 메모리"
+  - "GitHub 아바타"
+  - "ERDCloud"
+  - "연결 리스트"
+type: software
+fields:
+  - "학습"
+summary: "따로 저장소를 만들지 않은 짧은 스크립트와 설정이다."
+records:
+  - title: "gist 전체"
+    kind: code
+    url: "https://gist.github.com/ooMia"
+    private: false
+    checked: "2026-12-31"
+  - title: "PostgreSQL 컨테이너 설정"
+    kind: code
+    url: "https://gist.github.com/ooMia/555e629375a3e937cf1fefafcac83fde"
+    private: false
+    checked: null
+  - title: "AWS 스왑 메모리 설정"
+    kind: code
+    url: "https://gist.github.com/ooMia/9a0cfd5f7f9a618baa62542633d457b8"
+    private: false
+    checked: null
+  - title: "GitHub 아바타 받기, 셸"
+    kind: code
+    url: "https://gist.github.com/ooMia/afbae4f3249609e0bf17e4b6c7baa696"
+    private: false
+    checked: null
+  - title: "GitHub 아바타 받기, PowerShell"
+    kind: code
+    url: "https://gist.github.com/ooMia/d44748600e94b0366ec65398125b9c45"
+    private: false
+    checked: null
+  - title: "ERDCloud 화면 넓히기"
+    kind: code
+    url: "https://gist.github.com/ooMia/99b011f6f108aecefc753d087b7ece83"
+    private: false
+    checked: null
+  - title: "Rust 이중 연결 리스트"
+    kind: code
+    url: "https://gist.github.com/ooMia/8d5674b7a576cced4a083ef1beb1552e"
+    private: false
+    checked: null
+  - title: "함수형 연습"
+    kind: code
+    url: "https://gist.github.com/ooMia/66c05607112fe9387fa1cb9af1be5091"
+    private: false
+    checked: null
+  - title: "커밋 메시지 틀"
+    kind: code
+    url: "https://gist.github.com/ooMia/aa3c6cf8dde59d1b32cf7786d893ac3c"
+    private: false
+    checked: null

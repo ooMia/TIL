@@ -1,0 +1,29 @@
+id: codex-history
+title: "Codex 대화 검색"
+aliases:
+  - "codex-history-sql"
+  - "대화 기록 검색"
+type: software
+fields:
+  - "AI 에이전트"
+period:
+  start: "2026-11"
+summary: "기기에 쌓인 Codex 대화 기록을 따로 복사해 색인을 만들고, 읽기만 되는 도구 하나로 ChatGPT에서 찾아보게 했다."
+related:
+  - local-mcp
+records:
+  - title: "codex-history-sql 저장소"
+    kind: code
+    url: "https://github.com/ooMia/codex-history-sql"
+    private: true
+    checked: null
+  - title: "원본을 두고 찾아보기"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/codex-history-sql-mcp/"
+    private: false
+    checked: "2026-12-31"
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/codex-history/entry.yaml"
+    private: true
+    checked: "2026-12-31"

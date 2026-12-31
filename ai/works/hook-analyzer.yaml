@@ -1,0 +1,81 @@
+id: hook-analyzer
+title: "Uniswap v4 훅 분석 도구"
+aliases:
+  - "Uniswap 훅 분석"
+  - "유니스왑 훅"
+  - "v4 hook"
+  - "gamza-static"
+  - "gamza-core"
+  - "훅 정적 분석"
+type: software
+fields:
+  - "Web3"
+  - "보안"
+period:
+  start: "2024-10"
+  end: "2025-10"
+summary: "체인에 올라간 훅 컨트랙트의 소스를 내려받아 규칙으로 위험 유형을 찾고 결과를 파일로 남긴다."
+related:
+  - hook-permission-detector
+  - upside-academy
+records:
+  - title: "분석 도구 저장소"
+    kind: code
+    url: "https://github.com/ooMia/gamza-static"
+    private: false
+    checked: "2026-12-31"
+  - title: "훅 템플릿 저장소"
+    kind: code
+    url: "https://github.com/ooMia/v4-template"
+    private: false
+    checked: "2026-12-31"
+  - title: "Uniswap v4 백서 번역 원고"
+    kind: document
+    url: "https://gist.github.com/ooMia/baebfa0e6b1109c478cc96d89f551022"
+    private: false
+    checked: null
+  - title: "Flash Accounting"
+    kind: article
+    url: "https://velog.io/@oomia/Flash-Accounting"
+    private: false
+    checked: null
+  - title: "JIT Rebalancing"
+    kind: article
+    url: "https://velog.io/@oomia/JIT-Rebalancing"
+    private: false
+    checked: null
+  - title: "보안 감사 엔진 설계"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281a0ba76e1e1f7344309"
+    private: true
+    checked: null
+  - title: "훅 사례 조사"
+    kind: note
+    url: "https://app.notion.com/p/44338a0baa328192ab1af905bb296559"
+    private: true
+    checked: null
+  - title: "풀별 상태 독립성 검수 기준"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281bd8f0cd8e9fe127914"
+    private: true
+    checked: null
+  - title: "훅 비교와 가격 변화 원자료"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa3281dea28fff3a09f890e9"
+    private: true
+    checked: null
+  - title: "체인 비교표와 훅 위험 검토"
+    kind: note
+    url: "https://app.notion.com/p/44338a0baa3281739039db94d0d6b606"
+    private: true
+    checked: null
+  - title: "v4 기술 원고"
+    kind: note
+    url: "https://app.notion.com/p/43a38a0baa32812aae2af85291494da8"
+    private: true
+    checked: null
+  - title: "백서 번역 판단"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa3281bea4e5eb5fbb03b3f1"
+    private: true
+    checked: null

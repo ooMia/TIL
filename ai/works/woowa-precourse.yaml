@@ -1,0 +1,46 @@
+id: woowa-precourse
+title: "우아한테크코스 프리코스"
+aliases:
+  - "우테코"
+  - "프리코스"
+type: software
+fields:
+  - "Java"
+period:
+  start: "2025-10"
+  end: "2025-11"
+summary: "우아한테크코스 프리코스의 주차별 Java 과제와 그때 남긴 기록이다."
+related:
+  - string-calculator
+  - scenario-first
+records:
+  - title: "자동차 경주 저장소"
+    kind: code
+    url: "https://github.com/ooMia/java-racingcar-8"
+    private: false
+    checked: "2026-12-31"
+  - title: "로또 저장소"
+    kind: code
+    url: "https://github.com/ooMia/java-lotto-8"
+    private: false
+    checked: "2026-12-31"
+  - title: "Java 코드 형식 규칙"
+    kind: document
+    url: "https://gist.github.com/ooMia/1a47bdf9ef00c3466d1f506aa99f4acb"
+    private: false
+    checked: null
+  - title: "프리코스 학습 정리"
+    kind: note
+    url: "https://app.notion.com/p/44238a0baa328137b95bf113396a987e"
+    private: true
+    checked: null
+  - title: "우테코 태그 글"
+    kind: article
+    url: "https://spems.tistory.com/tag/%EC%9A%B0%ED%85%8C%EC%BD%94"
+    private: false
+    checked: null
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/woowa-precourse/entry.yaml"
+    private: true
+    checked: "2026-12-31"

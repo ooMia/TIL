@@ -2,7 +2,7 @@
 # ai/scripts 의 검증 스크립트가 협업 문서의 규칙대로 동작하는지 확인한다.
 # 대상: check-agent-header.sh (§1 신분 표시), check-allowed-paths.sh (§7 허용 경로),
 #       check-frontmatter.py (md frontmatter 문법. 사례와 함께 이 저장소의 실제 md 도 검사한다),
-#       check-records.py (작업 기록 색인의 형식. 실제 ai/RECORDS.md 와 일부러 망가뜨린 사본을 검사한다)
+#       works.py (작업 기록의 형식과 목록. 실제 ai/works 와 일부러 망가뜨린 사본을 검사한다)
 # 사례는 PR #1 리뷰에서 손으로 확인했던 경우와 그때 찾은 결함(큰 입력의 SIGPIPE,
 # 한글 경로, 이름 바꾸기 우회, 입력 되풀이 출력)을 옮긴 것이다.
 # 사용: ai/tests/run.sh      종료 코드: 0 모두 통과, 1 실패 있음, 2 준비 실패
@@ -12,7 +12,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 header="$root/scripts/check-agent-header.sh"
 paths="$root/scripts/check-allowed-paths.sh"
 frontmatter="$root/scripts/check-frontmatter.py"
-records="$root/scripts/check-records.py"
+works="$root/scripts/works.py"
 # 임시 폴더를 못 만들면 이후 파일 작업이 엉뚱한 경로로 가지 않게 다른 작업 없이 멈춘다.
 tmp="$(mktemp -d)" && [ -n "$tmp" ] && [ -d "$tmp" ] || { printf '준비 실패: 임시 폴더\n' >&2; exit 2; }
 # 실행하는 사람의 Git 전역·시스템 설정(전역 ignore, 템플릿 등)이 결과를 바꾸지 않게 격리한다.
@@ -224,52 +224,76 @@ grep -q '한글 메모.md:2:' "$tmp/err" && pass=$((pass + 1)) || { fail=$((fail
 # 이 저장소의 실제 문서. 여기서 실패하면 해당 문서를 고친다.
 expect "frontmatter: 이 저장소의 모든 md" 0 "$py" -B "$frontmatter"
 
-# --- check-records.py ---
-expect "기록 색인: 실제 RECORDS.md" 0 "$py" -B "$records"
-expect "기록 색인: 없는 파일"      3 "$py" -B "$records" "$tmp/missing.md"
-# rec <이름> <바꿀 문자열> <새 문자열> <기대 메시지 일부>: 통과하는 작은 색인에서 한 곳만 망가뜨린다.
-rec_ok='**종류:** 코드, 글
-
-## 기록이 있는 곳
-
-| 곳 | 담긴 기록 | 여는 사람 | 위치 | 확인 |
-| --- | --- | --- | --- | --- |
-| `site` | 글 | 공개 | [글](https://example.com/) | 2026-01-02 |
-| `hub` | 코드 | 공개 | [코드](https://github.com/example) | 2026-01-02 |
-| `closed-repo` | 코드 | 비공개 | 따로 적는다 | 확인 안 함 2026-01-02 |
-
-## 작업
-
-### 묶음
-
-| 작업 | id | 다른 이름 | 기록 | 확인 |
-| --- | --- | --- | --- | --- |
-| 첫 작업 | `first` | One, 하나 | 코드: `closed-repo` (확인 안 함) · [도구](https://github.com/example/tool)<br>글: [글](https://example.com/a/) | 2026-01-02 |
-| 둘째 작업 | `second` | Two | 글: [색인](RECORDS.md) | 2026-01-02 |'
-printf '%s\n' "$rec_ok" >"$tmp/records.md" || setup_fail "기록 색인 사례 파일"
-expect "기록 색인: 작은 정상 사례" 0 "$py" -B "$records" "$tmp/records.md" "$root"
-rec() {
-  local broken="${rec_ok/"$2"/"$3"}"
-  [ "$broken" != "$rec_ok" ] || setup_fail "기록 색인 사례가 바뀌지 않았다: $1"
-  printf '%s\n' "$broken" >"$tmp/records.md" || setup_fail "기록 색인 사례 파일"
-  expect "기록 색인: $1" 1 "$py" -B "$records" "$tmp/records.md" "$root"
-  grep -qF -- "$4" "$tmp/err" && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: 기록 색인 "%s" 의 이유가 메시지에 없다\n' "$1"; }
+# --- works.py ---
+# 실제 작업 파일. 경고는 통과로 보되, 무엇을 정리해야 하는지 보이게 그대로 출력한다.
+expect "작업 기록: 실제 ai/works" 0 "$py" -B "$works" check
+grep '^경고' "$tmp/err"
+work_dir="$tmp/worksroot/works"
+# 가장 간단한 정상 파일. 다른 에이전트가 쓸 만한 한 줄 목록과 따옴표 없는 값도 함께 확인한다.
+work_ok='id: first
+title: 첫 작업  # 주석
+aliases: [하나, "둘, 셋"]
+type: software
+fields: [web]
+period: {start: 2024-07}
+summary: "한 문장이다."
+records:
+  - title: 도구 저장소
+    kind: code
+    url: https://github.com/example/tool
+    private: true
+    checked: null
+  - title: "안내"
+    kind: document
+    url: "ai/works/README.md"
+    private: false
+    checked: 2026-01-02'
+work_reset() {
+  rm -rf -- "$tmp/worksroot"
+  { mkdir -p "$work_dir" && printf '%s\n' "$work_ok" >"$work_dir/first.yaml"; } || setup_fail "작업 기록 사례"
 }
-rec "열 이름"                '| 작업 | id | 다른 이름 |' '| 작업 | 이름 | 별칭 |'  '열은'
-rec "빠진 칸"                ' | `second` | Two |' ' | `second` |'                  '칸이'
-rec "빈 칸"                  '| `second` | Two |' '| `second` |  |'                 '빈 칸'
-rec "겹치는 id"              '`second`' '`first`'                                   '겹친다'
-rec "대소문자만 다른 이름"   '| Two |' '| ONE |'                                    '겹친다'
-rec "같은 곳 두 번"          '| `hub` |' '| `site` |'                               '같은 곳'
-rec "없는 종류"              '글: [색인]' '사진: [색인]'                            '종류'
-rec "표에 없는 곳"           '코드: `closed-repo`' '코드: `other-repo`'             '표에 없는 곳'
-rec "없는 상대 링크"         '(RECORDS.md)' '(missing-file.md)'                     '파일이 없다'
-rec "모르는 외부 주소"       'https://example.com/a/' 'https://example.org/a/'      '공개인 곳의 주소가 아니다'
-rec "비공개 저장소 링크"     'example/tool' 'example/closed-repo'                   '이름만 적는다'
-rec "비공개인 곳의 링크"     '따로 적는다' '[여기](https://example.com/x)'          '링크를 두지 않는다'
-rec "없는 날짜"              'RECORDS.md) | 2026-01-02' 'RECORDS.md) | 2026-13-02'  '확인 칸'
-rec "확인 칸에 날짜 없음"    'RECORDS.md) | 2026-01-02' 'RECORDS.md) | 확인 안 함'  '확인 칸'
-rec "개인 경로"              '따로 적는다' '/home/someone/notes'                    '개인 경로'
+said() { grep -qF -- "$2" "$tmp/$3" && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: 작업 기록 "%s" 메시지에 "%s" 이 없다\n' "$1" "$2"; }; }
+work_reset
+expect "작업 기록: 목록이 없어도 통과" 0 "$py" -B "$works" check "$work_dir"
+said "목록 없음" "목록이 작업 파일과 다르다" err
+expect "작업 기록: 목록 만들기"       0 "$py" -B "$works" build "$work_dir"
+expect "작업 기록: 새 목록"           0 "$py" -B "$works" check "$work_dir"
+said "새 목록" "경고 0개" out
+grep -qF '[도구 저장소](https://github.com/example/tool) (비공개, 확인 안 함)' "$tmp/worksroot/RECORDS.md" && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: 목록에 비공개 표시가 없다\n'; }
+printf '%s\n' "${work_ok/id: first/id: second}" | sed 's/첫 작업/둘째 작업/' >"$work_dir/second.yaml"
+expect "작업 기록: 파일만 더한 PR은 통과" 0 "$py" -B "$works" check "$work_dir"
+said "겹치는 다른 이름" "이름이 겹친다" err
+printf '%s\n' "${work_ok/id: first/id: second}" >"$work_dir/second.yaml"
+expect "작업 기록: 같은 제목"         1 "$py" -B "$works" check "$work_dir"
+expect "작업 기록: 위반이 있으면 목록을 만들지 않음" 1 "$py" -B "$works" build "$work_dir"
+expect "작업 기록: 없는 폴더"         3 "$py" -B "$works" check "$tmp/missing"
+expect "작업 기록: 틀린 사용법"       2 "$py" -B "$works" fix
+# broken <이름> <바꿀 문자열> <새 문자열> <기대 메시지 일부>: 정상 파일에서 한 곳만 망가뜨린다.
+broken() {
+  local text="${work_ok/"$2"/"$3"}"
+  [ "$text" != "$work_ok" ] || setup_fail "작업 기록 사례가 바뀌지 않았다: $1"
+  work_reset
+  printf '%s\n' "$text" >"$work_dir/first.yaml" || setup_fail "작업 기록 사례"
+  expect "작업 기록: $1" 1 "$py" -B "$works" check "$work_dir"
+  said "$1" "$4" err
+}
+broken "파일 이름과 다른 id"  'id: first' 'id: other'                       '파일 이름과 같아야'
+broken "빠진 필수 필드"       'summary: "한 문장이다."' ''                  '필수 필드가 없거나'
+broken "모르는 필드"          'period:' 'date:'                             '모르는 필드'
+broken "없는 type"            'type: software' 'type: app'                  'type 은'
+broken "없는 kind"            'kind: code' 'kind: pdf'                      'kind 는'
+broken "잘못된 period"        '2024-07' '2024-13'                           'YYYY-MM'
+broken "private 이 문자열"    'private: true' 'private: "yes"'              'private 은'
+broken "빠진 private"         '    private: true' ''                        '필수 필드가 없다: private'
+broken "없는 날짜"            '2026-01-02' '2026-02-30'                     'checked 는'
+broken "주소를 쓴 title"      'title: 도구 저장소' 'title: "https://a.example/"' '보여 줄 글'
+broken "없는 저장소 파일"     'ai/works/README.md' 'ai/works/missing.md'    '없는 경로'
+broken "https 가 아닌 주소"   'https://github.com/example/tool' 'http://example.com/' 'https 주소'
+broken "토큰이 든 주소"       'example/tool' 'example/tool?X-Amz-Signature=abc' '토큰이나 서명'
+broken "이메일"               '한 문장이다.' 'someone@example.com'          '이메일'
+broken "비밀값 모양"          '한 문장이다.' 'ghp_abcdefghijklmnopqrstuv'   '비밀값'
+broken "읽을 수 없는 YAML"    'title: 첫 작업' 'title: 첫: 작업'            '큰따옴표로 감싼다'
+broken "같은 키 두 번"        'type: software' 'title: 또'                  '같은 키'
 
 # --- ai/skills/replay_verifier.py (python3 가 있을 때만) ---
 if command -v python3 >/dev/null 2>&1; then

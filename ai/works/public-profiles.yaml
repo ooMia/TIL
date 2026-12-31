@@ -1,0 +1,26 @@
+id: public-profiles
+title: "공개 프로필"
+aliases:
+  - "Gravatar"
+  - "프로필 저장소"
+  - "공개 링크 모음"
+type: problem-solving
+fields:
+  - "글과 발행"
+summary: "밖에 공개한 프로필과 블로그의 주소가 모여 있는 곳이다."
+records:
+  - title: "Gravatar 프로필"
+    kind: document
+    url: "https://gravatar.com/oomia6"
+    private: false
+    checked: "2026-12-31"
+  - title: "GitHub 프로필 저장소"
+    kind: document
+    url: "https://github.com/ooMia/ooMia"
+    private: false
+    checked: "2026-12-31"
+  - title: "프로필 저장소의 토론 글"
+    kind: article
+    url: "https://github.com/ooMia/ooMia/discussions"
+    private: false
+    checked: null

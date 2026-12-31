@@ -1,0 +1,50 @@
+id: publishing-platform
+title: "글쓰기와 발행을 나눈 블로그"
+aliases:
+  - "Publishing Platform"
+  - "oomia.github.io"
+  - "블로그 플랫폼"
+  - "Engine"
+  - "Knowledge"
+type: software
+fields:
+  - "글과 발행"
+period:
+  start: "2026-10"
+  end: "2026-10"
+summary: "글을 쓰는 사람은 내용에 집중하고, 빠진 제목과 태그, 외부 링크 설명은 시스템이 채우는 블로그를 만들었다."
+related:
+  - link-summary-router
+  - report-publishing
+  - dependency-audit
+records:
+  - title: "사이트 저장소"
+    kind: code
+    url: "https://github.com/ooMia/oomia.github.io"
+    private: false
+    checked: "2026-12-31"
+  - title: "글 원고 저장소"
+    kind: code
+    url: "https://github.com/ooMia/oomia.github.io.docs"
+    private: true
+    checked: "2026-12-31"
+  - title: "변환 엔진 저장소"
+    kind: code
+    url: "https://github.com/ooMia/oomia.github.io.engine"
+    private: true
+    checked: null
+  - title: "공통 정책 저장소"
+    kind: decision
+    url: "https://github.com/ooMia/oomia.github.io.knowledge"
+    private: false
+    checked: "2026-12-31"
+  - title: "플랫폼을 만든 이유와 구조"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/publishing-platform-1/"
+    private: false
+    checked: "2026-12-31"
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/publishing-platform/entry.yaml"
+    private: true
+    checked: "2026-12-31"

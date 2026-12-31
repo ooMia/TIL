@@ -1,0 +1,34 @@
+id: java-pong
+title: "강화학습을 붙일 Pong 환경"
+aliases:
+  - "java-rl-sandbox"
+  - "퐁"
+  - "강화학습"
+type: software
+fields:
+  - "Java"
+period:
+  start: "2025-11"
+  end: "2025-11"
+summary: "강화학습을 붙이기 전에, 물리와 충돌, 점수 규칙을 게임에서 떼어 낸 Pong을 순수 Java로 만들었다."
+records:
+  - title: "Pong 저장소"
+    kind: code
+    url: "https://github.com/ooMia/java-rl-sandbox"
+    private: false
+    checked: "2026-12-31"
+  - title: "Pong 환경을 다시 만든 과정"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/pure-java-rl-sandbox/"
+    private: false
+    checked: "2026-12-31"
+  - title: "순수 Java 학습 실험 구상"
+    kind: note
+    url: "https://app.notion.com/p/44138a0baa32818fa935e3ff737d36c8"
+    private: true
+    checked: null
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/java-rl-sandbox/entry.yaml"
+    private: true
+    checked: "2026-12-31"

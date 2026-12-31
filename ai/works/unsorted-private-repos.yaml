@@ -1,0 +1,69 @@
+id: unsorted-private-repos
+title: "아직 분류하지 않은 비공개 저장소"
+aliases:
+  - "미분류 저장소"
+type: software
+fields:
+  - "미분류"
+summary: "저장소 목록에서 이름만 확인했고 아직 열어 보지 않은 비공개 저장소다."
+records:
+  - title: "pickle-dev-os 저장소"
+    kind: code
+    url: "https://github.com/ooMia/pickle-dev-os"
+    private: true
+    checked: null
+  - title: "dotfiles 저장소"
+    kind: code
+    url: "https://github.com/ooMia/dotfiles"
+    private: true
+    checked: null
+  - title: "FDE-interview-game 저장소"
+    kind: code
+    url: "https://github.com/ooMia/FDE-interview-game"
+    private: true
+    checked: null
+  - title: "fde-profile-poc 저장소"
+    kind: code
+    url: "https://github.com/ooMia/fde-profile-poc"
+    private: true
+    checked: null
+  - title: "mcp-ai-search 저장소"
+    kind: code
+    url: "https://github.com/ooMia/mcp-ai-search"
+    private: true
+    checked: null
+  - title: "py-template 저장소"
+    kind: code
+    url: "https://github.com/ooMia/py-template"
+    private: true
+    checked: null
+  - title: "game.engine 저장소"
+    kind: code
+    url: "https://github.com/ooMia/game.engine"
+    private: true
+    checked: null
+  - title: "sinor-si-project 저장소"
+    kind: code
+    url: "https://github.com/ooMia/sinor-si-project"
+    private: true
+    checked: null
+  - title: "prac 저장소"
+    kind: code
+    url: "https://github.com/ooMia/prac"
+    private: true
+    checked: null
+  - title: "school-projects 저장소"
+    kind: code
+    url: "https://github.com/ooMia/school-projects"
+    private: true
+    checked: null
+  - title: "ISBN-9788970509471-solutions 저장소"
+    kind: code
+    url: "https://github.com/ooMia/ISBN-9788970509471-solutions"
+    private: true
+    checked: null
+  - title: "2022-2 저장소"
+    kind: code
+    url: "https://github.com/ooMia/2022-2"
+    private: true
+    checked: null

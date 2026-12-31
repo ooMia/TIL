@@ -1,0 +1,21 @@
+id: ai-client-simulation
+title: "모두의 AI 의뢰인 시뮬레이션"
+aliases:
+  - "fde-clients"
+  - "에이닷올"
+  - "이음큐브"
+  - "톡톡박사"
+  - "MODUAI"
+type: problem-solving
+fields:
+  - "AI 에이전트"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "AI 서비스 세 가지를 도움이 필요한 의뢰인으로 삼아 문제와 초안, 반응을 시험하는 기록이다."
+records:
+  - title: "서비스와 의뢰인 초안"
+    kind: document
+    url: "ai/fde-clients/README.md"
+    private: false
+    checked: "2026-12-31"

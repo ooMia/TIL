@@ -1,0 +1,32 @@
+id: speedrun-ethereum
+title: "SpeedRunEthereum 챌린지"
+aliases:
+  - "scaffold-eth"
+  - "se-2-challenges"
+  - "Staker"
+  - "Vendor"
+type: software
+fields:
+  - "Web3"
+summary: "스테이킹과 토큰 판매 컨트랙트를 만드는 공개 챌린지 풀이다."
+records:
+  - title: "Staker 컨트랙트"
+    kind: code
+    url: "https://gist.github.com/ooMia/99f6c91e3ddd6d0f313806e17dc809fb"
+    private: false
+    checked: null
+  - title: "Vendor 컨트랙트"
+    kind: code
+    url: "https://gist.github.com/ooMia/2c8ef6cca2ed314336483682855915e8"
+    private: false
+    checked: null
+  - title: "챌린지 프로필"
+    kind: document
+    url: "https://speedrunethereum.com/builders/0x4262Aa56B97f776C075883b6077719ca3B997023"
+    private: false
+    checked: null
+  - title: "블록 거래 추출 스크립트"
+    kind: code
+    url: "https://gist.github.com/ooMia/0ae5e8573ae5cb36da8eaa9fe29a6057"
+    private: false
+    checked: null

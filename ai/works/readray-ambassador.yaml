@@ -1,0 +1,24 @@
+id: readray-ambassador
+title: "Readray 앰배서더"
+aliases:
+  - "Readray Ambassador"
+type: problem-solving
+fields:
+  - "학습"
+period:
+  start: "2026-10"
+  end: "2026-12"
+summary: "요약 도구 Readray를 쓰며 남긴 소개와 사용 경험 글이다."
+related:
+  - link-summary-router
+records:
+  - title: "Readray 소개"
+    kind: article
+    url: "https://spems.tistory.com/entry/Readray-%EC%86%8C%EA%B0%9C"
+    private: false
+    checked: null
+  - title: "Readray Focus 2026"
+    kind: article
+    url: "https://spems.tistory.com/entry/Readray-Focus-2026"
+    private: false
+    checked: null

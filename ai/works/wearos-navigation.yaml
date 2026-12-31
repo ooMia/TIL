@@ -1,0 +1,16 @@
+id: wearos-navigation
+title: "시각장애인용 손목시계 길 안내"
+aliases:
+  - "WearOS 내비게이션"
+  - "캡스톤디자인"
+  - "졸업 작품"
+type: software
+fields:
+  - "모바일"
+summary: "스마트워치로 길을 안내하는 대학 캡스톤디자인 팀 프로젝트다."
+records:
+  - title: "안내와 팀 저장소 주소"
+    kind: code
+    url: "https://github.com/ooMia/WearOS-Navi"
+    private: false
+    checked: "2026-12-31"

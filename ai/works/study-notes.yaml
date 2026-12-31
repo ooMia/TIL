@@ -1,0 +1,44 @@
+id: study-notes
+title: "개발 공부 글 모음"
+aliases:
+  - "Velog"
+  - "티스토리"
+  - "NestJS"
+  - "MSSQL"
+  - "정보처리기사 공부"
+  - "IntelliJ"
+type: problem-solving
+fields:
+  - "학습"
+summary: "작업 하나로 묶지 않은 공부 글과 문제 해결 글을 블로그별로 모아 둔 곳이다."
+records:
+  - title: "Velog 글 전체"
+    kind: article
+    url: "https://velog.io/@oomia"
+    private: false
+    checked: "2026-12-31"
+  - title: "티스토리 글 전체"
+    kind: article
+    url: "https://spems.tistory.com/"
+    private: false
+    checked: "2026-12-31"
+  - title: "IntelliJ로 바꾼 이유"
+    kind: article
+    url: "https://velog.io/@oomia/IntelliJ%EB%A1%9C%EC%9D%98-IDE-%EC%A0%84%ED%99%98-%EA%B2%B0%EC%A0%95"
+    private: false
+    checked: null
+  - title: "테스트가 스스로 멈춘 경험"
+    kind: article
+    url: "https://velog.io/@oomia/out-of-memory"
+    private: false
+    checked: null
+  - title: "NestJS 엔티티 순환 참조"
+    kind: article
+    url: "https://velog.io/@oomia/TypeORM-relations-Cannot-access-Entity-before-initialization"
+    private: false
+    checked: null
+  - title: "MSSQL 유니코드 저장"
+    kind: article
+    url: "https://velog.io/@oomia/MSSQL-%EC%9C%A0%EB%8B%88%EC%BD%94%EB%93%9C-%EB%AC%B8%EC%9E%90%EC%97%B4%EC%9D%98-%EC%A0%80%EC%9E%A5"
+    private: false
+    checked: null

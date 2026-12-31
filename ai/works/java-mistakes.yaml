@@ -1,0 +1,20 @@
+id: java-mistakes
+title: "실행해 보는 Java 실수 모음"
+aliases:
+  - "100 Java Mistakes"
+  - "Java 실수 100"
+type: software
+fields:
+  - "Java"
+period:
+  start: "2025-03"
+  end: "2025-03"
+summary: "책에 나온 Java 실수 예제를 실행하고 테스트할 수 있는 코드로 옮기고 웹 화면으로 배포했다."
+related:
+  - book-reviews
+records:
+  - title: "Java 실수 저장소"
+    kind: code
+    url: "https://github.com/ooMia/100_java_mistakes"
+    private: false
+    checked: "2026-12-31"

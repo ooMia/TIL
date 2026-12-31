@@ -1,0 +1,60 @@
+id: one-gateway
+title: "AI 도구 서버의 입구 하나"
+aliases:
+  - "1-Gateway"
+  - "mcp-web-stack"
+  - "게이트웨이 VM"
+  - "검색·크롤링 MCP"
+type: software
+fields:
+  - "인프라"
+  - "AI 에이전트"
+period:
+  start: "2026-12"
+  end: "2026-12"
+summary: "검색, 크롤링, 인용 검증, 캔버스 서버를 고정된 주소 하나와 토큰 하나로 부르게 했다."
+related:
+  - bus-connection
+  - system-map
+  - secret-migration
+records:
+  - title: "mcp-web-stack 저장소"
+    kind: code
+    url: "https://github.com/ooMia/mcp-web-stack"
+    private: true
+    checked: null
+  - title: "서버 배치 코드"
+    kind: code
+    url: "https://github.com/ooMia/ops-infra/tree/8117391856be36a60ebf219bcb478e091be3209d/deploy/one-gateway"
+    private: true
+    checked: "2026-12-31"
+  - title: "작은 서버 한 대에 모은 과정"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/mcp-web-stack-and-one-gateway/"
+    private: false
+    checked: "2026-12-31"
+  - title: "입구 구조 결정"
+    kind: decision
+    url: "https://github.com/ooMia/ops-infra/blob/8117391856be36a60ebf219bcb478e091be3209d/docs/CENTRAL-GATEWAY-V3.md"
+    private: true
+    checked: "2026-12-31"
+  - title: "서버 복구 절차"
+    kind: document
+    url: "ai/playbooks/one-gateway-recovery/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "배포 절차"
+    kind: document
+    url: "ai/playbooks/mcp-web-stack/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "비용 점검 절차"
+    kind: document
+    url: "ai/playbooks/gcp-finops/README.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/one-gateway/entry.yaml"
+    private: true
+    checked: "2026-12-31"

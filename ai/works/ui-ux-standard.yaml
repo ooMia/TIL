@@ -1,0 +1,32 @@
+id: ui-ux-standard
+title: "화면을 고치기 전의 진단 기준"
+aliases:
+  - "UI/UX 스킬"
+  - "디자인 가이드 비교"
+type: problem-solving
+fields:
+  - "웹"
+period:
+  start: "2026-12"
+summary: "설정이 흩어진 화면을 고치기 전에 공식 디자인 문서에서 기준을 뽑고, 기준 없이 만든 시안과 비교했다."
+records:
+  - title: "기준을 만들기 전에 잰 한계"
+    kind: article
+    url: "https://oomia.github.io/articles/tech/log/ui-ux-skill-part1-limits-without-skill/"
+    private: false
+    checked: "2026-12-31"
+  - title: "UI/UX 진단 스킬"
+    kind: document
+    url: "ai/skills/ui-ux-architecture/SKILL.md"
+    private: false
+    checked: "2026-12-31"
+  - title: "문서 라이브러리 시안 진단 글 PR"
+    kind: article
+    url: "https://github.com/ooMia/oomia.github.io.docs/pull/84"
+    private: true
+    checked: "2026-12-31"
+  - title: "타임라인 기록"
+    kind: document
+    url: "https://github.com/ooMia/oomia.github.io.docs/blob/4dfede8fec92d0dbd3bb7deb718129acb77233e1/content/timeline/ui-ux-standard/entry.yaml"
+    private: true
+    checked: "2026-12-31"

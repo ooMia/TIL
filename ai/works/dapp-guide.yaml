@@ -1,0 +1,24 @@
+id: dapp-guide
+title: "DApp 만들기 안내서"
+aliases:
+  - "hands-on-dapp"
+  - "DApp 연재"
+type: problem-solving
+fields:
+  - "Web3"
+  - "웹"
+period:
+  start: "2025-02"
+  end: "2025-07"
+summary: "첫 화면부터 테스트 네트워크 배포까지 DApp을 만드는 순서를 글 열 편과 단계별 코드로 정리했다."
+records:
+  - title: "단계별 코드 저장소"
+    kind: code
+    url: "https://github.com/ooMia/hands-on-dapp"
+    private: false
+    checked: "2026-12-31"
+  - title: "DApp 연재 글"
+    kind: article
+    url: "https://spems.tistory.com/101"
+    private: false
+    checked: null
