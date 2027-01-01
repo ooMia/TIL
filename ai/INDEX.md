@@ -115,6 +115,7 @@
 | 용어·이름이 낯설 때 맥락 진입점 찾기 | [GLOSSARY](GLOSSARY.md) |
 | 해 온 작업의 코드·글·결정·문서·대화가 어디 있는지 찾기 | [작업 기록 목록](RECORDS.md) |
 | 새 작업이나 새 기록의 위치 더하기 | [더하는 순서와 형식](works/README.md#더하기) · [검사와 목록 만들기](scripts/works.py) |
+| 지워졌거나 보관됐거나 바뀐 저장소와 작업 남기기 | [적는 법](works/README.md#지나간-것-남기기) · [상태 목록](works/_past.json) · [모아 보기](records/past.md) |
 | 작업을 분야, 기술, 문제, 계기로 묶어 보기 | [묶는 명령과 저장한 묶음](works/README.md#원하는-기준으로-묶기) · [분류 값과 판단 문장](works/_axes.json) |
 | 에이전트 공통 운영 규칙 보기 | [에이전트 규칙 정본](rules/README.md) |
 | 작업 현황 표·신규 웹 사이트 점검 양식 보기 | [참고 템플릿](templates/README.md) |

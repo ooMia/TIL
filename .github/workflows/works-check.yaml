@@ -9,6 +9,7 @@ on:
       - ai/works-views/**
       - ai/scripts/works.py
       - ai/scripts/works_axes.py
+      - ai/scripts/works_past.py
       - ai/scripts/check-works.sh
       - .github/workflows/works-check.yaml
 
