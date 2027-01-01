@@ -23,6 +23,7 @@
 | [ownership-separation.md](_shared/ownership-separation.md) | ① 사용자 정의·결정 / ② 에이전트 수행·제안(수용) / ③ 미확인·기억 안 남 구분, append-only 리비전·충돌 보존, 에이전트 작업을 사용자의 공으로 쓰지 않기(`OWNER_PROFILE §5.5`) | interview · technical-writing · snapshot-essay-writer · theme-concept-synthesis · evidence-led-review-handoff |
 | [guided-conversation.md](_shared/guided-conversation.md) | 대화 공통 규칙 — **1턴 1질문 심층형**(학습 확인·기술 Q&A·초안 가이드) vs **4–5건 배치 회상형**(독립 맥락 다건·기억/역할/소유권 경계) 결정표, 대화 진행·근거와 공백·기록과 공개 경계 | interview · guided-draft · guided-qa |
 | [prompt-language.md](_shared/prompt-language.md) | 외부 검색·에이전트 위임 프롬프트는 영어로 쓰고, 출력 제약 한 줄 `Respond to the user in Korean.`로 최종 응답만 한국어. 한국어 원문 인용·UI 라벨·한국어 산출물은 인용 데이터로 보존, 최소 3줄 골격(`[Task]`/`[Constraints]`/`Output:`) | search-verification · 위임·리뷰 프롬프트 전반 |
+| [readability-layers.md](_shared/readability-layers.md) | machine-readable(기계·에이전트용)과 human-readable(사람·독자용) 두 층위를 목적·독자로 나눔 — 본문 산문·요약·독자용 표는 100% 사람용, 기계용 표기는 각주·`<details>`·링크·PR 본문·검증 로그로, 10행 이상 원시 검증 체크리스트는 PR 본문으로. 숫자 규칙(결정 비교 지표 vs 구현 명세·원시 계측), 구조도 1장 + 사람 문장 2–4개 승격, Before→After 번역표, 발행 전 5항목 자가점검 | technical-writing · ai-doc-fatigue · writing-judgment |
 
 ## 빠른 탐색 규칙
 
@@ -42,7 +43,7 @@ rg -n '<찾을 말>' TIL/ai/skills/README.md TIL/ai/skills/
 - [근거로 이어받는 리뷰](evidence-led-review-handoff/SKILL.md): 수신·검토·권한을 구분하고 정확한 원문과 리비전에서 이어받는다. 사례: v1 Issue #42 답변 대상 오류(댓글 7892637741), v1 PR #43 댓글 수정(댓글 7891730761), v1 PR #44 댓글 수정(댓글 7892104052).
 - [리뷰 판단의 재현 시험](review-feedback-calibration/SKILL.md): 지지·반박·접근 불가를 대조해 근거에 반응하는지 본다. v1 Issue #45 파일럿(댓글 7893884312)에서는 링크와 세션이 동시에 바뀌었으므로 어느 쪽이 결과를 바꿨는지 판단하지 않는다.
 - [해시 고정 스냅샷 에세이 쓰기](snapshot-essay-writer/SKILL.md): 저장소 한 시점을 전체 커밋 SHA로 고정해 코드·git 이력·PR·실행 결과로만 쓴다. 검토자용 근거 기록과 독자용 글을 나누고, 민감정보 위생·배포 전 검증 게이트를 통과한다.
-- [기술 글 작성](technical-writing/SKILL.md) · 계층 1은 독자용 산문과 [논증](technical-writing/references/argumentative-writing.md), 계층 2는 [사이트 렌더링](technical-writing/references/oomia-github-io.md), 계층 3은 [에이전트 작업 계약](technical-writing/references/agent-brief-and-checks.md)(글 카드·근거 4등급·PR 전 검사)을 다룬다.
+- [기술 글 작성](technical-writing/SKILL.md) · 계층 1은 독자용 산문과 [논증](technical-writing/references/argumentative-writing.md), 계층 2는 [사이트 렌더링](technical-writing/references/oomia-github-io.md), 계층 3은 [에이전트 작업 계약](technical-writing/references/agent-brief-and-checks.md)(글 카드·근거 4등급·PR 전 검사)을 다룬다. 기계·사람 읽기 층위는 [읽기 층위](_shared/readability-layers.md)를 따른다.
 - [글쓴이의 판단을 살리는 글쓰기](writing-judgment/SKILL.md) · 글은 정리됐지만 선택한 이유가 보이지 않을 때 쓴다. [목적별 선호 원문](writing-judgment/references/preferences.md)을 고르고 판단을 복원한 뒤 ai-doc-fatigue로 다듬는다. [데이터 기반 실험](writing-judgment/references/experiments.md)과 [편집 실습](writing-judgment/references/practice.md)에서 압축 전후를 비교한다.
 - [AI 문서 피로 줄이기](ai-doc-fatigue/SKILL.md): 사람이 읽을 AI 문서에서 독자에게 넘어간 일(선별·복원·해독·검증)을 내용·형식·구조 순서로 되가져온다. [작업 예시](ai-doc-fatigue/references/worked-example.md)와 [근거 기록](ai-doc-fatigue/references/sources.md)이 있다. 채택 전에는 묻힌 변경이 있는 긴 PR 본문 하나를 주고, 그 변경을 첫 화면으로 올리면서 조건과 `확인 안 함`을 남기는지 본다.
 - [컨셉 이미지·와이어프레임 합성 테마 제작](theme-concept-synthesis/SKILL.md): 컨셉 이미지(팔레트·재질·모티프)와 와이어프레임(구조·밀도·배치)을 분리해 받아 토큰→컴포넌트 순으로 Light/Dark 테마를 양산하고, 이미지발 오타 HEX·가짜 수치·깨진 한글을 차단하며 임베드 호스트 배경 방어와 Playwright 대비 4.5:1·`archive/` 승격·Attribution을 통과한다. 사례: canvas-core-mcp PR #31 Pine Overprint Light Theme 임베드 배경 버그.

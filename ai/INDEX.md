@@ -90,7 +90,7 @@
 | md frontmatter 문법 검사하기 | [check-frontmatter.py](scripts/check-frontmatter.py) |
 | 리뷰 스킬 고르기·리뷰 재현 | [skills](skills/README.md) · [replay_verifier.py](skills/replay_verifier.py) |
 | 해시 고정 스냅샷 에세이 쓰기 | [snapshot-essay-writer](skills/snapshot-essay-writer/SKILL.md) |
-| 기술 글을 사람이 읽기 좋게 쓰고 oomia.github.io 표기와 기여 근거를 확인하기 | [technical-writing](skills/technical-writing/SKILL.md) · [oomia.github.io 렌더링 프로파일](skills/technical-writing/references/oomia-github-io.md) · [논증적 글쓰기 참고](skills/technical-writing/references/argumentative-writing.md) · [계층 3 글 카드와 검사](skills/technical-writing/references/agent-brief-and-checks.md) |
+| 기술 글을 사람이 읽기 좋게 쓰고 oomia.github.io 표기와 기여 근거를 확인하기 | [technical-writing](skills/technical-writing/SKILL.md) · [읽기 층위(machine-readable·human-readable)](skills/_shared/readability-layers.md) · [oomia.github.io 렌더링 프로파일](skills/technical-writing/references/oomia-github-io.md) · [논증적 글쓰기 참고](skills/technical-writing/references/argumentative-writing.md) · [계층 3 글 카드와 검사](skills/technical-writing/references/agent-brief-and-checks.md) |
 | 서평·에세이·회고·데이터 기반 실험과 제품·서비스·프로그램 소개에 글쓴이의 판단 살리기 | [writing-judgment](skills/writing-judgment/SKILL.md) · [원문 17편 비교](skills/writing-judgment/references/readings.md) |
 | AI가 쓴 보고·요약·PR 본문·가이드를 사람이 덜 지치게 쓰고 고치고 점검하기 | [ai-doc-fatigue](skills/ai-doc-fatigue/SKILL.md) · [작업 예시](skills/ai-doc-fatigue/references/worked-example.md) · [근거 기록](skills/ai-doc-fatigue/references/sources.md) |
 | 컨셉 이미지·와이어프레임으로 테마 만들기 | [theme-concept-synthesis](skills/theme-concept-synthesis/SKILL.md) |

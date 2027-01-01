@@ -7,7 +7,7 @@ description: Use when writing or editing a human-readable technical article or P
 
 **좋은 글을 쓰는 일과 발행 사이트가 제공하는 기능으로 읽기 쉽게 만드는 일은 별개의 영역이다**(2026-12-29 사용자 지시).
 
-**경계:** 스냅샷 고정·근거 기록·민감정보 위생은 [스냅샷 에세이 스킬](../snapshot-essay-writer/SKILL.md), 근거 등급·출처 고정은 [근거 등급·출처 고정](../_shared/evidence-and-sources.md), 지시·권고·수행의 구분과 리비전 보존은 [소유권·기여 분리](../_shared/ownership-separation.md), 공개 전 위생은 [공개 가시성 게이트](../_shared/public-visibility-gate.md)가 정한다. 공개 결과물의 기준(멘토/컨설턴트 모드·Surface-First Evidence·기여도 분리)은 [OWNER_PROFILE §5.5](../../OWNER_PROFILE.md#55-근거기여도공개-표기-원칙)가 정본이다. 발행 저장소의 frontmatter·분류·린트 규칙이 이 스킬보다 우선한다.
+**경계:** 스냅샷 고정·근거 기록·민감정보 위생은 [스냅샷 에세이 스킬](../snapshot-essay-writer/SKILL.md), 근거 등급·출처 고정은 [근거 등급·출처 고정](../_shared/evidence-and-sources.md), 지시·권고·수행의 구분과 리비전 보존은 [소유권·기여 분리](../_shared/ownership-separation.md), 공개 전 위생은 [공개 가시성 게이트](../_shared/public-visibility-gate.md)가 정한다. 기계·에이전트용 표기(machine-readable)와 사람·독자용 표현(human-readable)의 층위 구분·배치는 [읽기 층위](../_shared/readability-layers.md)가 정한다. 공개 결과물의 기준(멘토/컨설턴트 모드·Surface-First Evidence·기여도 분리)은 [OWNER_PROFILE §5.5](../../OWNER_PROFILE.md#55-근거기여도공개-표기-원칙)가 정본이다. 발행 저장소의 frontmatter·분류·린트 규칙이 이 스킬보다 우선한다.
 
 ## 0. 최소 체크리스트 (착수 전에 복사해 둔다)
 
@@ -19,6 +19,7 @@ description: Use when writing or editing a human-readable technical article or P
 - [ ] **과정→결론:** 결론이 먼저 보이지 않으면 과정을 먼저 쓰고 도출된 결론을 앞으로 끌어올렸다. 결론이 의미 있을 때까지 과정을 다듬었고, 무의미한 나열을 결론으로 포장하지 않았다.
 - [ ] **독자 수준의 추상화:** 독자의 배경 지식을 정하고 그 수준에 맞춰 풀어 썼다. 고유 심볼(커밋 해시·바이너리 SHA-256·PR 번호·파일명·함수명)을 설명 없이 본문에 흩뿌리지 않았다.
 - [ ] **근거 분리:** 추적이 필요한 근거는 각주(`[^1]`), 짧은 링크(`[1]` + `[1]: url`), 작은 보조 표기(`<small>`), 접기로 뺐다.
+- [ ] **층위 분리:** 본문 산문·요약·독자용 표에 기계용 상징을 남기지 않았고, 기계용 값은 각주·접기·링크·PR 본문으로 보냈다([읽기 층위](../_shared/readability-layers.md)).
 - [ ] **기여 경계:** ① 명시적 지시·결정 ② 요구사항을 받아 에이전트가 권고·수행 ③ 검토·머지만 — 셋을 구분했다. `author`·`mergedBy=ooMia`만으로 지시를 추정하지 않았다.
 - [ ] **조건은 문장에:** 독자가 나중에 알면 앞 문장을 다르게 읽을 조건만 그 문장 안에 넣었다.
 - [ ] **계층 2 확인:** 발행 확장자에서 검증된 표기만 썼고, 지원하지 않거나 빌드를 깨뜨리는 문법이 0건이다.
@@ -97,6 +98,8 @@ description: Use when writing or editing a human-readable technical article or P
 
 **빼도 되는지 가리는 질문:** "독자가 이 사실을 나중에 알면 앞에서 읽은 문장을 다르게 이해하는가?" 그렇다면 그 문장 안에 조건을 넣고, 아니면 뺀다. 출처를 밖으로 빼도 사실은 남는다 — **조건은 문장에, 출처는 밖으로**.
 
+기계용 표기와 사람용 표현의 배치표, 결정을 가르는 숫자와 구현 명세의 구분, Before→After 번역표, 발행 전 5항목 자가점검은 [_shared/readability-layers.md](../_shared/readability-layers.md)에 있다.
+
 ## 5. 안티패턴
 
 - 결론 없이 배경·과정부터 시작하고, 앞 질문과 뒤 답을 연결하지 않는다.
@@ -134,6 +137,7 @@ description: Use when writing or editing a human-readable technical article or P
 ## 7. 다른 문서와의 경계
 
 - 논증 구조(9개 기준·교차 원칙·피드백 4단계): [references/argumentative-writing.md](references/argumentative-writing.md)
+- 읽기 층위(machine-readable·human-readable 배치, 숫자 규칙, 그림 승격): [_shared/readability-layers.md](../_shared/readability-layers.md)
 - 공개 결과물 기준·기여도 분리·Surface-First Evidence: [OWNER_PROFILE §5.5](../../OWNER_PROFILE.md#55-근거기여도공개-표기-원칙)
 - 해시 고정 스냅샷 글·근거 기록·민감정보 위생 게이트: [snapshot-essay-writer](../snapshot-essay-writer/SKILL.md)
 - 포트폴리오 화면(웹 UI)의 합격 기준·시각 구성: [acceptance-criteria](../../playbooks/canvas-core-mcp/skills/portfolio-design/references/acceptance-criteria.md) · [visual-composition](../../playbooks/canvas-core-mcp/skills/portfolio-design/references/visual-composition.md)

@@ -8,7 +8,7 @@ description: >-
 
 **읽고 난 사람이 글쓴이가 왜 그런 선택을 했고 어떤 조건에서 달리 생각할지 설명할 수 있게 쓴다.**
 
-경계: [ai-doc-fatigue](../ai-doc-fatigue/SKILL.md)는 독자·제목 선택과 편집, [technical-writing](../technical-writing/SKILL.md)은 논증·기여·발행 규칙을 맡는다. [근거 구분](../_shared/evidence-and-sources.md)과 [소유권](../_shared/ownership-separation.md)을 지킨다. 경험이 없는 사용 설명서나 짧은 상태 보고에 개인 서사를 붙이지 않는다.
+경계: [ai-doc-fatigue](../ai-doc-fatigue/SKILL.md)는 독자·제목 선택과 편집, [technical-writing](../technical-writing/SKILL.md)은 논증·기여·발행 규칙을 맡는다. [근거 구분](../_shared/evidence-and-sources.md)과 [소유권](../_shared/ownership-separation.md)을 지키고, 기계용 표기와 사람 말의 층위는 [읽기 층위](../_shared/readability-layers.md)를 따른다. 경험이 없는 사용 설명서나 짧은 상태 보고에 개인 서사를 붙이지 않는다.
 
 ## 0. 최소 체크리스트
 
@@ -65,7 +65,7 @@ description: >-
 
 **외부 대상을 소개할 때** [목적별 실습](references/introductions.md)을 함께 읽는다. 앰버서더·협찬·참가 이력이 있으면 독자가 평가를 읽기 전에 밝힌다. 직접 본 사실과 제공자의 주장, 내부 동작에 대한 추측을 섞지 않는다. 과거 기능과 이전 기수의 조건은 시점을 붙인다.
 
-비유를 지웠을 때 독자가 놓칠 관계가 있다면 살린다. 반론은 실제로 다른 선택을 합리적으로 만드는 조건일 때 쓴다. 문장 길이, 반문, 농담, 이모지, 목록 수, 열린 결말에는 할당량이 없다.
+비유를 지웠을 때 독자가 놓칠 관계가 있다면 살린다. 반론은 실제로 다른 선택을 합리적으로 만드는 조건일 때 쓴다. 문장 길이, 반문, 농담, 이모지, 목록 수, 열린 결말에는 할당량이 없다. 표현을 고를 때 기계용 값은 뜻을 사람 말로 번역하고 원시 값은 각주·링크·PR 본문으로 뺀다([읽기 층위](../_shared/readability-layers.md)).
 
 ## 4. ai-doc-fatigue와 함께 편집한다
 
