@@ -8,7 +8,7 @@ description: >-
 
 **코드로 옮기기 전에 흐름·정보 구조(IA)·내비게이션 계층을 먼저 고친다.** 이 스킬은 도메인에 무관한 계층 1 기준이며, 세 공식 문서를 기둥으로 삼는다: **NN/g 10 Usability Heuristics**(무엇이 잘못됐는지 판정하는 평가 기준), **Apple HIG Layout · Disclosure controls**(무엇을 먼저 보이고 무엇을 접을지 정하는 레이아웃·공개 깊이), **Material Design 3 Navigation rail**(화면 간 같은 정보 구조를 유지하는 반응형 내비게이션). 원문 인용·URL·확인 날짜·주의점과 "공식 사실 vs 합성" 구분은 [공식 출처 검증 기록](references/official-sources.md)에 둔다.
 
-**경계:** 시각 테마(팔레트·질감·컴포넌트 합성)는 [테마 합성 스킬](../theme-concept-synthesis/SKILL.md), 화면 합격 판정의 시각 구성은 [acceptance-criteria](../../playbooks/canvas-core-mcp/skills/portfolio-design/references/acceptance-criteria.md)(저장소 내 선택 참조)가 정한다. 이 스킬은 흐름·IA·내비게이션·설정 분류를 다룬다.
+**경계:** 시각 테마(팔레트·질감·컴포넌트 합성)는 [테마 합성 스킬](../theme-concept-synthesis/SKILL.md), 화면 합격 판정의 시각 구성은 [acceptance-criteria](../../playbooks/canvas-core-mcp/skills/portfolio-design/references/acceptance-criteria.md)(저장소 내 선택 참조)가 정한다. 근거 등급·출처 고정은 [근거 등급·출처 고정](../_shared/evidence-and-sources.md), 공개 예시의 위생은 [공개 가시성 게이트](../_shared/public-visibility-gate.md)가 정한다. 이 스킬은 흐름·IA·내비게이션·설정 분류를 다룬다.
 
 ## 0. 최소 체크리스트 (착수 전에 복사해 둔다)
 
@@ -19,7 +19,7 @@ description: >-
 - [ ] HIG에서 가져온 원칙은 Apple 종속 API·재질·OS 용어를 필터/치환했다(`[KEEP]`/`[FILTERED]`, [HIG fetch 프로토콜](references/hig-fetch-protocol.md)).
 - [ ] 설정을 **빈도 · 파급력 · 위험도**로 분류해 배치와 안전장치를 정했다(§4).
 - [ ] 에이전트·UI **검증 체크리스트**(§6)를 통과했거나, 실행하지 못한 항목과 이유를 적었다.
-- [ ] 프로젝트 고유 경로·비밀값·내부 용어를 예시에 넣지 않았다(일반화 예시만 사용).
+- [ ] 프로젝트 고유 경로·비밀값·내부 용어를 예시에 넣지 않았다(일반화 예시만 사용, [공개 가시성 게이트](../_shared/public-visibility-gate.md)).
 
 ## 1. 언제 쓰는가
 
@@ -35,7 +35,7 @@ description: >-
 
 ### 2-1. 현재 흐름 재구성 — 사실과 가정을 분리한다
 
-1. **사실(fact):** 코드·화면·로그·문서에서 직접 확인한 것만 적는다. 화면, 상태, 행동, 이동 경로를 한 표에 나열한다.
+1. **사실(fact):** 코드·화면·로그·문서에서 직접 확인한 것만 적는다(근거 등급 구분은 [근거 등급·출처 고정](../_shared/evidence-and-sources.md)). 화면, 상태, 행동, 이동 경로를 한 표에 나열한다.
    - 화면/뷰 이름, 진입 경로, 보이는 상태(로딩·빈 상태·오류·성공), 가능한 행동과 결과.
 2. **가정(assumption):** 확인하지 못한 사용자 의도·빈도·외부 제약은 `가정:`을 붙여 따로 적는다.
 3. **모순 표시:** 같은 대상에 상태가 두 곳에서 다르게 계산되거나(예: 배지와 상세 문구가 서로 다른 상태), 같은 설정이 여러 화면에 중복 노출되면 목록에 표시한다.

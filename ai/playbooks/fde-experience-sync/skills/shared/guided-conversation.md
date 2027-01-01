@@ -1,5 +1,7 @@
 # Guided 대화 공통 규칙
 
+> 스킬 공통 단위 표준은 [ai/skills/_shared/guided-conversation.md](../../../../skills/_shared/guided-conversation.md)다. 이 문서는 Guided Draft·Q&A 맥락의 원문을 그대로 보존한다.
+
 [Guided Draft](../guided-draft/SKILL.md)와 [Guided Q&A](../guided-qa/SKILL.md)가 함께 사용하는 대화·근거·기록 규칙이다. 템플릿이나 근거 표준을 대체하지 않는다. 질문을 고르는 목적, 도움을 주는 시점, 산출물 형식은 각 스킬에서 정한다.
 
 ## 대화 진행
