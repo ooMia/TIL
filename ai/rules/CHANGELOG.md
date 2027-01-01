@@ -1,12 +1,19 @@
 ---
 title: "ai/rules CHANGELOG — 에이전트 운영 규칙 변경 이력"
-version: "v2.2"
-updated: "2026-12-30"
+version: "v2.3"
+updated: "2027-01-01"
 ---
 
 # CHANGELOG — ai/rules
 
 규칙 세트의 변경 이력이다. 최신 항목이 맨 위에 온다. 버전은 `v<major>.<minor>`이고, 버전이 머지되면 **소유자가 머지 커밋에** Git 태그 `rules-v<major>.<minor>`를 붙여 고정한다(에이전트는 태그를 붙이지 않는다). 태그가 아직 없는 버전은 커밋 SHA로 인용한다. 날짜별 스냅샷 파일은 만들지 않는다([README.md](README.md) §2).
+
+## v2.3 — 2027-01-01
+
+### 변경
+
+- **`AUTONOMY.md` `A-04`** — 사용자가 전달받은 질문·제안 메시지에 명시적으로 체크 이모지(`✅` / `✅️`)를 남겼으면 이를 승인 신호로 간주한다. 단, `A-00`의 고위험 행위(삭제·덮어쓰기, 비용 증가, 기존 공개 범위 밖으로의 신규 공개, 권한/키 추가, 보안 설정 변경, 서비스 중단)는 대상·행위·영향이 해당 메시지에 명시된 경우에 한해 인정한다.
+- **`AUTONOMY.md` `A-01`** — 새 영역은 외부 search 검증으로 baseline을 먼저 확보한 뒤 현재 환경에 맞게 다듬는 방식을 기본으로 한다(참고: [`../skills/search-verification/SKILL.md`](../skills/search-verification/SKILL.md)).
 
 ## v2.2 — 2026-12-30
 
