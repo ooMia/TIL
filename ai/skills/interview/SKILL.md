@@ -1,18 +1,21 @@
 ---
 name: interview
 description: >-
-  Use when an agent must elicit a person's memory, judgment, rationale, or ownership boundary across several independent contexts — an experience-gap interview, a batch of unclear-role items, or a retrospective of who decided what. Covers the UI selection rule (cards and quick-tap buttons only for closed choices that need no subjective reasoning; numbered free-text parallel blocks otherwise), batching 4–5 independent items per round for token savings, memory-jogging context packing before each question (exact source label, 1–2 line recall summary, known versus missing or contradictory, one narrow question), premise-and-evidence default decisions for structural housekeeping, the separation of user-defined direction, agent-executed work, and forgotten or unverified items, and a public-safe worked example.
+  Use when an agent must elicit a person's memory, judgment, rationale, or ownership boundary across several independent contexts — an experience-gap interview, a batch of unclear-role items, or a retrospective of who decided what. Covers the UI selection rule (cards and quick-tap buttons only for closed choices that need no subjective reasoning; numbered free-text parallel blocks otherwise), a question gate that drops operational trivia which cannot change the deliverable's thesis, question clarity (name the exact gap, how the answer changes the text, 1–2 concrete answer shapes), batching 4–5 independent items per round for token savings, memory-jogging context packing before each question (exact source label, 1–2 line recall summary, known versus missing or contradictory, one narrow question), premise-and-evidence default decisions for structural housekeeping, restraint in environment detail (honesty is not full disclosure), the separation of user-defined direction, agent-executed work, and forgotten or unverified items, and a public-safe worked example.
 ---
 
 # 인터뷰 — 기억·판단·소유권 경계를 묻는 병렬 배치
 
 **인터뷰는 심문이 아니라 회상 보조다. 서로 독립적인 맥락을 4–5건씩 한 라운드에 묶어 병렬로 묻고, 사용자가 기억을 떠올릴 단서와 이미 아는 사실을 함께 건넨다. 카드와 버튼은 주관적 의견이 필요 없는 닫힌 선택에만 쓴다.**
 
-**경계:** 외부 사실·기술 검증은 [조사·검증](../search-verification/SKILL.md)이 맡는다. 이 스킬은 사용자의 **기억·판단·이유·소유권 경계**를 묻는 인터뷰를 다룬다. 한 주제를 깊게 파는 대화(학습 확인·기술 Q&A·초안 가이드)는 [Guided 대화 공통 규칙](../_shared/guided-conversation.md)의 "한 턴에 한 질문"을 따르고, 이 스킬은 **독립된 공백이 여러 개**일 때 묶음 라운드로 처리하는 절차다. 근거 등급·출처 고정은 [근거 등급·출처 고정](../_shared/evidence-and-sources.md), 공개에 싣고 뺄 위생 경계는 [공개 가시성 게이트](../_shared/public-visibility-gate.md), 소유권·기여 분리는 [소유권·기여 분리](../_shared/ownership-separation.md)와 [근거·기여도·공개 표기 원칙](../../OWNER_PROFILE.md#55-근거기여도공개-표기-원칙)이 정한다. 답을 글로 쓸 때는 [기술 글 작성](../technical-writing/SKILL.md)이 정한다. 채워진 예시는 [작업 예시](references/worked-examples.md)에 둔다.
+**경계:** 외부 사실·기술 검증은 [조사·검증](../search-verification/SKILL.md)이 맡는다. 이 스킬은 사용자의 **기억·판단·이유·소유권 경계**를 묻는 인터뷰를 다룬다. 한 주제를 깊게 파는 대화(학습 확인·기술 Q&A·초안 가이드)는 [Guided 대화 공통 규칙](../_shared/guided-conversation.md)의 "한 턴에 한 질문"을 따르고, 이 스킬은 **독립된 공백이 여러 개**일 때 묶음 라운드로 처리하는 절차다. 근거 등급·출처 고정은 [근거 등급·출처 고정](../_shared/evidence-and-sources.md), 공개에 싣고 뺄 위생 경계는 [공개 가시성 게이트](../_shared/public-visibility-gate.md), 독자에게 필요 없는 환경 세부를 덜어내는 기준은 [읽기 층위](../_shared/readability-layers.md)가 정한다. 소유권·기여 분리는 [소유권·기여 분리](../_shared/ownership-separation.md)와 [근거·기여도·공개 표기 원칙](../../OWNER_PROFILE.md#55-근거기여도공개-표기-원칙)이 정한다. 답을 글로 쓸 때는 [기술 글 작성](../technical-writing/SKILL.md)이 정한다. 채워진 예시는 [작업 예시](references/worked-examples.md)에 둔다.
 
 ## 0. 최소 체크리스트 (착수 전에 복사해 둔다)
 
 - [ ] 질문마다 **닫힌 선택**(예/아니오·열거형·구체 산출물 확인)인지 **열린 질문**(기억·판단·이유·소유권 경계)인지 갈랐다. 열린 질문에 카드·버튼을 붙이지 않았다(§1).
+- [ ] **질문 게이트:** 각 질문이 이 산출물의 핵심 논지나 독자 취지를 바꾸는지 확인했다. 에이전트가 로그·모니터링에서 본 운영상 변동처럼 답이 글을 바꾸지 않는 항목은 묻지 않고, 산문에서 빼거나 짧은 사실 각주로만 처리했다(§2-1).
+- [ ] **질문 명료성:** 질문마다 ① 무엇이 비었거나 모호한지 ② 답이 결과 글을 어떻게 바꾸는지 ③ 답의 예시 형태 1–2개(또는 `기억 안 남`·`해당 없음`)를 적었다 — 무엇을 답해야 할지 알 수 없는 열린 질문을 던지지 않았다(§2-2).
+- [ ] 독자에게 필요 없는 환경 세부(호스트·설정값·주소·경로)는 덜어냈고, 구분이 필요하면 일반 로컬 주소 대역(CIDR)이나 명칭으로 썼다 — 정직은 전량 공개가 아니다([읽기 층위](../_shared/readability-layers.md)).
 - [ ] 한 라운드에 **서로 독립적인 맥락 4–5건**만 담았다 — 한 항목이 다른 항목의 답에 기대면 같은 라운드에 넣지 않았다(§2-3).
 - [ ] 항목마다 ① 정확한 저장소·출처 라벨(없으면 `저장소 무관`) ② 1–2줄 회상 요약(무엇을 언제) ③ 이미 아는 사실과 빈 곳·모순 ④ **질문 1개**를 넣었다(§2-2).
 - [ ] 항목 태그(`[R1-1]` …)로 **순서와 무관하게·골라서** 답할 수 있고, 미응답 항목은 `미응답`으로 따로 남겨 미해결 항목만 다음 라운드로 넘긴다(§2-3).
@@ -43,6 +46,8 @@ description: >-
 - 항목마다 "무엇을 모르는가"를 한 줄로 적는다: 결정 주체 미상, 측정 조건 미확인, 문서와 기억 불일치, 공개 동의 미확인.
 - 중요한 것부터 정렬한다 — 대표 후보, 공개·권한 위험, 서로 모순되는 기록.
 - **공백이 아닌 것**은 묻지 않는다. 이미 근거가 있는 항목을 다시 물으면 왕복만 늘어난다.
+- **질문 게이트 — 답이 이 산출물의 핵심 논지나 독자 취지를 바꾸는가?** 배치에 넣기 전에 질문마다 이 하나를 통과시킨다. 답이 중심 주장·독자 결론·공개 범위를 바꾸지 않으면 묻지 않는다.
+- **에이전트가 본 운영상 변동은 공백이 아니다.** 로그·모니터링에서 오래된 장비가 닿지 않거나 정지 예정임을 알게 됐다 해도, 그것이 글의 핵심 소재가 아니면 사용자에게 "유지/정지/미정 중 어디로 적을까요"를 묻지 않는다 — 산문에서 빼거나, 이미 확정된 사실이면 짧은 사실 각주로만 처리한다. 사용자의 주의는 핵심 논지를 가르는 공백에만 쓴다.
 
 ### 2-2. 회상 맥락을 포장한다 (Memory-jogging context packing)
 
@@ -52,10 +57,16 @@ description: >-
   1. **정확한 저장소·출처 라벨** — `example-org/cache-demo` 같은 저장소 이름. 저장소에 묶이지 않으면 `저장소 무관`.
   2. **1–2줄 회상 요약** — 무엇을 언제 했는지, 핵심 산출물·날짜. 사용자가 기억을 떠올릴 단서.
   3. **이미 아는 사실 vs 빈 곳·모순** — 기록에 적힌 소유권, 외부 자료와 어긋나는 지점.
-  4. **질문 1개** — 복합 질문 금지. 한 항목에 한 가지만 묻는다.
+  4. **질문 1개** — 복합 질문 금지. 한 항목에 한 가지만 묻고, 아래 **질문 명료성 3요소**를 갖춘다.
 
 - 각 항목은 한눈에 스캔되게 짧게 유지한다. 인터뷰가 긴 글의 벽이 되면 답을 받지 못한다.
 - 질문에 기대 답이나 결론을 넣지 않는다 — "…였죠?"가 아니라 "…은 무엇이었나".
+- **질문 명료성 3요소 — 모호한 열린 질문을 던지지 않는다.** "본인만 아는 제약이나 꼭 살릴 판단이 있나요?"처럼 무엇을 답해야 할지 사용자가 알 수 없는 질문은 되묻기를 떠넘긴다. 항목마다 셋을 적는다:
+  1. **무엇이 비었거나 모호한가** — 기록에서 확인되지 않는 정확한 지점 하나("빠진 것은 X를 고른 기준").
+  2. **답이 결과 글을 어떻게 바꾸는가** — 답에 따라 본문의 어느 서술이 어떻게 달라지는지 한 줄("A면 둘째 문단이 A 서술로 바뀐다").
+  3. **답의 모양 1–2개** — 기대 답이 아니라 답의 형태를 보여 주는 예("예: '한도가 줄어 폴백은 한 번만 둔다' 같은 한 줄 / '해당 없음'"). `기억 안 남`·`해당 없음` 선택지는 늘 열어 둔다.
+- **명확히 하는 것과 답을 미리 주는 것은 다르다.** 대상·시점·제약과 답의 형태는 알려 주되, 기대하는 결론·선택한 해법·정답 단서는 질문에 심지 않는다.
+- 사용자가 "무엇을 묻는지 모르겠다"고 하면 같은 문장을 반복하지 말고 대상·시점·제약을 붙여 비유도적으로 다시 표현한다 — 닫힌 버튼 선택지로 바꾸지 않는다(§1).
 
 ### 2-3. 4–5건 병렬 배치 라운드로 묻는다 (Batching & parallel querying)
 
@@ -110,25 +121,33 @@ description: >-
 - 회상: 무료 모델 한도·오류 출력을 견디는 폴백 체인을 만든 작업 (2026-03 기록)
 - 아는 것: 완전 제거안 선택은 본인 / 계약·구현은 에이전트로 적힘
 - 빈 곳: 제거를 고른 이유가 기록에 없음
+- 답이 바뀌는 자리: 이유가 "필요가 사라져 걷어냈다"인지 "한도가 줄어 대비했다"인지에 따라 본문 둘째 문단의 서술이 달라짐
 - 질문: 완전 제거를 고른 결정적 이유는 무엇이었나요?
+- 답 예시: "약관 변경으로 한도가 언제 줄지 몰라 외부 의존을 피했다" 같은 한 줄 / "기억 안 남"
 
 [R1-2] 캐시 교체 실험 · example-org/local-tools
 - 회상: 실측 1.4초 절감을 확인하고도 운영 적용을 미룬 실험 (2026-11)
 - 아는 것: 실험 설계·코드는 에이전트 / 적용 보류·원복은 본인
 - 빈 곳: 보류 기준이 기록에 없음
+- 답이 바뀌는 자리: 기준에 따라 "검증 부족으로 미룸"인지 "비용 때문에 미룸"인지로 본문 평가가 달라짐
 - 질문: 빨라졌는데도 적용을 보류한 본인의 기준은 무엇이었나요?
+- 답 예시: "측정은 맞았지만 운영 적용까지 검증이 부족했다" 같은 한 줄 / "기억 안 남"
 
 [R1-3] 회전교차로 신호 제어 · example-org/road-lab
 - 회상: 대기 시간을 30% 줄였다고 적힌 배포 (2026-09)
 - 아는 것: 측정 조건이 기록에 없음
 - 빈 곳: 어떤 도로·차량 수·측정 도구로 잰 값인지
+- 답이 바뀌는 자리: 조건을 붙일 수 있으면 비교 지표로 본문에 남기고, 조건을 모르면 수치를 접음
 - 질문: 이 수치를 잰 조건으로 기억나는 것만 적어 주세요.
+- 답 예시: "교차로 2곳, 시간당 120대, 5분 평균"처럼 조건 나열 / "모름"
 
 [R1-4] 홈 네트워크 우회 접속 · 저장소 무관
 - 회상: 유선 인터넷이 끊겨 모바일 데이터로 우회한 일로 추정되는 기록 (2026-10)
 - 아는 것: 기록에 경험 이름만 있음
 - 빈 곳: 실제로 한 일인지, 쓴 장비·절차가 무엇인지
+- 답이 바뀌는 자리: 한 일이 확인되면 경험으로 싣고, 아니면 기록에서 뺌
 - 질문: 실제로 했던 일이라면 그때 무엇을 어떻게 연결했나요?
+- 답 예시: "휴대폰 핫스팟으로 노트북을 연결했다" 같은 한 줄 / "해당 없음"
 ```
 
 - 닫힌 확인만 필요하면 한 줄로 분리한다: `[확인] 이 작업을 대표 후보로 포함할까요? — 포함 / 보조 / 제외`.
@@ -183,10 +202,16 @@ description: >-
 | 미응답 | 다시 재촉하거나 추측으로 채움 | `미응답`으로 표시하고 미해결 항목만 다음 라운드로 |
 | 구조 정리 | 항목마다 "합칠까요?" 질문 | 전제 + 근거로 기본 결정, 틀린 전제만 반전 |
 | 대조 | 답변을 그대로 기록 | 슬라이드·문서·커밋과 대조, 어긋나면 `확인 필요` |
+| 질문 게이트 | 로그에서 본 운영상 변동까지 질문으로 올림 | 답이 핵심 논지를 바꾸지 않으면 묻지 않고, 필요하면 사실 각주로 |
+| 질문 명료성 | "본인만 아는 제약이나 꼭 살릴 판단이 있나요?" | 빈 곳·답이 바뀌는 자리·답 예시를 붙인 질문 |
+| 환경 정보 | 참이라는 이유로 호스트·설정값을 전부 나열 | 필요한 만큼만, 구분은 일반 주소 대역(CIDR)·명칭으로 |
 
 ## 4. 안티패턴
 
 - 열린 질문(기억·판단·이유·소유권 경계)을 닫힌 버튼 선택지로 묻는다 — 선택지가 답을 유도하고 이유가 사라진다.
+- 답이 산출물의 핵심 논지나 독자 취지를 바꾸지 않는 운영상 변동(로그에서 본 장비 상태 등)을 질문으로 올린다 — 산문에서 빼거나 짧은 사실 각주로만 처리한다(§2-1).
+- "본인만 아는 제약이나 꼭 살릴 판단이 있나요?"처럼 무엇을 답해야 할지 알 수 없는 열린 질문을 던진다 — 빈 곳·답이 바뀌는 자리·답 예시를 갖춘다(§2-2).
+- 참이라는 이유로 독자에게 필요 없는 환경 세부를 전부 적는다 — 정직은 전량 공개가 아니다([읽기 층위](../_shared/readability-layers.md)).
 - 내부 ID만 던지고 "이거 뭐였는지 아세요?"라고 묻는다 — 사용자는 떠올리지 못한다.
 - 독립 맥락과 의존 맥락을 한 라운드에 섞는다 — 앞 답이 뒤 질문의 전제를 바꾼다.
 - 대량 항목을 회상 맥락 없이 한 턴의 표로 밀어 넣는다 — 빈칸만 남는다.
@@ -211,14 +236,17 @@ description: >-
 ```text
 목표: <무엇의 공백을 채우는 인터뷰인가 — 1줄>
 공백 목록: <역할 모호 n건 · 모순 n건 · 확인 필요 n건>
-1. 질문 종류를 가른다 — 닫힌 선택만 카드·버튼, 기억·판단·소유권은 번호 태그 평문.
-2. 항목마다 저장소·출처 라벨 + 1–2줄 회상 요약 + 아는 것/빈 곳 + 질문 1개.
-3. 독립 맥락 4–5건씩 [R1-1]… 라운드로. 순서 무관·골라 답하기·미응답 이월 허용.
-4. "기억 안 남 / 모름", "해당 없음 / 에이전트 주도"를 항상 열어 둔다.
-5. 답을 1차 자료와 대조 — 어긋나면 확인 필요.
-6. 구조 정리는 전제 + 근거로 기본 결정.
-7. ① 사용자 정의·결정 / ② 에이전트 수행(수용) / ③ 미확인으로 나눠 기록.
+1. 질문 게이트 — 답이 이 산출물의 핵심 논지·독자 취지를 바꾸는가? 로그에서 본 운영상 변동은 묻지 않는다.
+2. 질문 종류를 가른다 — 닫힌 선택만 카드·버튼, 기억·판단·소유권은 번호 태그 평문.
+3. 항목마다 저장소·출처 라벨 + 1–2줄 회상 요약 + 아는 것/빈 곳 + 답이 바뀌는 자리 + 질문 1개 + 답 예시 1–2개.
+4. 독립 맥락 4–5건씩 [R1-1]… 라운드로. 순서 무관·골라 답하기·미응답 이월 허용.
+5. "기억 안 남 / 모름", "해당 없음 / 에이전트 주도"를 항상 열어 둔다.
+6. 답을 1차 자료와 대조 — 어긋나면 확인 필요.
+7. 구조 정리는 전제 + 근거로 기본 결정.
+8. 환경 세부는 필요한 만큼만 — 구분은 일반 로컬 주소 대역(CIDR)·명칭으로, 정직은 전량 공개가 아니다.
+9. ① 사용자 정의·결정 / ② 에이전트 수행(수용) / ③ 미확인으로 나눠 기록.
 
-금지: 열린 질문에 버튼, ID만 던지기, 의존 맥락 섞기, 추측으로 빈칸 채우기,
-기억 안 남의 사후 합리화, 비공개 정보를 공개 기록에 쓰기.
+금지: 핵심 논지를 바꾸지 않는 운영상 변동 질문, 무엇을 묻는지 알 수 없는 열린 질문,
+열린 질문에 버튼, ID만 던지기, 의존 맥락 섞기, 추측으로 빈칸 채우기,
+기억 안 남의 사후 합리화, 비공개 정보를 공개 기록에 쓰기, 필요 없는 환경 세부 나열.
 ```
