@@ -98,7 +98,7 @@ description: Use when writing or editing a human-readable technical article or P
 
 **빼도 되는지 가리는 질문:** "독자가 이 사실을 나중에 알면 앞에서 읽은 문장을 다르게 이해하는가?" 그렇다면 그 문장 안에 조건을 넣고, 아니면 뺀다. 출처를 밖으로 빼도 사실은 남는다 — **조건은 문장에, 출처는 밖으로**.
 
-기계용 표기와 사람용 표현의 배치표, 결정을 가르는 숫자와 구현 명세의 구분, Before→After 번역표, 발행 전 5항목 자가점검은 [_shared/readability-layers.md](../_shared/readability-layers.md)에 있다.
+기계용 표기와 사람용 표현의 배치표, 결정을 가르는 숫자와 구현 명세의 구분, 정직 ≠ 전량 공개(필요 없는 환경 세부 절제), Before→After 번역표, 발행 전 6항목 자가점검은 [_shared/readability-layers.md](../_shared/readability-layers.md)에 있다.
 
 ## 5. 안티패턴
 
