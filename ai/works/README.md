@@ -9,6 +9,7 @@
 | [`ai/RECORDS.md`](../RECORDS.md) | 요약(작업·기록·공개·비공개 수), 저장한 묶음마다의 분포, `highlight: true` 대표 작업 | 예 |
 | `ai/records/<분야>.md` | 분야마다 작업과 링크 전체. 분야가 둘인 작업은 두 파일에 모두 나온다 | 예 |
 | `ai/records/by-<묶음>.md` | 나머지 저장한 묶음(형태, 기술, 문제, 계기 등)의 짧은 목록 | 예 |
+| [`ai/records/past.md`](../records/past.md) | 지나간 저장소와 작업을 상태마다 모은 목록. 그 주소를 기록으로 쓰는 작업도 보인다 | 예 |
 | `ai/works/works.index.json` | `query` 가 읽는 정규화 JSON. 없거나 작업 파일보다 낡으면 `query` 가 작업 파일을 직접 읽는다 | 아니오(`.gitignore`) |
 | `ai/works/.private-repos.local.json` | `sync-visibility` 가 만든 비공개 저장소 로컬 캐시 | 아니오(`.gitignore`) |
 
@@ -55,6 +56,8 @@ python3 ai/scripts/works.py query --stats
 | `--kind <값>` | `code`, `article`, `decision`, `experiment`, `document`, `note` 가운데 하나. 그 종류의 기록만 남긴다 |
 | `--highlight` | `highlight: true` 대표 작업만 |
 | `--search <글>` | id·제목·다른 이름·요약·기록 제목에서 부분일치(대소문자 무시) |
+| `--url <주소>` | 그 주소와 그 아래를 쓰는 기록만. 저장소를 지우거나 옮기기 전에 영향을 본다 |
+| `--past` / `--no-past` | [지나간 것](#지나간-것-남기기)에 걸리는 기록만 / 빼고 |
 | `--stats` | 목록 대신 통계 |
 | `--format <값>` | `table`(탭 구분, 기본), `json`, `md` |
 
@@ -144,7 +147,29 @@ records:                     # 필수. 하나 이상
 - 글에서 링크할 때는 `[제목](주소)`로 쓰고, 비공개면 뒤에 `(비공개)`를 붙인다.
 - 이 저장소는 공개다. `private: true`여도 비밀번호, 토큰, 서명된 주소, 연락처, 개인 경로는 적지 않는다. 다른 사람의 사적인 내용이 드러나는 제목도 쓰지 않는다.
 - ChatGPT 대화, Notion 페이지처럼 `_visibility.json` 의 규칙에 맞는 주소는 `private: true` 로 적는다. `private: false` 로 적으면 `check` 가 위반으로 잡는다.
-- `ai/works/` 에는 `<id>.yaml` 과 `README.md`, `_visibility.json`, `_axes.json`, 점(.)으로 시작하는 로컬 파일만 둔다. 다른 파일이 있으면 `check` 가 위반으로 잡는다.
+- `ai/works/` 에는 `<id>.yaml` 과 `README.md`, `_visibility.json`, `_axes.json`, `_past.json`, 점(.)으로 시작하는 로컬 파일만 둔다. 다른 파일이 있으면 `check` 가 위반으로 잡는다.
+
+### 지나간 것 남기기
+
+저장소나 글이 지워지거나 보관되거나 다른 것으로 바뀌어도 작업 파일의 기록은 지우거나 고치지 않는다. [`_past.json`](_past.json)의 `items`에 한 줄만 더하면 그 주소를 쓰는 모든 기록에 상태가 붙는다.
+
+```json
+{"target": "https://github.com/ooMia/example", "state": "gone", "since": "2027-01", "why": "지운 까닭", "now": null}
+```
+
+| 필드 | 뜻 |
+| --- | --- |
+| `target` | `https://` 주소의 앞부분이나 이 저장소의 `ai/` 경로. 주소는 그 아래 모든 주소에, `ai/works/<id>.yaml`은 그 작업에 걸린다. 여러 개가 걸리면 가장 긴 것을 쓴다 |
+| `state` | `gone`(사라짐), `superseded`(대체됨), `retired`(접음), `outdated`(낡음), `archived`(보관됨). 판단 문장은 `_past.json`의 `states`에 있다. 둘 이상 맞으면 앞의 것을 쓴다 |
+| `since` | 그렇게 된 때. 모르면 `null` |
+| `why` | 까닭 한 문장 |
+| `now` | 뒤를 이은 주소나 경로. 없으면 `null`. `superseded`면 꼭 적는다 |
+
+- 저장소를 지우기 전에 `query --url <저장소 주소>`로 어느 작업이 쓰는지 본다.
+- 끝난 작업이라고 모두 지나간 것은 아니다. 배운 것이 그대로 쓰이면 적지 않는다.
+- 이 저장소의 문서도 `ai/` 경로로 적는다. 그 문서를 지웠다면 커밋 해시로 고정한 GitHub 주소로 적는다. 오래 안 고친 문서를 `legacy`로 볼지는 [2027-01-09 이후에 정한다](../analytics/churn-baseline/README.md#legacy-보관-재검토--2027-01-09-이후).
+- 비공개 저장소는 이미 작업 파일에 나오는 것만 적는다.
+- 더한 뒤 `check`로 검사한다. 쓰는 기록이 없는 주소는 경고한다.
 
 ### 분류 값 고르기
 

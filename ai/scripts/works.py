@@ -7,6 +7,7 @@
                                        [--name <저장한 묶음>] [--format table|json|md]
       python3 ai/scripts/works.py query [폴더] [--public] [--where <축>=<값>]... [--field <값>] [--type <값>]
                                         [--kind <값>] [--highlight] [--search <글>] [--stats]
+                                        [--url <주소 앞부분>] [--past | --no-past]
                                         [--format table|json|md]
       python3 ai/scripts/works.py sync-visibility [폴더] [--from <gh 출력 파일>] [--owner ooMia]
       폴더의 기본값은 ai/works 다.
@@ -14,6 +15,8 @@
 
 - 분류 축은 form, domain, tech, problem, context 다섯이고 쓸 수 있는 값은 ai/works/_axes.json 에 있다.
   읽기와 검사와 묶기는 works_axes.py 가 한다. 목록에 없는 값과, 비웠는데 unverified 에 적지 않은 것은 위반이다.
+- 지나간 것: 지워졌거나 보관됐거나 다른 것으로 바뀐 저장소, 글, 작업은 ai/works/_past.json 에 한 번만 적는다.
+  기록은 고치지 않는다. 목록과 질의가 그 주소를 쓰는 기록마다 상태를 붙이고, records/past.md 에 모은다(works_past.py).
 - view: 작업을 고른 축의 값마다 묶어 보여 준다. 값이 여럿인 작업은 그 값마다 나오고, --once 면 첫 값에만 나온다.
   자주 쓰는 묶음은 ai/works-views/<id>.yaml 에 저장하고, 목록 파일도 같은 정의로 만든다.
 - check: 파일 하나만 보고 알 수 있는 잘못과 겹치는 제목(위반), 함께 고쳐야 풀리는 것(경고)을 본다.
@@ -44,6 +47,7 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import works_axes as axes_lib  # noqa: E402
+import works_past as past_lib  # noqa: E402
 from works_axes import AXES, AxisError  # noqa: E402
 
 # 예전 질의의 --type 값. 형태로 바꿔 찾는다.
@@ -58,7 +62,7 @@ VISIBILITY_FILE = "_visibility.json"
 LOCAL_REPOS_FILE = ".private-repos.local.json"
 INDEX_FILE = "works.index.json"
 # 이 폴더에서 작업 파일이 아닌 것으로 아는 파일. 점(.)으로 시작하는 파일은 로컬 전용이라 거른다.
-OTHER_FILES = ("README.md", VISIBILITY_FILE, INDEX_FILE, axes_lib.AXES_FILE)
+OTHER_FILES = ("README.md", VISIBILITY_FILE, INDEX_FILE, axes_lib.AXES_FILE, past_lib.PAST_FILE)
 # _visibility.json 이 없을 때 쓰는 비공개 URL 규칙. 공개 링크로 내보내면 안 되는 주소들이다.
 DEFAULT_PRIVATE_PATTERNS = (
     r"^https?://chatgpt\.com/c/",
@@ -400,8 +404,18 @@ def across(works):
                 yield name, False, f"움직이는 브랜치 대신 커밋 해시로 고정한다: {record['title']}"
 
 
+def load_past(folder, root):
+    """(지나간 것, 위반 목록). 공개 저장소에 두는 글이므로 작업 파일과 같은 비밀값 검사를 한다."""
+    past, errors = past_lib.load(folder, lambda url: check_url(url, root), is_date)
+    for text in strings([past.states, past.items]):
+        for pattern, what in LEAKS:
+            if pattern.search(text) or pattern.search(unquote(text)):
+                errors.append((past_lib.PAST_FILE, f"공개 저장소에 둘 수 없는 {what}처럼 보이는 글이 있다"))
+    return past, errors
+
+
 def inspect(folder, root):
-    """(works, errors, warnings, patterns, local, axes, views) — 파일을 읽어 검사한다."""
+    """(works, errors, warnings, patterns, local, axes, views, past) — 파일을 읽어 검사한다."""
     patterns, vis_errors = load_visibility(folder)
     errors = list(vis_errors)
     warnings = []
@@ -412,6 +426,8 @@ def inspect(folder, root):
         errors += view_errors
     except AxisError as error:
         errors.append((axes_lib.AXES_FILE, str(error)))
+    past, past_errors = load_past(folder, root)
+    errors += past_errors
     works = {}
     files = sorted(os.listdir(folder))
     for file in files:
@@ -446,7 +462,11 @@ def inspect(folder, root):
             if record.get("private") is False and is_private_record(record, (), local):
                 warnings.append((name + ".yaml",
                                  f"로컬 캐시의 비공개 저장소 주소인데 private: false 다: {record.get('url')}"))
-    return works, errors, warnings, patterns, local, axes, views
+    if not errors:
+        for target, used in past_lib.users(past, works).items():
+            if "://" in target and not used:
+                warnings.append((past_lib.PAST_FILE, f"이 주소를 쓰는 기록이 없다: {target}"))
+    return works, errors, warnings, patterns, local, axes, views, past
 
 
 # --- 목록 만들기 ---
@@ -454,21 +474,33 @@ def cell(text):
     return re.sub(r"([\\|\[\]<>])", r"\\\1", text)
 
 
-def link(record, base="", private=None):
+NO_PAST = past_lib.Past()
+
+
+def record_marks(record, private, past=NO_PAST):
+    marks = [mark for mark, on in (("비공개", private), ("확인 안 함", not record.get("checked"))) if on]
+    gone = past.mark(past.find(record["url"]))
+    if gone:
+        marks.append(gone)
+    return f" ({', '.join(marks)})" if marks else ""
+
+
+def link(record, base="", private=None, past=NO_PAST):
     """base 가 문자열이면 이 저장소 `ai/` 안 주소를 base 기준 상대 경로로 바꾼다. None 이면 그대로 둔다."""
-    url = record["url"]
+    marks = record_marks(record, record["private"] if private is None else private, past)
+    return f"[{cell(record['title'])}]({href(record['url'], base)}){marks}"
+
+
+def href(url, base=""):
     if "://" not in url and base is not None:
         url = base + url[len("ai/"):]
-    url = url.replace("(", "%28").replace(")", "%29").replace("|", "%7C")
-    if private is None:
-        private = record["private"]
-    marks = [mark for mark, on in (("비공개", private), ("확인 안 함", not record.get("checked"))) if on]
-    return f"[{cell(record['title'])}]({url})" + (f" ({', '.join(marks)})" if marks else "")
+    return url.replace("(", "%28").replace(")", "%29").replace("|", "%7C")
 
 
-def record_marks(record, private):
-    marks = [mark for mark, on in (("비공개", private), ("확인 안 함", not record.get("checked"))) if on]
-    return f" ({', '.join(marks)})" if marks else ""
+def title_of(name, work, past):
+    """굵은 제목. 지나간 작업이면 상태를 붙인다."""
+    mark = past.mark(past.work(name))
+    return f"**{cell(work['title'])}**" + (f" ({mark})" if mark else "")
 
 
 def labels(axes, work, *names):
@@ -494,20 +526,21 @@ def when(work):
     return f"{start}–{end}" if start and end and start != end else start or end
 
 
-def row(name, work, records, base, works, patterns, axes):
+def row(name, work, records, base, works, patterns, axes, past=NO_PAST):
     about = ", ".join(filter(None, [*labels(axes, work, "form"), when(work),
                                     *labels(axes, work, "domain", "tech", "problem", "context")]))
     facts = "".join(f"<br>{what}: {cell(work[field])}" for field, what in (("role", "맡은 부분"), ("award", "수상"))
                     if work.get(field))
     parts = []
     for kind, label in KINDS.items():
-        links = [link(record, base, is_private_record(record, patterns)) for record in records if record["kind"] == kind]
+        links = [link(record, base, is_private_record(record, patterns), past)
+                 for record in records if record["kind"] == kind]
         if links:
             parts.append(f"{label}: " + " · ".join(links))
     related = [f"[{each}]({base}works/{each}.yaml)" for each in work.get("related") or [] if each in works]
     if related:
         parts.append("관련 작업: " + " · ".join(related))
-    return (f"| **{cell(work['title'])}**<br>[{name}]({base}works/{name}.yaml) | "
+    return (f"| {title_of(name, work, past)}<br>[{name}]({base}works/{name}.yaml) | "
             f"{cell(', '.join(work.get('aliases') or []))} | {cell(work['summary'])}{facts}<br>({cell(about)}) | "
             f"{'<br>'.join(parts)} |")
 
@@ -539,7 +572,7 @@ def slug_of(value):
     return value or "none"
 
 
-def render_records(works, patterns, axes, views):
+def render_records(works, patterns, axes, views, past=NO_PAST):
     """RECORDS.md — 요약, 저장한 묶음마다의 분포, 대표 작업만 두는 슬림한 첫 화면."""
     total_w, total_r, pub, priv = summarize(works, None, patterns)
     out = [
@@ -568,6 +601,12 @@ def render_records(works, patterns, axes, views):
         else:
             out.append(f"[records/by-{name}.md](records/by-{name}.md): "
                        + " · ".join(f"{cell(label)} {len(names)}" for _, label, names in groups))
+    if past.items:
+        states = [(about["label"], sum(item["state"] == state for item in past.items))
+                  for state, about in past.states.items()]
+        out += ["", "## 지나간 것", "",
+                f"{len(past.items)}개. 지워졌거나 보관됐거나 다른 것으로 바뀐 저장소와 작업이다. 기록은 지우지 않고 상태만 붙인다.", "",
+                "[records/past.md](records/past.md): " + " · ".join(f"{label} {n}" for label, n in states if n)]
     highlights = [name for name in sorted(works) if works[name].get("highlight") is True]
     if highlights:
         out += ["", "## 핵심 대표 작업", "", "| 작업 | 분야 | 요약 |", "| --- | --- | --- |"]
@@ -582,7 +621,7 @@ GENERATED = ("> 이 파일은 [`ai/works/`](../works/README.md)의 작업 파일
              "직접 고치지 않는다.")
 
 
-def render_field(slug, label, names, works, patterns, axes):
+def render_field(slug, label, names, works, patterns, axes, past=NO_PAST):
     w, r, p, q = summarize(works, names, patterns)
     out = [
         f"# ai/records/{slug} — {label}",
@@ -595,7 +634,7 @@ def render_field(slug, label, names, works, patterns, axes):
         "| --- | --- | --- | --- |",
     ]
     for name in names:
-        out.append(row(name, works[name], works[name]["records"], "../", works, patterns, axes))
+        out.append(row(name, works[name], works[name]["records"], "../", works, patterns, axes, past))
     return "\n".join(out) + "\n"
 
 
@@ -614,14 +653,45 @@ def render_view(name, view, works, axes):
     return "\n".join(out) + "\n"
 
 
-def field_files(works, patterns, axes, views):
+def render_past(past, works, patterns):
+    """records/past.md — 지나간 것을 상태마다 모아, 무엇이 뒤를 이었고 어느 작업이 그 주소를 쓰는지 보인다."""
+    used = past_lib.users(past, works)
+    private = {item["target"] for item in past.items for name, _ in used[item["target"]]
+               for record in works[name]["records"]
+               if past.find(record["url"]) is item and is_private_record(record, patterns)}
+
+    def show(url):
+        name = os.path.splitext(os.path.basename(url))[0]
+        if url == f"ai/works/{name}.yaml" and name in works:
+            return f"[{cell(works[name]['title'])}]({href(url, '../')})"
+        text = re.sub(r"^https://(github\.com/)?", "", url)
+        return f"[{cell(text)}]({href(url, '../')})" + (" (비공개)" if url in private else "")
+
+    out = ["# ai/records/past — 지나간 것", "",
+           f"[← ai/RECORDS.md](../RECORDS.md) · {len(past.items)}개. 기록은 지우지 않고 상태만 붙인다.", "",
+           "> 이 파일은 [`ai/works/_past.json`](../works/_past.json)에서 `python3 ai/scripts/works.py build` 가 만든다. "
+           "직접 고치지 않는다. 더하는 법은 [안내](../works/README.md#지나간-것-남기기)에 있다."]
+    for state, about in past.states.items():
+        items = sorted((item for item in past.items if item["state"] == state), key=lambda item: item["target"].casefold())
+        if not items:
+            continue
+        out += ["", f"## {about['label']} ({len(items)})", "", f"{about['test']}.", "",
+                "| 무엇 | 언제부터 | 까닭 | 지금은 | 기록으로 쓰는 작업 |", "| --- | --- | --- | --- | --- |"]
+        for item in items:
+            names = ", ".join(f"[{name}](../works/{name}.yaml) {count}" for name, count in used[item["target"]])
+            out.append(f"| {show(item['target'])} | {item['since'] or '모름'} | {cell(item['why'])} | "
+                       f"{show(item['now']) if item['now'] else ''} | {names} |")
+    return "\n".join(out) + "\n"
+
+
+def field_files(works, patterns, axes, views, past=NO_PAST):
     """{파일 이름: 내용} — records/ 에 둘 목록 전부."""
-    files = {}
+    files = {"past": render_past(past, works, patterns)} if past.items else {}
     for name, view in views.items():
         if view["layout"] == "split":
             chosen, groups = axes_lib.apply_view(works, axes, view)
             for value, label, names in groups:
-                files[slug_of(value)] = render_field(slug_of(value), label, names, chosen, patterns, axes)
+                files[slug_of(value)] = render_field(slug_of(value), label, names, chosen, patterns, axes, past)
         else:
             files[f"by-{name}"] = render_view(name, view, works, axes)
     return files
@@ -744,7 +814,7 @@ def public_records(works, patterns, local):
     return kept
 
 
-def render_public(works, patterns, local, axes, base=""):
+def render_public(works, patterns, local, axes, base="", past=NO_PAST):
     selected = public_records(works, patterns, local)
     groups = axes_lib.group({name: works[name] for name in selected}, axes, "domain", once=True)
     total = sum(len(records) for records in selected.values())
@@ -761,7 +831,7 @@ def render_public(works, patterns, local, axes, base=""):
     for _, label, names in groups:
         out += ["", f"## {cell(label)}", "", "| 작업 | 다른 이름 | 요약 | 공개 기록 |", "| --- | --- | --- | --- |"]
         for name in names:
-            out.append(row(name, works[name], selected[name], base, selected, patterns, axes))
+            out.append(row(name, works[name], selected[name], base, selected, patterns, axes, past))
     return "\n".join(out) + "\n"
 
 
@@ -773,7 +843,7 @@ def field_matches(axes, work, wanted):
                for axis in ("domain", "tech") for value in axes_lib.values(work, axis))
 
 
-def select_entries(works, args, patterns, local, axes):
+def select_entries(works, args, patterns, local, axes, past=NO_PAST):
     entries = []
     if args.type:
         forms = OLD_TYPES.get(args.type) or (axes_lib.resolve(axes, "form", args.type),)
@@ -797,11 +867,16 @@ def select_entries(works, args, patterns, local, axes):
             if not work_hit and not any(needle in str(record.get("title") or "").casefold()
                                         for record in work.get("records") or []):
                 continue
+        work_past = past.work(name)
         kept = []
         for record in work.get("records") or []:
             if args.public and is_private_record(record, patterns, local):
                 continue
             if args.kind and record.get("kind") != args.kind:
+                continue
+            if args.url and not past_lib.covers(args.url, record["url"]):
+                continue
+            if (args.past or args.no_past) and bool(work_past or past.find(record["url"])) != args.past:
                 continue
             if needle and not work_hit and needle not in str(record.get("title") or "").casefold():
                 continue
@@ -817,7 +892,7 @@ def select_entries(works, args, patterns, local, axes):
     return entries
 
 
-def query_table(entries, patterns, local, axes):
+def query_table(entries, patterns, local, axes, past=NO_PAST):
     def clean(text):
         return re.sub(r"[\t\r\n]+", " ", str(text))
 
@@ -827,9 +902,9 @@ def query_table(entries, patterns, local, axes):
         records = []
         for record in entry["records"]:
             private = is_private_record(record, patterns, local)
-            records.append(f"[{KINDS[record['kind']]}] {record['title']} {record['url']}{record_marks(record, private)}")
+            records.append(f"[{KINDS[record['kind']]}] {record['title']} {record['url']}{record_marks(record, private, past)}")
         lines.append("\t".join([
-            entry["id"], clean(work["title"]),
+            entry["id"], clean(work["title"]) + (f" ({past.mark(past.work(entry['id']))})" if past.work(entry["id"]) else ""),
             clean(", ".join(labels(axes, work, "domain"))),
             clean(", ".join(labels(axes, work, "form"))),
             clean(" · ".join(records)),
@@ -837,28 +912,32 @@ def query_table(entries, patterns, local, axes):
     return "\n".join(lines) + "\n"
 
 
-def query_md(entries, patterns, local, axes):
+def query_md(entries, patterns, local, axes, past=NO_PAST):
     total = sum(len(entry["records"]) for entry in entries)
     out = [f"작업 {len(entries)}개, 기록 {total}개.", "", "| 작업 | 분야 | 형태 | 기록 |", "| --- | --- | --- | --- |"]
     for entry in entries:
         work = entry["work"]
         parts = []
         for kind, label in KINDS.items():
-            links = [link(record, None, is_private_record(record, patterns, local))
+            links = [link(record, None, is_private_record(record, patterns, local), past)
                      for record in entry["records"] if record["kind"] == kind]
             if links:
                 parts.append(f"{label}: " + " · ".join(links))
-        out.append(f"| **{cell(work['title'])}**<br>[{entry['id']}](ai/works/{entry['id']}.yaml) | "
+        out.append(f"| {title_of(entry['id'], work, past)}<br>[{entry['id']}](ai/works/{entry['id']}.yaml) | "
                    f"{cell(', '.join(labels(axes, work, 'domain')))} | {cell(', '.join(labels(axes, work, 'form')))} | "
                    f"{'<br>'.join(parts)} |")
     return "\n".join(out) + "\n"
 
 
-def query_json(entries, patterns, local):
+def query_json(entries, past=NO_PAST):
     payload = {
         "counts": {"works": len(entries), "records": sum(len(entry["records"]) for entry in entries)},
         "works": [index_entry(entry["id"], entry["work"], entry["records"]) for entry in entries],
     }
+    for work in payload["works"]:
+        for each, item in [(work, past.work(work["id"]))] + [(r, past.find(r["url"])) for r in work["records"]]:
+            if item:
+                each["past"] = item["state"]
     return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
 
@@ -958,12 +1037,12 @@ def report(errors, warnings, works):
 
 
 def cmd_check(folder, root):
-    works, errors, warnings, patterns, local, axes, views = inspect(folder, root)
+    works, errors, warnings, patterns, local, axes, views, past = inspect(folder, root)
     if not errors:
         listing, records_dir, index_path = output_paths(folder)
-        if read_text(listing) != render_records(works, patterns, axes, views):
+        if read_text(listing) != render_records(works, patterns, axes, views, past):
             warnings.append(("RECORDS.md", f"목록이 작업 파일과 다르다. {BASE_MESSAGE}"))
-        expected = field_files(works, patterns, axes, views)
+        expected = field_files(works, patterns, axes, views, past)
         for slug, text in expected.items():
             if read_text(os.path.join(records_dir, slug + ".md")) != text:
                 warnings.append((f"records/{slug}.md", f"목록이 작업 파일과 다르다. {BASE_MESSAGE}"))
@@ -978,7 +1057,7 @@ def cmd_check(folder, root):
 
 
 def cmd_build(folder, root, public_only, out):
-    works, errors, warnings, patterns, local, axes, views = inspect(folder, root)
+    works, errors, warnings, patterns, local, axes, views, past = inspect(folder, root)
     if not errors:
         listing, records_dir, index_path = output_paths(folder)
         if public_only:
@@ -987,13 +1066,13 @@ def cmd_build(folder, root, public_only, out):
             relative = os.path.relpath(ai_dir, os.path.dirname(out_path)).replace(os.sep, "/")
             base = "" if relative == "." else relative + "/"
             selected = public_records(works, patterns, local)
-            write_text(out_path, render_public(works, patterns, local, axes, base))
+            write_text(out_path, render_public(works, patterns, local, axes, base, past))
             report(errors, warnings, works)
             print(f"공개 목록: {out_path} (작업 {len(selected)}개, 공개 기록 "
                   f"{sum(len(records) for records in selected.values())}개)")
             return 0
-        write_text(listing, render_records(works, patterns, axes, views))
-        expected = field_files(works, patterns, axes, views)
+        write_text(listing, render_records(works, patterns, axes, views, past))
+        expected = field_files(works, patterns, axes, views, past)
         for slug, text in expected.items():
             write_text(os.path.join(records_dir, slug + ".md"), text)
         if os.path.isdir(records_dir):
@@ -1062,7 +1141,12 @@ def cmd_query(folder, root, args):
     works, patterns, local, axes, code = read_works(folder)
     if works is None:
         return code
-    entries = select_entries(works, args, patterns, local, axes)
+    past, past_errors = load_past(folder, root)
+    if past_errors:
+        for file, message in past_errors:
+            print(f"위반: {file}: {message}", file=sys.stderr)
+        return 1
+    entries = select_entries(works, args, patterns, local, axes, past)
     if args.stats:
         stats = stats_for(entries, patterns, local, axes)
         if args.format == "json":
@@ -1073,11 +1157,11 @@ def cmd_query(folder, root, args):
             sys.stdout.write(stats_table(stats))
         return 0
     if args.format == "json":
-        sys.stdout.write(query_json(entries, patterns, local))
+        sys.stdout.write(query_json(entries, past))
     elif args.format == "md":
-        sys.stdout.write(query_md(entries, patterns, local, axes))
+        sys.stdout.write(query_md(entries, patterns, local, axes, past))
     else:
-        sys.stdout.write(query_table(entries, patterns, local, axes))
+        sys.stdout.write(query_table(entries, patterns, local, axes, past))
         print(f"작업 {len(entries)}개, 기록 {sum(len(entry['records']) for entry in entries)}개", file=sys.stderr)
     return 0
 
@@ -1147,6 +1231,10 @@ def build_parser():
     query.add_argument("--kind", choices=list(KINDS), help="기록 종류")
     query.add_argument("--highlight", action="store_true", help="대표 작업만")
     query.add_argument("--search", help="id·제목·다른 이름·요약·기록 제목에서 부분일치")
+    query.add_argument("--url", help="이 주소와 그 아래를 쓰는 기록만. 저장소를 지우기 전에 영향을 볼 때 쓴다")
+    when_past = query.add_mutually_exclusive_group()
+    when_past.add_argument("--past", action="store_true", help="지나간 것(_past.json)에 걸리는 기록만")
+    when_past.add_argument("--no-past", action="store_true", help="지나간 것을 뺀다")
     query.add_argument("--stats", action="store_true", help="목록 대신 통계를 보여 준다")
     query.add_argument("--format", choices=["table", "json", "md"], default="table", help="출력 형식")
 

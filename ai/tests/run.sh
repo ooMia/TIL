@@ -618,6 +618,47 @@ lacks "비공개 작업 ID 제외" 'beta-work' out
 expect "공개 목록 연결" 0 "$py" -B "$works" build "$qdir" --public-only
 file_lacks "비공개 관련 작업 제외" "$qroot/RECORDS.public.md" "beta-work"
 
+# --- works.py: 지나간 것(_past.json) ---
+q_reset
+past_item() { # <target> <state> <now 의 JSON 값>
+  printf '{"states": {"gone": {"label": "사라짐", "test": "지워졌다"}, "superseded": {"label": "대체됨", "test": "바뀌었다"}}, "items": [{"target": "%s", "state": "%s", "since": null, "why": "까닭", "now": %s}]}\n' "$1" "$2" "$3" >"$qdir/_past.json"
+}
+past_item "https://github.com/Example/alpha" gone null
+expect "지나간 것: 만들기" 0 "$py" -B "$works" build "$qdir"
+file_has "지나간 것: 기록에 상태" "$qroot/records/web.md" "[공개 코드](https://github.com/example/alpha) (사라짐)"
+file_has "지나간 것: 모은 목록" "$qroot/records/past.md" "[alpha-work](../works/alpha-work.yaml)"
+file_has "지나간 것: 요약 링크" "$qroot/RECORDS.md" "[records/past.md](records/past.md): 사라짐 1"
+expect "지나간 것: 목록이 새롭다" 0 "$py" -B "$works" check "$qdir"
+said "지나간 것: 목록이 새롭다" "경고 0개" out
+expect "지나간 것: --past" 0 "$py" -B "$works" query "$qdir" --past --format json
+has "지나간 것: --past 작업 1" '"works": 1' out
+has "지나간 것: json 상태" '"past": "gone"' out
+expect "지나간 것: --no-past" 0 "$py" -B "$works" query "$qdir" --no-past --format json
+lacks "지나간 것: --no-past 는 뺀다" 'github.com/example/alpha"' out
+expect "지나간 것: --url" 0 "$py" -B "$works" query "$qdir" --url https://github.com/example/alpha --format json
+has "지나간 것: --url 작업 1" '"works": 1' out
+expect "지나간 것: --url 은 이름이 앞만 같으면 거르지 않음" 0 "$py" -B "$works" query "$qdir" --url https://github.com/example/alp --format json
+has "지나간 것: --url 작업 0" '"works": 0' out
+# ai/ 경로는 실제 저장소에서 찾으므로, 실제로 있는 작업과 같은 이름의 사본을 쓴다.
+sed 's/^id: gamma-work/id: local-mcp/' "$qdir/gamma-work.yaml" >"$qdir/local-mcp.yaml" && rm -- "$qdir/gamma-work.yaml" || setup_fail "지나간 작업 사본"
+past_item "ai/works/local-mcp.yaml" superseded '"https://example.org/next"'
+expect "지나간 것: 작업" 0 "$py" -B "$works" query "$qdir" --past --format md
+has "지나간 것: 작업 제목에 상태" '**감마 문서** (대체됨)' out
+past_item "https://example.org/unused" gone null
+expect "지나간 것: 쓰는 기록이 없으면 경고" 0 "$py" -B "$works" check "$qdir"
+said "지나간 것: 쓰는 기록이 없으면 경고" "이 주소를 쓰는 기록이 없다" err
+past_item "https://github.com/example/alpha" superseded null
+expect "지나간 것: 대체됨은 뒤를 이은 것이 필요" 1 "$py" -B "$works" check "$qdir"
+said "지나간 것: 대체됨은 뒤를 이은 것이 필요" "now 에 적는다" err
+past_item "https://github.com/example/alpha" lost null
+expect "지나간 것: 없는 상태" 1 "$py" -B "$works" check "$qdir"
+expect "지나간 것: 틀린 목록으로 질의하지 않음" 1 "$py" -B "$works" query "$qdir"
+past_item "http://github.com/example/alpha" gone null
+expect "지나간 것: 틀린 주소" 1 "$py" -B "$works" check "$qdir"
+printf '{"items": []}\n' >"$qdir/_past.json"
+expect "지나간 것: 틀린 형식" 1 "$py" -B "$works" check "$qdir"
+rm -- "$qdir/_past.json"
+
 # 이 저장소의 실제 파일: 메인 뷰는 슬림하고 분야별 파일이 있다.
 expect "실제 기록: RECORDS.md" 0 test -f "$root/RECORDS.md"
 grep -qF '(records/' "$root/RECORDS.md" && pass=$((pass + 1)) || { fail=$((fail + 1)); printf '실패: 실제 RECORDS.md 에 분야별 파일 링크가 없다\n'; }

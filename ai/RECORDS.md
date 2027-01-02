@@ -61,3 +61,9 @@
 작업 47개, 나온 자리 79곳. 기술(`tech`)마다 묶었다. 고른 조건: `form=tool`. 값이 여럿인 작업은 그 값마다 나온다.
 
 [records/by-tools-by-tech.md](records/by-tools-by-tech.md): Python 13 · Flask 1 · JavaScript 3 · TypeScript 8 · Node.js 2 · React 1 · Astro 1 · Rust 2 · Solidity 2 · Foundry 1 · 정적 분석 3 · SQLite 3 · Docker 4 · WSL 1 · 셸 스크립트 6 · Nushell 4 · PowerShell 1 · GitHub Actions 5 · Cloudflare 2 · Google Cloud 1 · AWS 1 · MCP 5 · 생성형 AI 4 · 값 없음 5
+
+## 지나간 것
+
+51개. 지워졌거나 보관됐거나 다른 것으로 바뀐 저장소와 작업이다. 기록은 지우지 않고 상태만 붙인다.
+
+[records/past.md](records/past.md): 사라짐 2 · 대체됨 1 · 접음 1 · 보관됨 47
